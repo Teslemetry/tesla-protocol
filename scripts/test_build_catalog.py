@@ -184,9 +184,9 @@ class RepoIntegrationTests(unittest.TestCase):
         totals = self.catalog["totals"]
         self.assertEqual(totals["source_files"], 46)
         self.assertEqual(totals["groups"], 6)
-        self.assertEqual(totals["messages"], 1136)
-        self.assertEqual(totals["enums"], 328)
-        self.assertEqual(totals["fields"], 4028)
+        self.assertEqual(totals["messages"], 1188)
+        self.assertEqual(totals["enums"], 341)
+        self.assertEqual(totals["fields"], 4251)
 
     def test_rebuild_is_deterministic(self):
         second = build_catalog.build_catalog()

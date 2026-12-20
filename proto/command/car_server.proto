@@ -160,18 +160,34 @@ message VehicleAction {
     SetUpkeepUsernameAction setUpkeepUsernameAction = 147;  // TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle
     BandwidthTest bandwidthTest = 149;  // TESLEMETRY-EXT
     SetPhoneSettingPreferencesAction setPhoneSettingPreferencesAction = 151;  // TESLEMETRY-EXT
+    GamepadInputAction gamepadInputAction = 152;  // TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle
+    GamepadConnectAction gamepadConnectAction = 156;  // TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle
+    LaunchAppAction launchAppAction = 158;  // TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle
+    GetAppCatalogAction getAppCatalogAction = 159;  // TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle
+    MediaSearchAction mediaSearchAction = 160;  // TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle
+    PlayMediaAction playMediaAction = 161;  // TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle
+    GetAppStatusesAction getAppStatusesAction = 162;  // TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle
+    GetUpNextQueueAction getUpNextQueueAction = 163;  // TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle
+    MediaSeek mediaSeek = 168;  // TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle
+    MediaPlaybackControl mediaPlaybackControl = 169;  // TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle
+    PlayFromQueueAction playFromQueueAction = 170;  // TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle
     CancelVehicleDataSubscription cancelVehicleDataSubscription = 171;  // TESLEMETRY-EXT
+    MediaRequestLoginUrlAction mediaRequestLoginUrlAction = 172;  // TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle
+    MediaSignOutAction mediaSignOutAction = 173;  // TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle
     PrepareMobileUploadAction prepareMobileUploadAction = 177;  // TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle
     PutMobileUploadChunkAction putMobileUploadChunkAction = 178;  // TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle
     DisplayStateAction displayStateAction = 180;  // TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle
+    AcknowledgeMediaLoginAction acknowledgeMediaLoginAction = 182;  // TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle
     DrivingSetCruiseSpeedLimitAction drivingSetCruiseSpeedLimitAction = 694177;  // TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle
     SetDeckLightAction setDeckLightAction = 698038;  // TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle
     SetKeepOnCabin12vPortAction setKeepOnCabin12vPortAction = 721262;  // TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle
     SetKeepOnCabin48vPortAction setKeepOnCabin48vPortAction = 721263;  // TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle
     ManualPreconditioningAction manualPreconditioningAction = 731429;  // TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle
+    SetMobileAppCapabilitiesAction setMobileAppCapabilitiesAction = 741147;  // TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle
   }
   // Asks the vehicle not to send the routine success reply to this action.  // TESLEMETRY-EXT
   bool dropNominalSuccessResponses = 185;  // TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle
+  google.protobuf.Timestamp clientTimestamp = 186;  // TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle
 }
 
 message GetVehicleData {
@@ -199,8 +215,15 @@ message GetVehicleData {
   GetVehicleImageState getVehicleImageState = 22;  // TESLEMETRY-EXT
   GetSuspensionState getSuspensionState = 23;  // TESLEMETRY-EXT
   GetChildPresenceDetectionState getChildPresenceDetectionState = 25;  // TESLEMETRY-EXT
+  GetMediaNowPlayingState getMediaNowPlayingState = 26;  // TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle
+  GetMediaPlaybackProgress getMediaPlaybackProgress = 27;  // TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle
+  GetMediaVolumeState getMediaVolumeState = 28;  // TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle
+  GetMediaAuthorizationState getMediaAuthorizationState = 29;  // TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle
   GetDisplayState getDisplayState = 31;  // TESLEMETRY-EXT
+  GetMediaLoginState getMediaLoginState = 33;  // TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle
   GetKeepOnAccessoryPortsState getKeepOnAccessoryPortsState = 34;  // TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle
+  GetArcadeState getArcadeState = 36;  // TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle
+  GetMobileAppNotifyState getMobileAppNotifyState = 37;  // TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle
 }
 
 // ===== TESLEMETRY-EXT BEGIN =====
@@ -233,6 +256,20 @@ message GetSuspensionState {}
 message GetChildPresenceDetectionState {}
 
 message GetDisplayState {}
+
+message GetMediaNowPlayingState {}
+
+message GetMediaPlaybackProgress {}
+
+message GetMediaVolumeState {}
+
+message GetMediaAuthorizationState {}
+
+message GetMediaLoginState {}
+
+message GetArcadeState {}
+
+message GetMobileAppNotifyState {}
 
 message VehicleImageDataChunkRequest {
   uint32 chunk_offset = 1;
@@ -388,8 +425,16 @@ message Response {
     GetLocalProfilesResponse getLocalProfilesResponse = 20;  // TESLEMETRY-EXT
     KeysInfoResponse keysInfoResponse = 24;  // TESLEMETRY-EXT
     BandwidthTestResponse bandwidthTestResponse = 25;  // TESLEMETRY-EXT
+    MediaSearchResponse mediaSearchResponse = 26;  // TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle
+    GetUpNextQueueResponse getUpNextQueueResponse = 29;  // TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle
+    MediaLoginUrlResponse mediaLoginUrlResponse = 30;  // TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle
     PrepareMobileUploadResponse prepareMobileUploadResponse = 31;  // TESLEMETRY-EXT
     PutMobileUploadChunkResponse putMobileUploadChunkResponse = 32;  // TESLEMETRY-EXT
+    GamepadConnectResponse gamepadConnectResponse = 34;  // TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle
+    GamepadHeartbeat gamepadHeartbeat = 35;  // TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle
+    GamepadRumble gamepadRumble = 36;  // TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle
+    AppCatalogResponse appCatalogResponse = 37;  // TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle
+    AppStatusesResponse appStatusesResponse = 38;  // TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle
   }
 }
 
@@ -546,8 +591,15 @@ enum VehicleDataFields {
   soh_state = 22;
   suspension_state = 23;
   child_presence_detection_state = 24;
+  media_now_playing_state = 25;
+  media_playback_progress = 26;
+  media_volume_state = 27;
+  media_authorization_state = 28;
   display_state = 30;
+  media_login_state = 32;
   keep_on_accessory_ports_state = 33;
+  arcade_state = 35;
+  mobile_app_notify_state = 36;
   legacy_vehicle_state_media_info = 6072;
 }
 // ===== TESLEMETRY-EXT END =====
@@ -973,8 +1025,15 @@ message VehicleDataSubscription {
   int32 alert_state_max_update_rate_ms = 17;
   int32 suspension_state_max_update_rate_ms = 18;
   int32 child_presence_detection_state_max_update_rate_ms = 19;
+  int32 media_now_playing_state_max_update_rate_ms = 23;  // TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle
+  int32 media_playback_progress_max_update_rate_ms = 24;  // TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle
+  int32 media_volume_state_max_update_rate_ms = 25;  // TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle
+  int32 media_authorization_state_max_update_rate_ms = 26;  // TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle
   int32 display_state_max_update_rate_ms = 28;  // TESLEMETRY-EXT
+  int32 media_login_state_max_update_rate_ms = 30;  // TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle
   int32 keep_on_accessory_ports_state_max_update_rate_ms = 31;  // TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle
+  int32 arcade_state_max_update_rate_ms = 32;  // TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle
+  int32 mobile_app_notify_state_max_update_rate_ms = 33;  // TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle
 }
 
 message VehicleDataAck {
@@ -992,7 +1051,14 @@ message VehicleDataAck {
   google.protobuf.Timestamp preconditioning_schedule_state_timestamp = 13;
   google.protobuf.Timestamp alert_state_timestamp = 14;
   google.protobuf.Timestamp suspension_state_timestamp = 15;
+  google.protobuf.Timestamp media_now_playing_state_timestamp = 19;  // TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle
+  google.protobuf.Timestamp media_playback_progress_timestamp = 20;  // TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle
+  google.protobuf.Timestamp media_volume_state_timestamp = 21;  // TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle
+  google.protobuf.Timestamp media_authorization_state_timestamp = 22;  // TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle
   google.protobuf.Timestamp display_state_timestamp = 24;  // TESLEMETRY-EXT
+  google.protobuf.Timestamp media_login_state_timestamp = 26;  // TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle
+  google.protobuf.Timestamp arcade_state_timestamp = 27;  // TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle
+  google.protobuf.Timestamp mobile_app_notify_state_timestamp = 28;  // TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle
 
   // Field to report decryption errors encountered during processing
   repeated int32 decryption_error_field = 10 [packed = true];
@@ -1527,5 +1593,257 @@ message ManualPreconditioningAction {
     Void start = 1;
     Void stop = 2;
   }
+}
+
+// In-car app, media and game controller actions and replies.
+
+// UNCONFIRMED: not yet confirmed on a live vehicle.
+message GamepadInputAction {
+  bytes field_1 = 1;  // name not recovered
+  uint64 timestampMsDeprecated = 2;
+}
+
+// UNCONFIRMED: not yet confirmed on a live vehicle.
+message GamepadConnectAction {
+  bool field_1 = 1;  // name not recovered
+}
+
+// UNCONFIRMED: not yet confirmed on a live vehicle.
+enum GamepadConnectStatus {
+  GAMEPAD_CONNECT_UNSPECIFIED = 0;
+  GAMEPAD_CONNECT_CONNECTED = 1;
+  GAMEPAD_CONNECT_TOO_MANY_PLAYERS = 2;
+  GAMEPAD_CONNECT_DISCONNECTED = 3;
+  GAMEPAD_CONNECT_FAILED = 4;
+}
+
+// UNCONFIRMED: not yet confirmed on a live vehicle.
+message GamepadConnectResponse {
+  GamepadConnectStatus status = 1;
+  uint32 playerIndex = 2;
+  uint32 maxPlayers = 3;
+}
+
+// UNCONFIRMED: not yet confirmed on a live vehicle.
+message GamepadHeartbeat {
+  uint32 playerIndex = 1;
+  uint32 activePlayers = 2;
+  uint32 maxPlayers = 3;
+  uint32 lastSequence = 4;
+  uint32 framesReceived = 5;
+  uint32 framesDropped = 6;
+  string activeGame = 7;
+}
+
+// UNCONFIRMED: not yet confirmed on a live vehicle.
+message GamepadRumble {
+  uint32 strongMagnitude = 1;
+  uint32 weakMagnitude = 2;
+  uint32 durationMs = 3;
+}
+
+// UNCONFIRMED: not yet confirmed on a live vehicle.
+message LaunchAppAction {
+  string appName = 1;
+}
+
+// UNCONFIRMED: not yet confirmed on a live vehicle.
+message GetAppCatalogAction {}
+
+// UNCONFIRMED: not yet confirmed on a live vehicle.
+message GetAppStatusesAction {}
+
+// UNCONFIRMED: not yet confirmed on a live vehicle.
+enum AppKind {
+  APP_KIND_UNSPECIFIED = 0;
+  APP_KIND_GAME = 1;
+  APP_KIND_THEATER = 2;
+}
+
+// UNCONFIRMED: not yet confirmed on a live vehicle.
+enum AppControl {
+  APP_CONTROL_UNSPECIFIED = 0;
+  APP_CONTROL_TOUCH = 1;
+  APP_CONTROL_CONTROLLER = 2;
+  APP_CONTROL_STEERING = 3;
+}
+
+// UNCONFIRMED: not yet confirmed on a live vehicle.
+enum AppInstallState {
+  APP_INSTALL_STATE_UNSPECIFIED = 0;
+  APP_INSTALL_STATE_BUILTIN = 1;
+  APP_INSTALL_STATE_INSTALLED = 2;
+  APP_INSTALL_STATE_NOT_INSTALLED = 3;
+  APP_INSTALL_STATE_FAILED = 4;
+  APP_INSTALL_STATE_DOWNLOADING = 5;
+  APP_INSTALL_STATE_INSTALL_REQUESTED = 6;
+}
+
+// UNCONFIRMED: not yet confirmed on a live vehicle.
+message AppCatalogEntry {
+  string field_1 = 1;  // name not recovered
+  string field_2 = 2;  // name not recovered
+  AppKind kind = 3;
+  bool showInLauncher = 4;
+  string field_5 = 5;  // name not recovered
+  string numPlayers = 6;
+  repeated AppControl controls = 7;
+}
+
+// UNCONFIRMED: not yet confirmed on a live vehicle.
+message AppCatalogResponse {
+  uint32 catalogId = 1;
+  repeated AppCatalogEntry entries = 2;
+}
+
+// UNCONFIRMED: not yet confirmed on a live vehicle.
+message AppStatus {
+  string field_1 = 1;  // name not recovered
+  AppInstallState installState = 2;
+}
+
+// UNCONFIRMED: not yet confirmed on a live vehicle.
+message AppStatusesResponse {
+  string statusVersion = 1;
+  repeated AppStatus statuses = 2;
+}
+
+// UNCONFIRMED: not yet confirmed on a live vehicle.
+enum MediaType {
+  MEDIA_TYPE_UNKNOWN = 0;
+  MEDIA_TYPE_SONG = 1;
+  MEDIA_TYPE_ALBUM = 2;
+  MEDIA_TYPE_PLAYLIST = 3;
+  MEDIA_TYPE_ARTIST = 4;
+  MEDIA_TYPE_PODCAST = 5;
+  MEDIA_TYPE_EPISODE = 6;
+  MEDIA_TYPE_STATION = 7;
+  MEDIA_TYPE_KARAOKE = 8;
+  MEDIA_TYPE_CHANNEL = 9;
+  MEDIA_TYPE_RADIO = 10;
+  MEDIA_TYPE_AUDIOBOOK = 11;
+  MEDIA_TYPE_SPORT = 12;
+  MEDIA_TYPE_COLLECTION = 13;
+}
+
+// UNCONFIRMED: not yet confirmed on a live vehicle.
+message MediaSearchAction {
+  MediaSourceType source = 1;
+  string field_2 = 2;  // name not recovered
+  MediaType mediaType = 3;
+}
+
+// UNCONFIRMED: not yet confirmed on a live vehicle.
+message SearchItem {
+  string field_1 = 1;  // name not recovered
+  string field_2 = 2;  // name not recovered
+  string field_3 = 3;  // name not recovered
+  string field_4 = 4;  // name not recovered
+  Image image = 5;
+  MediaSourceType source = 6;
+  bool topResult = 7;
+}
+
+// UNCONFIRMED: not yet confirmed on a live vehicle.
+message SearchResults {
+  repeated SearchItem field_1 = 1;  // name not recovered
+  repeated SearchItem field_2 = 2;  // name not recovered
+  repeated SearchItem field_3 = 3;  // name not recovered
+  repeated SearchItem field_4 = 4;  // name not recovered
+  repeated SearchItem field_5 = 5;  // name not recovered
+  repeated SearchItem field_6 = 6;  // name not recovered
+  repeated SearchItem field_7 = 7;  // name not recovered
+  repeated SearchItem field_8 = 8;  // name not recovered
+  repeated SearchItem field_9 = 9;  // name not recovered
+  repeated SearchItem field_10 = 10;  // name not recovered
+  repeated SearchItem field_11 = 11;  // name not recovered
+  repeated SearchItem field_12 = 12;  // name not recovered
+  repeated SearchItem field_13 = 13;  // name not recovered
+}
+
+// UNCONFIRMED: not yet confirmed on a live vehicle.
+message MediaSearchResponse {
+  SearchResults results = 1;
+}
+
+// UNCONFIRMED: not yet confirmed on a live vehicle.
+message PlayMediaAction {
+  string field_1 = 1;  // name not recovered
+  MediaType mediaType = 2;
+  MediaSourceType source = 3;
+}
+
+// UNCONFIRMED: not yet confirmed on a live vehicle.
+message GetUpNextQueueAction {
+  uint32 maxItems = 1;
+}
+
+// UNCONFIRMED: not yet confirmed on a live vehicle.
+message GetUpNextQueueResponse {
+  repeated NowPlayingItem items = 1;
+  uint32 currentIndex = 2;
+  uint32 totalCount = 3;
+}
+
+// UNCONFIRMED: not yet confirmed on a live vehicle.
+message MediaSeek {
+  uint32 field_2 = 2;  // name not recovered
+}
+
+// UNCONFIRMED: not yet confirmed on a live vehicle.
+message MediaPlaybackControl {
+  enum Action {
+    ACTION_UNKNOWN = 0;
+    LIKE = 1;
+    UNLIKE = 2;
+    DISLIKE = 3;
+    SHUFFLE_ON = 4;
+    SHUFFLE_OFF = 5;
+    REPEAT_OFF = 6;
+    REPEAT_TRACK = 7;
+    REPEAT_ALL = 8;
+  }
+  Action action = 1;
+}
+
+// UNCONFIRMED: not yet confirmed on a live vehicle.
+message PlayFromQueueAction {
+  string field_1 = 1;  // name not recovered
+  MediaSourceType source = 2;
+  string containerId = 3;
+}
+
+// UNCONFIRMED: not yet confirmed on a live vehicle.
+message MediaRequestLoginUrlAction {
+  MediaSourceType source = 1;
+  string profileUuid = 2;
+}
+
+// UNCONFIRMED: not yet confirmed on a live vehicle.
+message MediaLoginUrlResponse {
+  MediaSourceType source = 1;
+  string loginUrl = 2;
+  string errorMessage = 3;
+  int64 expiresAtMs = 4;
+  string loginSessionId = 5;
+  string userCode = 6;
+  string profileUuid = 7;
+}
+
+// UNCONFIRMED: not yet confirmed on a live vehicle.
+message MediaSignOutAction {
+  MediaSourceType source = 1;
+  string profileUuid = 2;
+}
+
+// UNCONFIRMED: not yet confirmed on a live vehicle.
+message AcknowledgeMediaLoginAction {
+  string loginSessionId = 1;
+}
+
+// UNCONFIRMED: not yet confirmed on a live vehicle.
+message SetMobileAppCapabilitiesAction {
+  bytes field_1 = 1;  // name not recovered
+  string appVersion = 2;
 }
 // ===== TESLEMETRY-EXT END =====

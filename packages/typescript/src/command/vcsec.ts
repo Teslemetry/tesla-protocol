@@ -1669,6 +1669,64 @@ export function qRCodeStatusEToJSON(object: QRCodeStatusE): string {
   }
 }
 
+/** UNCONFIRMED: not yet confirmed on a live vehicle. */
+export enum MotionControlActivationStateE {
+  MOTION_CONTROL_ACTIVATION_STATE_UNKNOWN = 0,
+  MOTION_CONTROL_ACTIVATION_STATE_IDLE = 1,
+  MOTION_CONTROL_ACTIVATION_STATE_BLOCKED = 2,
+  MOTION_CONTROL_ACTIVATION_STATE_PENDING = 3,
+  MOTION_CONTROL_ACTIVATION_STATE_ENABLED = 4,
+  MOTION_CONTROL_ACTIVATION_STATE_BLOCKED_BY_AUTONOMY = 5,
+  UNRECOGNIZED = -1,
+}
+
+export function motionControlActivationStateEFromJSON(object: any): MotionControlActivationStateE {
+  switch (object) {
+    case 0:
+    case "MOTION_CONTROL_ACTIVATION_STATE_UNKNOWN":
+      return MotionControlActivationStateE.MOTION_CONTROL_ACTIVATION_STATE_UNKNOWN;
+    case 1:
+    case "MOTION_CONTROL_ACTIVATION_STATE_IDLE":
+      return MotionControlActivationStateE.MOTION_CONTROL_ACTIVATION_STATE_IDLE;
+    case 2:
+    case "MOTION_CONTROL_ACTIVATION_STATE_BLOCKED":
+      return MotionControlActivationStateE.MOTION_CONTROL_ACTIVATION_STATE_BLOCKED;
+    case 3:
+    case "MOTION_CONTROL_ACTIVATION_STATE_PENDING":
+      return MotionControlActivationStateE.MOTION_CONTROL_ACTIVATION_STATE_PENDING;
+    case 4:
+    case "MOTION_CONTROL_ACTIVATION_STATE_ENABLED":
+      return MotionControlActivationStateE.MOTION_CONTROL_ACTIVATION_STATE_ENABLED;
+    case 5:
+    case "MOTION_CONTROL_ACTIVATION_STATE_BLOCKED_BY_AUTONOMY":
+      return MotionControlActivationStateE.MOTION_CONTROL_ACTIVATION_STATE_BLOCKED_BY_AUTONOMY;
+    case -1:
+    case "UNRECOGNIZED":
+    default:
+      return MotionControlActivationStateE.UNRECOGNIZED;
+  }
+}
+
+export function motionControlActivationStateEToJSON(object: MotionControlActivationStateE): string {
+  switch (object) {
+    case MotionControlActivationStateE.MOTION_CONTROL_ACTIVATION_STATE_UNKNOWN:
+      return "MOTION_CONTROL_ACTIVATION_STATE_UNKNOWN";
+    case MotionControlActivationStateE.MOTION_CONTROL_ACTIVATION_STATE_IDLE:
+      return "MOTION_CONTROL_ACTIVATION_STATE_IDLE";
+    case MotionControlActivationStateE.MOTION_CONTROL_ACTIVATION_STATE_BLOCKED:
+      return "MOTION_CONTROL_ACTIVATION_STATE_BLOCKED";
+    case MotionControlActivationStateE.MOTION_CONTROL_ACTIVATION_STATE_PENDING:
+      return "MOTION_CONTROL_ACTIVATION_STATE_PENDING";
+    case MotionControlActivationStateE.MOTION_CONTROL_ACTIVATION_STATE_ENABLED:
+      return "MOTION_CONTROL_ACTIVATION_STATE_ENABLED";
+    case MotionControlActivationStateE.MOTION_CONTROL_ACTIVATION_STATE_BLOCKED_BY_AUTONOMY:
+      return "MOTION_CONTROL_ACTIVATION_STATE_BLOCKED_BY_AUTONOMY";
+    case MotionControlActivationStateE.UNRECOGNIZED:
+    default:
+      return "UNRECOGNIZED";
+  }
+}
+
 /** ===== TESLEMETRY-EXT BEGIN ===== */
 export enum ActivityE {
   ACTIVITY_NONE = 0,
@@ -4468,7 +4526,11 @@ export interface VehicleStatus {
   /** TESLEMETRY-EXT */
   gear: GearE;
   /** TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle */
-  keyLocationStatus: KeyLocationStatus | undefined;
+  keyLocationStatus:
+    | KeyLocationStatus
+    | undefined;
+  /** TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle */
+  motionControlActivationState: MotionControlActivationStateE;
 }
 
 export interface FromVCSECMessage {
@@ -8751,6 +8813,7 @@ function createBaseVehicleStatus(): VehicleStatus {
     UIDesire: 0,
     gear: 0,
     keyLocationStatus: undefined,
+    motionControlActivationState: 0,
   };
 }
 
@@ -8779,6 +8842,9 @@ export const VehicleStatus: MessageFns<VehicleStatus> = {
     }
     if (message.keyLocationStatus !== undefined) {
       KeyLocationStatus.encode(message.keyLocationStatus, writer.uint32(66).fork()).join();
+    }
+    if (message.motionControlActivationState !== 0) {
+      writer.uint32(72).int32(message.motionControlActivationState);
     }
     return writer;
   },
@@ -8854,6 +8920,14 @@ export const VehicleStatus: MessageFns<VehicleStatus> = {
           message.keyLocationStatus = KeyLocationStatus.decode(reader, reader.uint32());
           continue;
         }
+        case 9: {
+          if (tag !== 72) {
+            break;
+          }
+
+          message.motionControlActivationState = reader.int32() as any;
+          continue;
+        }
       }
       if ((tag & 7) === 4 || tag === 0) {
         break;
@@ -8877,6 +8951,9 @@ export const VehicleStatus: MessageFns<VehicleStatus> = {
       keyLocationStatus: isSet(object.keyLocationStatus)
         ? KeyLocationStatus.fromJSON(object.keyLocationStatus)
         : undefined,
+      motionControlActivationState: isSet(object.motionControlActivationState)
+        ? motionControlActivationStateEFromJSON(object.motionControlActivationState)
+        : 0,
     };
   },
 
@@ -8906,6 +8983,9 @@ export const VehicleStatus: MessageFns<VehicleStatus> = {
     if (message.keyLocationStatus !== undefined) {
       obj.keyLocationStatus = KeyLocationStatus.toJSON(message.keyLocationStatus);
     }
+    if (message.motionControlActivationState !== undefined) {
+      obj.motionControlActivationState = motionControlActivationStateEToJSON(message.motionControlActivationState);
+    }
     return obj;
   },
 
@@ -8929,6 +9009,7 @@ export const VehicleStatus: MessageFns<VehicleStatus> = {
     message.keyLocationStatus = (object.keyLocationStatus !== undefined && object.keyLocationStatus !== null)
       ? KeyLocationStatus.fromPartial(object.keyLocationStatus)
       : undefined;
+    message.motionControlActivationState = object.motionControlActivationState ?? 0;
     return message;
   },
 };
