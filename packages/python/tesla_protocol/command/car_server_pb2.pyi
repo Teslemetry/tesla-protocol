@@ -46,8 +46,15 @@ class VehicleDataFields(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
     soh_state: _ClassVar[VehicleDataFields]
     suspension_state: _ClassVar[VehicleDataFields]
     child_presence_detection_state: _ClassVar[VehicleDataFields]
+    media_now_playing_state: _ClassVar[VehicleDataFields]
+    media_playback_progress: _ClassVar[VehicleDataFields]
+    media_volume_state: _ClassVar[VehicleDataFields]
+    media_authorization_state: _ClassVar[VehicleDataFields]
     display_state: _ClassVar[VehicleDataFields]
+    media_login_state: _ClassVar[VehicleDataFields]
     keep_on_accessory_ports_state: _ClassVar[VehicleDataFields]
+    arcade_state: _ClassVar[VehicleDataFields]
+    mobile_app_notify_state: _ClassVar[VehicleDataFields]
     legacy_vehicle_state_media_info: _ClassVar[VehicleDataFields]
 
 class RemoteNavTripOrder_E(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
@@ -55,6 +62,54 @@ class RemoteNavTripOrder_E(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
     RemoteNavTripOrderReplace: _ClassVar[RemoteNavTripOrder_E]
     RemoteNavTripOrderPrepend: _ClassVar[RemoteNavTripOrder_E]
     RemoteNavTripOrderAppend: _ClassVar[RemoteNavTripOrder_E]
+
+class GamepadConnectStatus(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
+    __slots__ = ()
+    GAMEPAD_CONNECT_UNSPECIFIED: _ClassVar[GamepadConnectStatus]
+    GAMEPAD_CONNECT_CONNECTED: _ClassVar[GamepadConnectStatus]
+    GAMEPAD_CONNECT_TOO_MANY_PLAYERS: _ClassVar[GamepadConnectStatus]
+    GAMEPAD_CONNECT_DISCONNECTED: _ClassVar[GamepadConnectStatus]
+    GAMEPAD_CONNECT_FAILED: _ClassVar[GamepadConnectStatus]
+
+class AppKind(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
+    __slots__ = ()
+    APP_KIND_UNSPECIFIED: _ClassVar[AppKind]
+    APP_KIND_GAME: _ClassVar[AppKind]
+    APP_KIND_THEATER: _ClassVar[AppKind]
+
+class AppControl(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
+    __slots__ = ()
+    APP_CONTROL_UNSPECIFIED: _ClassVar[AppControl]
+    APP_CONTROL_TOUCH: _ClassVar[AppControl]
+    APP_CONTROL_CONTROLLER: _ClassVar[AppControl]
+    APP_CONTROL_STEERING: _ClassVar[AppControl]
+
+class AppInstallState(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
+    __slots__ = ()
+    APP_INSTALL_STATE_UNSPECIFIED: _ClassVar[AppInstallState]
+    APP_INSTALL_STATE_BUILTIN: _ClassVar[AppInstallState]
+    APP_INSTALL_STATE_INSTALLED: _ClassVar[AppInstallState]
+    APP_INSTALL_STATE_NOT_INSTALLED: _ClassVar[AppInstallState]
+    APP_INSTALL_STATE_FAILED: _ClassVar[AppInstallState]
+    APP_INSTALL_STATE_DOWNLOADING: _ClassVar[AppInstallState]
+    APP_INSTALL_STATE_INSTALL_REQUESTED: _ClassVar[AppInstallState]
+
+class MediaType(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
+    __slots__ = ()
+    MEDIA_TYPE_UNKNOWN: _ClassVar[MediaType]
+    MEDIA_TYPE_SONG: _ClassVar[MediaType]
+    MEDIA_TYPE_ALBUM: _ClassVar[MediaType]
+    MEDIA_TYPE_PLAYLIST: _ClassVar[MediaType]
+    MEDIA_TYPE_ARTIST: _ClassVar[MediaType]
+    MEDIA_TYPE_PODCAST: _ClassVar[MediaType]
+    MEDIA_TYPE_EPISODE: _ClassVar[MediaType]
+    MEDIA_TYPE_STATION: _ClassVar[MediaType]
+    MEDIA_TYPE_KARAOKE: _ClassVar[MediaType]
+    MEDIA_TYPE_CHANNEL: _ClassVar[MediaType]
+    MEDIA_TYPE_RADIO: _ClassVar[MediaType]
+    MEDIA_TYPE_AUDIOBOOK: _ClassVar[MediaType]
+    MEDIA_TYPE_SPORT: _ClassVar[MediaType]
+    MEDIA_TYPE_COLLECTION: _ClassVar[MediaType]
 OPERATIONSTATUS_OK: OperationStatus_E
 OPERATIONSTATUS_ERROR: OperationStatus_E
 NOTHING: VehicleDataFields
@@ -81,12 +136,52 @@ vehicle_image_state: VehicleDataFields
 soh_state: VehicleDataFields
 suspension_state: VehicleDataFields
 child_presence_detection_state: VehicleDataFields
+media_now_playing_state: VehicleDataFields
+media_playback_progress: VehicleDataFields
+media_volume_state: VehicleDataFields
+media_authorization_state: VehicleDataFields
 display_state: VehicleDataFields
+media_login_state: VehicleDataFields
 keep_on_accessory_ports_state: VehicleDataFields
+arcade_state: VehicleDataFields
+mobile_app_notify_state: VehicleDataFields
 legacy_vehicle_state_media_info: VehicleDataFields
 RemoteNavTripOrderReplace: RemoteNavTripOrder_E
 RemoteNavTripOrderPrepend: RemoteNavTripOrder_E
 RemoteNavTripOrderAppend: RemoteNavTripOrder_E
+GAMEPAD_CONNECT_UNSPECIFIED: GamepadConnectStatus
+GAMEPAD_CONNECT_CONNECTED: GamepadConnectStatus
+GAMEPAD_CONNECT_TOO_MANY_PLAYERS: GamepadConnectStatus
+GAMEPAD_CONNECT_DISCONNECTED: GamepadConnectStatus
+GAMEPAD_CONNECT_FAILED: GamepadConnectStatus
+APP_KIND_UNSPECIFIED: AppKind
+APP_KIND_GAME: AppKind
+APP_KIND_THEATER: AppKind
+APP_CONTROL_UNSPECIFIED: AppControl
+APP_CONTROL_TOUCH: AppControl
+APP_CONTROL_CONTROLLER: AppControl
+APP_CONTROL_STEERING: AppControl
+APP_INSTALL_STATE_UNSPECIFIED: AppInstallState
+APP_INSTALL_STATE_BUILTIN: AppInstallState
+APP_INSTALL_STATE_INSTALLED: AppInstallState
+APP_INSTALL_STATE_NOT_INSTALLED: AppInstallState
+APP_INSTALL_STATE_FAILED: AppInstallState
+APP_INSTALL_STATE_DOWNLOADING: AppInstallState
+APP_INSTALL_STATE_INSTALL_REQUESTED: AppInstallState
+MEDIA_TYPE_UNKNOWN: MediaType
+MEDIA_TYPE_SONG: MediaType
+MEDIA_TYPE_ALBUM: MediaType
+MEDIA_TYPE_PLAYLIST: MediaType
+MEDIA_TYPE_ARTIST: MediaType
+MEDIA_TYPE_PODCAST: MediaType
+MEDIA_TYPE_EPISODE: MediaType
+MEDIA_TYPE_STATION: MediaType
+MEDIA_TYPE_KARAOKE: MediaType
+MEDIA_TYPE_CHANNEL: MediaType
+MEDIA_TYPE_RADIO: MediaType
+MEDIA_TYPE_AUDIOBOOK: MediaType
+MEDIA_TYPE_SPORT: MediaType
+MEDIA_TYPE_COLLECTION: MediaType
 
 class Action(_message.Message):
     __slots__ = ("vehicleAction",)
@@ -95,7 +190,7 @@ class Action(_message.Message):
     def __init__(self, vehicleAction: _Optional[_Union[VehicleAction, _Mapping]] = ...) -> None: ...
 
 class VehicleAction(_message.Message):
-    __slots__ = ("getVehicleData", "remoteStartDrive", "createStreamSession", "streamMessage", "chargingSetLimitAction", "chargingStartStopAction", "drivingClearSpeedLimitPinAction", "drivingSetSpeedLimitAction", "drivingSpeedLimitAction", "hvacAutoAction", "hvacSetPreconditioningMaxAction", "hvacSteeringWheelHeaterAction", "hvacTemperatureAdjustmentAction", "mediaPlayAction", "mediaUpdateVolume", "mediaNextFavorite", "mediaPreviousFavorite", "mediaNextTrack", "mediaPreviousTrack", "navigationRequest", "navigationSuperchargerRequest", "getNearbyChargingSites", "uiSetUpcomingCalendarEntries", "vehicleControlCancelSoftwareUpdateAction", "vehicleControlFlashLightsAction", "vehicleControlHonkHornAction", "vehicleControlResetValetPinAction", "vehicleControlScheduleSoftwareUpdateAction", "vehicleControlSetSentryModeAction", "vehicleControlSetValetModeAction", "vehicleControlSunroofOpenCloseAction", "vehicleControlTriggerHomelinkAction", "vehicleControlWindowAction", "hvacBioweaponModeAction", "hvacSeatHeaterActions", "vehicleDataSubscription", "vehicleDataAck", "vitalsSubscription", "vitalsAck", "scheduledChargingAction", "scheduledDepartureAction", "setChargingAmpsAction", "hvacClimateKeeperAction", "hvacRecirculationAction", "ping", "dashcamSaveClipAction", "autoSeatClimateAction", "hvacSeatCoolerActions", "setCabinOverheatProtectionAction", "piiKeyRequest", "pseudonymSyncRequest", "navigationGpsRequest", "setVehicleNameAction", "setRateTariffRequest", "getRateTariffRequest", "videoRequestAction", "takeDrivenoteAction", "chargePortDoorClose", "chargePortDoorOpen", "bluetoothClassicPairingRequest", "boomboxAction", "guestModeAction", "setCopTempAction", "addManagedChargingSiteRequest", "removeManagedChargingSiteRequest", "navigationRouteAction", "autoStwHeatAction", "stwHeatLevelAction", "eraseUserDataAction", "getManagedChargingSitesRequest", "updateChargeOnSolarFeatureRequest", "getChargeOnSolarFeatureRequest", "vehicleControlSetPinToDriveAction", "vehicleControlResetPinToDriveAction", "drivingClearSpeedLimitPinAdminAction", "setOutletsOnOffAction", "setOutletTimerAction", "setOutletSocLimitAction", "setPowerFeedOnOffAction", "setPowerFeedTimerAction", "setPowerFeedSocLimitAction", "setTrailerLightTestStartStopAction", "setTruckBedLightAutoStateAction", "setTruckBedLightBrightnessAction", "vehicleControlResetPinToDriveAdminAction", "navigationWaypointsRequest", "setPowershareFeatureAction", "setPowershareDischargeLimitAction", "setPowershareRequestAction", "setTentModeRequestAction", "setFrontZoneLightRequestAction", "setRearZoneLightRequestAction", "addChargeScheduleAction", "removeChargeScheduleAction", "addPreconditionScheduleAction", "removePreconditionScheduleAction", "setLightbarBrightnessAction", "setLightbarMiddleAction", "setLightbarDitchAction", "getMessagesAction", "teslaAuthResponseAction", "navigationGpsDestinationRequest", "batchRemovePreconditionSchedulesAction", "batchRemoveChargeSchedulesAction", "parentalControlsClearPinAction", "parentalControlsClearPinAdminAction", "parentalControlsAction", "parentalControlsEnableSettingsAction", "parentalControlsSetSpeedLimitAction", "cancelSohTestAction", "stopLightShowAction", "startLightShowAction", "setSuspensionLevelAction", "setDischargeLimitAction", "setLowPowerModeAction", "setTemperatureUnitAction", "setDistanceUnitAction", "setTimeDisplayFormatAction", "setTirePressureUnitAction", "setEnergyDisplayFormatAction", "setKeepAccessoryPowerModeAction", "setupCloudProfileWithLocalProfileUuidAction", "getLocalProfilesForVaultUuidAction", "fetchKeysInfoAction", "deleteDashcamClipsAction", "formatUsbAction", "setUpkeepUsernameAction", "bandwidthTest", "setPhoneSettingPreferencesAction", "cancelVehicleDataSubscription", "prepareMobileUploadAction", "putMobileUploadChunkAction", "displayStateAction", "drivingSetCruiseSpeedLimitAction", "setDeckLightAction", "setKeepOnCabin12vPortAction", "setKeepOnCabin48vPortAction", "manualPreconditioningAction", "dropNominalSuccessResponses")
+    __slots__ = ("getVehicleData", "remoteStartDrive", "createStreamSession", "streamMessage", "chargingSetLimitAction", "chargingStartStopAction", "drivingClearSpeedLimitPinAction", "drivingSetSpeedLimitAction", "drivingSpeedLimitAction", "hvacAutoAction", "hvacSetPreconditioningMaxAction", "hvacSteeringWheelHeaterAction", "hvacTemperatureAdjustmentAction", "mediaPlayAction", "mediaUpdateVolume", "mediaNextFavorite", "mediaPreviousFavorite", "mediaNextTrack", "mediaPreviousTrack", "navigationRequest", "navigationSuperchargerRequest", "getNearbyChargingSites", "uiSetUpcomingCalendarEntries", "vehicleControlCancelSoftwareUpdateAction", "vehicleControlFlashLightsAction", "vehicleControlHonkHornAction", "vehicleControlResetValetPinAction", "vehicleControlScheduleSoftwareUpdateAction", "vehicleControlSetSentryModeAction", "vehicleControlSetValetModeAction", "vehicleControlSunroofOpenCloseAction", "vehicleControlTriggerHomelinkAction", "vehicleControlWindowAction", "hvacBioweaponModeAction", "hvacSeatHeaterActions", "vehicleDataSubscription", "vehicleDataAck", "vitalsSubscription", "vitalsAck", "scheduledChargingAction", "scheduledDepartureAction", "setChargingAmpsAction", "hvacClimateKeeperAction", "hvacRecirculationAction", "ping", "dashcamSaveClipAction", "autoSeatClimateAction", "hvacSeatCoolerActions", "setCabinOverheatProtectionAction", "piiKeyRequest", "pseudonymSyncRequest", "navigationGpsRequest", "setVehicleNameAction", "setRateTariffRequest", "getRateTariffRequest", "videoRequestAction", "takeDrivenoteAction", "chargePortDoorClose", "chargePortDoorOpen", "bluetoothClassicPairingRequest", "boomboxAction", "guestModeAction", "setCopTempAction", "addManagedChargingSiteRequest", "removeManagedChargingSiteRequest", "navigationRouteAction", "autoStwHeatAction", "stwHeatLevelAction", "eraseUserDataAction", "getManagedChargingSitesRequest", "updateChargeOnSolarFeatureRequest", "getChargeOnSolarFeatureRequest", "vehicleControlSetPinToDriveAction", "vehicleControlResetPinToDriveAction", "drivingClearSpeedLimitPinAdminAction", "setOutletsOnOffAction", "setOutletTimerAction", "setOutletSocLimitAction", "setPowerFeedOnOffAction", "setPowerFeedTimerAction", "setPowerFeedSocLimitAction", "setTrailerLightTestStartStopAction", "setTruckBedLightAutoStateAction", "setTruckBedLightBrightnessAction", "vehicleControlResetPinToDriveAdminAction", "navigationWaypointsRequest", "setPowershareFeatureAction", "setPowershareDischargeLimitAction", "setPowershareRequestAction", "setTentModeRequestAction", "setFrontZoneLightRequestAction", "setRearZoneLightRequestAction", "addChargeScheduleAction", "removeChargeScheduleAction", "addPreconditionScheduleAction", "removePreconditionScheduleAction", "setLightbarBrightnessAction", "setLightbarMiddleAction", "setLightbarDitchAction", "getMessagesAction", "teslaAuthResponseAction", "navigationGpsDestinationRequest", "batchRemovePreconditionSchedulesAction", "batchRemoveChargeSchedulesAction", "parentalControlsClearPinAction", "parentalControlsClearPinAdminAction", "parentalControlsAction", "parentalControlsEnableSettingsAction", "parentalControlsSetSpeedLimitAction", "cancelSohTestAction", "stopLightShowAction", "startLightShowAction", "setSuspensionLevelAction", "setDischargeLimitAction", "setLowPowerModeAction", "setTemperatureUnitAction", "setDistanceUnitAction", "setTimeDisplayFormatAction", "setTirePressureUnitAction", "setEnergyDisplayFormatAction", "setKeepAccessoryPowerModeAction", "setupCloudProfileWithLocalProfileUuidAction", "getLocalProfilesForVaultUuidAction", "fetchKeysInfoAction", "deleteDashcamClipsAction", "formatUsbAction", "setUpkeepUsernameAction", "bandwidthTest", "setPhoneSettingPreferencesAction", "gamepadInputAction", "gamepadConnectAction", "launchAppAction", "getAppCatalogAction", "mediaSearchAction", "playMediaAction", "getAppStatusesAction", "getUpNextQueueAction", "mediaSeek", "mediaPlaybackControl", "playFromQueueAction", "cancelVehicleDataSubscription", "mediaRequestLoginUrlAction", "mediaSignOutAction", "prepareMobileUploadAction", "putMobileUploadChunkAction", "displayStateAction", "acknowledgeMediaLoginAction", "drivingSetCruiseSpeedLimitAction", "setDeckLightAction", "setKeepOnCabin12vPortAction", "setKeepOnCabin48vPortAction", "manualPreconditioningAction", "setMobileAppCapabilitiesAction", "dropNominalSuccessResponses", "clientTimestamp")
     GETVEHICLEDATA_FIELD_NUMBER: _ClassVar[int]
     REMOTESTARTDRIVE_FIELD_NUMBER: _ClassVar[int]
     CREATESTREAMSESSION_FIELD_NUMBER: _ClassVar[int]
@@ -225,16 +320,32 @@ class VehicleAction(_message.Message):
     SETUPKEEPUSERNAMEACTION_FIELD_NUMBER: _ClassVar[int]
     BANDWIDTHTEST_FIELD_NUMBER: _ClassVar[int]
     SETPHONESETTINGPREFERENCESACTION_FIELD_NUMBER: _ClassVar[int]
+    GAMEPADINPUTACTION_FIELD_NUMBER: _ClassVar[int]
+    GAMEPADCONNECTACTION_FIELD_NUMBER: _ClassVar[int]
+    LAUNCHAPPACTION_FIELD_NUMBER: _ClassVar[int]
+    GETAPPCATALOGACTION_FIELD_NUMBER: _ClassVar[int]
+    MEDIASEARCHACTION_FIELD_NUMBER: _ClassVar[int]
+    PLAYMEDIAACTION_FIELD_NUMBER: _ClassVar[int]
+    GETAPPSTATUSESACTION_FIELD_NUMBER: _ClassVar[int]
+    GETUPNEXTQUEUEACTION_FIELD_NUMBER: _ClassVar[int]
+    MEDIASEEK_FIELD_NUMBER: _ClassVar[int]
+    MEDIAPLAYBACKCONTROL_FIELD_NUMBER: _ClassVar[int]
+    PLAYFROMQUEUEACTION_FIELD_NUMBER: _ClassVar[int]
     CANCELVEHICLEDATASUBSCRIPTION_FIELD_NUMBER: _ClassVar[int]
+    MEDIAREQUESTLOGINURLACTION_FIELD_NUMBER: _ClassVar[int]
+    MEDIASIGNOUTACTION_FIELD_NUMBER: _ClassVar[int]
     PREPAREMOBILEUPLOADACTION_FIELD_NUMBER: _ClassVar[int]
     PUTMOBILEUPLOADCHUNKACTION_FIELD_NUMBER: _ClassVar[int]
     DISPLAYSTATEACTION_FIELD_NUMBER: _ClassVar[int]
+    ACKNOWLEDGEMEDIALOGINACTION_FIELD_NUMBER: _ClassVar[int]
     DRIVINGSETCRUISESPEEDLIMITACTION_FIELD_NUMBER: _ClassVar[int]
     SETDECKLIGHTACTION_FIELD_NUMBER: _ClassVar[int]
     SETKEEPONCABIN12VPORTACTION_FIELD_NUMBER: _ClassVar[int]
     SETKEEPONCABIN48VPORTACTION_FIELD_NUMBER: _ClassVar[int]
     MANUALPRECONDITIONINGACTION_FIELD_NUMBER: _ClassVar[int]
+    SETMOBILEAPPCAPABILITIESACTION_FIELD_NUMBER: _ClassVar[int]
     DROPNOMINALSUCCESSRESPONSES_FIELD_NUMBER: _ClassVar[int]
+    CLIENTTIMESTAMP_FIELD_NUMBER: _ClassVar[int]
     getVehicleData: GetVehicleData
     remoteStartDrive: RemoteStartDrive
     createStreamSession: CreateStreamSession
@@ -364,20 +475,36 @@ class VehicleAction(_message.Message):
     setUpkeepUsernameAction: SetUpkeepUsernameAction
     bandwidthTest: BandwidthTest
     setPhoneSettingPreferencesAction: SetPhoneSettingPreferencesAction
+    gamepadInputAction: GamepadInputAction
+    gamepadConnectAction: GamepadConnectAction
+    launchAppAction: LaunchAppAction
+    getAppCatalogAction: GetAppCatalogAction
+    mediaSearchAction: MediaSearchAction
+    playMediaAction: PlayMediaAction
+    getAppStatusesAction: GetAppStatusesAction
+    getUpNextQueueAction: GetUpNextQueueAction
+    mediaSeek: MediaSeek
+    mediaPlaybackControl: MediaPlaybackControl
+    playFromQueueAction: PlayFromQueueAction
     cancelVehicleDataSubscription: CancelVehicleDataSubscription
+    mediaRequestLoginUrlAction: MediaRequestLoginUrlAction
+    mediaSignOutAction: MediaSignOutAction
     prepareMobileUploadAction: PrepareMobileUploadAction
     putMobileUploadChunkAction: PutMobileUploadChunkAction
     displayStateAction: DisplayStateAction
+    acknowledgeMediaLoginAction: AcknowledgeMediaLoginAction
     drivingSetCruiseSpeedLimitAction: DrivingSetCruiseSpeedLimitAction
     setDeckLightAction: SetDeckLightAction
     setKeepOnCabin12vPortAction: SetKeepOnCabin12vPortAction
     setKeepOnCabin48vPortAction: SetKeepOnCabin48vPortAction
     manualPreconditioningAction: ManualPreconditioningAction
+    setMobileAppCapabilitiesAction: SetMobileAppCapabilitiesAction
     dropNominalSuccessResponses: bool
-    def __init__(self, getVehicleData: _Optional[_Union[GetVehicleData, _Mapping]] = ..., remoteStartDrive: _Optional[_Union[RemoteStartDrive, _Mapping]] = ..., createStreamSession: _Optional[_Union[CreateStreamSession, _Mapping]] = ..., streamMessage: _Optional[_Union[StreamMessage, _Mapping]] = ..., chargingSetLimitAction: _Optional[_Union[ChargingSetLimitAction, _Mapping]] = ..., chargingStartStopAction: _Optional[_Union[ChargingStartStopAction, _Mapping]] = ..., drivingClearSpeedLimitPinAction: _Optional[_Union[DrivingClearSpeedLimitPinAction, _Mapping]] = ..., drivingSetSpeedLimitAction: _Optional[_Union[DrivingSetSpeedLimitAction, _Mapping]] = ..., drivingSpeedLimitAction: _Optional[_Union[DrivingSpeedLimitAction, _Mapping]] = ..., hvacAutoAction: _Optional[_Union[HvacAutoAction, _Mapping]] = ..., hvacSetPreconditioningMaxAction: _Optional[_Union[HvacSetPreconditioningMaxAction, _Mapping]] = ..., hvacSteeringWheelHeaterAction: _Optional[_Union[HvacSteeringWheelHeaterAction, _Mapping]] = ..., hvacTemperatureAdjustmentAction: _Optional[_Union[HvacTemperatureAdjustmentAction, _Mapping]] = ..., mediaPlayAction: _Optional[_Union[MediaPlayAction, _Mapping]] = ..., mediaUpdateVolume: _Optional[_Union[MediaUpdateVolume, _Mapping]] = ..., mediaNextFavorite: _Optional[_Union[MediaNextFavorite, _Mapping]] = ..., mediaPreviousFavorite: _Optional[_Union[MediaPreviousFavorite, _Mapping]] = ..., mediaNextTrack: _Optional[_Union[MediaNextTrack, _Mapping]] = ..., mediaPreviousTrack: _Optional[_Union[MediaPreviousTrack, _Mapping]] = ..., navigationRequest: _Optional[_Union[NavigationRequest, _Mapping]] = ..., navigationSuperchargerRequest: _Optional[_Union[NavigationSuperchargerRequest, _Mapping]] = ..., getNearbyChargingSites: _Optional[_Union[GetNearbyChargingSites, _Mapping]] = ..., uiSetUpcomingCalendarEntries: _Optional[_Union[UiSetUpcomingCalendarEntries, _Mapping]] = ..., vehicleControlCancelSoftwareUpdateAction: _Optional[_Union[VehicleControlCancelSoftwareUpdateAction, _Mapping]] = ..., vehicleControlFlashLightsAction: _Optional[_Union[VehicleControlFlashLightsAction, _Mapping]] = ..., vehicleControlHonkHornAction: _Optional[_Union[VehicleControlHonkHornAction, _Mapping]] = ..., vehicleControlResetValetPinAction: _Optional[_Union[VehicleControlResetValetPinAction, _Mapping]] = ..., vehicleControlScheduleSoftwareUpdateAction: _Optional[_Union[VehicleControlScheduleSoftwareUpdateAction, _Mapping]] = ..., vehicleControlSetSentryModeAction: _Optional[_Union[VehicleControlSetSentryModeAction, _Mapping]] = ..., vehicleControlSetValetModeAction: _Optional[_Union[VehicleControlSetValetModeAction, _Mapping]] = ..., vehicleControlSunroofOpenCloseAction: _Optional[_Union[VehicleControlSunroofOpenCloseAction, _Mapping]] = ..., vehicleControlTriggerHomelinkAction: _Optional[_Union[VehicleControlTriggerHomelinkAction, _Mapping]] = ..., vehicleControlWindowAction: _Optional[_Union[VehicleControlWindowAction, _Mapping]] = ..., hvacBioweaponModeAction: _Optional[_Union[HvacBioweaponModeAction, _Mapping]] = ..., hvacSeatHeaterActions: _Optional[_Union[HvacSeatHeaterActions, _Mapping]] = ..., vehicleDataSubscription: _Optional[_Union[VehicleDataSubscription, _Mapping]] = ..., vehicleDataAck: _Optional[_Union[VehicleDataAck, _Mapping]] = ..., vitalsSubscription: _Optional[_Union[VitalsSubscription, _Mapping]] = ..., vitalsAck: _Optional[_Union[VitalsAck, _Mapping]] = ..., scheduledChargingAction: _Optional[_Union[ScheduledChargingAction, _Mapping]] = ..., scheduledDepartureAction: _Optional[_Union[ScheduledDepartureAction, _Mapping]] = ..., setChargingAmpsAction: _Optional[_Union[SetChargingAmpsAction, _Mapping]] = ..., hvacClimateKeeperAction: _Optional[_Union[HvacClimateKeeperAction, _Mapping]] = ..., hvacRecirculationAction: _Optional[_Union[HvacRecirculationAction, _Mapping]] = ..., ping: _Optional[_Union[Ping, _Mapping]] = ..., dashcamSaveClipAction: _Optional[_Union[DashcamSaveClipAction, _Mapping]] = ..., autoSeatClimateAction: _Optional[_Union[AutoSeatClimateAction, _Mapping]] = ..., hvacSeatCoolerActions: _Optional[_Union[HvacSeatCoolerActions, _Mapping]] = ..., setCabinOverheatProtectionAction: _Optional[_Union[SetCabinOverheatProtectionAction, _Mapping]] = ..., piiKeyRequest: _Optional[_Union[PiiKeyRequest, _Mapping]] = ..., pseudonymSyncRequest: _Optional[_Union[PseudonymSyncRequest, _Mapping]] = ..., navigationGpsRequest: _Optional[_Union[NavigationGpsRequest, _Mapping]] = ..., setVehicleNameAction: _Optional[_Union[SetVehicleNameAction, _Mapping]] = ..., setRateTariffRequest: _Optional[_Union[SetRateTariffRequest, _Mapping]] = ..., getRateTariffRequest: _Optional[_Union[GetRateTariffRequest, _Mapping]] = ..., videoRequestAction: _Optional[_Union[VideoRequestAction, _Mapping]] = ..., takeDrivenoteAction: _Optional[_Union[TakeDrivenoteAction, _Mapping]] = ..., chargePortDoorClose: _Optional[_Union[ChargePortDoorClose, _Mapping]] = ..., chargePortDoorOpen: _Optional[_Union[ChargePortDoorOpen, _Mapping]] = ..., bluetoothClassicPairingRequest: _Optional[_Union[BluetoothClassicPairingRequest, _Mapping]] = ..., boomboxAction: _Optional[_Union[BoomboxAction, _Mapping]] = ..., guestModeAction: _Optional[_Union[_vehicle_pb2.VehicleState.GuestMode, _Mapping]] = ..., setCopTempAction: _Optional[_Union[SetCopTempAction, _Mapping]] = ..., addManagedChargingSiteRequest: _Optional[_Union[AddManagedChargingSiteRequest, _Mapping]] = ..., removeManagedChargingSiteRequest: _Optional[_Union[RemoveManagedChargingSiteRequest, _Mapping]] = ..., navigationRouteAction: _Optional[_Union[NavigationRouteAction, _Mapping]] = ..., autoStwHeatAction: _Optional[_Union[AutoStwHeatAction, _Mapping]] = ..., stwHeatLevelAction: _Optional[_Union[StwHeatLevelAction, _Mapping]] = ..., eraseUserDataAction: _Optional[_Union[EraseUserDataAction, _Mapping]] = ..., getManagedChargingSitesRequest: _Optional[_Union[GetManagedChargingSitesRequest, _Mapping]] = ..., updateChargeOnSolarFeatureRequest: _Optional[_Union[UpdateChargeOnSolarFeatureRequest, _Mapping]] = ..., getChargeOnSolarFeatureRequest: _Optional[_Union[GetChargeOnSolarFeatureRequest, _Mapping]] = ..., vehicleControlSetPinToDriveAction: _Optional[_Union[VehicleControlSetPinToDriveAction, _Mapping]] = ..., vehicleControlResetPinToDriveAction: _Optional[_Union[VehicleControlResetPinToDriveAction, _Mapping]] = ..., drivingClearSpeedLimitPinAdminAction: _Optional[_Union[DrivingClearSpeedLimitPinAdminAction, _Mapping]] = ..., setOutletsOnOffAction: _Optional[_Union[SetOutletsOnOffAction, _Mapping]] = ..., setOutletTimerAction: _Optional[_Union[SetOutletTimerAction, _Mapping]] = ..., setOutletSocLimitAction: _Optional[_Union[SetOutletSocLimitAction, _Mapping]] = ..., setPowerFeedOnOffAction: _Optional[_Union[SetPowerFeedOnOffAction, _Mapping]] = ..., setPowerFeedTimerAction: _Optional[_Union[SetPowerFeedTimerAction, _Mapping]] = ..., setPowerFeedSocLimitAction: _Optional[_Union[SetPowerFeedSocLimitAction, _Mapping]] = ..., setTrailerLightTestStartStopAction: _Optional[_Union[SetTrailerLightTestStartStopAction, _Mapping]] = ..., setTruckBedLightAutoStateAction: _Optional[_Union[SetTruckBedLightAutoStateAction, _Mapping]] = ..., setTruckBedLightBrightnessAction: _Optional[_Union[SetTruckBedLightBrightnessAction, _Mapping]] = ..., vehicleControlResetPinToDriveAdminAction: _Optional[_Union[VehicleControlResetPinToDriveAdminAction, _Mapping]] = ..., navigationWaypointsRequest: _Optional[_Union[NavigationWaypointsRequest, _Mapping]] = ..., setPowershareFeatureAction: _Optional[_Union[SetPowershareFeatureAction, _Mapping]] = ..., setPowershareDischargeLimitAction: _Optional[_Union[SetPowershareDischargeLimitAction, _Mapping]] = ..., setPowershareRequestAction: _Optional[_Union[SetPowershareRequestAction, _Mapping]] = ..., setTentModeRequestAction: _Optional[_Union[SetTentModeRequestAction, _Mapping]] = ..., setFrontZoneLightRequestAction: _Optional[_Union[SetZoneLightRequestAction, _Mapping]] = ..., setRearZoneLightRequestAction: _Optional[_Union[SetZoneLightRequestAction, _Mapping]] = ..., addChargeScheduleAction: _Optional[_Union[_common_pb2.ChargeSchedule, _Mapping]] = ..., removeChargeScheduleAction: _Optional[_Union[RemoveChargeScheduleAction, _Mapping]] = ..., addPreconditionScheduleAction: _Optional[_Union[_common_pb2.PreconditionSchedule, _Mapping]] = ..., removePreconditionScheduleAction: _Optional[_Union[RemovePreconditionScheduleAction, _Mapping]] = ..., setLightbarBrightnessAction: _Optional[_Union[SetLightbarBrightnessAction, _Mapping]] = ..., setLightbarMiddleAction: _Optional[_Union[SetLightbarMiddleAction, _Mapping]] = ..., setLightbarDitchAction: _Optional[_Union[SetLightbarDitchAction, _Mapping]] = ..., getMessagesAction: _Optional[_Union[GetMessagesAction, _Mapping]] = ..., teslaAuthResponseAction: _Optional[_Union[TeslaAuthResponseAction, _Mapping]] = ..., navigationGpsDestinationRequest: _Optional[_Union[NavigationGpsDestinationRequest, _Mapping]] = ..., batchRemovePreconditionSchedulesAction: _Optional[_Union[BatchRemovePreconditionSchedulesAction, _Mapping]] = ..., batchRemoveChargeSchedulesAction: _Optional[_Union[BatchRemoveChargeSchedulesAction, _Mapping]] = ..., parentalControlsClearPinAction: _Optional[_Union[ParentalControlsClearPinAction, _Mapping]] = ..., parentalControlsClearPinAdminAction: _Optional[_Union[ParentalControlsClearPinAdminAction, _Mapping]] = ..., parentalControlsAction: _Optional[_Union[ParentalControlsAction, _Mapping]] = ..., parentalControlsEnableSettingsAction: _Optional[_Union[ParentalControlsEnableSettingsAction, _Mapping]] = ..., parentalControlsSetSpeedLimitAction: _Optional[_Union[ParentalControlsSetSpeedLimitAction, _Mapping]] = ..., cancelSohTestAction: _Optional[_Union[CancelSohTestAction, _Mapping]] = ..., stopLightShowAction: _Optional[_Union[StopLightShowAction, _Mapping]] = ..., startLightShowAction: _Optional[_Union[StartLightShowAction, _Mapping]] = ..., setSuspensionLevelAction: _Optional[_Union[SetSuspensionLevelAction, _Mapping]] = ..., setDischargeLimitAction: _Optional[_Union[SetDischargeLimitAction, _Mapping]] = ..., setLowPowerModeAction: _Optional[_Union[SetLowPowerModeAction, _Mapping]] = ..., setTemperatureUnitAction: _Optional[_Union[SetTemperatureUnitAction, _Mapping]] = ..., setDistanceUnitAction: _Optional[_Union[SetDistanceUnitAction, _Mapping]] = ..., setTimeDisplayFormatAction: _Optional[_Union[SetTimeDisplayFormatAction, _Mapping]] = ..., setTirePressureUnitAction: _Optional[_Union[SetTirePressureUnitAction, _Mapping]] = ..., setEnergyDisplayFormatAction: _Optional[_Union[SetEnergyDisplayFormatAction, _Mapping]] = ..., setKeepAccessoryPowerModeAction: _Optional[_Union[SetKeepAccessoryPowerModeAction, _Mapping]] = ..., setupCloudProfileWithLocalProfileUuidAction: _Optional[_Union[SetupCloudProfileWithLocalProfileUuidAction, _Mapping]] = ..., getLocalProfilesForVaultUuidAction: _Optional[_Union[GetLocalProfilesForVaultUuidAction, _Mapping]] = ..., fetchKeysInfoAction: _Optional[_Union[FetchKeysInfoAction, _Mapping]] = ..., deleteDashcamClipsAction: _Optional[_Union[DeleteDashcamClipsAction, _Mapping]] = ..., formatUsbAction: _Optional[_Union[FormatUSBAction, _Mapping]] = ..., setUpkeepUsernameAction: _Optional[_Union[SetUpkeepUsernameAction, _Mapping]] = ..., bandwidthTest: _Optional[_Union[BandwidthTest, _Mapping]] = ..., setPhoneSettingPreferencesAction: _Optional[_Union[SetPhoneSettingPreferencesAction, _Mapping]] = ..., cancelVehicleDataSubscription: _Optional[_Union[CancelVehicleDataSubscription, _Mapping]] = ..., prepareMobileUploadAction: _Optional[_Union[PrepareMobileUploadAction, _Mapping]] = ..., putMobileUploadChunkAction: _Optional[_Union[PutMobileUploadChunkAction, _Mapping]] = ..., displayStateAction: _Optional[_Union[DisplayStateAction, _Mapping]] = ..., drivingSetCruiseSpeedLimitAction: _Optional[_Union[DrivingSetCruiseSpeedLimitAction, _Mapping]] = ..., setDeckLightAction: _Optional[_Union[SetDeckLightAction, _Mapping]] = ..., setKeepOnCabin12vPortAction: _Optional[_Union[SetKeepOnCabin12vPortAction, _Mapping]] = ..., setKeepOnCabin48vPortAction: _Optional[_Union[SetKeepOnCabin48vPortAction, _Mapping]] = ..., manualPreconditioningAction: _Optional[_Union[ManualPreconditioningAction, _Mapping]] = ..., dropNominalSuccessResponses: _Optional[bool] = ...) -> None: ...
+    clientTimestamp: _timestamp_pb2.Timestamp
+    def __init__(self, getVehicleData: _Optional[_Union[GetVehicleData, _Mapping]] = ..., remoteStartDrive: _Optional[_Union[RemoteStartDrive, _Mapping]] = ..., createStreamSession: _Optional[_Union[CreateStreamSession, _Mapping]] = ..., streamMessage: _Optional[_Union[StreamMessage, _Mapping]] = ..., chargingSetLimitAction: _Optional[_Union[ChargingSetLimitAction, _Mapping]] = ..., chargingStartStopAction: _Optional[_Union[ChargingStartStopAction, _Mapping]] = ..., drivingClearSpeedLimitPinAction: _Optional[_Union[DrivingClearSpeedLimitPinAction, _Mapping]] = ..., drivingSetSpeedLimitAction: _Optional[_Union[DrivingSetSpeedLimitAction, _Mapping]] = ..., drivingSpeedLimitAction: _Optional[_Union[DrivingSpeedLimitAction, _Mapping]] = ..., hvacAutoAction: _Optional[_Union[HvacAutoAction, _Mapping]] = ..., hvacSetPreconditioningMaxAction: _Optional[_Union[HvacSetPreconditioningMaxAction, _Mapping]] = ..., hvacSteeringWheelHeaterAction: _Optional[_Union[HvacSteeringWheelHeaterAction, _Mapping]] = ..., hvacTemperatureAdjustmentAction: _Optional[_Union[HvacTemperatureAdjustmentAction, _Mapping]] = ..., mediaPlayAction: _Optional[_Union[MediaPlayAction, _Mapping]] = ..., mediaUpdateVolume: _Optional[_Union[MediaUpdateVolume, _Mapping]] = ..., mediaNextFavorite: _Optional[_Union[MediaNextFavorite, _Mapping]] = ..., mediaPreviousFavorite: _Optional[_Union[MediaPreviousFavorite, _Mapping]] = ..., mediaNextTrack: _Optional[_Union[MediaNextTrack, _Mapping]] = ..., mediaPreviousTrack: _Optional[_Union[MediaPreviousTrack, _Mapping]] = ..., navigationRequest: _Optional[_Union[NavigationRequest, _Mapping]] = ..., navigationSuperchargerRequest: _Optional[_Union[NavigationSuperchargerRequest, _Mapping]] = ..., getNearbyChargingSites: _Optional[_Union[GetNearbyChargingSites, _Mapping]] = ..., uiSetUpcomingCalendarEntries: _Optional[_Union[UiSetUpcomingCalendarEntries, _Mapping]] = ..., vehicleControlCancelSoftwareUpdateAction: _Optional[_Union[VehicleControlCancelSoftwareUpdateAction, _Mapping]] = ..., vehicleControlFlashLightsAction: _Optional[_Union[VehicleControlFlashLightsAction, _Mapping]] = ..., vehicleControlHonkHornAction: _Optional[_Union[VehicleControlHonkHornAction, _Mapping]] = ..., vehicleControlResetValetPinAction: _Optional[_Union[VehicleControlResetValetPinAction, _Mapping]] = ..., vehicleControlScheduleSoftwareUpdateAction: _Optional[_Union[VehicleControlScheduleSoftwareUpdateAction, _Mapping]] = ..., vehicleControlSetSentryModeAction: _Optional[_Union[VehicleControlSetSentryModeAction, _Mapping]] = ..., vehicleControlSetValetModeAction: _Optional[_Union[VehicleControlSetValetModeAction, _Mapping]] = ..., vehicleControlSunroofOpenCloseAction: _Optional[_Union[VehicleControlSunroofOpenCloseAction, _Mapping]] = ..., vehicleControlTriggerHomelinkAction: _Optional[_Union[VehicleControlTriggerHomelinkAction, _Mapping]] = ..., vehicleControlWindowAction: _Optional[_Union[VehicleControlWindowAction, _Mapping]] = ..., hvacBioweaponModeAction: _Optional[_Union[HvacBioweaponModeAction, _Mapping]] = ..., hvacSeatHeaterActions: _Optional[_Union[HvacSeatHeaterActions, _Mapping]] = ..., vehicleDataSubscription: _Optional[_Union[VehicleDataSubscription, _Mapping]] = ..., vehicleDataAck: _Optional[_Union[VehicleDataAck, _Mapping]] = ..., vitalsSubscription: _Optional[_Union[VitalsSubscription, _Mapping]] = ..., vitalsAck: _Optional[_Union[VitalsAck, _Mapping]] = ..., scheduledChargingAction: _Optional[_Union[ScheduledChargingAction, _Mapping]] = ..., scheduledDepartureAction: _Optional[_Union[ScheduledDepartureAction, _Mapping]] = ..., setChargingAmpsAction: _Optional[_Union[SetChargingAmpsAction, _Mapping]] = ..., hvacClimateKeeperAction: _Optional[_Union[HvacClimateKeeperAction, _Mapping]] = ..., hvacRecirculationAction: _Optional[_Union[HvacRecirculationAction, _Mapping]] = ..., ping: _Optional[_Union[Ping, _Mapping]] = ..., dashcamSaveClipAction: _Optional[_Union[DashcamSaveClipAction, _Mapping]] = ..., autoSeatClimateAction: _Optional[_Union[AutoSeatClimateAction, _Mapping]] = ..., hvacSeatCoolerActions: _Optional[_Union[HvacSeatCoolerActions, _Mapping]] = ..., setCabinOverheatProtectionAction: _Optional[_Union[SetCabinOverheatProtectionAction, _Mapping]] = ..., piiKeyRequest: _Optional[_Union[PiiKeyRequest, _Mapping]] = ..., pseudonymSyncRequest: _Optional[_Union[PseudonymSyncRequest, _Mapping]] = ..., navigationGpsRequest: _Optional[_Union[NavigationGpsRequest, _Mapping]] = ..., setVehicleNameAction: _Optional[_Union[SetVehicleNameAction, _Mapping]] = ..., setRateTariffRequest: _Optional[_Union[SetRateTariffRequest, _Mapping]] = ..., getRateTariffRequest: _Optional[_Union[GetRateTariffRequest, _Mapping]] = ..., videoRequestAction: _Optional[_Union[VideoRequestAction, _Mapping]] = ..., takeDrivenoteAction: _Optional[_Union[TakeDrivenoteAction, _Mapping]] = ..., chargePortDoorClose: _Optional[_Union[ChargePortDoorClose, _Mapping]] = ..., chargePortDoorOpen: _Optional[_Union[ChargePortDoorOpen, _Mapping]] = ..., bluetoothClassicPairingRequest: _Optional[_Union[BluetoothClassicPairingRequest, _Mapping]] = ..., boomboxAction: _Optional[_Union[BoomboxAction, _Mapping]] = ..., guestModeAction: _Optional[_Union[_vehicle_pb2.VehicleState.GuestMode, _Mapping]] = ..., setCopTempAction: _Optional[_Union[SetCopTempAction, _Mapping]] = ..., addManagedChargingSiteRequest: _Optional[_Union[AddManagedChargingSiteRequest, _Mapping]] = ..., removeManagedChargingSiteRequest: _Optional[_Union[RemoveManagedChargingSiteRequest, _Mapping]] = ..., navigationRouteAction: _Optional[_Union[NavigationRouteAction, _Mapping]] = ..., autoStwHeatAction: _Optional[_Union[AutoStwHeatAction, _Mapping]] = ..., stwHeatLevelAction: _Optional[_Union[StwHeatLevelAction, _Mapping]] = ..., eraseUserDataAction: _Optional[_Union[EraseUserDataAction, _Mapping]] = ..., getManagedChargingSitesRequest: _Optional[_Union[GetManagedChargingSitesRequest, _Mapping]] = ..., updateChargeOnSolarFeatureRequest: _Optional[_Union[UpdateChargeOnSolarFeatureRequest, _Mapping]] = ..., getChargeOnSolarFeatureRequest: _Optional[_Union[GetChargeOnSolarFeatureRequest, _Mapping]] = ..., vehicleControlSetPinToDriveAction: _Optional[_Union[VehicleControlSetPinToDriveAction, _Mapping]] = ..., vehicleControlResetPinToDriveAction: _Optional[_Union[VehicleControlResetPinToDriveAction, _Mapping]] = ..., drivingClearSpeedLimitPinAdminAction: _Optional[_Union[DrivingClearSpeedLimitPinAdminAction, _Mapping]] = ..., setOutletsOnOffAction: _Optional[_Union[SetOutletsOnOffAction, _Mapping]] = ..., setOutletTimerAction: _Optional[_Union[SetOutletTimerAction, _Mapping]] = ..., setOutletSocLimitAction: _Optional[_Union[SetOutletSocLimitAction, _Mapping]] = ..., setPowerFeedOnOffAction: _Optional[_Union[SetPowerFeedOnOffAction, _Mapping]] = ..., setPowerFeedTimerAction: _Optional[_Union[SetPowerFeedTimerAction, _Mapping]] = ..., setPowerFeedSocLimitAction: _Optional[_Union[SetPowerFeedSocLimitAction, _Mapping]] = ..., setTrailerLightTestStartStopAction: _Optional[_Union[SetTrailerLightTestStartStopAction, _Mapping]] = ..., setTruckBedLightAutoStateAction: _Optional[_Union[SetTruckBedLightAutoStateAction, _Mapping]] = ..., setTruckBedLightBrightnessAction: _Optional[_Union[SetTruckBedLightBrightnessAction, _Mapping]] = ..., vehicleControlResetPinToDriveAdminAction: _Optional[_Union[VehicleControlResetPinToDriveAdminAction, _Mapping]] = ..., navigationWaypointsRequest: _Optional[_Union[NavigationWaypointsRequest, _Mapping]] = ..., setPowershareFeatureAction: _Optional[_Union[SetPowershareFeatureAction, _Mapping]] = ..., setPowershareDischargeLimitAction: _Optional[_Union[SetPowershareDischargeLimitAction, _Mapping]] = ..., setPowershareRequestAction: _Optional[_Union[SetPowershareRequestAction, _Mapping]] = ..., setTentModeRequestAction: _Optional[_Union[SetTentModeRequestAction, _Mapping]] = ..., setFrontZoneLightRequestAction: _Optional[_Union[SetZoneLightRequestAction, _Mapping]] = ..., setRearZoneLightRequestAction: _Optional[_Union[SetZoneLightRequestAction, _Mapping]] = ..., addChargeScheduleAction: _Optional[_Union[_common_pb2.ChargeSchedule, _Mapping]] = ..., removeChargeScheduleAction: _Optional[_Union[RemoveChargeScheduleAction, _Mapping]] = ..., addPreconditionScheduleAction: _Optional[_Union[_common_pb2.PreconditionSchedule, _Mapping]] = ..., removePreconditionScheduleAction: _Optional[_Union[RemovePreconditionScheduleAction, _Mapping]] = ..., setLightbarBrightnessAction: _Optional[_Union[SetLightbarBrightnessAction, _Mapping]] = ..., setLightbarMiddleAction: _Optional[_Union[SetLightbarMiddleAction, _Mapping]] = ..., setLightbarDitchAction: _Optional[_Union[SetLightbarDitchAction, _Mapping]] = ..., getMessagesAction: _Optional[_Union[GetMessagesAction, _Mapping]] = ..., teslaAuthResponseAction: _Optional[_Union[TeslaAuthResponseAction, _Mapping]] = ..., navigationGpsDestinationRequest: _Optional[_Union[NavigationGpsDestinationRequest, _Mapping]] = ..., batchRemovePreconditionSchedulesAction: _Optional[_Union[BatchRemovePreconditionSchedulesAction, _Mapping]] = ..., batchRemoveChargeSchedulesAction: _Optional[_Union[BatchRemoveChargeSchedulesAction, _Mapping]] = ..., parentalControlsClearPinAction: _Optional[_Union[ParentalControlsClearPinAction, _Mapping]] = ..., parentalControlsClearPinAdminAction: _Optional[_Union[ParentalControlsClearPinAdminAction, _Mapping]] = ..., parentalControlsAction: _Optional[_Union[ParentalControlsAction, _Mapping]] = ..., parentalControlsEnableSettingsAction: _Optional[_Union[ParentalControlsEnableSettingsAction, _Mapping]] = ..., parentalControlsSetSpeedLimitAction: _Optional[_Union[ParentalControlsSetSpeedLimitAction, _Mapping]] = ..., cancelSohTestAction: _Optional[_Union[CancelSohTestAction, _Mapping]] = ..., stopLightShowAction: _Optional[_Union[StopLightShowAction, _Mapping]] = ..., startLightShowAction: _Optional[_Union[StartLightShowAction, _Mapping]] = ..., setSuspensionLevelAction: _Optional[_Union[SetSuspensionLevelAction, _Mapping]] = ..., setDischargeLimitAction: _Optional[_Union[SetDischargeLimitAction, _Mapping]] = ..., setLowPowerModeAction: _Optional[_Union[SetLowPowerModeAction, _Mapping]] = ..., setTemperatureUnitAction: _Optional[_Union[SetTemperatureUnitAction, _Mapping]] = ..., setDistanceUnitAction: _Optional[_Union[SetDistanceUnitAction, _Mapping]] = ..., setTimeDisplayFormatAction: _Optional[_Union[SetTimeDisplayFormatAction, _Mapping]] = ..., setTirePressureUnitAction: _Optional[_Union[SetTirePressureUnitAction, _Mapping]] = ..., setEnergyDisplayFormatAction: _Optional[_Union[SetEnergyDisplayFormatAction, _Mapping]] = ..., setKeepAccessoryPowerModeAction: _Optional[_Union[SetKeepAccessoryPowerModeAction, _Mapping]] = ..., setupCloudProfileWithLocalProfileUuidAction: _Optional[_Union[SetupCloudProfileWithLocalProfileUuidAction, _Mapping]] = ..., getLocalProfilesForVaultUuidAction: _Optional[_Union[GetLocalProfilesForVaultUuidAction, _Mapping]] = ..., fetchKeysInfoAction: _Optional[_Union[FetchKeysInfoAction, _Mapping]] = ..., deleteDashcamClipsAction: _Optional[_Union[DeleteDashcamClipsAction, _Mapping]] = ..., formatUsbAction: _Optional[_Union[FormatUSBAction, _Mapping]] = ..., setUpkeepUsernameAction: _Optional[_Union[SetUpkeepUsernameAction, _Mapping]] = ..., bandwidthTest: _Optional[_Union[BandwidthTest, _Mapping]] = ..., setPhoneSettingPreferencesAction: _Optional[_Union[SetPhoneSettingPreferencesAction, _Mapping]] = ..., gamepadInputAction: _Optional[_Union[GamepadInputAction, _Mapping]] = ..., gamepadConnectAction: _Optional[_Union[GamepadConnectAction, _Mapping]] = ..., launchAppAction: _Optional[_Union[LaunchAppAction, _Mapping]] = ..., getAppCatalogAction: _Optional[_Union[GetAppCatalogAction, _Mapping]] = ..., mediaSearchAction: _Optional[_Union[MediaSearchAction, _Mapping]] = ..., playMediaAction: _Optional[_Union[PlayMediaAction, _Mapping]] = ..., getAppStatusesAction: _Optional[_Union[GetAppStatusesAction, _Mapping]] = ..., getUpNextQueueAction: _Optional[_Union[GetUpNextQueueAction, _Mapping]] = ..., mediaSeek: _Optional[_Union[MediaSeek, _Mapping]] = ..., mediaPlaybackControl: _Optional[_Union[MediaPlaybackControl, _Mapping]] = ..., playFromQueueAction: _Optional[_Union[PlayFromQueueAction, _Mapping]] = ..., cancelVehicleDataSubscription: _Optional[_Union[CancelVehicleDataSubscription, _Mapping]] = ..., mediaRequestLoginUrlAction: _Optional[_Union[MediaRequestLoginUrlAction, _Mapping]] = ..., mediaSignOutAction: _Optional[_Union[MediaSignOutAction, _Mapping]] = ..., prepareMobileUploadAction: _Optional[_Union[PrepareMobileUploadAction, _Mapping]] = ..., putMobileUploadChunkAction: _Optional[_Union[PutMobileUploadChunkAction, _Mapping]] = ..., displayStateAction: _Optional[_Union[DisplayStateAction, _Mapping]] = ..., acknowledgeMediaLoginAction: _Optional[_Union[AcknowledgeMediaLoginAction, _Mapping]] = ..., drivingSetCruiseSpeedLimitAction: _Optional[_Union[DrivingSetCruiseSpeedLimitAction, _Mapping]] = ..., setDeckLightAction: _Optional[_Union[SetDeckLightAction, _Mapping]] = ..., setKeepOnCabin12vPortAction: _Optional[_Union[SetKeepOnCabin12vPortAction, _Mapping]] = ..., setKeepOnCabin48vPortAction: _Optional[_Union[SetKeepOnCabin48vPortAction, _Mapping]] = ..., manualPreconditioningAction: _Optional[_Union[ManualPreconditioningAction, _Mapping]] = ..., setMobileAppCapabilitiesAction: _Optional[_Union[SetMobileAppCapabilitiesAction, _Mapping]] = ..., dropNominalSuccessResponses: _Optional[bool] = ..., clientTimestamp: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ...) -> None: ...
 
 class GetVehicleData(_message.Message):
-    __slots__ = ("getGuiSettings", "getChargeState", "getClimateState", "getDriveState", "getLegacyVehicleState", "getVehicleConfig", "getLocationState", "getClosuresState", "getParkedAccessoryState", "getChargeScheduleState", "getPreconditioningScheduleState", "getSohState", "getVehicleDetailState", "getTirePressureState", "getMediaState", "getMediaDetailState", "getSoftwareUpdateState", "getVehicleState", "getParentalControlsState", "getAlertState", "getLightShowState", "getVehicleImageState", "getSuspensionState", "getChildPresenceDetectionState", "getDisplayState", "getKeepOnAccessoryPortsState")
+    __slots__ = ("getGuiSettings", "getChargeState", "getClimateState", "getDriveState", "getLegacyVehicleState", "getVehicleConfig", "getLocationState", "getClosuresState", "getParkedAccessoryState", "getChargeScheduleState", "getPreconditioningScheduleState", "getSohState", "getVehicleDetailState", "getTirePressureState", "getMediaState", "getMediaDetailState", "getSoftwareUpdateState", "getVehicleState", "getParentalControlsState", "getAlertState", "getLightShowState", "getVehicleImageState", "getSuspensionState", "getChildPresenceDetectionState", "getMediaNowPlayingState", "getMediaPlaybackProgress", "getMediaVolumeState", "getMediaAuthorizationState", "getDisplayState", "getMediaLoginState", "getKeepOnAccessoryPortsState", "getArcadeState", "getMobileAppNotifyState")
     GETGUISETTINGS_FIELD_NUMBER: _ClassVar[int]
     GETCHARGESTATE_FIELD_NUMBER: _ClassVar[int]
     GETCLIMATESTATE_FIELD_NUMBER: _ClassVar[int]
@@ -402,8 +529,15 @@ class GetVehicleData(_message.Message):
     GETVEHICLEIMAGESTATE_FIELD_NUMBER: _ClassVar[int]
     GETSUSPENSIONSTATE_FIELD_NUMBER: _ClassVar[int]
     GETCHILDPRESENCEDETECTIONSTATE_FIELD_NUMBER: _ClassVar[int]
+    GETMEDIANOWPLAYINGSTATE_FIELD_NUMBER: _ClassVar[int]
+    GETMEDIAPLAYBACKPROGRESS_FIELD_NUMBER: _ClassVar[int]
+    GETMEDIAVOLUMESTATE_FIELD_NUMBER: _ClassVar[int]
+    GETMEDIAAUTHORIZATIONSTATE_FIELD_NUMBER: _ClassVar[int]
     GETDISPLAYSTATE_FIELD_NUMBER: _ClassVar[int]
+    GETMEDIALOGINSTATE_FIELD_NUMBER: _ClassVar[int]
     GETKEEPONACCESSORYPORTSSTATE_FIELD_NUMBER: _ClassVar[int]
+    GETARCADESTATE_FIELD_NUMBER: _ClassVar[int]
+    GETMOBILEAPPNOTIFYSTATE_FIELD_NUMBER: _ClassVar[int]
     getGuiSettings: GetGuiSettings
     getChargeState: GetChargeState
     getClimateState: GetClimateState
@@ -428,9 +562,16 @@ class GetVehicleData(_message.Message):
     getVehicleImageState: GetVehicleImageState
     getSuspensionState: GetSuspensionState
     getChildPresenceDetectionState: GetChildPresenceDetectionState
+    getMediaNowPlayingState: GetMediaNowPlayingState
+    getMediaPlaybackProgress: GetMediaPlaybackProgress
+    getMediaVolumeState: GetMediaVolumeState
+    getMediaAuthorizationState: GetMediaAuthorizationState
     getDisplayState: GetDisplayState
+    getMediaLoginState: GetMediaLoginState
     getKeepOnAccessoryPortsState: GetKeepOnAccessoryPortsState
-    def __init__(self, getGuiSettings: _Optional[_Union[GetGuiSettings, _Mapping]] = ..., getChargeState: _Optional[_Union[GetChargeState, _Mapping]] = ..., getClimateState: _Optional[_Union[GetClimateState, _Mapping]] = ..., getDriveState: _Optional[_Union[GetDriveState, _Mapping]] = ..., getLegacyVehicleState: _Optional[_Union[GetLegacyVehicleState, _Mapping]] = ..., getVehicleConfig: _Optional[_Union[GetVehicleConfig, _Mapping]] = ..., getLocationState: _Optional[_Union[GetLocationState, _Mapping]] = ..., getClosuresState: _Optional[_Union[GetClosuresState, _Mapping]] = ..., getParkedAccessoryState: _Optional[_Union[GetParkedAccessoryState, _Mapping]] = ..., getChargeScheduleState: _Optional[_Union[GetChargeScheduleState, _Mapping]] = ..., getPreconditioningScheduleState: _Optional[_Union[GetPreconditioningScheduleState, _Mapping]] = ..., getSohState: _Optional[_Union[GetSohState, _Mapping]] = ..., getVehicleDetailState: _Optional[_Union[GetVehicleDetailState, _Mapping]] = ..., getTirePressureState: _Optional[_Union[GetTirePressureState, _Mapping]] = ..., getMediaState: _Optional[_Union[GetMediaState, _Mapping]] = ..., getMediaDetailState: _Optional[_Union[GetMediaDetailState, _Mapping]] = ..., getSoftwareUpdateState: _Optional[_Union[GetSoftwareUpdateState, _Mapping]] = ..., getVehicleState: _Optional[_Union[GetVehicleState, _Mapping]] = ..., getParentalControlsState: _Optional[_Union[GetParentalControlsState, _Mapping]] = ..., getAlertState: _Optional[_Union[GetAlertState, _Mapping]] = ..., getLightShowState: _Optional[_Union[GetLightShowState, _Mapping]] = ..., getVehicleImageState: _Optional[_Union[GetVehicleImageState, _Mapping]] = ..., getSuspensionState: _Optional[_Union[GetSuspensionState, _Mapping]] = ..., getChildPresenceDetectionState: _Optional[_Union[GetChildPresenceDetectionState, _Mapping]] = ..., getDisplayState: _Optional[_Union[GetDisplayState, _Mapping]] = ..., getKeepOnAccessoryPortsState: _Optional[_Union[GetKeepOnAccessoryPortsState, _Mapping]] = ...) -> None: ...
+    getArcadeState: GetArcadeState
+    getMobileAppNotifyState: GetMobileAppNotifyState
+    def __init__(self, getGuiSettings: _Optional[_Union[GetGuiSettings, _Mapping]] = ..., getChargeState: _Optional[_Union[GetChargeState, _Mapping]] = ..., getClimateState: _Optional[_Union[GetClimateState, _Mapping]] = ..., getDriveState: _Optional[_Union[GetDriveState, _Mapping]] = ..., getLegacyVehicleState: _Optional[_Union[GetLegacyVehicleState, _Mapping]] = ..., getVehicleConfig: _Optional[_Union[GetVehicleConfig, _Mapping]] = ..., getLocationState: _Optional[_Union[GetLocationState, _Mapping]] = ..., getClosuresState: _Optional[_Union[GetClosuresState, _Mapping]] = ..., getParkedAccessoryState: _Optional[_Union[GetParkedAccessoryState, _Mapping]] = ..., getChargeScheduleState: _Optional[_Union[GetChargeScheduleState, _Mapping]] = ..., getPreconditioningScheduleState: _Optional[_Union[GetPreconditioningScheduleState, _Mapping]] = ..., getSohState: _Optional[_Union[GetSohState, _Mapping]] = ..., getVehicleDetailState: _Optional[_Union[GetVehicleDetailState, _Mapping]] = ..., getTirePressureState: _Optional[_Union[GetTirePressureState, _Mapping]] = ..., getMediaState: _Optional[_Union[GetMediaState, _Mapping]] = ..., getMediaDetailState: _Optional[_Union[GetMediaDetailState, _Mapping]] = ..., getSoftwareUpdateState: _Optional[_Union[GetSoftwareUpdateState, _Mapping]] = ..., getVehicleState: _Optional[_Union[GetVehicleState, _Mapping]] = ..., getParentalControlsState: _Optional[_Union[GetParentalControlsState, _Mapping]] = ..., getAlertState: _Optional[_Union[GetAlertState, _Mapping]] = ..., getLightShowState: _Optional[_Union[GetLightShowState, _Mapping]] = ..., getVehicleImageState: _Optional[_Union[GetVehicleImageState, _Mapping]] = ..., getSuspensionState: _Optional[_Union[GetSuspensionState, _Mapping]] = ..., getChildPresenceDetectionState: _Optional[_Union[GetChildPresenceDetectionState, _Mapping]] = ..., getMediaNowPlayingState: _Optional[_Union[GetMediaNowPlayingState, _Mapping]] = ..., getMediaPlaybackProgress: _Optional[_Union[GetMediaPlaybackProgress, _Mapping]] = ..., getMediaVolumeState: _Optional[_Union[GetMediaVolumeState, _Mapping]] = ..., getMediaAuthorizationState: _Optional[_Union[GetMediaAuthorizationState, _Mapping]] = ..., getDisplayState: _Optional[_Union[GetDisplayState, _Mapping]] = ..., getMediaLoginState: _Optional[_Union[GetMediaLoginState, _Mapping]] = ..., getKeepOnAccessoryPortsState: _Optional[_Union[GetKeepOnAccessoryPortsState, _Mapping]] = ..., getArcadeState: _Optional[_Union[GetArcadeState, _Mapping]] = ..., getMobileAppNotifyState: _Optional[_Union[GetMobileAppNotifyState, _Mapping]] = ...) -> None: ...
 
 class GetGuiSettings(_message.Message):
     __slots__ = ()
@@ -487,6 +628,34 @@ class GetChildPresenceDetectionState(_message.Message):
     def __init__(self) -> None: ...
 
 class GetDisplayState(_message.Message):
+    __slots__ = ()
+    def __init__(self) -> None: ...
+
+class GetMediaNowPlayingState(_message.Message):
+    __slots__ = ()
+    def __init__(self) -> None: ...
+
+class GetMediaPlaybackProgress(_message.Message):
+    __slots__ = ()
+    def __init__(self) -> None: ...
+
+class GetMediaVolumeState(_message.Message):
+    __slots__ = ()
+    def __init__(self) -> None: ...
+
+class GetMediaAuthorizationState(_message.Message):
+    __slots__ = ()
+    def __init__(self) -> None: ...
+
+class GetMediaLoginState(_message.Message):
+    __slots__ = ()
+    def __init__(self) -> None: ...
+
+class GetArcadeState(_message.Message):
+    __slots__ = ()
+    def __init__(self) -> None: ...
+
+class GetMobileAppNotifyState(_message.Message):
     __slots__ = ()
     def __init__(self) -> None: ...
 
@@ -712,7 +881,7 @@ class EraseUserDataAction(_message.Message):
     def __init__(self, reason: _Optional[str] = ..., trigger_on_park: _Optional[bool] = ...) -> None: ...
 
 class Response(_message.Message):
-    __slots__ = ("actionStatus", "vehicleData", "getSessionInfoResponse", "streamMessage", "getNearbyChargingSites", "vehicleDataSubscriptionResponse", "vitalsSubscriptionResponse", "ping", "piiKeyResponse", "pseudonymSyncResponse", "getRateTariffResponse", "navigationRouteResponse", "getManagedChargingSitesResponse", "getChargeOnSolarFeatureResponse", "addManagedChargingSiteResponse", "getMessagesResponse", "getLocalProfilesResponse", "keysInfoResponse", "bandwidthTestResponse", "prepareMobileUploadResponse", "putMobileUploadChunkResponse")
+    __slots__ = ("actionStatus", "vehicleData", "getSessionInfoResponse", "streamMessage", "getNearbyChargingSites", "vehicleDataSubscriptionResponse", "vitalsSubscriptionResponse", "ping", "piiKeyResponse", "pseudonymSyncResponse", "getRateTariffResponse", "navigationRouteResponse", "getManagedChargingSitesResponse", "getChargeOnSolarFeatureResponse", "addManagedChargingSiteResponse", "getMessagesResponse", "getLocalProfilesResponse", "keysInfoResponse", "bandwidthTestResponse", "mediaSearchResponse", "getUpNextQueueResponse", "mediaLoginUrlResponse", "prepareMobileUploadResponse", "putMobileUploadChunkResponse", "gamepadConnectResponse", "gamepadHeartbeat", "gamepadRumble", "appCatalogResponse", "appStatusesResponse")
     ACTIONSTATUS_FIELD_NUMBER: _ClassVar[int]
     VEHICLEDATA_FIELD_NUMBER: _ClassVar[int]
     GETSESSIONINFORESPONSE_FIELD_NUMBER: _ClassVar[int]
@@ -732,8 +901,16 @@ class Response(_message.Message):
     GETLOCALPROFILESRESPONSE_FIELD_NUMBER: _ClassVar[int]
     KEYSINFORESPONSE_FIELD_NUMBER: _ClassVar[int]
     BANDWIDTHTESTRESPONSE_FIELD_NUMBER: _ClassVar[int]
+    MEDIASEARCHRESPONSE_FIELD_NUMBER: _ClassVar[int]
+    GETUPNEXTQUEUERESPONSE_FIELD_NUMBER: _ClassVar[int]
+    MEDIALOGINURLRESPONSE_FIELD_NUMBER: _ClassVar[int]
     PREPAREMOBILEUPLOADRESPONSE_FIELD_NUMBER: _ClassVar[int]
     PUTMOBILEUPLOADCHUNKRESPONSE_FIELD_NUMBER: _ClassVar[int]
+    GAMEPADCONNECTRESPONSE_FIELD_NUMBER: _ClassVar[int]
+    GAMEPADHEARTBEAT_FIELD_NUMBER: _ClassVar[int]
+    GAMEPADRUMBLE_FIELD_NUMBER: _ClassVar[int]
+    APPCATALOGRESPONSE_FIELD_NUMBER: _ClassVar[int]
+    APPSTATUSESRESPONSE_FIELD_NUMBER: _ClassVar[int]
     actionStatus: ActionStatus
     vehicleData: _vehicle_pb2.VehicleData
     getSessionInfoResponse: _signatures_pb2.SessionInfo
@@ -753,9 +930,17 @@ class Response(_message.Message):
     getLocalProfilesResponse: GetLocalProfilesResponse
     keysInfoResponse: KeysInfoResponse
     bandwidthTestResponse: BandwidthTestResponse
+    mediaSearchResponse: MediaSearchResponse
+    getUpNextQueueResponse: GetUpNextQueueResponse
+    mediaLoginUrlResponse: MediaLoginUrlResponse
     prepareMobileUploadResponse: PrepareMobileUploadResponse
     putMobileUploadChunkResponse: PutMobileUploadChunkResponse
-    def __init__(self, actionStatus: _Optional[_Union[ActionStatus, _Mapping]] = ..., vehicleData: _Optional[_Union[_vehicle_pb2.VehicleData, _Mapping]] = ..., getSessionInfoResponse: _Optional[_Union[_signatures_pb2.SessionInfo, _Mapping]] = ..., streamMessage: _Optional[_Union[StreamMessage, _Mapping]] = ..., getNearbyChargingSites: _Optional[_Union[NearbyChargingSites, _Mapping]] = ..., vehicleDataSubscriptionResponse: _Optional[_Union[VehicleDataSubscriptionResponse, _Mapping]] = ..., vitalsSubscriptionResponse: _Optional[_Union[VitalsSubscriptionResponse, _Mapping]] = ..., ping: _Optional[_Union[Ping, _Mapping]] = ..., piiKeyResponse: _Optional[_Union[PiiKeyResponse, _Mapping]] = ..., pseudonymSyncResponse: _Optional[_Union[PseudonymSyncResponse, _Mapping]] = ..., getRateTariffResponse: _Optional[_Union[GetRateTariffResponse, _Mapping]] = ..., navigationRouteResponse: _Optional[_Union[NavigationRouteResponse, _Mapping]] = ..., getManagedChargingSitesResponse: _Optional[_Union[GetManagedChargingSitesResponse, _Mapping]] = ..., getChargeOnSolarFeatureResponse: _Optional[_Union[GetChargeOnSolarFeatureResponse, _Mapping]] = ..., addManagedChargingSiteResponse: _Optional[_Union[AddManagedChargingSiteResponse, _Mapping]] = ..., getMessagesResponse: _Optional[_Union[GetMessagesResponse, _Mapping]] = ..., getLocalProfilesResponse: _Optional[_Union[GetLocalProfilesResponse, _Mapping]] = ..., keysInfoResponse: _Optional[_Union[KeysInfoResponse, _Mapping]] = ..., bandwidthTestResponse: _Optional[_Union[BandwidthTestResponse, _Mapping]] = ..., prepareMobileUploadResponse: _Optional[_Union[PrepareMobileUploadResponse, _Mapping]] = ..., putMobileUploadChunkResponse: _Optional[_Union[PutMobileUploadChunkResponse, _Mapping]] = ...) -> None: ...
+    gamepadConnectResponse: GamepadConnectResponse
+    gamepadHeartbeat: GamepadHeartbeat
+    gamepadRumble: GamepadRumble
+    appCatalogResponse: AppCatalogResponse
+    appStatusesResponse: AppStatusesResponse
+    def __init__(self, actionStatus: _Optional[_Union[ActionStatus, _Mapping]] = ..., vehicleData: _Optional[_Union[_vehicle_pb2.VehicleData, _Mapping]] = ..., getSessionInfoResponse: _Optional[_Union[_signatures_pb2.SessionInfo, _Mapping]] = ..., streamMessage: _Optional[_Union[StreamMessage, _Mapping]] = ..., getNearbyChargingSites: _Optional[_Union[NearbyChargingSites, _Mapping]] = ..., vehicleDataSubscriptionResponse: _Optional[_Union[VehicleDataSubscriptionResponse, _Mapping]] = ..., vitalsSubscriptionResponse: _Optional[_Union[VitalsSubscriptionResponse, _Mapping]] = ..., ping: _Optional[_Union[Ping, _Mapping]] = ..., piiKeyResponse: _Optional[_Union[PiiKeyResponse, _Mapping]] = ..., pseudonymSyncResponse: _Optional[_Union[PseudonymSyncResponse, _Mapping]] = ..., getRateTariffResponse: _Optional[_Union[GetRateTariffResponse, _Mapping]] = ..., navigationRouteResponse: _Optional[_Union[NavigationRouteResponse, _Mapping]] = ..., getManagedChargingSitesResponse: _Optional[_Union[GetManagedChargingSitesResponse, _Mapping]] = ..., getChargeOnSolarFeatureResponse: _Optional[_Union[GetChargeOnSolarFeatureResponse, _Mapping]] = ..., addManagedChargingSiteResponse: _Optional[_Union[AddManagedChargingSiteResponse, _Mapping]] = ..., getMessagesResponse: _Optional[_Union[GetMessagesResponse, _Mapping]] = ..., getLocalProfilesResponse: _Optional[_Union[GetLocalProfilesResponse, _Mapping]] = ..., keysInfoResponse: _Optional[_Union[KeysInfoResponse, _Mapping]] = ..., bandwidthTestResponse: _Optional[_Union[BandwidthTestResponse, _Mapping]] = ..., mediaSearchResponse: _Optional[_Union[MediaSearchResponse, _Mapping]] = ..., getUpNextQueueResponse: _Optional[_Union[GetUpNextQueueResponse, _Mapping]] = ..., mediaLoginUrlResponse: _Optional[_Union[MediaLoginUrlResponse, _Mapping]] = ..., prepareMobileUploadResponse: _Optional[_Union[PrepareMobileUploadResponse, _Mapping]] = ..., putMobileUploadChunkResponse: _Optional[_Union[PutMobileUploadChunkResponse, _Mapping]] = ..., gamepadConnectResponse: _Optional[_Union[GamepadConnectResponse, _Mapping]] = ..., gamepadHeartbeat: _Optional[_Union[GamepadHeartbeat, _Mapping]] = ..., gamepadRumble: _Optional[_Union[GamepadRumble, _Mapping]] = ..., appCatalogResponse: _Optional[_Union[AppCatalogResponse, _Mapping]] = ..., appStatusesResponse: _Optional[_Union[AppStatusesResponse, _Mapping]] = ...) -> None: ...
 
 class VehicleDataSubscriptionResponse(_message.Message):
     __slots__ = ("error", "pii_key_response")
@@ -1536,7 +1721,7 @@ class UiSetUpcomingCalendarEntries(_message.Message):
     def __init__(self, calendar_data: _Optional[str] = ...) -> None: ...
 
 class VehicleDataSubscription(_message.Message):
-    __slots__ = ("pii_key_request", "subscription_duration_s", "subscription_ping_s", "gui_settings_max_update_rate_ms", "charge_state_max_update_rate_ms", "climate_state_max_update_rate_ms", "drive_state_max_update_rate_ms", "vehicle_state_max_update_rate_ms", "vehicle_config_max_update_rate_ms", "location_state_max_update_rate_ms", "closures_state_max_update_rate_ms", "parked_accessory_state_max_update_rate_ms", "charge_schedule_state_max_update_rate_ms", "preconditioning_schedule_state_max_update_rate_ms", "alert_state_max_update_rate_ms", "suspension_state_max_update_rate_ms", "child_presence_detection_state_max_update_rate_ms", "display_state_max_update_rate_ms", "keep_on_accessory_ports_state_max_update_rate_ms")
+    __slots__ = ("pii_key_request", "subscription_duration_s", "subscription_ping_s", "gui_settings_max_update_rate_ms", "charge_state_max_update_rate_ms", "climate_state_max_update_rate_ms", "drive_state_max_update_rate_ms", "vehicle_state_max_update_rate_ms", "vehicle_config_max_update_rate_ms", "location_state_max_update_rate_ms", "closures_state_max_update_rate_ms", "parked_accessory_state_max_update_rate_ms", "charge_schedule_state_max_update_rate_ms", "preconditioning_schedule_state_max_update_rate_ms", "alert_state_max_update_rate_ms", "suspension_state_max_update_rate_ms", "child_presence_detection_state_max_update_rate_ms", "media_now_playing_state_max_update_rate_ms", "media_playback_progress_max_update_rate_ms", "media_volume_state_max_update_rate_ms", "media_authorization_state_max_update_rate_ms", "display_state_max_update_rate_ms", "media_login_state_max_update_rate_ms", "keep_on_accessory_ports_state_max_update_rate_ms", "arcade_state_max_update_rate_ms", "mobile_app_notify_state_max_update_rate_ms")
     class PiiKeyRequest(_message.Message):
         __slots__ = ("subscriber_public_key",)
         SUBSCRIBER_PUBLIC_KEY_FIELD_NUMBER: _ClassVar[int]
@@ -1559,8 +1744,15 @@ class VehicleDataSubscription(_message.Message):
     ALERT_STATE_MAX_UPDATE_RATE_MS_FIELD_NUMBER: _ClassVar[int]
     SUSPENSION_STATE_MAX_UPDATE_RATE_MS_FIELD_NUMBER: _ClassVar[int]
     CHILD_PRESENCE_DETECTION_STATE_MAX_UPDATE_RATE_MS_FIELD_NUMBER: _ClassVar[int]
+    MEDIA_NOW_PLAYING_STATE_MAX_UPDATE_RATE_MS_FIELD_NUMBER: _ClassVar[int]
+    MEDIA_PLAYBACK_PROGRESS_MAX_UPDATE_RATE_MS_FIELD_NUMBER: _ClassVar[int]
+    MEDIA_VOLUME_STATE_MAX_UPDATE_RATE_MS_FIELD_NUMBER: _ClassVar[int]
+    MEDIA_AUTHORIZATION_STATE_MAX_UPDATE_RATE_MS_FIELD_NUMBER: _ClassVar[int]
     DISPLAY_STATE_MAX_UPDATE_RATE_MS_FIELD_NUMBER: _ClassVar[int]
+    MEDIA_LOGIN_STATE_MAX_UPDATE_RATE_MS_FIELD_NUMBER: _ClassVar[int]
     KEEP_ON_ACCESSORY_PORTS_STATE_MAX_UPDATE_RATE_MS_FIELD_NUMBER: _ClassVar[int]
+    ARCADE_STATE_MAX_UPDATE_RATE_MS_FIELD_NUMBER: _ClassVar[int]
+    MOBILE_APP_NOTIFY_STATE_MAX_UPDATE_RATE_MS_FIELD_NUMBER: _ClassVar[int]
     pii_key_request: VehicleDataSubscription.PiiKeyRequest
     subscription_duration_s: int
     subscription_ping_s: int
@@ -1578,12 +1770,19 @@ class VehicleDataSubscription(_message.Message):
     alert_state_max_update_rate_ms: int
     suspension_state_max_update_rate_ms: int
     child_presence_detection_state_max_update_rate_ms: int
+    media_now_playing_state_max_update_rate_ms: int
+    media_playback_progress_max_update_rate_ms: int
+    media_volume_state_max_update_rate_ms: int
+    media_authorization_state_max_update_rate_ms: int
     display_state_max_update_rate_ms: int
+    media_login_state_max_update_rate_ms: int
     keep_on_accessory_ports_state_max_update_rate_ms: int
-    def __init__(self, pii_key_request: _Optional[_Union[VehicleDataSubscription.PiiKeyRequest, _Mapping]] = ..., subscription_duration_s: _Optional[int] = ..., subscription_ping_s: _Optional[int] = ..., gui_settings_max_update_rate_ms: _Optional[int] = ..., charge_state_max_update_rate_ms: _Optional[int] = ..., climate_state_max_update_rate_ms: _Optional[int] = ..., drive_state_max_update_rate_ms: _Optional[int] = ..., vehicle_state_max_update_rate_ms: _Optional[int] = ..., vehicle_config_max_update_rate_ms: _Optional[int] = ..., location_state_max_update_rate_ms: _Optional[int] = ..., closures_state_max_update_rate_ms: _Optional[int] = ..., parked_accessory_state_max_update_rate_ms: _Optional[int] = ..., charge_schedule_state_max_update_rate_ms: _Optional[int] = ..., preconditioning_schedule_state_max_update_rate_ms: _Optional[int] = ..., alert_state_max_update_rate_ms: _Optional[int] = ..., suspension_state_max_update_rate_ms: _Optional[int] = ..., child_presence_detection_state_max_update_rate_ms: _Optional[int] = ..., display_state_max_update_rate_ms: _Optional[int] = ..., keep_on_accessory_ports_state_max_update_rate_ms: _Optional[int] = ...) -> None: ...
+    arcade_state_max_update_rate_ms: int
+    mobile_app_notify_state_max_update_rate_ms: int
+    def __init__(self, pii_key_request: _Optional[_Union[VehicleDataSubscription.PiiKeyRequest, _Mapping]] = ..., subscription_duration_s: _Optional[int] = ..., subscription_ping_s: _Optional[int] = ..., gui_settings_max_update_rate_ms: _Optional[int] = ..., charge_state_max_update_rate_ms: _Optional[int] = ..., climate_state_max_update_rate_ms: _Optional[int] = ..., drive_state_max_update_rate_ms: _Optional[int] = ..., vehicle_state_max_update_rate_ms: _Optional[int] = ..., vehicle_config_max_update_rate_ms: _Optional[int] = ..., location_state_max_update_rate_ms: _Optional[int] = ..., closures_state_max_update_rate_ms: _Optional[int] = ..., parked_accessory_state_max_update_rate_ms: _Optional[int] = ..., charge_schedule_state_max_update_rate_ms: _Optional[int] = ..., preconditioning_schedule_state_max_update_rate_ms: _Optional[int] = ..., alert_state_max_update_rate_ms: _Optional[int] = ..., suspension_state_max_update_rate_ms: _Optional[int] = ..., child_presence_detection_state_max_update_rate_ms: _Optional[int] = ..., media_now_playing_state_max_update_rate_ms: _Optional[int] = ..., media_playback_progress_max_update_rate_ms: _Optional[int] = ..., media_volume_state_max_update_rate_ms: _Optional[int] = ..., media_authorization_state_max_update_rate_ms: _Optional[int] = ..., display_state_max_update_rate_ms: _Optional[int] = ..., media_login_state_max_update_rate_ms: _Optional[int] = ..., keep_on_accessory_ports_state_max_update_rate_ms: _Optional[int] = ..., arcade_state_max_update_rate_ms: _Optional[int] = ..., mobile_app_notify_state_max_update_rate_ms: _Optional[int] = ...) -> None: ...
 
 class VehicleDataAck(_message.Message):
-    __slots__ = ("charge_state_timestamp", "climate_state_timestamp", "closures_state_timestamp", "drive_state_timestamp", "gui_settings_timestamp", "location_state_timestamp", "vehicle_config_timestamp", "vehicle_state_timestamp", "parked_accessory_state_timestamp", "charge_schedule_state_timestamp", "preconditioning_schedule_state_timestamp", "alert_state_timestamp", "suspension_state_timestamp", "display_state_timestamp", "decryption_error_field")
+    __slots__ = ("charge_state_timestamp", "climate_state_timestamp", "closures_state_timestamp", "drive_state_timestamp", "gui_settings_timestamp", "location_state_timestamp", "vehicle_config_timestamp", "vehicle_state_timestamp", "parked_accessory_state_timestamp", "charge_schedule_state_timestamp", "preconditioning_schedule_state_timestamp", "alert_state_timestamp", "suspension_state_timestamp", "media_now_playing_state_timestamp", "media_playback_progress_timestamp", "media_volume_state_timestamp", "media_authorization_state_timestamp", "display_state_timestamp", "media_login_state_timestamp", "arcade_state_timestamp", "mobile_app_notify_state_timestamp", "decryption_error_field")
     CHARGE_STATE_TIMESTAMP_FIELD_NUMBER: _ClassVar[int]
     CLIMATE_STATE_TIMESTAMP_FIELD_NUMBER: _ClassVar[int]
     CLOSURES_STATE_TIMESTAMP_FIELD_NUMBER: _ClassVar[int]
@@ -1597,7 +1796,14 @@ class VehicleDataAck(_message.Message):
     PRECONDITIONING_SCHEDULE_STATE_TIMESTAMP_FIELD_NUMBER: _ClassVar[int]
     ALERT_STATE_TIMESTAMP_FIELD_NUMBER: _ClassVar[int]
     SUSPENSION_STATE_TIMESTAMP_FIELD_NUMBER: _ClassVar[int]
+    MEDIA_NOW_PLAYING_STATE_TIMESTAMP_FIELD_NUMBER: _ClassVar[int]
+    MEDIA_PLAYBACK_PROGRESS_TIMESTAMP_FIELD_NUMBER: _ClassVar[int]
+    MEDIA_VOLUME_STATE_TIMESTAMP_FIELD_NUMBER: _ClassVar[int]
+    MEDIA_AUTHORIZATION_STATE_TIMESTAMP_FIELD_NUMBER: _ClassVar[int]
     DISPLAY_STATE_TIMESTAMP_FIELD_NUMBER: _ClassVar[int]
+    MEDIA_LOGIN_STATE_TIMESTAMP_FIELD_NUMBER: _ClassVar[int]
+    ARCADE_STATE_TIMESTAMP_FIELD_NUMBER: _ClassVar[int]
+    MOBILE_APP_NOTIFY_STATE_TIMESTAMP_FIELD_NUMBER: _ClassVar[int]
     DECRYPTION_ERROR_FIELD_FIELD_NUMBER: _ClassVar[int]
     charge_state_timestamp: _timestamp_pb2.Timestamp
     climate_state_timestamp: _timestamp_pb2.Timestamp
@@ -1612,9 +1818,16 @@ class VehicleDataAck(_message.Message):
     preconditioning_schedule_state_timestamp: _timestamp_pb2.Timestamp
     alert_state_timestamp: _timestamp_pb2.Timestamp
     suspension_state_timestamp: _timestamp_pb2.Timestamp
+    media_now_playing_state_timestamp: _timestamp_pb2.Timestamp
+    media_playback_progress_timestamp: _timestamp_pb2.Timestamp
+    media_volume_state_timestamp: _timestamp_pb2.Timestamp
+    media_authorization_state_timestamp: _timestamp_pb2.Timestamp
     display_state_timestamp: _timestamp_pb2.Timestamp
+    media_login_state_timestamp: _timestamp_pb2.Timestamp
+    arcade_state_timestamp: _timestamp_pb2.Timestamp
+    mobile_app_notify_state_timestamp: _timestamp_pb2.Timestamp
     decryption_error_field: _containers.RepeatedScalarFieldContainer[int]
-    def __init__(self, charge_state_timestamp: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., climate_state_timestamp: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., closures_state_timestamp: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., drive_state_timestamp: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., gui_settings_timestamp: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., location_state_timestamp: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., vehicle_config_timestamp: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., vehicle_state_timestamp: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., parked_accessory_state_timestamp: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., charge_schedule_state_timestamp: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., preconditioning_schedule_state_timestamp: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., alert_state_timestamp: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., suspension_state_timestamp: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., display_state_timestamp: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., decryption_error_field: _Optional[_Iterable[int]] = ...) -> None: ...
+    def __init__(self, charge_state_timestamp: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., climate_state_timestamp: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., closures_state_timestamp: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., drive_state_timestamp: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., gui_settings_timestamp: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., location_state_timestamp: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., vehicle_config_timestamp: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., vehicle_state_timestamp: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., parked_accessory_state_timestamp: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., charge_schedule_state_timestamp: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., preconditioning_schedule_state_timestamp: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., alert_state_timestamp: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., suspension_state_timestamp: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., media_now_playing_state_timestamp: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., media_playback_progress_timestamp: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., media_volume_state_timestamp: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., media_authorization_state_timestamp: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., display_state_timestamp: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., media_login_state_timestamp: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., arcade_state_timestamp: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., mobile_app_notify_state_timestamp: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., decryption_error_field: _Optional[_Iterable[int]] = ...) -> None: ...
 
 class VitalsSubscription(_message.Message):
     __slots__ = ("session_id",)
@@ -2389,3 +2602,291 @@ class ManualPreconditioningAction(_message.Message):
     start: _common_pb2.Void
     stop: _common_pb2.Void
     def __init__(self, start: _Optional[_Union[_common_pb2.Void, _Mapping]] = ..., stop: _Optional[_Union[_common_pb2.Void, _Mapping]] = ...) -> None: ...
+
+class GamepadInputAction(_message.Message):
+    __slots__ = ("field_1", "timestampMsDeprecated")
+    FIELD_1_FIELD_NUMBER: _ClassVar[int]
+    TIMESTAMPMSDEPRECATED_FIELD_NUMBER: _ClassVar[int]
+    field_1: bytes
+    timestampMsDeprecated: int
+    def __init__(self, field_1: _Optional[bytes] = ..., timestampMsDeprecated: _Optional[int] = ...) -> None: ...
+
+class GamepadConnectAction(_message.Message):
+    __slots__ = ("field_1",)
+    FIELD_1_FIELD_NUMBER: _ClassVar[int]
+    field_1: bool
+    def __init__(self, field_1: _Optional[bool] = ...) -> None: ...
+
+class GamepadConnectResponse(_message.Message):
+    __slots__ = ("status", "playerIndex", "maxPlayers")
+    STATUS_FIELD_NUMBER: _ClassVar[int]
+    PLAYERINDEX_FIELD_NUMBER: _ClassVar[int]
+    MAXPLAYERS_FIELD_NUMBER: _ClassVar[int]
+    status: GamepadConnectStatus
+    playerIndex: int
+    maxPlayers: int
+    def __init__(self, status: _Optional[_Union[GamepadConnectStatus, str]] = ..., playerIndex: _Optional[int] = ..., maxPlayers: _Optional[int] = ...) -> None: ...
+
+class GamepadHeartbeat(_message.Message):
+    __slots__ = ("playerIndex", "activePlayers", "maxPlayers", "lastSequence", "framesReceived", "framesDropped", "activeGame")
+    PLAYERINDEX_FIELD_NUMBER: _ClassVar[int]
+    ACTIVEPLAYERS_FIELD_NUMBER: _ClassVar[int]
+    MAXPLAYERS_FIELD_NUMBER: _ClassVar[int]
+    LASTSEQUENCE_FIELD_NUMBER: _ClassVar[int]
+    FRAMESRECEIVED_FIELD_NUMBER: _ClassVar[int]
+    FRAMESDROPPED_FIELD_NUMBER: _ClassVar[int]
+    ACTIVEGAME_FIELD_NUMBER: _ClassVar[int]
+    playerIndex: int
+    activePlayers: int
+    maxPlayers: int
+    lastSequence: int
+    framesReceived: int
+    framesDropped: int
+    activeGame: str
+    def __init__(self, playerIndex: _Optional[int] = ..., activePlayers: _Optional[int] = ..., maxPlayers: _Optional[int] = ..., lastSequence: _Optional[int] = ..., framesReceived: _Optional[int] = ..., framesDropped: _Optional[int] = ..., activeGame: _Optional[str] = ...) -> None: ...
+
+class GamepadRumble(_message.Message):
+    __slots__ = ("strongMagnitude", "weakMagnitude", "durationMs")
+    STRONGMAGNITUDE_FIELD_NUMBER: _ClassVar[int]
+    WEAKMAGNITUDE_FIELD_NUMBER: _ClassVar[int]
+    DURATIONMS_FIELD_NUMBER: _ClassVar[int]
+    strongMagnitude: int
+    weakMagnitude: int
+    durationMs: int
+    def __init__(self, strongMagnitude: _Optional[int] = ..., weakMagnitude: _Optional[int] = ..., durationMs: _Optional[int] = ...) -> None: ...
+
+class LaunchAppAction(_message.Message):
+    __slots__ = ("appName",)
+    APPNAME_FIELD_NUMBER: _ClassVar[int]
+    appName: str
+    def __init__(self, appName: _Optional[str] = ...) -> None: ...
+
+class GetAppCatalogAction(_message.Message):
+    __slots__ = ()
+    def __init__(self) -> None: ...
+
+class GetAppStatusesAction(_message.Message):
+    __slots__ = ()
+    def __init__(self) -> None: ...
+
+class AppCatalogEntry(_message.Message):
+    __slots__ = ("field_1", "field_2", "kind", "showInLauncher", "field_5", "numPlayers", "controls")
+    FIELD_1_FIELD_NUMBER: _ClassVar[int]
+    FIELD_2_FIELD_NUMBER: _ClassVar[int]
+    KIND_FIELD_NUMBER: _ClassVar[int]
+    SHOWINLAUNCHER_FIELD_NUMBER: _ClassVar[int]
+    FIELD_5_FIELD_NUMBER: _ClassVar[int]
+    NUMPLAYERS_FIELD_NUMBER: _ClassVar[int]
+    CONTROLS_FIELD_NUMBER: _ClassVar[int]
+    field_1: str
+    field_2: str
+    kind: AppKind
+    showInLauncher: bool
+    field_5: str
+    numPlayers: str
+    controls: _containers.RepeatedScalarFieldContainer[AppControl]
+    def __init__(self, field_1: _Optional[str] = ..., field_2: _Optional[str] = ..., kind: _Optional[_Union[AppKind, str]] = ..., showInLauncher: _Optional[bool] = ..., field_5: _Optional[str] = ..., numPlayers: _Optional[str] = ..., controls: _Optional[_Iterable[_Union[AppControl, str]]] = ...) -> None: ...
+
+class AppCatalogResponse(_message.Message):
+    __slots__ = ("catalogId", "entries")
+    CATALOGID_FIELD_NUMBER: _ClassVar[int]
+    ENTRIES_FIELD_NUMBER: _ClassVar[int]
+    catalogId: int
+    entries: _containers.RepeatedCompositeFieldContainer[AppCatalogEntry]
+    def __init__(self, catalogId: _Optional[int] = ..., entries: _Optional[_Iterable[_Union[AppCatalogEntry, _Mapping]]] = ...) -> None: ...
+
+class AppStatus(_message.Message):
+    __slots__ = ("field_1", "installState")
+    FIELD_1_FIELD_NUMBER: _ClassVar[int]
+    INSTALLSTATE_FIELD_NUMBER: _ClassVar[int]
+    field_1: str
+    installState: AppInstallState
+    def __init__(self, field_1: _Optional[str] = ..., installState: _Optional[_Union[AppInstallState, str]] = ...) -> None: ...
+
+class AppStatusesResponse(_message.Message):
+    __slots__ = ("statusVersion", "statuses")
+    STATUSVERSION_FIELD_NUMBER: _ClassVar[int]
+    STATUSES_FIELD_NUMBER: _ClassVar[int]
+    statusVersion: str
+    statuses: _containers.RepeatedCompositeFieldContainer[AppStatus]
+    def __init__(self, statusVersion: _Optional[str] = ..., statuses: _Optional[_Iterable[_Union[AppStatus, _Mapping]]] = ...) -> None: ...
+
+class MediaSearchAction(_message.Message):
+    __slots__ = ("source", "field_2", "mediaType")
+    SOURCE_FIELD_NUMBER: _ClassVar[int]
+    FIELD_2_FIELD_NUMBER: _ClassVar[int]
+    MEDIATYPE_FIELD_NUMBER: _ClassVar[int]
+    source: _vehicle_pb2.MediaSourceType
+    field_2: str
+    mediaType: MediaType
+    def __init__(self, source: _Optional[_Union[_vehicle_pb2.MediaSourceType, str]] = ..., field_2: _Optional[str] = ..., mediaType: _Optional[_Union[MediaType, str]] = ...) -> None: ...
+
+class SearchItem(_message.Message):
+    __slots__ = ("field_1", "field_2", "field_3", "field_4", "image", "source", "topResult")
+    FIELD_1_FIELD_NUMBER: _ClassVar[int]
+    FIELD_2_FIELD_NUMBER: _ClassVar[int]
+    FIELD_3_FIELD_NUMBER: _ClassVar[int]
+    FIELD_4_FIELD_NUMBER: _ClassVar[int]
+    IMAGE_FIELD_NUMBER: _ClassVar[int]
+    SOURCE_FIELD_NUMBER: _ClassVar[int]
+    TOPRESULT_FIELD_NUMBER: _ClassVar[int]
+    field_1: str
+    field_2: str
+    field_3: str
+    field_4: str
+    image: _vehicle_pb2.Image
+    source: _vehicle_pb2.MediaSourceType
+    topResult: bool
+    def __init__(self, field_1: _Optional[str] = ..., field_2: _Optional[str] = ..., field_3: _Optional[str] = ..., field_4: _Optional[str] = ..., image: _Optional[_Union[_vehicle_pb2.Image, _Mapping]] = ..., source: _Optional[_Union[_vehicle_pb2.MediaSourceType, str]] = ..., topResult: _Optional[bool] = ...) -> None: ...
+
+class SearchResults(_message.Message):
+    __slots__ = ("field_1", "field_2", "field_3", "field_4", "field_5", "field_6", "field_7", "field_8", "field_9", "field_10", "field_11", "field_12", "field_13")
+    FIELD_1_FIELD_NUMBER: _ClassVar[int]
+    FIELD_2_FIELD_NUMBER: _ClassVar[int]
+    FIELD_3_FIELD_NUMBER: _ClassVar[int]
+    FIELD_4_FIELD_NUMBER: _ClassVar[int]
+    FIELD_5_FIELD_NUMBER: _ClassVar[int]
+    FIELD_6_FIELD_NUMBER: _ClassVar[int]
+    FIELD_7_FIELD_NUMBER: _ClassVar[int]
+    FIELD_8_FIELD_NUMBER: _ClassVar[int]
+    FIELD_9_FIELD_NUMBER: _ClassVar[int]
+    FIELD_10_FIELD_NUMBER: _ClassVar[int]
+    FIELD_11_FIELD_NUMBER: _ClassVar[int]
+    FIELD_12_FIELD_NUMBER: _ClassVar[int]
+    FIELD_13_FIELD_NUMBER: _ClassVar[int]
+    field_1: _containers.RepeatedCompositeFieldContainer[SearchItem]
+    field_2: _containers.RepeatedCompositeFieldContainer[SearchItem]
+    field_3: _containers.RepeatedCompositeFieldContainer[SearchItem]
+    field_4: _containers.RepeatedCompositeFieldContainer[SearchItem]
+    field_5: _containers.RepeatedCompositeFieldContainer[SearchItem]
+    field_6: _containers.RepeatedCompositeFieldContainer[SearchItem]
+    field_7: _containers.RepeatedCompositeFieldContainer[SearchItem]
+    field_8: _containers.RepeatedCompositeFieldContainer[SearchItem]
+    field_9: _containers.RepeatedCompositeFieldContainer[SearchItem]
+    field_10: _containers.RepeatedCompositeFieldContainer[SearchItem]
+    field_11: _containers.RepeatedCompositeFieldContainer[SearchItem]
+    field_12: _containers.RepeatedCompositeFieldContainer[SearchItem]
+    field_13: _containers.RepeatedCompositeFieldContainer[SearchItem]
+    def __init__(self, field_1: _Optional[_Iterable[_Union[SearchItem, _Mapping]]] = ..., field_2: _Optional[_Iterable[_Union[SearchItem, _Mapping]]] = ..., field_3: _Optional[_Iterable[_Union[SearchItem, _Mapping]]] = ..., field_4: _Optional[_Iterable[_Union[SearchItem, _Mapping]]] = ..., field_5: _Optional[_Iterable[_Union[SearchItem, _Mapping]]] = ..., field_6: _Optional[_Iterable[_Union[SearchItem, _Mapping]]] = ..., field_7: _Optional[_Iterable[_Union[SearchItem, _Mapping]]] = ..., field_8: _Optional[_Iterable[_Union[SearchItem, _Mapping]]] = ..., field_9: _Optional[_Iterable[_Union[SearchItem, _Mapping]]] = ..., field_10: _Optional[_Iterable[_Union[SearchItem, _Mapping]]] = ..., field_11: _Optional[_Iterable[_Union[SearchItem, _Mapping]]] = ..., field_12: _Optional[_Iterable[_Union[SearchItem, _Mapping]]] = ..., field_13: _Optional[_Iterable[_Union[SearchItem, _Mapping]]] = ...) -> None: ...
+
+class MediaSearchResponse(_message.Message):
+    __slots__ = ("results",)
+    RESULTS_FIELD_NUMBER: _ClassVar[int]
+    results: SearchResults
+    def __init__(self, results: _Optional[_Union[SearchResults, _Mapping]] = ...) -> None: ...
+
+class PlayMediaAction(_message.Message):
+    __slots__ = ("field_1", "mediaType", "source")
+    FIELD_1_FIELD_NUMBER: _ClassVar[int]
+    MEDIATYPE_FIELD_NUMBER: _ClassVar[int]
+    SOURCE_FIELD_NUMBER: _ClassVar[int]
+    field_1: str
+    mediaType: MediaType
+    source: _vehicle_pb2.MediaSourceType
+    def __init__(self, field_1: _Optional[str] = ..., mediaType: _Optional[_Union[MediaType, str]] = ..., source: _Optional[_Union[_vehicle_pb2.MediaSourceType, str]] = ...) -> None: ...
+
+class GetUpNextQueueAction(_message.Message):
+    __slots__ = ("maxItems",)
+    MAXITEMS_FIELD_NUMBER: _ClassVar[int]
+    maxItems: int
+    def __init__(self, maxItems: _Optional[int] = ...) -> None: ...
+
+class GetUpNextQueueResponse(_message.Message):
+    __slots__ = ("items", "currentIndex", "totalCount")
+    ITEMS_FIELD_NUMBER: _ClassVar[int]
+    CURRENTINDEX_FIELD_NUMBER: _ClassVar[int]
+    TOTALCOUNT_FIELD_NUMBER: _ClassVar[int]
+    items: _containers.RepeatedCompositeFieldContainer[_vehicle_pb2.NowPlayingItem]
+    currentIndex: int
+    totalCount: int
+    def __init__(self, items: _Optional[_Iterable[_Union[_vehicle_pb2.NowPlayingItem, _Mapping]]] = ..., currentIndex: _Optional[int] = ..., totalCount: _Optional[int] = ...) -> None: ...
+
+class MediaSeek(_message.Message):
+    __slots__ = ("field_2",)
+    FIELD_2_FIELD_NUMBER: _ClassVar[int]
+    field_2: int
+    def __init__(self, field_2: _Optional[int] = ...) -> None: ...
+
+class MediaPlaybackControl(_message.Message):
+    __slots__ = ("action",)
+    class Action(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
+        __slots__ = ()
+        ACTION_UNKNOWN: _ClassVar[MediaPlaybackControl.Action]
+        LIKE: _ClassVar[MediaPlaybackControl.Action]
+        UNLIKE: _ClassVar[MediaPlaybackControl.Action]
+        DISLIKE: _ClassVar[MediaPlaybackControl.Action]
+        SHUFFLE_ON: _ClassVar[MediaPlaybackControl.Action]
+        SHUFFLE_OFF: _ClassVar[MediaPlaybackControl.Action]
+        REPEAT_OFF: _ClassVar[MediaPlaybackControl.Action]
+        REPEAT_TRACK: _ClassVar[MediaPlaybackControl.Action]
+        REPEAT_ALL: _ClassVar[MediaPlaybackControl.Action]
+    ACTION_UNKNOWN: MediaPlaybackControl.Action
+    LIKE: MediaPlaybackControl.Action
+    UNLIKE: MediaPlaybackControl.Action
+    DISLIKE: MediaPlaybackControl.Action
+    SHUFFLE_ON: MediaPlaybackControl.Action
+    SHUFFLE_OFF: MediaPlaybackControl.Action
+    REPEAT_OFF: MediaPlaybackControl.Action
+    REPEAT_TRACK: MediaPlaybackControl.Action
+    REPEAT_ALL: MediaPlaybackControl.Action
+    ACTION_FIELD_NUMBER: _ClassVar[int]
+    action: MediaPlaybackControl.Action
+    def __init__(self, action: _Optional[_Union[MediaPlaybackControl.Action, str]] = ...) -> None: ...
+
+class PlayFromQueueAction(_message.Message):
+    __slots__ = ("field_1", "source", "containerId")
+    FIELD_1_FIELD_NUMBER: _ClassVar[int]
+    SOURCE_FIELD_NUMBER: _ClassVar[int]
+    CONTAINERID_FIELD_NUMBER: _ClassVar[int]
+    field_1: str
+    source: _vehicle_pb2.MediaSourceType
+    containerId: str
+    def __init__(self, field_1: _Optional[str] = ..., source: _Optional[_Union[_vehicle_pb2.MediaSourceType, str]] = ..., containerId: _Optional[str] = ...) -> None: ...
+
+class MediaRequestLoginUrlAction(_message.Message):
+    __slots__ = ("source", "profileUuid")
+    SOURCE_FIELD_NUMBER: _ClassVar[int]
+    PROFILEUUID_FIELD_NUMBER: _ClassVar[int]
+    source: _vehicle_pb2.MediaSourceType
+    profileUuid: str
+    def __init__(self, source: _Optional[_Union[_vehicle_pb2.MediaSourceType, str]] = ..., profileUuid: _Optional[str] = ...) -> None: ...
+
+class MediaLoginUrlResponse(_message.Message):
+    __slots__ = ("source", "loginUrl", "errorMessage", "expiresAtMs", "loginSessionId", "userCode", "profileUuid")
+    SOURCE_FIELD_NUMBER: _ClassVar[int]
+    LOGINURL_FIELD_NUMBER: _ClassVar[int]
+    ERRORMESSAGE_FIELD_NUMBER: _ClassVar[int]
+    EXPIRESATMS_FIELD_NUMBER: _ClassVar[int]
+    LOGINSESSIONID_FIELD_NUMBER: _ClassVar[int]
+    USERCODE_FIELD_NUMBER: _ClassVar[int]
+    PROFILEUUID_FIELD_NUMBER: _ClassVar[int]
+    source: _vehicle_pb2.MediaSourceType
+    loginUrl: str
+    errorMessage: str
+    expiresAtMs: int
+    loginSessionId: str
+    userCode: str
+    profileUuid: str
+    def __init__(self, source: _Optional[_Union[_vehicle_pb2.MediaSourceType, str]] = ..., loginUrl: _Optional[str] = ..., errorMessage: _Optional[str] = ..., expiresAtMs: _Optional[int] = ..., loginSessionId: _Optional[str] = ..., userCode: _Optional[str] = ..., profileUuid: _Optional[str] = ...) -> None: ...
+
+class MediaSignOutAction(_message.Message):
+    __slots__ = ("source", "profileUuid")
+    SOURCE_FIELD_NUMBER: _ClassVar[int]
+    PROFILEUUID_FIELD_NUMBER: _ClassVar[int]
+    source: _vehicle_pb2.MediaSourceType
+    profileUuid: str
+    def __init__(self, source: _Optional[_Union[_vehicle_pb2.MediaSourceType, str]] = ..., profileUuid: _Optional[str] = ...) -> None: ...
+
+class AcknowledgeMediaLoginAction(_message.Message):
+    __slots__ = ("loginSessionId",)
+    LOGINSESSIONID_FIELD_NUMBER: _ClassVar[int]
+    loginSessionId: str
+    def __init__(self, loginSessionId: _Optional[str] = ...) -> None: ...
+
+class SetMobileAppCapabilitiesAction(_message.Message):
+    __slots__ = ("field_1", "appVersion")
+    FIELD_1_FIELD_NUMBER: _ClassVar[int]
+    APPVERSION_FIELD_NUMBER: _ClassVar[int]
+    field_1: bytes
+    appVersion: str
+    def __init__(self, field_1: _Optional[bytes] = ..., appVersion: _Optional[str] = ...) -> None: ...

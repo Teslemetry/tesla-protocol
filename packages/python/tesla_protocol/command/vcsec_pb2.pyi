@@ -262,6 +262,15 @@ class QRCodeStatus_E(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
     QR_CODE_STATUS_DISPLAYED: _ClassVar[QRCodeStatus_E]
     QR_CODE_STATUS_NOT_DISPLAYED: _ClassVar[QRCodeStatus_E]
 
+class MotionControlActivationState_E(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
+    __slots__ = ()
+    MOTION_CONTROL_ACTIVATION_STATE_UNKNOWN: _ClassVar[MotionControlActivationState_E]
+    MOTION_CONTROL_ACTIVATION_STATE_IDLE: _ClassVar[MotionControlActivationState_E]
+    MOTION_CONTROL_ACTIVATION_STATE_BLOCKED: _ClassVar[MotionControlActivationState_E]
+    MOTION_CONTROL_ACTIVATION_STATE_PENDING: _ClassVar[MotionControlActivationState_E]
+    MOTION_CONTROL_ACTIVATION_STATE_ENABLED: _ClassVar[MotionControlActivationState_E]
+    MOTION_CONTROL_ACTIVATION_STATE_BLOCKED_BY_AUTONOMY: _ClassVar[MotionControlActivationState_E]
+
 class Activity_E(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
     __slots__ = ()
     ACTIVITY_NONE: _ClassVar[Activity_E]
@@ -830,6 +839,12 @@ REQUEST_SOURCE_OTHER: RequestSource_E
 QR_CODE_STATUS_UNKNOWN: QRCodeStatus_E
 QR_CODE_STATUS_DISPLAYED: QRCodeStatus_E
 QR_CODE_STATUS_NOT_DISPLAYED: QRCodeStatus_E
+MOTION_CONTROL_ACTIVATION_STATE_UNKNOWN: MotionControlActivationState_E
+MOTION_CONTROL_ACTIVATION_STATE_IDLE: MotionControlActivationState_E
+MOTION_CONTROL_ACTIVATION_STATE_BLOCKED: MotionControlActivationState_E
+MOTION_CONTROL_ACTIVATION_STATE_PENDING: MotionControlActivationState_E
+MOTION_CONTROL_ACTIVATION_STATE_ENABLED: MotionControlActivationState_E
+MOTION_CONTROL_ACTIVATION_STATE_BLOCKED_BY_AUTONOMY: MotionControlActivationState_E
 ACTIVITY_NONE: Activity_E
 ACTIVITY_STATIONARY: Activity_E
 ACTIVITY_MOTION: Activity_E
@@ -1450,7 +1465,7 @@ class ActiveKey(_message.Message):
     def __init__(self, activeKey: _Optional[_Union[KeyIdentifier, _Mapping]] = ...) -> None: ...
 
 class VehicleStatus(_message.Message):
-    __slots__ = ("closureStatuses", "vehicleLockState", "vehicleSleepStatus", "userPresence", "detailedClosureStatus", "UIDesire", "gear", "keyLocationStatus")
+    __slots__ = ("closureStatuses", "vehicleLockState", "vehicleSleepStatus", "userPresence", "detailedClosureStatus", "UIDesire", "gear", "keyLocationStatus", "motionControlActivationState")
     CLOSURESTATUSES_FIELD_NUMBER: _ClassVar[int]
     VEHICLELOCKSTATE_FIELD_NUMBER: _ClassVar[int]
     VEHICLESLEEPSTATUS_FIELD_NUMBER: _ClassVar[int]
@@ -1459,6 +1474,7 @@ class VehicleStatus(_message.Message):
     UIDESIRE_FIELD_NUMBER: _ClassVar[int]
     GEAR_FIELD_NUMBER: _ClassVar[int]
     KEYLOCATIONSTATUS_FIELD_NUMBER: _ClassVar[int]
+    MOTIONCONTROLACTIVATIONSTATE_FIELD_NUMBER: _ClassVar[int]
     closureStatuses: ClosureStatuses
     vehicleLockState: VehicleLockState_E
     vehicleSleepStatus: VehicleSleepStatus_E
@@ -1467,7 +1483,8 @@ class VehicleStatus(_message.Message):
     UIDesire: UIDesire_E
     gear: Gear_E
     keyLocationStatus: KeyLocationStatus
-    def __init__(self, closureStatuses: _Optional[_Union[ClosureStatuses, _Mapping]] = ..., vehicleLockState: _Optional[_Union[VehicleLockState_E, str]] = ..., vehicleSleepStatus: _Optional[_Union[VehicleSleepStatus_E, str]] = ..., userPresence: _Optional[_Union[UserPresence_E, str]] = ..., detailedClosureStatus: _Optional[_Union[DetailedClosureStatus, _Mapping]] = ..., UIDesire: _Optional[_Union[UIDesire_E, str]] = ..., gear: _Optional[_Union[Gear_E, str]] = ..., keyLocationStatus: _Optional[_Union[KeyLocationStatus, _Mapping]] = ...) -> None: ...
+    motionControlActivationState: MotionControlActivationState_E
+    def __init__(self, closureStatuses: _Optional[_Union[ClosureStatuses, _Mapping]] = ..., vehicleLockState: _Optional[_Union[VehicleLockState_E, str]] = ..., vehicleSleepStatus: _Optional[_Union[VehicleSleepStatus_E, str]] = ..., userPresence: _Optional[_Union[UserPresence_E, str]] = ..., detailedClosureStatus: _Optional[_Union[DetailedClosureStatus, _Mapping]] = ..., UIDesire: _Optional[_Union[UIDesire_E, str]] = ..., gear: _Optional[_Union[Gear_E, str]] = ..., keyLocationStatus: _Optional[_Union[KeyLocationStatus, _Mapping]] = ..., motionControlActivationState: _Optional[_Union[MotionControlActivationState_E, str]] = ...) -> None: ...
 
 class FromVCSECMessage(_message.Message):
     __slots__ = ("vehicleStatus", "authenticationRequest", "commandStatus", "personalizationInformation", "whitelistInfo", "whitelistEntryInfo", "capabilities", "keyStatusInfo", "activeKey", "nominalError", "sessionInfo", "unknownKeyInfo", "genealogyRequest", "imuRequest", "unsecureNotification", "epochSessionInfo", "appDeviceInfoRequest", "alert", "NISessionRequest", "NISessionStop", "NIBatchRequest", "CPDMessage", "NIStatusUpdate")

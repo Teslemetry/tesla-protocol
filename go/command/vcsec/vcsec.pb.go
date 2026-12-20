@@ -1503,6 +1503,65 @@ func (QRCodeStatus_E) EnumDescriptor() ([]byte, []int) {
 	return file_tesla_protocol_command_vcsec_proto_rawDescGZIP(), []int{22}
 }
 
+// UNCONFIRMED: not yet confirmed on a live vehicle.
+type MotionControlActivationState_E int32
+
+const (
+	MotionControlActivationState_E_MOTION_CONTROL_ACTIVATION_STATE_UNKNOWN             MotionControlActivationState_E = 0
+	MotionControlActivationState_E_MOTION_CONTROL_ACTIVATION_STATE_IDLE                MotionControlActivationState_E = 1
+	MotionControlActivationState_E_MOTION_CONTROL_ACTIVATION_STATE_BLOCKED             MotionControlActivationState_E = 2
+	MotionControlActivationState_E_MOTION_CONTROL_ACTIVATION_STATE_PENDING             MotionControlActivationState_E = 3
+	MotionControlActivationState_E_MOTION_CONTROL_ACTIVATION_STATE_ENABLED             MotionControlActivationState_E = 4
+	MotionControlActivationState_E_MOTION_CONTROL_ACTIVATION_STATE_BLOCKED_BY_AUTONOMY MotionControlActivationState_E = 5
+)
+
+// Enum value maps for MotionControlActivationState_E.
+var (
+	MotionControlActivationState_E_name = map[int32]string{
+		0: "MOTION_CONTROL_ACTIVATION_STATE_UNKNOWN",
+		1: "MOTION_CONTROL_ACTIVATION_STATE_IDLE",
+		2: "MOTION_CONTROL_ACTIVATION_STATE_BLOCKED",
+		3: "MOTION_CONTROL_ACTIVATION_STATE_PENDING",
+		4: "MOTION_CONTROL_ACTIVATION_STATE_ENABLED",
+		5: "MOTION_CONTROL_ACTIVATION_STATE_BLOCKED_BY_AUTONOMY",
+	}
+	MotionControlActivationState_E_value = map[string]int32{
+		"MOTION_CONTROL_ACTIVATION_STATE_UNKNOWN":             0,
+		"MOTION_CONTROL_ACTIVATION_STATE_IDLE":                1,
+		"MOTION_CONTROL_ACTIVATION_STATE_BLOCKED":             2,
+		"MOTION_CONTROL_ACTIVATION_STATE_PENDING":             3,
+		"MOTION_CONTROL_ACTIVATION_STATE_ENABLED":             4,
+		"MOTION_CONTROL_ACTIVATION_STATE_BLOCKED_BY_AUTONOMY": 5,
+	}
+)
+
+func (x MotionControlActivationState_E) Enum() *MotionControlActivationState_E {
+	p := new(MotionControlActivationState_E)
+	*p = x
+	return p
+}
+
+func (x MotionControlActivationState_E) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (MotionControlActivationState_E) Descriptor() protoreflect.EnumDescriptor {
+	return file_tesla_protocol_command_vcsec_proto_enumTypes[23].Descriptor()
+}
+
+func (MotionControlActivationState_E) Type() protoreflect.EnumType {
+	return &file_tesla_protocol_command_vcsec_proto_enumTypes[23]
+}
+
+func (x MotionControlActivationState_E) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use MotionControlActivationState_E.Descriptor instead.
+func (MotionControlActivationState_E) EnumDescriptor() ([]byte, []int) {
+	return file_tesla_protocol_command_vcsec_proto_rawDescGZIP(), []int{23}
+}
+
 // ===== TESLEMETRY-EXT BEGIN =====
 type Activity_E int32
 
@@ -1540,11 +1599,11 @@ func (x Activity_E) String() string {
 }
 
 func (Activity_E) Descriptor() protoreflect.EnumDescriptor {
-	return file_tesla_protocol_command_vcsec_proto_enumTypes[23].Descriptor()
+	return file_tesla_protocol_command_vcsec_proto_enumTypes[24].Descriptor()
 }
 
 func (Activity_E) Type() protoreflect.EnumType {
-	return &file_tesla_protocol_command_vcsec_proto_enumTypes[23]
+	return &file_tesla_protocol_command_vcsec_proto_enumTypes[24]
 }
 
 func (x Activity_E) Number() protoreflect.EnumNumber {
@@ -1553,7 +1612,7 @@ func (x Activity_E) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use Activity_E.Descriptor instead.
 func (Activity_E) EnumDescriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_vcsec_proto_rawDescGZIP(), []int{23}
+	return file_tesla_protocol_command_vcsec_proto_rawDescGZIP(), []int{24}
 }
 
 type AlertConfirmation int32
@@ -1586,11 +1645,11 @@ func (x AlertConfirmation) String() string {
 }
 
 func (AlertConfirmation) Descriptor() protoreflect.EnumDescriptor {
-	return file_tesla_protocol_command_vcsec_proto_enumTypes[24].Descriptor()
+	return file_tesla_protocol_command_vcsec_proto_enumTypes[25].Descriptor()
 }
 
 func (AlertConfirmation) Type() protoreflect.EnumType {
-	return &file_tesla_protocol_command_vcsec_proto_enumTypes[24]
+	return &file_tesla_protocol_command_vcsec_proto_enumTypes[25]
 }
 
 func (x AlertConfirmation) Number() protoreflect.EnumNumber {
@@ -1599,7 +1658,7 @@ func (x AlertConfirmation) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use AlertConfirmation.Descriptor instead.
 func (AlertConfirmation) EnumDescriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_vcsec_proto_rawDescGZIP(), []int{24}
+	return file_tesla_protocol_command_vcsec_proto_rawDescGZIP(), []int{25}
 }
 
 type AppDeviceInfoRequest_E int32
@@ -1635,11 +1694,11 @@ func (x AppDeviceInfoRequest_E) String() string {
 }
 
 func (AppDeviceInfoRequest_E) Descriptor() protoreflect.EnumDescriptor {
-	return file_tesla_protocol_command_vcsec_proto_enumTypes[25].Descriptor()
+	return file_tesla_protocol_command_vcsec_proto_enumTypes[26].Descriptor()
 }
 
 func (AppDeviceInfoRequest_E) Type() protoreflect.EnumType {
-	return &file_tesla_protocol_command_vcsec_proto_enumTypes[25]
+	return &file_tesla_protocol_command_vcsec_proto_enumTypes[26]
 }
 
 func (x AppDeviceInfoRequest_E) Number() protoreflect.EnumNumber {
@@ -1648,7 +1707,7 @@ func (x AppDeviceInfoRequest_E) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use AppDeviceInfoRequest_E.Descriptor instead.
 func (AppDeviceInfoRequest_E) EnumDescriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_vcsec_proto_rawDescGZIP(), []int{25}
+	return file_tesla_protocol_command_vcsec_proto_rawDescGZIP(), []int{26}
 }
 
 type AppOperatingSystem int32
@@ -1690,11 +1749,11 @@ func (x AppOperatingSystem) String() string {
 }
 
 func (AppOperatingSystem) Descriptor() protoreflect.EnumDescriptor {
-	return file_tesla_protocol_command_vcsec_proto_enumTypes[26].Descriptor()
+	return file_tesla_protocol_command_vcsec_proto_enumTypes[27].Descriptor()
 }
 
 func (AppOperatingSystem) Type() protoreflect.EnumType {
-	return &file_tesla_protocol_command_vcsec_proto_enumTypes[26]
+	return &file_tesla_protocol_command_vcsec_proto_enumTypes[27]
 }
 
 func (x AppOperatingSystem) Number() protoreflect.EnumNumber {
@@ -1703,7 +1762,7 @@ func (x AppOperatingSystem) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use AppOperatingSystem.Descriptor instead.
 func (AppOperatingSystem) EnumDescriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_vcsec_proto_rawDescGZIP(), []int{26}
+	return file_tesla_protocol_command_vcsec_proto_rawDescGZIP(), []int{27}
 }
 
 type BLEAdditionalTRIMApplied_E int32
@@ -1739,11 +1798,11 @@ func (x BLEAdditionalTRIMApplied_E) String() string {
 }
 
 func (BLEAdditionalTRIMApplied_E) Descriptor() protoreflect.EnumDescriptor {
-	return file_tesla_protocol_command_vcsec_proto_enumTypes[27].Descriptor()
+	return file_tesla_protocol_command_vcsec_proto_enumTypes[28].Descriptor()
 }
 
 func (BLEAdditionalTRIMApplied_E) Type() protoreflect.EnumType {
-	return &file_tesla_protocol_command_vcsec_proto_enumTypes[27]
+	return &file_tesla_protocol_command_vcsec_proto_enumTypes[28]
 }
 
 func (x BLEAdditionalTRIMApplied_E) Number() protoreflect.EnumNumber {
@@ -1752,7 +1811,7 @@ func (x BLEAdditionalTRIMApplied_E) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use BLEAdditionalTRIMApplied_E.Descriptor instead.
 func (BLEAdditionalTRIMApplied_E) EnumDescriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_vcsec_proto_rawDescGZIP(), []int{27}
+	return file_tesla_protocol_command_vcsec_proto_rawDescGZIP(), []int{28}
 }
 
 type BLEEndpoint_E int32
@@ -1815,11 +1874,11 @@ func (x BLEEndpoint_E) String() string {
 }
 
 func (BLEEndpoint_E) Descriptor() protoreflect.EnumDescriptor {
-	return file_tesla_protocol_command_vcsec_proto_enumTypes[28].Descriptor()
+	return file_tesla_protocol_command_vcsec_proto_enumTypes[29].Descriptor()
 }
 
 func (BLEEndpoint_E) Type() protoreflect.EnumType {
-	return &file_tesla_protocol_command_vcsec_proto_enumTypes[28]
+	return &file_tesla_protocol_command_vcsec_proto_enumTypes[29]
 }
 
 func (x BLEEndpoint_E) Number() protoreflect.EnumNumber {
@@ -1828,7 +1887,7 @@ func (x BLEEndpoint_E) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use BLEEndpoint_E.Descriptor instead.
 func (BLEEndpoint_E) EnumDescriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_vcsec_proto_rawDescGZIP(), []int{28}
+	return file_tesla_protocol_command_vcsec_proto_rawDescGZIP(), []int{29}
 }
 
 type BatteryState_E int32
@@ -1867,11 +1926,11 @@ func (x BatteryState_E) String() string {
 }
 
 func (BatteryState_E) Descriptor() protoreflect.EnumDescriptor {
-	return file_tesla_protocol_command_vcsec_proto_enumTypes[29].Descriptor()
+	return file_tesla_protocol_command_vcsec_proto_enumTypes[30].Descriptor()
 }
 
 func (BatteryState_E) Type() protoreflect.EnumType {
-	return &file_tesla_protocol_command_vcsec_proto_enumTypes[29]
+	return &file_tesla_protocol_command_vcsec_proto_enumTypes[30]
 }
 
 func (x BatteryState_E) Number() protoreflect.EnumNumber {
@@ -1880,7 +1939,7 @@ func (x BatteryState_E) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use BatteryState_E.Descriptor instead.
 func (BatteryState_E) EnumDescriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_vcsec_proto_rawDescGZIP(), []int{29}
+	return file_tesla_protocol_command_vcsec_proto_rawDescGZIP(), []int{30}
 }
 
 type CBManagerAuthorization int32
@@ -1922,11 +1981,11 @@ func (x CBManagerAuthorization) String() string {
 }
 
 func (CBManagerAuthorization) Descriptor() protoreflect.EnumDescriptor {
-	return file_tesla_protocol_command_vcsec_proto_enumTypes[30].Descriptor()
+	return file_tesla_protocol_command_vcsec_proto_enumTypes[31].Descriptor()
 }
 
 func (CBManagerAuthorization) Type() protoreflect.EnumType {
-	return &file_tesla_protocol_command_vcsec_proto_enumTypes[30]
+	return &file_tesla_protocol_command_vcsec_proto_enumTypes[31]
 }
 
 func (x CBManagerAuthorization) Number() protoreflect.EnumNumber {
@@ -1935,7 +1994,7 @@ func (x CBManagerAuthorization) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use CBManagerAuthorization.Descriptor instead.
 func (CBManagerAuthorization) EnumDescriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_vcsec_proto_rawDescGZIP(), []int{30}
+	return file_tesla_protocol_command_vcsec_proto_rawDescGZIP(), []int{31}
 }
 
 type CBManagerState int32
@@ -1980,11 +2039,11 @@ func (x CBManagerState) String() string {
 }
 
 func (CBManagerState) Descriptor() protoreflect.EnumDescriptor {
-	return file_tesla_protocol_command_vcsec_proto_enumTypes[31].Descriptor()
+	return file_tesla_protocol_command_vcsec_proto_enumTypes[32].Descriptor()
 }
 
 func (CBManagerState) Type() protoreflect.EnumType {
-	return &file_tesla_protocol_command_vcsec_proto_enumTypes[31]
+	return &file_tesla_protocol_command_vcsec_proto_enumTypes[32]
 }
 
 func (x CBManagerState) Number() protoreflect.EnumNumber {
@@ -1993,7 +2052,7 @@ func (x CBManagerState) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use CBManagerState.Descriptor instead.
 func (CBManagerState) EnumDescriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_vcsec_proto_rawDescGZIP(), []int{31}
+	return file_tesla_protocol_command_vcsec_proto_rawDescGZIP(), []int{32}
 }
 
 type CPDNotificationResponse_E int32
@@ -2032,11 +2091,11 @@ func (x CPDNotificationResponse_E) String() string {
 }
 
 func (CPDNotificationResponse_E) Descriptor() protoreflect.EnumDescriptor {
-	return file_tesla_protocol_command_vcsec_proto_enumTypes[32].Descriptor()
+	return file_tesla_protocol_command_vcsec_proto_enumTypes[33].Descriptor()
 }
 
 func (CPDNotificationResponse_E) Type() protoreflect.EnumType {
-	return &file_tesla_protocol_command_vcsec_proto_enumTypes[32]
+	return &file_tesla_protocol_command_vcsec_proto_enumTypes[33]
 }
 
 func (x CPDNotificationResponse_E) Number() protoreflect.EnumNumber {
@@ -2045,7 +2104,7 @@ func (x CPDNotificationResponse_E) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use CPDNotificationResponse_E.Descriptor instead.
 func (CPDNotificationResponse_E) EnumDescriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_vcsec_proto_rawDescGZIP(), []int{32}
+	return file_tesla_protocol_command_vcsec_proto_rawDescGZIP(), []int{33}
 }
 
 type CPDNotification_E int32
@@ -2081,11 +2140,11 @@ func (x CPDNotification_E) String() string {
 }
 
 func (CPDNotification_E) Descriptor() protoreflect.EnumDescriptor {
-	return file_tesla_protocol_command_vcsec_proto_enumTypes[33].Descriptor()
+	return file_tesla_protocol_command_vcsec_proto_enumTypes[34].Descriptor()
 }
 
 func (CPDNotification_E) Type() protoreflect.EnumType {
-	return &file_tesla_protocol_command_vcsec_proto_enumTypes[33]
+	return &file_tesla_protocol_command_vcsec_proto_enumTypes[34]
 }
 
 func (x CPDNotification_E) Number() protoreflect.EnumNumber {
@@ -2094,7 +2153,7 @@ func (x CPDNotification_E) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use CPDNotification_E.Descriptor instead.
 func (CPDNotification_E) EnumDescriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_vcsec_proto_rawDescGZIP(), []int{33}
+	return file_tesla_protocol_command_vcsec_proto_rawDescGZIP(), []int{34}
 }
 
 type DeviceTarget int32
@@ -2130,11 +2189,11 @@ func (x DeviceTarget) String() string {
 }
 
 func (DeviceTarget) Descriptor() protoreflect.EnumDescriptor {
-	return file_tesla_protocol_command_vcsec_proto_enumTypes[34].Descriptor()
+	return file_tesla_protocol_command_vcsec_proto_enumTypes[35].Descriptor()
 }
 
 func (DeviceTarget) Type() protoreflect.EnumType {
-	return &file_tesla_protocol_command_vcsec_proto_enumTypes[34]
+	return &file_tesla_protocol_command_vcsec_proto_enumTypes[35]
 }
 
 func (x DeviceTarget) Number() protoreflect.EnumNumber {
@@ -2143,7 +2202,7 @@ func (x DeviceTarget) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use DeviceTarget.Descriptor instead.
 func (DeviceTarget) EnumDescriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_vcsec_proto_rawDescGZIP(), []int{34}
+	return file_tesla_protocol_command_vcsec_proto_rawDescGZIP(), []int{35}
 }
 
 type Device_Motion_Confidence int32
@@ -2182,11 +2241,11 @@ func (x Device_Motion_Confidence) String() string {
 }
 
 func (Device_Motion_Confidence) Descriptor() protoreflect.EnumDescriptor {
-	return file_tesla_protocol_command_vcsec_proto_enumTypes[35].Descriptor()
+	return file_tesla_protocol_command_vcsec_proto_enumTypes[36].Descriptor()
 }
 
 func (Device_Motion_Confidence) Type() protoreflect.EnumType {
-	return &file_tesla_protocol_command_vcsec_proto_enumTypes[35]
+	return &file_tesla_protocol_command_vcsec_proto_enumTypes[36]
 }
 
 func (x Device_Motion_Confidence) Number() protoreflect.EnumNumber {
@@ -2195,7 +2254,7 @@ func (x Device_Motion_Confidence) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use Device_Motion_Confidence.Descriptor instead.
 func (Device_Motion_Confidence) EnumDescriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_vcsec_proto_rawDescGZIP(), []int{35}
+	return file_tesla_protocol_command_vcsec_proto_rawDescGZIP(), []int{36}
 }
 
 type Device_Motion_State int32
@@ -2240,11 +2299,11 @@ func (x Device_Motion_State) String() string {
 }
 
 func (Device_Motion_State) Descriptor() protoreflect.EnumDescriptor {
-	return file_tesla_protocol_command_vcsec_proto_enumTypes[36].Descriptor()
+	return file_tesla_protocol_command_vcsec_proto_enumTypes[37].Descriptor()
 }
 
 func (Device_Motion_State) Type() protoreflect.EnumType {
-	return &file_tesla_protocol_command_vcsec_proto_enumTypes[36]
+	return &file_tesla_protocol_command_vcsec_proto_enumTypes[37]
 }
 
 func (x Device_Motion_State) Number() protoreflect.EnumNumber {
@@ -2253,7 +2312,7 @@ func (x Device_Motion_State) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use Device_Motion_State.Descriptor instead.
 func (Device_Motion_State) EnumDescriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_vcsec_proto_rawDescGZIP(), []int{36}
+	return file_tesla_protocol_command_vcsec_proto_rawDescGZIP(), []int{37}
 }
 
 type FiraError_E int32
@@ -2376,11 +2435,11 @@ func (x FiraError_E) String() string {
 }
 
 func (FiraError_E) Descriptor() protoreflect.EnumDescriptor {
-	return file_tesla_protocol_command_vcsec_proto_enumTypes[37].Descriptor()
+	return file_tesla_protocol_command_vcsec_proto_enumTypes[38].Descriptor()
 }
 
 func (FiraError_E) Type() protoreflect.EnumType {
-	return &file_tesla_protocol_command_vcsec_proto_enumTypes[37]
+	return &file_tesla_protocol_command_vcsec_proto_enumTypes[38]
 }
 
 func (x FiraError_E) Number() protoreflect.EnumNumber {
@@ -2389,7 +2448,7 @@ func (x FiraError_E) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use FiraError_E.Descriptor instead.
 func (FiraError_E) EnumDescriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_vcsec_proto_rawDescGZIP(), []int{37}
+	return file_tesla_protocol_command_vcsec_proto_rawDescGZIP(), []int{38}
 }
 
 type FiraRangingType int32
@@ -2425,11 +2484,11 @@ func (x FiraRangingType) String() string {
 }
 
 func (FiraRangingType) Descriptor() protoreflect.EnumDescriptor {
-	return file_tesla_protocol_command_vcsec_proto_enumTypes[38].Descriptor()
+	return file_tesla_protocol_command_vcsec_proto_enumTypes[39].Descriptor()
 }
 
 func (FiraRangingType) Type() protoreflect.EnumType {
-	return &file_tesla_protocol_command_vcsec_proto_enumTypes[38]
+	return &file_tesla_protocol_command_vcsec_proto_enumTypes[39]
 }
 
 func (x FiraRangingType) Number() protoreflect.EnumNumber {
@@ -2438,7 +2497,7 @@ func (x FiraRangingType) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use FiraRangingType.Descriptor instead.
 func (FiraRangingType) EnumDescriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_vcsec_proto_rawDescGZIP(), []int{38}
+	return file_tesla_protocol_command_vcsec_proto_rawDescGZIP(), []int{39}
 }
 
 type FiraSTSMode int32
@@ -2483,11 +2542,11 @@ func (x FiraSTSMode) String() string {
 }
 
 func (FiraSTSMode) Descriptor() protoreflect.EnumDescriptor {
-	return file_tesla_protocol_command_vcsec_proto_enumTypes[39].Descriptor()
+	return file_tesla_protocol_command_vcsec_proto_enumTypes[40].Descriptor()
 }
 
 func (FiraSTSMode) Type() protoreflect.EnumType {
-	return &file_tesla_protocol_command_vcsec_proto_enumTypes[39]
+	return &file_tesla_protocol_command_vcsec_proto_enumTypes[40]
 }
 
 func (x FiraSTSMode) Number() protoreflect.EnumNumber {
@@ -2496,7 +2555,7 @@ func (x FiraSTSMode) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use FiraSTSMode.Descriptor instead.
 func (FiraSTSMode) EnumDescriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_vcsec_proto_rawDescGZIP(), []int{39}
+	return file_tesla_protocol_command_vcsec_proto_rawDescGZIP(), []int{40}
 }
 
 type GATTServicesBitMask int32
@@ -2541,11 +2600,11 @@ func (x GATTServicesBitMask) String() string {
 }
 
 func (GATTServicesBitMask) Descriptor() protoreflect.EnumDescriptor {
-	return file_tesla_protocol_command_vcsec_proto_enumTypes[40].Descriptor()
+	return file_tesla_protocol_command_vcsec_proto_enumTypes[41].Descriptor()
 }
 
 func (GATTServicesBitMask) Type() protoreflect.EnumType {
-	return &file_tesla_protocol_command_vcsec_proto_enumTypes[40]
+	return &file_tesla_protocol_command_vcsec_proto_enumTypes[41]
 }
 
 func (x GATTServicesBitMask) Number() protoreflect.EnumNumber {
@@ -2554,7 +2613,7 @@ func (x GATTServicesBitMask) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use GATTServicesBitMask.Descriptor instead.
 func (GATTServicesBitMask) EnumDescriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_vcsec_proto_rawDescGZIP(), []int{40}
+	return file_tesla_protocol_command_vcsec_proto_rawDescGZIP(), []int{41}
 }
 
 type GenealogyRequest_E int32
@@ -2593,11 +2652,11 @@ func (x GenealogyRequest_E) String() string {
 }
 
 func (GenealogyRequest_E) Descriptor() protoreflect.EnumDescriptor {
-	return file_tesla_protocol_command_vcsec_proto_enumTypes[41].Descriptor()
+	return file_tesla_protocol_command_vcsec_proto_enumTypes[42].Descriptor()
 }
 
 func (GenealogyRequest_E) Type() protoreflect.EnumType {
-	return &file_tesla_protocol_command_vcsec_proto_enumTypes[41]
+	return &file_tesla_protocol_command_vcsec_proto_enumTypes[42]
 }
 
 func (x GenealogyRequest_E) Number() protoreflect.EnumNumber {
@@ -2606,7 +2665,7 @@ func (x GenealogyRequest_E) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use GenealogyRequest_E.Descriptor instead.
 func (GenealogyRequest_E) EnumDescriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_vcsec_proto_rawDescGZIP(), []int{41}
+	return file_tesla_protocol_command_vcsec_proto_rawDescGZIP(), []int{42}
 }
 
 type GenealogyStatus_E int32
@@ -2654,11 +2713,11 @@ func (x GenealogyStatus_E) String() string {
 }
 
 func (GenealogyStatus_E) Descriptor() protoreflect.EnumDescriptor {
-	return file_tesla_protocol_command_vcsec_proto_enumTypes[42].Descriptor()
+	return file_tesla_protocol_command_vcsec_proto_enumTypes[43].Descriptor()
 }
 
 func (GenealogyStatus_E) Type() protoreflect.EnumType {
-	return &file_tesla_protocol_command_vcsec_proto_enumTypes[42]
+	return &file_tesla_protocol_command_vcsec_proto_enumTypes[43]
 }
 
 func (x GenealogyStatus_E) Number() protoreflect.EnumNumber {
@@ -2667,7 +2726,7 @@ func (x GenealogyStatus_E) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use GenealogyStatus_E.Descriptor instead.
 func (GenealogyStatus_E) EnumDescriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_vcsec_proto_rawDescGZIP(), []int{42}
+	return file_tesla_protocol_command_vcsec_proto_rawDescGZIP(), []int{43}
 }
 
 type GetReaderKeyCommand int32
@@ -2703,11 +2762,11 @@ func (x GetReaderKeyCommand) String() string {
 }
 
 func (GetReaderKeyCommand) Descriptor() protoreflect.EnumDescriptor {
-	return file_tesla_protocol_command_vcsec_proto_enumTypes[43].Descriptor()
+	return file_tesla_protocol_command_vcsec_proto_enumTypes[44].Descriptor()
 }
 
 func (GetReaderKeyCommand) Type() protoreflect.EnumType {
-	return &file_tesla_protocol_command_vcsec_proto_enumTypes[43]
+	return &file_tesla_protocol_command_vcsec_proto_enumTypes[44]
 }
 
 func (x GetReaderKeyCommand) Number() protoreflect.EnumNumber {
@@ -2716,7 +2775,7 @@ func (x GetReaderKeyCommand) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use GetReaderKeyCommand.Descriptor instead.
 func (GetReaderKeyCommand) EnumDescriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_vcsec_proto_rawDescGZIP(), []int{43}
+	return file_tesla_protocol_command_vcsec_proto_rawDescGZIP(), []int{44}
 }
 
 type HandlePulled_E int32
@@ -2773,11 +2832,11 @@ func (x HandlePulled_E) String() string {
 }
 
 func (HandlePulled_E) Descriptor() protoreflect.EnumDescriptor {
-	return file_tesla_protocol_command_vcsec_proto_enumTypes[44].Descriptor()
+	return file_tesla_protocol_command_vcsec_proto_enumTypes[45].Descriptor()
 }
 
 func (HandlePulled_E) Type() protoreflect.EnumType {
-	return &file_tesla_protocol_command_vcsec_proto_enumTypes[44]
+	return &file_tesla_protocol_command_vcsec_proto_enumTypes[45]
 }
 
 func (x HandlePulled_E) Number() protoreflect.EnumNumber {
@@ -2786,7 +2845,7 @@ func (x HandlePulled_E) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use HandlePulled_E.Descriptor instead.
 func (HandlePulled_E) EnumDescriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_vcsec_proto_rawDescGZIP(), []int{44}
+	return file_tesla_protocol_command_vcsec_proto_rawDescGZIP(), []int{45}
 }
 
 type IMURequest_E int32
@@ -2825,11 +2884,11 @@ func (x IMURequest_E) String() string {
 }
 
 func (IMURequest_E) Descriptor() protoreflect.EnumDescriptor {
-	return file_tesla_protocol_command_vcsec_proto_enumTypes[45].Descriptor()
+	return file_tesla_protocol_command_vcsec_proto_enumTypes[46].Descriptor()
 }
 
 func (IMURequest_E) Type() protoreflect.EnumType {
-	return &file_tesla_protocol_command_vcsec_proto_enumTypes[45]
+	return &file_tesla_protocol_command_vcsec_proto_enumTypes[46]
 }
 
 func (x IMURequest_E) Number() protoreflect.EnumNumber {
@@ -2838,7 +2897,7 @@ func (x IMURequest_E) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use IMURequest_E.Descriptor instead.
 func (IMURequest_E) EnumDescriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_vcsec_proto_rawDescGZIP(), []int{45}
+	return file_tesla_protocol_command_vcsec_proto_rawDescGZIP(), []int{46}
 }
 
 type LocationPermission int32
@@ -2880,11 +2939,11 @@ func (x LocationPermission) String() string {
 }
 
 func (LocationPermission) Descriptor() protoreflect.EnumDescriptor {
-	return file_tesla_protocol_command_vcsec_proto_enumTypes[46].Descriptor()
+	return file_tesla_protocol_command_vcsec_proto_enumTypes[47].Descriptor()
 }
 
 func (LocationPermission) Type() protoreflect.EnumType {
-	return &file_tesla_protocol_command_vcsec_proto_enumTypes[46]
+	return &file_tesla_protocol_command_vcsec_proto_enumTypes[47]
 }
 
 func (x LocationPermission) Number() protoreflect.EnumNumber {
@@ -2893,7 +2952,7 @@ func (x LocationPermission) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use LocationPermission.Descriptor instead.
 func (LocationPermission) EnumDescriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_vcsec_proto_rawDescGZIP(), []int{46}
+	return file_tesla_protocol_command_vcsec_proto_rawDescGZIP(), []int{47}
 }
 
 type NIError_E int32
@@ -2947,11 +3006,11 @@ func (x NIError_E) String() string {
 }
 
 func (NIError_E) Descriptor() protoreflect.EnumDescriptor {
-	return file_tesla_protocol_command_vcsec_proto_enumTypes[47].Descriptor()
+	return file_tesla_protocol_command_vcsec_proto_enumTypes[48].Descriptor()
 }
 
 func (NIError_E) Type() protoreflect.EnumType {
-	return &file_tesla_protocol_command_vcsec_proto_enumTypes[47]
+	return &file_tesla_protocol_command_vcsec_proto_enumTypes[48]
 }
 
 func (x NIError_E) Number() protoreflect.EnumNumber {
@@ -2960,7 +3019,7 @@ func (x NIError_E) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use NIError_E.Descriptor instead.
 func (NIError_E) EnumDescriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_vcsec_proto_rawDescGZIP(), []int{47}
+	return file_tesla_protocol_command_vcsec_proto_rawDescGZIP(), []int{48}
 }
 
 type NISessionStatus_E int32
@@ -3002,11 +3061,11 @@ func (x NISessionStatus_E) String() string {
 }
 
 func (NISessionStatus_E) Descriptor() protoreflect.EnumDescriptor {
-	return file_tesla_protocol_command_vcsec_proto_enumTypes[48].Descriptor()
+	return file_tesla_protocol_command_vcsec_proto_enumTypes[49].Descriptor()
 }
 
 func (NISessionStatus_E) Type() protoreflect.EnumType {
-	return &file_tesla_protocol_command_vcsec_proto_enumTypes[48]
+	return &file_tesla_protocol_command_vcsec_proto_enumTypes[49]
 }
 
 func (x NISessionStatus_E) Number() protoreflect.EnumNumber {
@@ -3015,7 +3074,7 @@ func (x NISessionStatus_E) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use NISessionStatus_E.Descriptor instead.
 func (NISessionStatus_E) EnumDescriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_vcsec_proto_rawDescGZIP(), []int{48}
+	return file_tesla_protocol_command_vcsec_proto_rawDescGZIP(), []int{49}
 }
 
 type OperationMode_E int32
@@ -3051,11 +3110,11 @@ func (x OperationMode_E) String() string {
 }
 
 func (OperationMode_E) Descriptor() protoreflect.EnumDescriptor {
-	return file_tesla_protocol_command_vcsec_proto_enumTypes[49].Descriptor()
+	return file_tesla_protocol_command_vcsec_proto_enumTypes[50].Descriptor()
 }
 
 func (OperationMode_E) Type() protoreflect.EnumType {
-	return &file_tesla_protocol_command_vcsec_proto_enumTypes[49]
+	return &file_tesla_protocol_command_vcsec_proto_enumTypes[50]
 }
 
 func (x OperationMode_E) Number() protoreflect.EnumNumber {
@@ -3064,7 +3123,7 @@ func (x OperationMode_E) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use OperationMode_E.Descriptor instead.
 func (OperationMode_E) EnumDescriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_vcsec_proto_rawDescGZIP(), []int{49}
+	return file_tesla_protocol_command_vcsec_proto_rawDescGZIP(), []int{50}
 }
 
 type PeripheralState int32
@@ -3106,11 +3165,11 @@ func (x PeripheralState) String() string {
 }
 
 func (PeripheralState) Descriptor() protoreflect.EnumDescriptor {
-	return file_tesla_protocol_command_vcsec_proto_enumTypes[50].Descriptor()
+	return file_tesla_protocol_command_vcsec_proto_enumTypes[51].Descriptor()
 }
 
 func (PeripheralState) Type() protoreflect.EnumType {
-	return &file_tesla_protocol_command_vcsec_proto_enumTypes[50]
+	return &file_tesla_protocol_command_vcsec_proto_enumTypes[51]
 }
 
 func (x PeripheralState) Number() protoreflect.EnumNumber {
@@ -3119,7 +3178,7 @@ func (x PeripheralState) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use PeripheralState.Descriptor instead.
 func (PeripheralState) EnumDescriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_vcsec_proto_rawDescGZIP(), []int{50}
+	return file_tesla_protocol_command_vcsec_proto_rawDescGZIP(), []int{51}
 }
 
 type PhoneThermalState_E int32
@@ -3176,11 +3235,11 @@ func (x PhoneThermalState_E) String() string {
 }
 
 func (PhoneThermalState_E) Descriptor() protoreflect.EnumDescriptor {
-	return file_tesla_protocol_command_vcsec_proto_enumTypes[51].Descriptor()
+	return file_tesla_protocol_command_vcsec_proto_enumTypes[52].Descriptor()
 }
 
 func (PhoneThermalState_E) Type() protoreflect.EnumType {
-	return &file_tesla_protocol_command_vcsec_proto_enumTypes[51]
+	return &file_tesla_protocol_command_vcsec_proto_enumTypes[52]
 }
 
 func (x PhoneThermalState_E) Number() protoreflect.EnumNumber {
@@ -3189,7 +3248,7 @@ func (x PhoneThermalState_E) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use PhoneThermalState_E.Descriptor instead.
 func (PhoneThermalState_E) EnumDescriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_vcsec_proto_rawDescGZIP(), []int{51}
+	return file_tesla_protocol_command_vcsec_proto_rawDescGZIP(), []int{52}
 }
 
 type RangingConfigType_E int32
@@ -3231,11 +3290,11 @@ func (x RangingConfigType_E) String() string {
 }
 
 func (RangingConfigType_E) Descriptor() protoreflect.EnumDescriptor {
-	return file_tesla_protocol_command_vcsec_proto_enumTypes[52].Descriptor()
+	return file_tesla_protocol_command_vcsec_proto_enumTypes[53].Descriptor()
 }
 
 func (RangingConfigType_E) Type() protoreflect.EnumType {
-	return &file_tesla_protocol_command_vcsec_proto_enumTypes[52]
+	return &file_tesla_protocol_command_vcsec_proto_enumTypes[53]
 }
 
 func (x RangingConfigType_E) Number() protoreflect.EnumNumber {
@@ -3244,7 +3303,7 @@ func (x RangingConfigType_E) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use RangingConfigType_E.Descriptor instead.
 func (RangingConfigType_E) EnumDescriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_vcsec_proto_rawDescGZIP(), []int{52}
+	return file_tesla_protocol_command_vcsec_proto_rawDescGZIP(), []int{53}
 }
 
 type RangingUpdateRate int32
@@ -3283,11 +3342,11 @@ func (x RangingUpdateRate) String() string {
 }
 
 func (RangingUpdateRate) Descriptor() protoreflect.EnumDescriptor {
-	return file_tesla_protocol_command_vcsec_proto_enumTypes[53].Descriptor()
+	return file_tesla_protocol_command_vcsec_proto_enumTypes[54].Descriptor()
 }
 
 func (RangingUpdateRate) Type() protoreflect.EnumType {
-	return &file_tesla_protocol_command_vcsec_proto_enumTypes[53]
+	return &file_tesla_protocol_command_vcsec_proto_enumTypes[54]
 }
 
 func (x RangingUpdateRate) Number() protoreflect.EnumNumber {
@@ -3296,7 +3355,7 @@ func (x RangingUpdateRate) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use RangingUpdateRate.Descriptor instead.
 func (RangingUpdateRate) EnumDescriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_vcsec_proto_rawDescGZIP(), []int{53}
+	return file_tesla_protocol_command_vcsec_proto_rawDescGZIP(), []int{54}
 }
 
 type SleepManagerCommand_E int32
@@ -3332,11 +3391,11 @@ func (x SleepManagerCommand_E) String() string {
 }
 
 func (SleepManagerCommand_E) Descriptor() protoreflect.EnumDescriptor {
-	return file_tesla_protocol_command_vcsec_proto_enumTypes[54].Descriptor()
+	return file_tesla_protocol_command_vcsec_proto_enumTypes[55].Descriptor()
 }
 
 func (SleepManagerCommand_E) Type() protoreflect.EnumType {
-	return &file_tesla_protocol_command_vcsec_proto_enumTypes[54]
+	return &file_tesla_protocol_command_vcsec_proto_enumTypes[55]
 }
 
 func (x SleepManagerCommand_E) Number() protoreflect.EnumNumber {
@@ -3345,7 +3404,7 @@ func (x SleepManagerCommand_E) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use SleepManagerCommand_E.Descriptor instead.
 func (SleepManagerCommand_E) EnumDescriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_vcsec_proto_rawDescGZIP(), []int{54}
+	return file_tesla_protocol_command_vcsec_proto_rawDescGZIP(), []int{55}
 }
 
 type UIRequest_E int32
@@ -3378,11 +3437,11 @@ func (x UIRequest_E) String() string {
 }
 
 func (UIRequest_E) Descriptor() protoreflect.EnumDescriptor {
-	return file_tesla_protocol_command_vcsec_proto_enumTypes[55].Descriptor()
+	return file_tesla_protocol_command_vcsec_proto_enumTypes[56].Descriptor()
 }
 
 func (UIRequest_E) Type() protoreflect.EnumType {
-	return &file_tesla_protocol_command_vcsec_proto_enumTypes[55]
+	return &file_tesla_protocol_command_vcsec_proto_enumTypes[56]
 }
 
 func (x UIRequest_E) Number() protoreflect.EnumNumber {
@@ -3391,7 +3450,7 @@ func (x UIRequest_E) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use UIRequest_E.Descriptor instead.
 func (UIRequest_E) EnumDescriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_vcsec_proto_rawDescGZIP(), []int{55}
+	return file_tesla_protocol_command_vcsec_proto_rawDescGZIP(), []int{56}
 }
 
 type UWBAvailability int32
@@ -3436,11 +3495,11 @@ func (x UWBAvailability) String() string {
 }
 
 func (UWBAvailability) Descriptor() protoreflect.EnumDescriptor {
-	return file_tesla_protocol_command_vcsec_proto_enumTypes[56].Descriptor()
+	return file_tesla_protocol_command_vcsec_proto_enumTypes[57].Descriptor()
 }
 
 func (UWBAvailability) Type() protoreflect.EnumType {
-	return &file_tesla_protocol_command_vcsec_proto_enumTypes[56]
+	return &file_tesla_protocol_command_vcsec_proto_enumTypes[57]
 }
 
 func (x UWBAvailability) Number() protoreflect.EnumNumber {
@@ -3449,7 +3508,7 @@ func (x UWBAvailability) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use UWBAvailability.Descriptor instead.
 func (UWBAvailability) EnumDescriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_vcsec_proto_rawDescGZIP(), []int{56}
+	return file_tesla_protocol_command_vcsec_proto_rawDescGZIP(), []int{57}
 }
 
 type UpdaterLocation int32
@@ -3491,11 +3550,11 @@ func (x UpdaterLocation) String() string {
 }
 
 func (UpdaterLocation) Descriptor() protoreflect.EnumDescriptor {
-	return file_tesla_protocol_command_vcsec_proto_enumTypes[57].Descriptor()
+	return file_tesla_protocol_command_vcsec_proto_enumTypes[58].Descriptor()
 }
 
 func (UpdaterLocation) Type() protoreflect.EnumType {
-	return &file_tesla_protocol_command_vcsec_proto_enumTypes[57]
+	return &file_tesla_protocol_command_vcsec_proto_enumTypes[58]
 }
 
 func (x UpdaterLocation) Number() protoreflect.EnumNumber {
@@ -3504,7 +3563,7 @@ func (x UpdaterLocation) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use UpdaterLocation.Descriptor instead.
 func (UpdaterLocation) EnumDescriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_vcsec_proto_rawDescGZIP(), []int{57}
+	return file_tesla_protocol_command_vcsec_proto_rawDescGZIP(), []int{58}
 }
 
 type UpdaterStatusCode int32
@@ -3561,11 +3620,11 @@ func (x UpdaterStatusCode) String() string {
 }
 
 func (UpdaterStatusCode) Descriptor() protoreflect.EnumDescriptor {
-	return file_tesla_protocol_command_vcsec_proto_enumTypes[58].Descriptor()
+	return file_tesla_protocol_command_vcsec_proto_enumTypes[59].Descriptor()
 }
 
 func (UpdaterStatusCode) Type() protoreflect.EnumType {
-	return &file_tesla_protocol_command_vcsec_proto_enumTypes[58]
+	return &file_tesla_protocol_command_vcsec_proto_enumTypes[59]
 }
 
 func (x UpdaterStatusCode) Number() protoreflect.EnumNumber {
@@ -3574,7 +3633,7 @@ func (x UpdaterStatusCode) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use UpdaterStatusCode.Descriptor instead.
 func (UpdaterStatusCode) EnumDescriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_vcsec_proto_rawDescGZIP(), []int{58}
+	return file_tesla_protocol_command_vcsec_proto_rawDescGZIP(), []int{59}
 }
 
 type IBeaconState int32
@@ -3610,11 +3669,11 @@ func (x IBeaconState) String() string {
 }
 
 func (IBeaconState) Descriptor() protoreflect.EnumDescriptor {
-	return file_tesla_protocol_command_vcsec_proto_enumTypes[59].Descriptor()
+	return file_tesla_protocol_command_vcsec_proto_enumTypes[60].Descriptor()
 }
 
 func (IBeaconState) Type() protoreflect.EnumType {
-	return &file_tesla_protocol_command_vcsec_proto_enumTypes[59]
+	return &file_tesla_protocol_command_vcsec_proto_enumTypes[60]
 }
 
 func (x IBeaconState) Number() protoreflect.EnumNumber {
@@ -3623,7 +3682,7 @@ func (x IBeaconState) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use IBeaconState.Descriptor instead.
 func (IBeaconState) EnumDescriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_vcsec_proto_rawDescGZIP(), []int{59}
+	return file_tesla_protocol_command_vcsec_proto_rawDescGZIP(), []int{60}
 }
 
 type IOS_AppState int32
@@ -3662,11 +3721,11 @@ func (x IOS_AppState) String() string {
 }
 
 func (IOS_AppState) Descriptor() protoreflect.EnumDescriptor {
-	return file_tesla_protocol_command_vcsec_proto_enumTypes[60].Descriptor()
+	return file_tesla_protocol_command_vcsec_proto_enumTypes[61].Descriptor()
 }
 
 func (IOS_AppState) Type() protoreflect.EnumType {
-	return &file_tesla_protocol_command_vcsec_proto_enumTypes[60]
+	return &file_tesla_protocol_command_vcsec_proto_enumTypes[61]
 }
 
 func (x IOS_AppState) Number() protoreflect.EnumNumber {
@@ -3675,7 +3734,7 @@ func (x IOS_AppState) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use IOS_AppState.Descriptor instead.
 func (IOS_AppState) EnumDescriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_vcsec_proto_rawDescGZIP(), []int{60}
+	return file_tesla_protocol_command_vcsec_proto_rawDescGZIP(), []int{61}
 }
 
 type IOS_CoreBTATTErrorCode int32
@@ -3756,11 +3815,11 @@ func (x IOS_CoreBTATTErrorCode) String() string {
 }
 
 func (IOS_CoreBTATTErrorCode) Descriptor() protoreflect.EnumDescriptor {
-	return file_tesla_protocol_command_vcsec_proto_enumTypes[61].Descriptor()
+	return file_tesla_protocol_command_vcsec_proto_enumTypes[62].Descriptor()
 }
 
 func (IOS_CoreBTATTErrorCode) Type() protoreflect.EnumType {
-	return &file_tesla_protocol_command_vcsec_proto_enumTypes[61]
+	return &file_tesla_protocol_command_vcsec_proto_enumTypes[62]
 }
 
 func (x IOS_CoreBTATTErrorCode) Number() protoreflect.EnumNumber {
@@ -3769,7 +3828,7 @@ func (x IOS_CoreBTATTErrorCode) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use IOS_CoreBTATTErrorCode.Descriptor instead.
 func (IOS_CoreBTATTErrorCode) EnumDescriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_vcsec_proto_rawDescGZIP(), []int{61}
+	return file_tesla_protocol_command_vcsec_proto_rawDescGZIP(), []int{62}
 }
 
 type IOS_CoreBTError int32
@@ -3856,11 +3915,11 @@ func (x IOS_CoreBTError) String() string {
 }
 
 func (IOS_CoreBTError) Descriptor() protoreflect.EnumDescriptor {
-	return file_tesla_protocol_command_vcsec_proto_enumTypes[62].Descriptor()
+	return file_tesla_protocol_command_vcsec_proto_enumTypes[63].Descriptor()
 }
 
 func (IOS_CoreBTError) Type() protoreflect.EnumType {
-	return &file_tesla_protocol_command_vcsec_proto_enumTypes[62]
+	return &file_tesla_protocol_command_vcsec_proto_enumTypes[63]
 }
 
 func (x IOS_CoreBTError) Number() protoreflect.EnumNumber {
@@ -3869,7 +3928,7 @@ func (x IOS_CoreBTError) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use IOS_CoreBTError.Descriptor instead.
 func (IOS_CoreBTError) EnumDescriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_vcsec_proto_rawDescGZIP(), []int{62}
+	return file_tesla_protocol_command_vcsec_proto_rawDescGZIP(), []int{63}
 }
 
 type IOS_LaunchReason int32
@@ -3917,11 +3976,11 @@ func (x IOS_LaunchReason) String() string {
 }
 
 func (IOS_LaunchReason) Descriptor() protoreflect.EnumDescriptor {
-	return file_tesla_protocol_command_vcsec_proto_enumTypes[63].Descriptor()
+	return file_tesla_protocol_command_vcsec_proto_enumTypes[64].Descriptor()
 }
 
 func (IOS_LaunchReason) Type() protoreflect.EnumType {
-	return &file_tesla_protocol_command_vcsec_proto_enumTypes[63]
+	return &file_tesla_protocol_command_vcsec_proto_enumTypes[64]
 }
 
 func (x IOS_LaunchReason) Number() protoreflect.EnumNumber {
@@ -3930,7 +3989,7 @@ func (x IOS_LaunchReason) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use IOS_LaunchReason.Descriptor instead.
 func (IOS_LaunchReason) EnumDescriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_vcsec_proto_rawDescGZIP(), []int{63}
+	return file_tesla_protocol_command_vcsec_proto_rawDescGZIP(), []int{64}
 }
 
 type PhoneKeyTelemetry_Android_PhoneKeyPermissionsBitfield int32
@@ -3981,11 +4040,11 @@ func (x PhoneKeyTelemetry_Android_PhoneKeyPermissionsBitfield) String() string {
 }
 
 func (PhoneKeyTelemetry_Android_PhoneKeyPermissionsBitfield) Descriptor() protoreflect.EnumDescriptor {
-	return file_tesla_protocol_command_vcsec_proto_enumTypes[64].Descriptor()
+	return file_tesla_protocol_command_vcsec_proto_enumTypes[65].Descriptor()
 }
 
 func (PhoneKeyTelemetry_Android_PhoneKeyPermissionsBitfield) Type() protoreflect.EnumType {
-	return &file_tesla_protocol_command_vcsec_proto_enumTypes[64]
+	return &file_tesla_protocol_command_vcsec_proto_enumTypes[65]
 }
 
 func (x PhoneKeyTelemetry_Android_PhoneKeyPermissionsBitfield) Number() protoreflect.EnumNumber {
@@ -4033,11 +4092,11 @@ func (x PhoneKeyTelemetry_Android_ServiceRunningState) String() string {
 }
 
 func (PhoneKeyTelemetry_Android_ServiceRunningState) Descriptor() protoreflect.EnumDescriptor {
-	return file_tesla_protocol_command_vcsec_proto_enumTypes[65].Descriptor()
+	return file_tesla_protocol_command_vcsec_proto_enumTypes[66].Descriptor()
 }
 
 func (PhoneKeyTelemetry_Android_ServiceRunningState) Type() protoreflect.EnumType {
-	return &file_tesla_protocol_command_vcsec_proto_enumTypes[65]
+	return &file_tesla_protocol_command_vcsec_proto_enumTypes[66]
 }
 
 func (x PhoneKeyTelemetry_Android_ServiceRunningState) Number() protoreflect.EnumNumber {
@@ -4097,11 +4156,11 @@ func (x PhoneKeyTelemetry_Android_ServiceStartReason) String() string {
 }
 
 func (PhoneKeyTelemetry_Android_ServiceStartReason) Descriptor() protoreflect.EnumDescriptor {
-	return file_tesla_protocol_command_vcsec_proto_enumTypes[66].Descriptor()
+	return file_tesla_protocol_command_vcsec_proto_enumTypes[67].Descriptor()
 }
 
 func (PhoneKeyTelemetry_Android_ServiceStartReason) Type() protoreflect.EnumType {
-	return &file_tesla_protocol_command_vcsec_proto_enumTypes[66]
+	return &file_tesla_protocol_command_vcsec_proto_enumTypes[67]
 }
 
 func (x PhoneKeyTelemetry_Android_ServiceStartReason) Number() protoreflect.EnumNumber {
@@ -4146,11 +4205,11 @@ func (x SecurityControl_ImmobilizationControl_E) String() string {
 }
 
 func (SecurityControl_ImmobilizationControl_E) Descriptor() protoreflect.EnumDescriptor {
-	return file_tesla_protocol_command_vcsec_proto_enumTypes[67].Descriptor()
+	return file_tesla_protocol_command_vcsec_proto_enumTypes[68].Descriptor()
 }
 
 func (SecurityControl_ImmobilizationControl_E) Type() protoreflect.EnumType {
-	return &file_tesla_protocol_command_vcsec_proto_enumTypes[67]
+	return &file_tesla_protocol_command_vcsec_proto_enumTypes[68]
 }
 
 func (x SecurityControl_ImmobilizationControl_E) Number() protoreflect.EnumNumber {
@@ -6539,17 +6598,18 @@ func (x *ActiveKey) GetActiveKey() *KeyIdentifier {
 }
 
 type VehicleStatus struct {
-	state                 protoimpl.MessageState `protogen:"open.v1"`
-	ClosureStatuses       *ClosureStatuses       `protobuf:"bytes,1,opt,name=closureStatuses,proto3" json:"closureStatuses,omitempty"`
-	VehicleLockState      VehicleLockState_E     `protobuf:"varint,2,opt,name=vehicleLockState,proto3,enum=tesla_protocol.VCSEC.VehicleLockState_E" json:"vehicleLockState,omitempty"`
-	VehicleSleepStatus    VehicleSleepStatus_E   `protobuf:"varint,3,opt,name=vehicleSleepStatus,proto3,enum=tesla_protocol.VCSEC.VehicleSleepStatus_E" json:"vehicleSleepStatus,omitempty"`
-	UserPresence          UserPresence_E         `protobuf:"varint,4,opt,name=userPresence,proto3,enum=tesla_protocol.VCSEC.UserPresence_E" json:"userPresence,omitempty"`
-	DetailedClosureStatus *DetailedClosureStatus `protobuf:"bytes,5,opt,name=detailedClosureStatus,proto3" json:"detailedClosureStatus,omitempty"`
-	UIDesire              UIDesire_E             `protobuf:"varint,6,opt,name=UIDesire,proto3,enum=tesla_protocol.VCSEC.UIDesire_E" json:"UIDesire,omitempty"` // TESLEMETRY-EXT
-	Gear                  Gear_E                 `protobuf:"varint,7,opt,name=gear,proto3,enum=tesla_protocol.VCSEC.Gear_E" json:"gear,omitempty"`             // TESLEMETRY-EXT
-	KeyLocationStatus     *KeyLocationStatus     `protobuf:"bytes,8,opt,name=keyLocationStatus,proto3" json:"keyLocationStatus,omitempty"`                     // TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle
-	unknownFields         protoimpl.UnknownFields
-	sizeCache             protoimpl.SizeCache
+	state                        protoimpl.MessageState         `protogen:"open.v1"`
+	ClosureStatuses              *ClosureStatuses               `protobuf:"bytes,1,opt,name=closureStatuses,proto3" json:"closureStatuses,omitempty"`
+	VehicleLockState             VehicleLockState_E             `protobuf:"varint,2,opt,name=vehicleLockState,proto3,enum=tesla_protocol.VCSEC.VehicleLockState_E" json:"vehicleLockState,omitempty"`
+	VehicleSleepStatus           VehicleSleepStatus_E           `protobuf:"varint,3,opt,name=vehicleSleepStatus,proto3,enum=tesla_protocol.VCSEC.VehicleSleepStatus_E" json:"vehicleSleepStatus,omitempty"`
+	UserPresence                 UserPresence_E                 `protobuf:"varint,4,opt,name=userPresence,proto3,enum=tesla_protocol.VCSEC.UserPresence_E" json:"userPresence,omitempty"`
+	DetailedClosureStatus        *DetailedClosureStatus         `protobuf:"bytes,5,opt,name=detailedClosureStatus,proto3" json:"detailedClosureStatus,omitempty"`
+	UIDesire                     UIDesire_E                     `protobuf:"varint,6,opt,name=UIDesire,proto3,enum=tesla_protocol.VCSEC.UIDesire_E" json:"UIDesire,omitempty"`                                                             // TESLEMETRY-EXT
+	Gear                         Gear_E                         `protobuf:"varint,7,opt,name=gear,proto3,enum=tesla_protocol.VCSEC.Gear_E" json:"gear,omitempty"`                                                                         // TESLEMETRY-EXT
+	KeyLocationStatus            *KeyLocationStatus             `protobuf:"bytes,8,opt,name=keyLocationStatus,proto3" json:"keyLocationStatus,omitempty"`                                                                                 // TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle
+	MotionControlActivationState MotionControlActivationState_E `protobuf:"varint,9,opt,name=motionControlActivationState,proto3,enum=tesla_protocol.VCSEC.MotionControlActivationState_E" json:"motionControlActivationState,omitempty"` // TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle
+	unknownFields                protoimpl.UnknownFields
+	sizeCache                    protoimpl.SizeCache
 }
 
 func (x *VehicleStatus) Reset() {
@@ -6636,6 +6696,13 @@ func (x *VehicleStatus) GetKeyLocationStatus() *KeyLocationStatus {
 		return x.KeyLocationStatus
 	}
 	return nil
+}
+
+func (x *VehicleStatus) GetMotionControlActivationState() MotionControlActivationState_E {
+	if x != nil {
+		return x.MotionControlActivationState
+	}
+	return MotionControlActivationState_E_MOTION_CONTROL_ACTIVATION_STATE_UNKNOWN
 }
 
 type FromVCSECMessage struct {
@@ -11434,7 +11501,7 @@ const file_tesla_protocol_command_vcsec_proto_rawDesc = "" +
 	"\rrequestSource\x18\x02 \x01(\x0e2%.tesla_protocol.VCSEC.RequestSource_ER\rrequestSource\x12H\n" +
 	"\fQRCodeStatus\x18\x03 \x01(\x0e2$.tesla_protocol.VCSEC.QRCodeStatus_ER\fQRCodeStatus\"N\n" +
 	"\tActiveKey\x12A\n" +
-	"\tactiveKey\x18\x01 \x01(\v2#.tesla_protocol.VCSEC.KeyIdentifierR\tactiveKey\"\x86\x05\n" +
+	"\tactiveKey\x18\x01 \x01(\v2#.tesla_protocol.VCSEC.KeyIdentifierR\tactiveKey\"\x80\x06\n" +
 	"\rVehicleStatus\x12O\n" +
 	"\x0fclosureStatuses\x18\x01 \x01(\v2%.tesla_protocol.VCSEC.ClosureStatusesR\x0fclosureStatuses\x12T\n" +
 	"\x10vehicleLockState\x18\x02 \x01(\x0e2(.tesla_protocol.VCSEC.VehicleLockState_ER\x10vehicleLockState\x12Z\n" +
@@ -11443,7 +11510,8 @@ const file_tesla_protocol_command_vcsec_proto_rawDesc = "" +
 	"\x15detailedClosureStatus\x18\x05 \x01(\v2+.tesla_protocol.VCSEC.DetailedClosureStatusR\x15detailedClosureStatus\x12<\n" +
 	"\bUIDesire\x18\x06 \x01(\x0e2 .tesla_protocol.VCSEC.UIDesire_ER\bUIDesire\x120\n" +
 	"\x04gear\x18\a \x01(\x0e2\x1c.tesla_protocol.VCSEC.Gear_ER\x04gear\x12U\n" +
-	"\x11keyLocationStatus\x18\b \x01(\v2'.tesla_protocol.VCSEC.KeyLocationStatusR\x11keyLocationStatus\"\xf3\x0e\n" +
+	"\x11keyLocationStatus\x18\b \x01(\v2'.tesla_protocol.VCSEC.KeyLocationStatusR\x11keyLocationStatus\x12x\n" +
+	"\x1cmotionControlActivationState\x18\t \x01(\x0e24.tesla_protocol.VCSEC.MotionControlActivationState_ER\x1cmotionControlActivationState\"\xf3\x0e\n" +
 	"\x10FromVCSECMessage\x12K\n" +
 	"\rvehicleStatus\x18\x01 \x01(\v2#.tesla_protocol.VCSEC.VehicleStatusH\x00R\rvehicleStatus\x12c\n" +
 	"\x15authenticationRequest\x18\x03 \x01(\v2+.tesla_protocol.VCSEC.AuthenticationRequestH\x00R\x15authenticationRequest\x12K\n" +
@@ -12007,7 +12075,14 @@ const file_tesla_protocol_command_vcsec_proto_rawDesc = "" +
 	"\x0eQRCodeStatus_E\x12\x1a\n" +
 	"\x16QR_CODE_STATUS_UNKNOWN\x10\x00\x12\x1c\n" +
 	"\x18QR_CODE_STATUS_DISPLAYED\x10\x01\x12 \n" +
-	"\x1cQR_CODE_STATUS_NOT_DISPLAYED\x10\x02*n\n" +
+	"\x1cQR_CODE_STATUS_NOT_DISPLAYED\x10\x02*\xb7\x02\n" +
+	"\x1eMotionControlActivationState_E\x12+\n" +
+	"'MOTION_CONTROL_ACTIVATION_STATE_UNKNOWN\x10\x00\x12(\n" +
+	"$MOTION_CONTROL_ACTIVATION_STATE_IDLE\x10\x01\x12+\n" +
+	"'MOTION_CONTROL_ACTIVATION_STATE_BLOCKED\x10\x02\x12+\n" +
+	"'MOTION_CONTROL_ACTIVATION_STATE_PENDING\x10\x03\x12+\n" +
+	"'MOTION_CONTROL_ACTIVATION_STATE_ENABLED\x10\x04\x127\n" +
+	"3MOTION_CONTROL_ACTIVATION_STATE_BLOCKED_BY_AUTONOMY\x10\x05*n\n" +
 	"\n" +
 	"Activity_E\x12\x11\n" +
 	"\rACTIVITY_NONE\x10\x00\x12\x17\n" +
@@ -12332,7 +12407,7 @@ func file_tesla_protocol_command_vcsec_proto_rawDescGZIP() []byte {
 	return file_tesla_protocol_command_vcsec_proto_rawDescData
 }
 
-var file_tesla_protocol_command_vcsec_proto_enumTypes = make([]protoimpl.EnumInfo, 68)
+var file_tesla_protocol_command_vcsec_proto_enumTypes = make([]protoimpl.EnumInfo, 69)
 var file_tesla_protocol_command_vcsec_proto_msgTypes = make([]protoimpl.MessageInfo, 90)
 var file_tesla_protocol_command_vcsec_proto_goTypes = []any{
 	(SignatureType)(0),                   // 0: tesla_protocol.VCSEC.SignatureType
@@ -12358,159 +12433,160 @@ var file_tesla_protocol_command_vcsec_proto_goTypes = []any{
 	(BLEPresence)(0),                     // 20: tesla_protocol.VCSEC.BLEPresence
 	(RequestSource_E)(0),                 // 21: tesla_protocol.VCSEC.RequestSource_E
 	(QRCodeStatus_E)(0),                  // 22: tesla_protocol.VCSEC.QRCodeStatus_E
-	(Activity_E)(0),                      // 23: tesla_protocol.VCSEC.Activity_E
-	(AlertConfirmation)(0),               // 24: tesla_protocol.VCSEC.AlertConfirmation
-	(AppDeviceInfoRequest_E)(0),          // 25: tesla_protocol.VCSEC.AppDeviceInfoRequest_E
-	(AppOperatingSystem)(0),              // 26: tesla_protocol.VCSEC.AppOperatingSystem
-	(BLEAdditionalTRIMApplied_E)(0),      // 27: tesla_protocol.VCSEC.BLEAdditionalTRIMApplied_E
-	(BLEEndpoint_E)(0),                   // 28: tesla_protocol.VCSEC.BLEEndpoint_E
-	(BatteryState_E)(0),                  // 29: tesla_protocol.VCSEC.BatteryState_E
-	(CBManagerAuthorization)(0),          // 30: tesla_protocol.VCSEC.CBManagerAuthorization
-	(CBManagerState)(0),                  // 31: tesla_protocol.VCSEC.CBManagerState
-	(CPDNotificationResponse_E)(0),       // 32: tesla_protocol.VCSEC.CPDNotificationResponse_E
-	(CPDNotification_E)(0),               // 33: tesla_protocol.VCSEC.CPDNotification_E
-	(DeviceTarget)(0),                    // 34: tesla_protocol.VCSEC.DeviceTarget
-	(Device_Motion_Confidence)(0),        // 35: tesla_protocol.VCSEC.Device_Motion_Confidence
-	(Device_Motion_State)(0),             // 36: tesla_protocol.VCSEC.Device_Motion_State
-	(FiraError_E)(0),                     // 37: tesla_protocol.VCSEC.FiraError_E
-	(FiraRangingType)(0),                 // 38: tesla_protocol.VCSEC.FiraRangingType
-	(FiraSTSMode)(0),                     // 39: tesla_protocol.VCSEC.FiraSTSMode
-	(GATTServicesBitMask)(0),             // 40: tesla_protocol.VCSEC.GATTServicesBitMask
-	(GenealogyRequest_E)(0),              // 41: tesla_protocol.VCSEC.GenealogyRequest_E
-	(GenealogyStatus_E)(0),               // 42: tesla_protocol.VCSEC.GenealogyStatus_E
-	(GetReaderKeyCommand)(0),             // 43: tesla_protocol.VCSEC.GetReaderKeyCommand
-	(HandlePulled_E)(0),                  // 44: tesla_protocol.VCSEC.HandlePulled_E
-	(IMURequest_E)(0),                    // 45: tesla_protocol.VCSEC.IMURequest_E
-	(LocationPermission)(0),              // 46: tesla_protocol.VCSEC.LocationPermission
-	(NIError_E)(0),                       // 47: tesla_protocol.VCSEC.NIError_E
-	(NISessionStatus_E)(0),               // 48: tesla_protocol.VCSEC.NISessionStatus_E
-	(OperationMode_E)(0),                 // 49: tesla_protocol.VCSEC.OperationMode_E
-	(PeripheralState)(0),                 // 50: tesla_protocol.VCSEC.PeripheralState
-	(PhoneThermalState_E)(0),             // 51: tesla_protocol.VCSEC.PhoneThermalState_E
-	(RangingConfigType_E)(0),             // 52: tesla_protocol.VCSEC.RangingConfigType_E
-	(RangingUpdateRate)(0),               // 53: tesla_protocol.VCSEC.RangingUpdateRate
-	(SleepManagerCommand_E)(0),           // 54: tesla_protocol.VCSEC.SleepManagerCommand_E
-	(UIRequest_E)(0),                     // 55: tesla_protocol.VCSEC.UIRequest_E
-	(UWBAvailability)(0),                 // 56: tesla_protocol.VCSEC.UWBAvailability
-	(UpdaterLocation)(0),                 // 57: tesla_protocol.VCSEC.UpdaterLocation
-	(UpdaterStatusCode)(0),               // 58: tesla_protocol.VCSEC.UpdaterStatusCode
-	(IBeaconState)(0),                    // 59: tesla_protocol.VCSEC.iBeaconState
-	(IOS_AppState)(0),                    // 60: tesla_protocol.VCSEC.iOS_AppState
-	(IOS_CoreBTATTErrorCode)(0),          // 61: tesla_protocol.VCSEC.iOS_CoreBTATTErrorCode
-	(IOS_CoreBTError)(0),                 // 62: tesla_protocol.VCSEC.iOS_CoreBTError
-	(IOS_LaunchReason)(0),                // 63: tesla_protocol.VCSEC.iOS_LaunchReason
-	(PhoneKeyTelemetry_Android_PhoneKeyPermissionsBitfield)(0), // 64: tesla_protocol.VCSEC.PhoneKeyTelemetry_Android.PhoneKeyPermissionsBitfield
-	(PhoneKeyTelemetry_Android_ServiceRunningState)(0),         // 65: tesla_protocol.VCSEC.PhoneKeyTelemetry_Android.ServiceRunningState
-	(PhoneKeyTelemetry_Android_ServiceStartReason)(0),          // 66: tesla_protocol.VCSEC.PhoneKeyTelemetry_Android.ServiceStartReason
-	(SecurityControl_ImmobilizationControl_E)(0),               // 67: tesla_protocol.VCSEC.SecurityControl.ImmobilizationControl_E
-	(*SignedMessage)(nil),                                      // 68: tesla_protocol.VCSEC.SignedMessage
-	(*ToVCSECMessage)(nil),                                     // 69: tesla_protocol.VCSEC.ToVCSECMessage
-	(*KeyIdentifier)(nil),                                      // 70: tesla_protocol.VCSEC.KeyIdentifier
-	(*KeyMetadata)(nil),                                        // 71: tesla_protocol.VCSEC.KeyMetadata
-	(*PublicKey)(nil),                                          // 72: tesla_protocol.VCSEC.PublicKey
-	(*WhitelistInfo)(nil),                                      // 73: tesla_protocol.VCSEC.WhitelistInfo
-	(*WhitelistEntryInfo)(nil),                                 // 74: tesla_protocol.VCSEC.WhitelistEntryInfo
-	(*InformationRequest)(nil),                                 // 75: tesla_protocol.VCSEC.InformationRequest
-	(*ClosureMoveRequest)(nil),                                 // 76: tesla_protocol.VCSEC.ClosureMoveRequest
-	(*PermissionChange)(nil),                                   // 77: tesla_protocol.VCSEC.PermissionChange
-	(*ReplaceKey)(nil),                                         // 78: tesla_protocol.VCSEC.ReplaceKey
-	(*WhitelistOperation)(nil),                                 // 79: tesla_protocol.VCSEC.WhitelistOperation
-	(*WhitelistOperationStatus)(nil),                           // 80: tesla_protocol.VCSEC.WhitelistOperation_status
-	(*SignedMessageStatus)(nil),                                // 81: tesla_protocol.VCSEC.SignedMessage_status
-	(*CommandStatus)(nil),                                      // 82: tesla_protocol.VCSEC.CommandStatus
-	(*AutonomyCommand)(nil),                                    // 83: tesla_protocol.VCSEC.AutonomyCommand
-	(*AuthenticationRequestToken)(nil),                         // 84: tesla_protocol.VCSEC.AuthenticationRequestToken
-	(*AuthenticationRequest)(nil),                              // 85: tesla_protocol.VCSEC.AuthenticationRequest
-	(*AuthenticationResponse)(nil),                             // 86: tesla_protocol.VCSEC.AuthenticationResponse
-	(*UnsignedMessage)(nil),                                    // 87: tesla_protocol.VCSEC.UnsignedMessage
-	(*ClosureStatuses)(nil),                                    // 88: tesla_protocol.VCSEC.ClosureStatuses
-	(*DetailedClosureStatus)(nil),                              // 89: tesla_protocol.VCSEC.DetailedClosureStatus
-	(*KeyLocationStatus)(nil),                                  // 90: tesla_protocol.VCSEC.KeyLocationStatus
-	(*PersonalizationInformation)(nil),                         // 91: tesla_protocol.VCSEC.PersonalizationInformation
-	(*Capabilities)(nil),                                       // 92: tesla_protocol.VCSEC.Capabilities
-	(*KeyStatus)(nil),                                          // 93: tesla_protocol.VCSEC.KeyStatus
-	(*KeyStatusInfo)(nil),                                      // 94: tesla_protocol.VCSEC.KeyStatusInfo
-	(*ActiveKey)(nil),                                          // 95: tesla_protocol.VCSEC.ActiveKey
-	(*VehicleStatus)(nil),                                      // 96: tesla_protocol.VCSEC.VehicleStatus
-	(*FromVCSECMessage)(nil),                                   // 97: tesla_protocol.VCSEC.FromVCSECMessage
-	(*Alert)(nil),                                              // 98: tesla_protocol.VCSEC.Alert
-	(*AlertHandlePulledWithoutAuth)(nil),                       // 99: tesla_protocol.VCSEC.AlertHandlePulledWithoutAuth
-	(*AppDeviceInfo)(nil),                                      // 100: tesla_protocol.VCSEC.AppDeviceInfo
-	(*AppEventBondingStarted)(nil),                             // 101: tesla_protocol.VCSEC.AppEventBondingStarted
-	(*AppEventLog)(nil),                                        // 102: tesla_protocol.VCSEC.AppEventLog
-	(*AppEventPeerRemovedPairingInformation)(nil),              // 103: tesla_protocol.VCSEC.AppEventPeerRemovedPairingInformation
-	(*AppStateEvent)(nil),                                      // 104: tesla_protocol.VCSEC.AppStateEvent
-	(*CPDMessage)(nil),                                         // 105: tesla_protocol.VCSEC.CPDMessage
-	(*CPDResponse)(nil),                                        // 106: tesla_protocol.VCSEC.CPDResponse
-	(*ChangeOperationMode)(nil),                                // 107: tesla_protocol.VCSEC.ChangeOperationMode
-	(*CodeDescriptor)(nil),                                     // 108: tesla_protocol.VCSEC.CodeDescriptor
-	(*DelaySleepRequest)(nil),                                  // 109: tesla_protocol.VCSEC.DelaySleepRequest
-	(*DeviceMotion)(nil),                                       // 110: tesla_protocol.VCSEC.DeviceMotion
-	(*FiraCapabilities)(nil),                                   // 111: tesla_protocol.VCSEC.FiraCapabilities
-	(*FiraRequest)(nil),                                        // 112: tesla_protocol.VCSEC.FiraRequest
-	(*FiraResponse)(nil),                                       // 113: tesla_protocol.VCSEC.FiraResponse
-	(*FiraSessionData)(nil),                                    // 114: tesla_protocol.VCSEC.FiraSessionData
-	(*FiraSessionRequest)(nil),                                 // 115: tesla_protocol.VCSEC.FiraSessionRequest
-	(*FiraSessionResponse)(nil),                                // 116: tesla_protocol.VCSEC.FiraSessionResponse
-	(*FirmwareInfo)(nil),                                       // 117: tesla_protocol.VCSEC.FirmwareInfo
-	(*FromUIMessage)(nil),                                      // 118: tesla_protocol.VCSEC.FromUIMessage
-	(*FromVCSECMessage_ResponseMessage)(nil),                   // 119: tesla_protocol.VCSEC.FromVCSECMessage_ResponseMessage
-	(*Genealogy)(nil),                                          // 120: tesla_protocol.VCSEC.Genealogy
-	(*GenealogyResponse)(nil),                                  // 121: tesla_protocol.VCSEC.GenealogyResponse
-	(*GetCodeDescriptor)(nil),                                  // 122: tesla_protocol.VCSEC.GetCodeDescriptor
-	(*GetReaderKey)(nil),                                       // 123: tesla_protocol.VCSEC.GetReaderKey
-	(*HandlePulledWithoutAuthDeviceSpecificPayload)(nil),       // 124: tesla_protocol.VCSEC.HandlePulledWithoutAuthDeviceSpecificPayload
-	(*NIBatchRequest)(nil),                                     // 125: tesla_protocol.VCSEC.NIBatchRequest
-	(*NIBatchResponse)(nil),                                    // 126: tesla_protocol.VCSEC.NIBatchResponse
-	(*NIConfigurationData)(nil),                                // 127: tesla_protocol.VCSEC.NIConfigurationData
-	(*NISessionRequest)(nil),                                   // 128: tesla_protocol.VCSEC.NISessionRequest
-	(*NISessionResponse)(nil),                                  // 129: tesla_protocol.VCSEC.NISessionResponse
-	(*NISessionStatus)(nil),                                    // 130: tesla_protocol.VCSEC.NISessionStatus
-	(*NISessionStop)(nil),                                      // 131: tesla_protocol.VCSEC.NISessionStop
-	(*NISessionStopped)(nil),                                   // 132: tesla_protocol.VCSEC.NISessionStopped
-	(*NIStatusUpdate)(nil),                                     // 133: tesla_protocol.VCSEC.NIStatusUpdate
-	(*PhoneKeyTelemetry_Android)(nil),                          // 134: tesla_protocol.VCSEC.PhoneKeyTelemetry_Android
-	(*PhoneKeyTelemetryIOS)(nil),                               // 135: tesla_protocol.VCSEC.PhoneKeyTelemetry_iOS
-	(*PhoneLogForHandlePulledWithoutAuthentication)(nil),       // 136: tesla_protocol.VCSEC.PhoneLogForHandlePulledWithoutAuthentication
-	(*PhoneVersionInfo)(nil),                                   // 137: tesla_protocol.VCSEC.PhoneVersionInfo
-	(*ProvisionIdentity)(nil),                                  // 138: tesla_protocol.VCSEC.ProvisionIdentity
-	(*SecurityControl)(nil),                                    // 139: tesla_protocol.VCSEC.SecurityControl
-	(*ServiceDiagnosticRequest)(nil),                           // 140: tesla_protocol.VCSEC.ServiceDiagnosticRequest
-	(*SessionInfo)(nil),                                        // 141: tesla_protocol.VCSEC.SessionInfo
-	(*SetUpdaterLocation)(nil),                                 // 142: tesla_protocol.VCSEC.SetUpdaterLocation
-	(*SleepManagerRequest)(nil),                                // 143: tesla_protocol.VCSEC.SleepManagerRequest
-	(*SleepManagerStats)(nil),                                  // 144: tesla_protocol.VCSEC.SleepManagerStats
-	(*StageBlock)(nil),                                         // 145: tesla_protocol.VCSEC.StageBlock
-	(*ToUIMessage)(nil),                                        // 146: tesla_protocol.VCSEC.ToUIMessage
-	(*ToVCSECMessageV0Protocol)(nil),                           // 147: tesla_protocol.VCSEC.ToVCSECMessageV0Protocol
-	(*UnknownKeyInfo)(nil),                                     // 148: tesla_protocol.VCSEC.UnknownKeyInfo
-	(*UnsecureNotification)(nil),                               // 149: tesla_protocol.VCSEC.UnsecureNotification
-	(*UnsignedMessageUI)(nil),                                  // 150: tesla_protocol.VCSEC.UnsignedMessageUI
-	(*UpdaterCommand)(nil),                                     // 151: tesla_protocol.VCSEC.UpdaterCommand
-	(*UpdaterResponse)(nil),                                    // 152: tesla_protocol.VCSEC.UpdaterResponse
-	(*UpdaterStatus)(nil),                                      // 153: tesla_protocol.VCSEC.UpdaterStatus
-	(*VehicleBLENickName)(nil),                                 // 154: tesla_protocol.VCSEC.VehicleBLENickName
-	(*VerifyAndInstallApp)(nil),                                // 155: tesla_protocol.VCSEC.VerifyAndInstallApp
-	(*WatchAppStateEvent)(nil),                                 // 156: tesla_protocol.VCSEC.WatchAppStateEvent
-	(*AutonomyCommand_PullOverCommand)(nil),                    // 157: tesla_protocol.VCSEC.AutonomyCommand.PullOverCommand
-	(keys.Role)(0),                                             // 158: tesla_protocol.Keys.Role
-	(*signatures.GetSessionInfoRequest)(nil),                   // 159: tesla_protocol.Signatures.GetSessionInfoRequest
-	(*errors.NominalError)(nil),                                // 160: tesla_protocol.Errors.NominalError
-	(*signatures.SessionInfo)(nil),                             // 161: tesla_protocol.Signatures.SessionInfo
+	(MotionControlActivationState_E)(0),  // 23: tesla_protocol.VCSEC.MotionControlActivationState_E
+	(Activity_E)(0),                      // 24: tesla_protocol.VCSEC.Activity_E
+	(AlertConfirmation)(0),               // 25: tesla_protocol.VCSEC.AlertConfirmation
+	(AppDeviceInfoRequest_E)(0),          // 26: tesla_protocol.VCSEC.AppDeviceInfoRequest_E
+	(AppOperatingSystem)(0),              // 27: tesla_protocol.VCSEC.AppOperatingSystem
+	(BLEAdditionalTRIMApplied_E)(0),      // 28: tesla_protocol.VCSEC.BLEAdditionalTRIMApplied_E
+	(BLEEndpoint_E)(0),                   // 29: tesla_protocol.VCSEC.BLEEndpoint_E
+	(BatteryState_E)(0),                  // 30: tesla_protocol.VCSEC.BatteryState_E
+	(CBManagerAuthorization)(0),          // 31: tesla_protocol.VCSEC.CBManagerAuthorization
+	(CBManagerState)(0),                  // 32: tesla_protocol.VCSEC.CBManagerState
+	(CPDNotificationResponse_E)(0),       // 33: tesla_protocol.VCSEC.CPDNotificationResponse_E
+	(CPDNotification_E)(0),               // 34: tesla_protocol.VCSEC.CPDNotification_E
+	(DeviceTarget)(0),                    // 35: tesla_protocol.VCSEC.DeviceTarget
+	(Device_Motion_Confidence)(0),        // 36: tesla_protocol.VCSEC.Device_Motion_Confidence
+	(Device_Motion_State)(0),             // 37: tesla_protocol.VCSEC.Device_Motion_State
+	(FiraError_E)(0),                     // 38: tesla_protocol.VCSEC.FiraError_E
+	(FiraRangingType)(0),                 // 39: tesla_protocol.VCSEC.FiraRangingType
+	(FiraSTSMode)(0),                     // 40: tesla_protocol.VCSEC.FiraSTSMode
+	(GATTServicesBitMask)(0),             // 41: tesla_protocol.VCSEC.GATTServicesBitMask
+	(GenealogyRequest_E)(0),              // 42: tesla_protocol.VCSEC.GenealogyRequest_E
+	(GenealogyStatus_E)(0),               // 43: tesla_protocol.VCSEC.GenealogyStatus_E
+	(GetReaderKeyCommand)(0),             // 44: tesla_protocol.VCSEC.GetReaderKeyCommand
+	(HandlePulled_E)(0),                  // 45: tesla_protocol.VCSEC.HandlePulled_E
+	(IMURequest_E)(0),                    // 46: tesla_protocol.VCSEC.IMURequest_E
+	(LocationPermission)(0),              // 47: tesla_protocol.VCSEC.LocationPermission
+	(NIError_E)(0),                       // 48: tesla_protocol.VCSEC.NIError_E
+	(NISessionStatus_E)(0),               // 49: tesla_protocol.VCSEC.NISessionStatus_E
+	(OperationMode_E)(0),                 // 50: tesla_protocol.VCSEC.OperationMode_E
+	(PeripheralState)(0),                 // 51: tesla_protocol.VCSEC.PeripheralState
+	(PhoneThermalState_E)(0),             // 52: tesla_protocol.VCSEC.PhoneThermalState_E
+	(RangingConfigType_E)(0),             // 53: tesla_protocol.VCSEC.RangingConfigType_E
+	(RangingUpdateRate)(0),               // 54: tesla_protocol.VCSEC.RangingUpdateRate
+	(SleepManagerCommand_E)(0),           // 55: tesla_protocol.VCSEC.SleepManagerCommand_E
+	(UIRequest_E)(0),                     // 56: tesla_protocol.VCSEC.UIRequest_E
+	(UWBAvailability)(0),                 // 57: tesla_protocol.VCSEC.UWBAvailability
+	(UpdaterLocation)(0),                 // 58: tesla_protocol.VCSEC.UpdaterLocation
+	(UpdaterStatusCode)(0),               // 59: tesla_protocol.VCSEC.UpdaterStatusCode
+	(IBeaconState)(0),                    // 60: tesla_protocol.VCSEC.iBeaconState
+	(IOS_AppState)(0),                    // 61: tesla_protocol.VCSEC.iOS_AppState
+	(IOS_CoreBTATTErrorCode)(0),          // 62: tesla_protocol.VCSEC.iOS_CoreBTATTErrorCode
+	(IOS_CoreBTError)(0),                 // 63: tesla_protocol.VCSEC.iOS_CoreBTError
+	(IOS_LaunchReason)(0),                // 64: tesla_protocol.VCSEC.iOS_LaunchReason
+	(PhoneKeyTelemetry_Android_PhoneKeyPermissionsBitfield)(0), // 65: tesla_protocol.VCSEC.PhoneKeyTelemetry_Android.PhoneKeyPermissionsBitfield
+	(PhoneKeyTelemetry_Android_ServiceRunningState)(0),         // 66: tesla_protocol.VCSEC.PhoneKeyTelemetry_Android.ServiceRunningState
+	(PhoneKeyTelemetry_Android_ServiceStartReason)(0),          // 67: tesla_protocol.VCSEC.PhoneKeyTelemetry_Android.ServiceStartReason
+	(SecurityControl_ImmobilizationControl_E)(0),               // 68: tesla_protocol.VCSEC.SecurityControl.ImmobilizationControl_E
+	(*SignedMessage)(nil),                                      // 69: tesla_protocol.VCSEC.SignedMessage
+	(*ToVCSECMessage)(nil),                                     // 70: tesla_protocol.VCSEC.ToVCSECMessage
+	(*KeyIdentifier)(nil),                                      // 71: tesla_protocol.VCSEC.KeyIdentifier
+	(*KeyMetadata)(nil),                                        // 72: tesla_protocol.VCSEC.KeyMetadata
+	(*PublicKey)(nil),                                          // 73: tesla_protocol.VCSEC.PublicKey
+	(*WhitelistInfo)(nil),                                      // 74: tesla_protocol.VCSEC.WhitelistInfo
+	(*WhitelistEntryInfo)(nil),                                 // 75: tesla_protocol.VCSEC.WhitelistEntryInfo
+	(*InformationRequest)(nil),                                 // 76: tesla_protocol.VCSEC.InformationRequest
+	(*ClosureMoveRequest)(nil),                                 // 77: tesla_protocol.VCSEC.ClosureMoveRequest
+	(*PermissionChange)(nil),                                   // 78: tesla_protocol.VCSEC.PermissionChange
+	(*ReplaceKey)(nil),                                         // 79: tesla_protocol.VCSEC.ReplaceKey
+	(*WhitelistOperation)(nil),                                 // 80: tesla_protocol.VCSEC.WhitelistOperation
+	(*WhitelistOperationStatus)(nil),                           // 81: tesla_protocol.VCSEC.WhitelistOperation_status
+	(*SignedMessageStatus)(nil),                                // 82: tesla_protocol.VCSEC.SignedMessage_status
+	(*CommandStatus)(nil),                                      // 83: tesla_protocol.VCSEC.CommandStatus
+	(*AutonomyCommand)(nil),                                    // 84: tesla_protocol.VCSEC.AutonomyCommand
+	(*AuthenticationRequestToken)(nil),                         // 85: tesla_protocol.VCSEC.AuthenticationRequestToken
+	(*AuthenticationRequest)(nil),                              // 86: tesla_protocol.VCSEC.AuthenticationRequest
+	(*AuthenticationResponse)(nil),                             // 87: tesla_protocol.VCSEC.AuthenticationResponse
+	(*UnsignedMessage)(nil),                                    // 88: tesla_protocol.VCSEC.UnsignedMessage
+	(*ClosureStatuses)(nil),                                    // 89: tesla_protocol.VCSEC.ClosureStatuses
+	(*DetailedClosureStatus)(nil),                              // 90: tesla_protocol.VCSEC.DetailedClosureStatus
+	(*KeyLocationStatus)(nil),                                  // 91: tesla_protocol.VCSEC.KeyLocationStatus
+	(*PersonalizationInformation)(nil),                         // 92: tesla_protocol.VCSEC.PersonalizationInformation
+	(*Capabilities)(nil),                                       // 93: tesla_protocol.VCSEC.Capabilities
+	(*KeyStatus)(nil),                                          // 94: tesla_protocol.VCSEC.KeyStatus
+	(*KeyStatusInfo)(nil),                                      // 95: tesla_protocol.VCSEC.KeyStatusInfo
+	(*ActiveKey)(nil),                                          // 96: tesla_protocol.VCSEC.ActiveKey
+	(*VehicleStatus)(nil),                                      // 97: tesla_protocol.VCSEC.VehicleStatus
+	(*FromVCSECMessage)(nil),                                   // 98: tesla_protocol.VCSEC.FromVCSECMessage
+	(*Alert)(nil),                                              // 99: tesla_protocol.VCSEC.Alert
+	(*AlertHandlePulledWithoutAuth)(nil),                       // 100: tesla_protocol.VCSEC.AlertHandlePulledWithoutAuth
+	(*AppDeviceInfo)(nil),                                      // 101: tesla_protocol.VCSEC.AppDeviceInfo
+	(*AppEventBondingStarted)(nil),                             // 102: tesla_protocol.VCSEC.AppEventBondingStarted
+	(*AppEventLog)(nil),                                        // 103: tesla_protocol.VCSEC.AppEventLog
+	(*AppEventPeerRemovedPairingInformation)(nil),              // 104: tesla_protocol.VCSEC.AppEventPeerRemovedPairingInformation
+	(*AppStateEvent)(nil),                                      // 105: tesla_protocol.VCSEC.AppStateEvent
+	(*CPDMessage)(nil),                                         // 106: tesla_protocol.VCSEC.CPDMessage
+	(*CPDResponse)(nil),                                        // 107: tesla_protocol.VCSEC.CPDResponse
+	(*ChangeOperationMode)(nil),                                // 108: tesla_protocol.VCSEC.ChangeOperationMode
+	(*CodeDescriptor)(nil),                                     // 109: tesla_protocol.VCSEC.CodeDescriptor
+	(*DelaySleepRequest)(nil),                                  // 110: tesla_protocol.VCSEC.DelaySleepRequest
+	(*DeviceMotion)(nil),                                       // 111: tesla_protocol.VCSEC.DeviceMotion
+	(*FiraCapabilities)(nil),                                   // 112: tesla_protocol.VCSEC.FiraCapabilities
+	(*FiraRequest)(nil),                                        // 113: tesla_protocol.VCSEC.FiraRequest
+	(*FiraResponse)(nil),                                       // 114: tesla_protocol.VCSEC.FiraResponse
+	(*FiraSessionData)(nil),                                    // 115: tesla_protocol.VCSEC.FiraSessionData
+	(*FiraSessionRequest)(nil),                                 // 116: tesla_protocol.VCSEC.FiraSessionRequest
+	(*FiraSessionResponse)(nil),                                // 117: tesla_protocol.VCSEC.FiraSessionResponse
+	(*FirmwareInfo)(nil),                                       // 118: tesla_protocol.VCSEC.FirmwareInfo
+	(*FromUIMessage)(nil),                                      // 119: tesla_protocol.VCSEC.FromUIMessage
+	(*FromVCSECMessage_ResponseMessage)(nil),                   // 120: tesla_protocol.VCSEC.FromVCSECMessage_ResponseMessage
+	(*Genealogy)(nil),                                          // 121: tesla_protocol.VCSEC.Genealogy
+	(*GenealogyResponse)(nil),                                  // 122: tesla_protocol.VCSEC.GenealogyResponse
+	(*GetCodeDescriptor)(nil),                                  // 123: tesla_protocol.VCSEC.GetCodeDescriptor
+	(*GetReaderKey)(nil),                                       // 124: tesla_protocol.VCSEC.GetReaderKey
+	(*HandlePulledWithoutAuthDeviceSpecificPayload)(nil),       // 125: tesla_protocol.VCSEC.HandlePulledWithoutAuthDeviceSpecificPayload
+	(*NIBatchRequest)(nil),                                     // 126: tesla_protocol.VCSEC.NIBatchRequest
+	(*NIBatchResponse)(nil),                                    // 127: tesla_protocol.VCSEC.NIBatchResponse
+	(*NIConfigurationData)(nil),                                // 128: tesla_protocol.VCSEC.NIConfigurationData
+	(*NISessionRequest)(nil),                                   // 129: tesla_protocol.VCSEC.NISessionRequest
+	(*NISessionResponse)(nil),                                  // 130: tesla_protocol.VCSEC.NISessionResponse
+	(*NISessionStatus)(nil),                                    // 131: tesla_protocol.VCSEC.NISessionStatus
+	(*NISessionStop)(nil),                                      // 132: tesla_protocol.VCSEC.NISessionStop
+	(*NISessionStopped)(nil),                                   // 133: tesla_protocol.VCSEC.NISessionStopped
+	(*NIStatusUpdate)(nil),                                     // 134: tesla_protocol.VCSEC.NIStatusUpdate
+	(*PhoneKeyTelemetry_Android)(nil),                          // 135: tesla_protocol.VCSEC.PhoneKeyTelemetry_Android
+	(*PhoneKeyTelemetryIOS)(nil),                               // 136: tesla_protocol.VCSEC.PhoneKeyTelemetry_iOS
+	(*PhoneLogForHandlePulledWithoutAuthentication)(nil),       // 137: tesla_protocol.VCSEC.PhoneLogForHandlePulledWithoutAuthentication
+	(*PhoneVersionInfo)(nil),                                   // 138: tesla_protocol.VCSEC.PhoneVersionInfo
+	(*ProvisionIdentity)(nil),                                  // 139: tesla_protocol.VCSEC.ProvisionIdentity
+	(*SecurityControl)(nil),                                    // 140: tesla_protocol.VCSEC.SecurityControl
+	(*ServiceDiagnosticRequest)(nil),                           // 141: tesla_protocol.VCSEC.ServiceDiagnosticRequest
+	(*SessionInfo)(nil),                                        // 142: tesla_protocol.VCSEC.SessionInfo
+	(*SetUpdaterLocation)(nil),                                 // 143: tesla_protocol.VCSEC.SetUpdaterLocation
+	(*SleepManagerRequest)(nil),                                // 144: tesla_protocol.VCSEC.SleepManagerRequest
+	(*SleepManagerStats)(nil),                                  // 145: tesla_protocol.VCSEC.SleepManagerStats
+	(*StageBlock)(nil),                                         // 146: tesla_protocol.VCSEC.StageBlock
+	(*ToUIMessage)(nil),                                        // 147: tesla_protocol.VCSEC.ToUIMessage
+	(*ToVCSECMessageV0Protocol)(nil),                           // 148: tesla_protocol.VCSEC.ToVCSECMessageV0Protocol
+	(*UnknownKeyInfo)(nil),                                     // 149: tesla_protocol.VCSEC.UnknownKeyInfo
+	(*UnsecureNotification)(nil),                               // 150: tesla_protocol.VCSEC.UnsecureNotification
+	(*UnsignedMessageUI)(nil),                                  // 151: tesla_protocol.VCSEC.UnsignedMessageUI
+	(*UpdaterCommand)(nil),                                     // 152: tesla_protocol.VCSEC.UpdaterCommand
+	(*UpdaterResponse)(nil),                                    // 153: tesla_protocol.VCSEC.UpdaterResponse
+	(*UpdaterStatus)(nil),                                      // 154: tesla_protocol.VCSEC.UpdaterStatus
+	(*VehicleBLENickName)(nil),                                 // 155: tesla_protocol.VCSEC.VehicleBLENickName
+	(*VerifyAndInstallApp)(nil),                                // 156: tesla_protocol.VCSEC.VerifyAndInstallApp
+	(*WatchAppStateEvent)(nil),                                 // 157: tesla_protocol.VCSEC.WatchAppStateEvent
+	(*AutonomyCommand_PullOverCommand)(nil),                    // 158: tesla_protocol.VCSEC.AutonomyCommand.PullOverCommand
+	(keys.Role)(0),                                             // 159: tesla_protocol.Keys.Role
+	(*signatures.GetSessionInfoRequest)(nil),                   // 160: tesla_protocol.Signatures.GetSessionInfoRequest
+	(*errors.NominalError)(nil),                                // 161: tesla_protocol.Errors.NominalError
+	(*signatures.SessionInfo)(nil),                             // 162: tesla_protocol.Signatures.SessionInfo
 }
 var file_tesla_protocol_command_vcsec_proto_depIdxs = []int32{
 	0,   // 0: tesla_protocol.VCSEC.SignedMessage.signatureType:type_name -> tesla_protocol.VCSEC.SignatureType
-	68,  // 1: tesla_protocol.VCSEC.ToVCSECMessage.signedMessage:type_name -> tesla_protocol.VCSEC.SignedMessage
-	87,  // 2: tesla_protocol.VCSEC.ToVCSECMessage.unsignedMessage:type_name -> tesla_protocol.VCSEC.UnsignedMessage
+	69,  // 1: tesla_protocol.VCSEC.ToVCSECMessage.signedMessage:type_name -> tesla_protocol.VCSEC.SignedMessage
+	88,  // 2: tesla_protocol.VCSEC.ToVCSECMessage.unsignedMessage:type_name -> tesla_protocol.VCSEC.UnsignedMessage
 	1,   // 3: tesla_protocol.VCSEC.KeyMetadata.keyFormFactor:type_name -> tesla_protocol.VCSEC.KeyFormFactor
-	70,  // 4: tesla_protocol.VCSEC.WhitelistInfo.whitelistEntries:type_name -> tesla_protocol.VCSEC.KeyIdentifier
-	70,  // 5: tesla_protocol.VCSEC.WhitelistEntryInfo.keyId:type_name -> tesla_protocol.VCSEC.KeyIdentifier
-	72,  // 6: tesla_protocol.VCSEC.WhitelistEntryInfo.publicKey:type_name -> tesla_protocol.VCSEC.PublicKey
-	71,  // 7: tesla_protocol.VCSEC.WhitelistEntryInfo.metadataForKey:type_name -> tesla_protocol.VCSEC.KeyMetadata
+	71,  // 4: tesla_protocol.VCSEC.WhitelistInfo.whitelistEntries:type_name -> tesla_protocol.VCSEC.KeyIdentifier
+	71,  // 5: tesla_protocol.VCSEC.WhitelistEntryInfo.keyId:type_name -> tesla_protocol.VCSEC.KeyIdentifier
+	73,  // 6: tesla_protocol.VCSEC.WhitelistEntryInfo.publicKey:type_name -> tesla_protocol.VCSEC.PublicKey
+	72,  // 7: tesla_protocol.VCSEC.WhitelistEntryInfo.metadataForKey:type_name -> tesla_protocol.VCSEC.KeyMetadata
 	17,  // 8: tesla_protocol.VCSEC.WhitelistEntryInfo.permissions:type_name -> tesla_protocol.VCSEC.WhitelistKeyPermission_E
-	158, // 9: tesla_protocol.VCSEC.WhitelistEntryInfo.keyRole:type_name -> tesla_protocol.Keys.Role
+	159, // 9: tesla_protocol.VCSEC.WhitelistEntryInfo.keyRole:type_name -> tesla_protocol.Keys.Role
 	2,   // 10: tesla_protocol.VCSEC.InformationRequest.informationRequestType:type_name -> tesla_protocol.VCSEC.InformationRequestType
-	70,  // 11: tesla_protocol.VCSEC.InformationRequest.keyId:type_name -> tesla_protocol.VCSEC.KeyIdentifier
+	71,  // 11: tesla_protocol.VCSEC.InformationRequest.keyId:type_name -> tesla_protocol.VCSEC.KeyIdentifier
 	4,   // 12: tesla_protocol.VCSEC.ClosureMoveRequest.frontDriverDoor:type_name -> tesla_protocol.VCSEC.ClosureMoveType_E
 	4,   // 13: tesla_protocol.VCSEC.ClosureMoveRequest.frontPassengerDoor:type_name -> tesla_protocol.VCSEC.ClosureMoveType_E
 	4,   // 14: tesla_protocol.VCSEC.ClosureMoveRequest.rearDriverDoor:type_name -> tesla_protocol.VCSEC.ClosureMoveType_E
@@ -12519,61 +12595,61 @@ var file_tesla_protocol_command_vcsec_proto_depIdxs = []int32{
 	4,   // 17: tesla_protocol.VCSEC.ClosureMoveRequest.frontTrunk:type_name -> tesla_protocol.VCSEC.ClosureMoveType_E
 	4,   // 18: tesla_protocol.VCSEC.ClosureMoveRequest.chargePort:type_name -> tesla_protocol.VCSEC.ClosureMoveType_E
 	4,   // 19: tesla_protocol.VCSEC.ClosureMoveRequest.tonneau:type_name -> tesla_protocol.VCSEC.ClosureMoveType_E
-	72,  // 20: tesla_protocol.VCSEC.PermissionChange.key:type_name -> tesla_protocol.VCSEC.PublicKey
+	73,  // 20: tesla_protocol.VCSEC.PermissionChange.key:type_name -> tesla_protocol.VCSEC.PublicKey
 	17,  // 21: tesla_protocol.VCSEC.PermissionChange.permission:type_name -> tesla_protocol.VCSEC.WhitelistKeyPermission_E
-	158, // 22: tesla_protocol.VCSEC.PermissionChange.keyRole:type_name -> tesla_protocol.Keys.Role
-	72,  // 23: tesla_protocol.VCSEC.ReplaceKey.publicKeyToReplace:type_name -> tesla_protocol.VCSEC.PublicKey
-	72,  // 24: tesla_protocol.VCSEC.ReplaceKey.keyToAdd:type_name -> tesla_protocol.VCSEC.PublicKey
-	158, // 25: tesla_protocol.VCSEC.ReplaceKey.keyRole:type_name -> tesla_protocol.Keys.Role
-	72,  // 26: tesla_protocol.VCSEC.WhitelistOperation.addPublicKeyToWhitelist:type_name -> tesla_protocol.VCSEC.PublicKey
-	72,  // 27: tesla_protocol.VCSEC.WhitelistOperation.removePublicKeyFromWhitelist:type_name -> tesla_protocol.VCSEC.PublicKey
-	77,  // 28: tesla_protocol.VCSEC.WhitelistOperation.addPermissionsToPublicKey:type_name -> tesla_protocol.VCSEC.PermissionChange
-	77,  // 29: tesla_protocol.VCSEC.WhitelistOperation.removePermissionsFromPublicKey:type_name -> tesla_protocol.VCSEC.PermissionChange
-	77,  // 30: tesla_protocol.VCSEC.WhitelistOperation.addKeyToWhitelistAndAddPermissions:type_name -> tesla_protocol.VCSEC.PermissionChange
-	77,  // 31: tesla_protocol.VCSEC.WhitelistOperation.updateKeyAndPermissions:type_name -> tesla_protocol.VCSEC.PermissionChange
-	77,  // 32: tesla_protocol.VCSEC.WhitelistOperation.addImpermanentKey:type_name -> tesla_protocol.VCSEC.PermissionChange
-	77,  // 33: tesla_protocol.VCSEC.WhitelistOperation.addImpermanentKeyAndRemoveExisting:type_name -> tesla_protocol.VCSEC.PermissionChange
-	78,  // 34: tesla_protocol.VCSEC.WhitelistOperation.replaceKey:type_name -> tesla_protocol.VCSEC.ReplaceKey
-	72,  // 35: tesla_protocol.VCSEC.WhitelistOperation.setInfotainmentKey:type_name -> tesla_protocol.VCSEC.PublicKey
-	71,  // 36: tesla_protocol.VCSEC.WhitelistOperation.metadataForKey:type_name -> tesla_protocol.VCSEC.KeyMetadata
+	159, // 22: tesla_protocol.VCSEC.PermissionChange.keyRole:type_name -> tesla_protocol.Keys.Role
+	73,  // 23: tesla_protocol.VCSEC.ReplaceKey.publicKeyToReplace:type_name -> tesla_protocol.VCSEC.PublicKey
+	73,  // 24: tesla_protocol.VCSEC.ReplaceKey.keyToAdd:type_name -> tesla_protocol.VCSEC.PublicKey
+	159, // 25: tesla_protocol.VCSEC.ReplaceKey.keyRole:type_name -> tesla_protocol.Keys.Role
+	73,  // 26: tesla_protocol.VCSEC.WhitelistOperation.addPublicKeyToWhitelist:type_name -> tesla_protocol.VCSEC.PublicKey
+	73,  // 27: tesla_protocol.VCSEC.WhitelistOperation.removePublicKeyFromWhitelist:type_name -> tesla_protocol.VCSEC.PublicKey
+	78,  // 28: tesla_protocol.VCSEC.WhitelistOperation.addPermissionsToPublicKey:type_name -> tesla_protocol.VCSEC.PermissionChange
+	78,  // 29: tesla_protocol.VCSEC.WhitelistOperation.removePermissionsFromPublicKey:type_name -> tesla_protocol.VCSEC.PermissionChange
+	78,  // 30: tesla_protocol.VCSEC.WhitelistOperation.addKeyToWhitelistAndAddPermissions:type_name -> tesla_protocol.VCSEC.PermissionChange
+	78,  // 31: tesla_protocol.VCSEC.WhitelistOperation.updateKeyAndPermissions:type_name -> tesla_protocol.VCSEC.PermissionChange
+	78,  // 32: tesla_protocol.VCSEC.WhitelistOperation.addImpermanentKey:type_name -> tesla_protocol.VCSEC.PermissionChange
+	78,  // 33: tesla_protocol.VCSEC.WhitelistOperation.addImpermanentKeyAndRemoveExisting:type_name -> tesla_protocol.VCSEC.PermissionChange
+	79,  // 34: tesla_protocol.VCSEC.WhitelistOperation.replaceKey:type_name -> tesla_protocol.VCSEC.ReplaceKey
+	73,  // 35: tesla_protocol.VCSEC.WhitelistOperation.setInfotainmentKey:type_name -> tesla_protocol.VCSEC.PublicKey
+	72,  // 36: tesla_protocol.VCSEC.WhitelistOperation.metadataForKey:type_name -> tesla_protocol.VCSEC.KeyMetadata
 	7,   // 37: tesla_protocol.VCSEC.WhitelistOperation_status.whitelistOperationInformation:type_name -> tesla_protocol.VCSEC.WhitelistOperation_information_E
-	70,  // 38: tesla_protocol.VCSEC.WhitelistOperation_status.signerOfOperation:type_name -> tesla_protocol.VCSEC.KeyIdentifier
+	71,  // 38: tesla_protocol.VCSEC.WhitelistOperation_status.signerOfOperation:type_name -> tesla_protocol.VCSEC.KeyIdentifier
 	5,   // 39: tesla_protocol.VCSEC.WhitelistOperation_status.operationStatus:type_name -> tesla_protocol.VCSEC.OperationStatus_E
 	6,   // 40: tesla_protocol.VCSEC.SignedMessage_status.signedMessageInformation:type_name -> tesla_protocol.VCSEC.SignedMessage_information_E
 	5,   // 41: tesla_protocol.VCSEC.CommandStatus.operationStatus:type_name -> tesla_protocol.VCSEC.OperationStatus_E
-	81,  // 42: tesla_protocol.VCSEC.CommandStatus.signedMessageStatus:type_name -> tesla_protocol.VCSEC.SignedMessage_status
-	80,  // 43: tesla_protocol.VCSEC.CommandStatus.whitelistOperationStatus:type_name -> tesla_protocol.VCSEC.WhitelistOperation_status
-	157, // 44: tesla_protocol.VCSEC.AutonomyCommand.pullOverCommand:type_name -> tesla_protocol.VCSEC.AutonomyCommand.PullOverCommand
-	84,  // 45: tesla_protocol.VCSEC.AuthenticationRequest.sessionInfo:type_name -> tesla_protocol.VCSEC.AuthenticationRequestToken
+	82,  // 42: tesla_protocol.VCSEC.CommandStatus.signedMessageStatus:type_name -> tesla_protocol.VCSEC.SignedMessage_status
+	81,  // 43: tesla_protocol.VCSEC.CommandStatus.whitelistOperationStatus:type_name -> tesla_protocol.VCSEC.WhitelistOperation_status
+	158, // 44: tesla_protocol.VCSEC.AutonomyCommand.pullOverCommand:type_name -> tesla_protocol.VCSEC.AutonomyCommand.PullOverCommand
+	85,  // 45: tesla_protocol.VCSEC.AuthenticationRequest.sessionInfo:type_name -> tesla_protocol.VCSEC.AuthenticationRequestToken
 	8,   // 46: tesla_protocol.VCSEC.AuthenticationRequest.requestedLevel:type_name -> tesla_protocol.VCSEC.AuthenticationLevel_E
 	9,   // 47: tesla_protocol.VCSEC.AuthenticationRequest.reasonsForAuth:type_name -> tesla_protocol.VCSEC.AuthenticationReason_E
 	8,   // 48: tesla_protocol.VCSEC.AuthenticationResponse.authenticationLevel:type_name -> tesla_protocol.VCSEC.AuthenticationLevel_E
 	10,  // 49: tesla_protocol.VCSEC.AuthenticationResponse.authenticationRejection:type_name -> tesla_protocol.VCSEC.AuthenticationRejection_E
-	75,  // 50: tesla_protocol.VCSEC.UnsignedMessage.InformationRequest:type_name -> tesla_protocol.VCSEC.InformationRequest
+	76,  // 50: tesla_protocol.VCSEC.UnsignedMessage.InformationRequest:type_name -> tesla_protocol.VCSEC.InformationRequest
 	3,   // 51: tesla_protocol.VCSEC.UnsignedMessage.RKEAction:type_name -> tesla_protocol.VCSEC.RKEAction_E
-	86,  // 52: tesla_protocol.VCSEC.UnsignedMessage.authenticationResponse:type_name -> tesla_protocol.VCSEC.AuthenticationResponse
-	76,  // 53: tesla_protocol.VCSEC.UnsignedMessage.closureMoveRequest:type_name -> tesla_protocol.VCSEC.ClosureMoveRequest
-	79,  // 54: tesla_protocol.VCSEC.UnsignedMessage.WhitelistOperation:type_name -> tesla_protocol.VCSEC.WhitelistOperation
-	83,  // 55: tesla_protocol.VCSEC.UnsignedMessage.autonomyCommand:type_name -> tesla_protocol.VCSEC.AutonomyCommand
-	71,  // 56: tesla_protocol.VCSEC.UnsignedMessage.setMetaDataForKey:type_name -> tesla_protocol.VCSEC.KeyMetadata
-	23,  // 57: tesla_protocol.VCSEC.UnsignedMessage.deviceActivity:type_name -> tesla_protocol.VCSEC.Activity_E
-	159, // 58: tesla_protocol.VCSEC.UnsignedMessage.getEpochSessionInfo:type_name -> tesla_protocol.Signatures.GetSessionInfoRequest
-	110, // 59: tesla_protocol.VCSEC.UnsignedMessage.deviceMotion:type_name -> tesla_protocol.VCSEC.DeviceMotion
-	100, // 60: tesla_protocol.VCSEC.UnsignedMessage.appDeviceInfo:type_name -> tesla_protocol.VCSEC.AppDeviceInfo
-	123, // 61: tesla_protocol.VCSEC.UnsignedMessage.getReaderKey:type_name -> tesla_protocol.VCSEC.GetReaderKey
-	129, // 62: tesla_protocol.VCSEC.UnsignedMessage.NISessionResponse:type_name -> tesla_protocol.VCSEC.NISessionResponse
-	132, // 63: tesla_protocol.VCSEC.UnsignedMessage.NISessionStopped:type_name -> tesla_protocol.VCSEC.NISessionStopped
-	102, // 64: tesla_protocol.VCSEC.UnsignedMessage.appEventLog:type_name -> tesla_protocol.VCSEC.AppEventLog
-	140, // 65: tesla_protocol.VCSEC.UnsignedMessage.serviceDiagnosticRequest:type_name -> tesla_protocol.VCSEC.ServiceDiagnosticRequest
-	126, // 66: tesla_protocol.VCSEC.UnsignedMessage.NIBatchResponse:type_name -> tesla_protocol.VCSEC.NIBatchResponse
-	138, // 67: tesla_protocol.VCSEC.UnsignedMessage.provisionIdentity:type_name -> tesla_protocol.VCSEC.ProvisionIdentity
-	107, // 68: tesla_protocol.VCSEC.UnsignedMessage.changeOperationMode:type_name -> tesla_protocol.VCSEC.ChangeOperationMode
-	106, // 69: tesla_protocol.VCSEC.UnsignedMessage.cpdResponse:type_name -> tesla_protocol.VCSEC.CPDResponse
-	139, // 70: tesla_protocol.VCSEC.UnsignedMessage.securityControl:type_name -> tesla_protocol.VCSEC.SecurityControl
-	91,  // 71: tesla_protocol.VCSEC.UnsignedMessage.personalizationInformation:type_name -> tesla_protocol.VCSEC.PersonalizationInformation
-	111, // 72: tesla_protocol.VCSEC.UnsignedMessage.field_58:type_name -> tesla_protocol.VCSEC.FiraCapabilities
-	113, // 73: tesla_protocol.VCSEC.UnsignedMessage.field_59:type_name -> tesla_protocol.VCSEC.FiraResponse
-	104, // 74: tesla_protocol.VCSEC.UnsignedMessage.field_60:type_name -> tesla_protocol.VCSEC.AppStateEvent
+	87,  // 52: tesla_protocol.VCSEC.UnsignedMessage.authenticationResponse:type_name -> tesla_protocol.VCSEC.AuthenticationResponse
+	77,  // 53: tesla_protocol.VCSEC.UnsignedMessage.closureMoveRequest:type_name -> tesla_protocol.VCSEC.ClosureMoveRequest
+	80,  // 54: tesla_protocol.VCSEC.UnsignedMessage.WhitelistOperation:type_name -> tesla_protocol.VCSEC.WhitelistOperation
+	84,  // 55: tesla_protocol.VCSEC.UnsignedMessage.autonomyCommand:type_name -> tesla_protocol.VCSEC.AutonomyCommand
+	72,  // 56: tesla_protocol.VCSEC.UnsignedMessage.setMetaDataForKey:type_name -> tesla_protocol.VCSEC.KeyMetadata
+	24,  // 57: tesla_protocol.VCSEC.UnsignedMessage.deviceActivity:type_name -> tesla_protocol.VCSEC.Activity_E
+	160, // 58: tesla_protocol.VCSEC.UnsignedMessage.getEpochSessionInfo:type_name -> tesla_protocol.Signatures.GetSessionInfoRequest
+	111, // 59: tesla_protocol.VCSEC.UnsignedMessage.deviceMotion:type_name -> tesla_protocol.VCSEC.DeviceMotion
+	101, // 60: tesla_protocol.VCSEC.UnsignedMessage.appDeviceInfo:type_name -> tesla_protocol.VCSEC.AppDeviceInfo
+	124, // 61: tesla_protocol.VCSEC.UnsignedMessage.getReaderKey:type_name -> tesla_protocol.VCSEC.GetReaderKey
+	130, // 62: tesla_protocol.VCSEC.UnsignedMessage.NISessionResponse:type_name -> tesla_protocol.VCSEC.NISessionResponse
+	133, // 63: tesla_protocol.VCSEC.UnsignedMessage.NISessionStopped:type_name -> tesla_protocol.VCSEC.NISessionStopped
+	103, // 64: tesla_protocol.VCSEC.UnsignedMessage.appEventLog:type_name -> tesla_protocol.VCSEC.AppEventLog
+	141, // 65: tesla_protocol.VCSEC.UnsignedMessage.serviceDiagnosticRequest:type_name -> tesla_protocol.VCSEC.ServiceDiagnosticRequest
+	127, // 66: tesla_protocol.VCSEC.UnsignedMessage.NIBatchResponse:type_name -> tesla_protocol.VCSEC.NIBatchResponse
+	139, // 67: tesla_protocol.VCSEC.UnsignedMessage.provisionIdentity:type_name -> tesla_protocol.VCSEC.ProvisionIdentity
+	108, // 68: tesla_protocol.VCSEC.UnsignedMessage.changeOperationMode:type_name -> tesla_protocol.VCSEC.ChangeOperationMode
+	107, // 69: tesla_protocol.VCSEC.UnsignedMessage.cpdResponse:type_name -> tesla_protocol.VCSEC.CPDResponse
+	140, // 70: tesla_protocol.VCSEC.UnsignedMessage.securityControl:type_name -> tesla_protocol.VCSEC.SecurityControl
+	92,  // 71: tesla_protocol.VCSEC.UnsignedMessage.personalizationInformation:type_name -> tesla_protocol.VCSEC.PersonalizationInformation
+	112, // 72: tesla_protocol.VCSEC.UnsignedMessage.field_58:type_name -> tesla_protocol.VCSEC.FiraCapabilities
+	114, // 73: tesla_protocol.VCSEC.UnsignedMessage.field_59:type_name -> tesla_protocol.VCSEC.FiraResponse
+	105, // 74: tesla_protocol.VCSEC.UnsignedMessage.field_60:type_name -> tesla_protocol.VCSEC.AppStateEvent
 	11,  // 75: tesla_protocol.VCSEC.ClosureStatuses.frontDriverDoor:type_name -> tesla_protocol.VCSEC.ClosureState_E
 	11,  // 76: tesla_protocol.VCSEC.ClosureStatuses.frontPassengerDoor:type_name -> tesla_protocol.VCSEC.ClosureState_E
 	11,  // 77: tesla_protocol.VCSEC.ClosureStatuses.rearDriverDoor:type_name -> tesla_protocol.VCSEC.ClosureState_E
@@ -12583,143 +12659,144 @@ var file_tesla_protocol_command_vcsec_proto_depIdxs = []int32{
 	11,  // 81: tesla_protocol.VCSEC.ClosureStatuses.chargePort:type_name -> tesla_protocol.VCSEC.ClosureState_E
 	11,  // 82: tesla_protocol.VCSEC.ClosureStatuses.tonneau:type_name -> tesla_protocol.VCSEC.ClosureState_E
 	18,  // 83: tesla_protocol.VCSEC.KeyLocationStatus.keyCloseToCenterConsoleWithHighProbability:type_name -> tesla_protocol.VCSEC.KeyLocationStatus_E
-	70,  // 84: tesla_protocol.VCSEC.KeyStatus.keyId:type_name -> tesla_protocol.VCSEC.KeyIdentifier
+	71,  // 84: tesla_protocol.VCSEC.KeyStatus.keyId:type_name -> tesla_protocol.VCSEC.KeyIdentifier
 	19,  // 85: tesla_protocol.VCSEC.KeyStatus.nfcPresence:type_name -> tesla_protocol.VCSEC.NFCPresence
 	20,  // 86: tesla_protocol.VCSEC.KeyStatus.blePresence:type_name -> tesla_protocol.VCSEC.BLEPresence
-	72,  // 87: tesla_protocol.VCSEC.KeyStatus.publicKey:type_name -> tesla_protocol.VCSEC.PublicKey
+	73,  // 87: tesla_protocol.VCSEC.KeyStatus.publicKey:type_name -> tesla_protocol.VCSEC.PublicKey
 	1,   // 88: tesla_protocol.VCSEC.KeyStatus.keyFormFactor:type_name -> tesla_protocol.VCSEC.KeyFormFactor
-	158, // 89: tesla_protocol.VCSEC.KeyStatus.role:type_name -> tesla_protocol.Keys.Role
-	93,  // 90: tesla_protocol.VCSEC.KeyStatusInfo.keyStatuses:type_name -> tesla_protocol.VCSEC.KeyStatus
+	159, // 89: tesla_protocol.VCSEC.KeyStatus.role:type_name -> tesla_protocol.Keys.Role
+	94,  // 90: tesla_protocol.VCSEC.KeyStatusInfo.keyStatuses:type_name -> tesla_protocol.VCSEC.KeyStatus
 	21,  // 91: tesla_protocol.VCSEC.KeyStatusInfo.requestSource:type_name -> tesla_protocol.VCSEC.RequestSource_E
 	22,  // 92: tesla_protocol.VCSEC.KeyStatusInfo.QRCodeStatus:type_name -> tesla_protocol.VCSEC.QRCodeStatus_E
-	70,  // 93: tesla_protocol.VCSEC.ActiveKey.activeKey:type_name -> tesla_protocol.VCSEC.KeyIdentifier
-	88,  // 94: tesla_protocol.VCSEC.VehicleStatus.closureStatuses:type_name -> tesla_protocol.VCSEC.ClosureStatuses
+	71,  // 93: tesla_protocol.VCSEC.ActiveKey.activeKey:type_name -> tesla_protocol.VCSEC.KeyIdentifier
+	89,  // 94: tesla_protocol.VCSEC.VehicleStatus.closureStatuses:type_name -> tesla_protocol.VCSEC.ClosureStatuses
 	12,  // 95: tesla_protocol.VCSEC.VehicleStatus.vehicleLockState:type_name -> tesla_protocol.VCSEC.VehicleLockState_E
 	13,  // 96: tesla_protocol.VCSEC.VehicleStatus.vehicleSleepStatus:type_name -> tesla_protocol.VCSEC.VehicleSleepStatus_E
 	14,  // 97: tesla_protocol.VCSEC.VehicleStatus.userPresence:type_name -> tesla_protocol.VCSEC.UserPresence_E
-	89,  // 98: tesla_protocol.VCSEC.VehicleStatus.detailedClosureStatus:type_name -> tesla_protocol.VCSEC.DetailedClosureStatus
+	90,  // 98: tesla_protocol.VCSEC.VehicleStatus.detailedClosureStatus:type_name -> tesla_protocol.VCSEC.DetailedClosureStatus
 	15,  // 99: tesla_protocol.VCSEC.VehicleStatus.UIDesire:type_name -> tesla_protocol.VCSEC.UIDesire_E
 	16,  // 100: tesla_protocol.VCSEC.VehicleStatus.gear:type_name -> tesla_protocol.VCSEC.Gear_E
-	90,  // 101: tesla_protocol.VCSEC.VehicleStatus.keyLocationStatus:type_name -> tesla_protocol.VCSEC.KeyLocationStatus
-	96,  // 102: tesla_protocol.VCSEC.FromVCSECMessage.vehicleStatus:type_name -> tesla_protocol.VCSEC.VehicleStatus
-	85,  // 103: tesla_protocol.VCSEC.FromVCSECMessage.authenticationRequest:type_name -> tesla_protocol.VCSEC.AuthenticationRequest
-	82,  // 104: tesla_protocol.VCSEC.FromVCSECMessage.commandStatus:type_name -> tesla_protocol.VCSEC.CommandStatus
-	91,  // 105: tesla_protocol.VCSEC.FromVCSECMessage.personalizationInformation:type_name -> tesla_protocol.VCSEC.PersonalizationInformation
-	73,  // 106: tesla_protocol.VCSEC.FromVCSECMessage.whitelistInfo:type_name -> tesla_protocol.VCSEC.WhitelistInfo
-	74,  // 107: tesla_protocol.VCSEC.FromVCSECMessage.whitelistEntryInfo:type_name -> tesla_protocol.VCSEC.WhitelistEntryInfo
-	92,  // 108: tesla_protocol.VCSEC.FromVCSECMessage.capabilities:type_name -> tesla_protocol.VCSEC.Capabilities
-	94,  // 109: tesla_protocol.VCSEC.FromVCSECMessage.keyStatusInfo:type_name -> tesla_protocol.VCSEC.KeyStatusInfo
-	95,  // 110: tesla_protocol.VCSEC.FromVCSECMessage.activeKey:type_name -> tesla_protocol.VCSEC.ActiveKey
-	160, // 111: tesla_protocol.VCSEC.FromVCSECMessage.nominalError:type_name -> tesla_protocol.Errors.NominalError
-	141, // 112: tesla_protocol.VCSEC.FromVCSECMessage.sessionInfo:type_name -> tesla_protocol.VCSEC.SessionInfo
-	148, // 113: tesla_protocol.VCSEC.FromVCSECMessage.unknownKeyInfo:type_name -> tesla_protocol.VCSEC.UnknownKeyInfo
-	41,  // 114: tesla_protocol.VCSEC.FromVCSECMessage.genealogyRequest:type_name -> tesla_protocol.VCSEC.GenealogyRequest_E
-	45,  // 115: tesla_protocol.VCSEC.FromVCSECMessage.imuRequest:type_name -> tesla_protocol.VCSEC.IMURequest_E
-	149, // 116: tesla_protocol.VCSEC.FromVCSECMessage.unsecureNotification:type_name -> tesla_protocol.VCSEC.UnsecureNotification
-	161, // 117: tesla_protocol.VCSEC.FromVCSECMessage.epochSessionInfo:type_name -> tesla_protocol.Signatures.SessionInfo
-	25,  // 118: tesla_protocol.VCSEC.FromVCSECMessage.appDeviceInfoRequest:type_name -> tesla_protocol.VCSEC.AppDeviceInfoRequest_E
-	98,  // 119: tesla_protocol.VCSEC.FromVCSECMessage.alert:type_name -> tesla_protocol.VCSEC.Alert
-	128, // 120: tesla_protocol.VCSEC.FromVCSECMessage.NISessionRequest:type_name -> tesla_protocol.VCSEC.NISessionRequest
-	131, // 121: tesla_protocol.VCSEC.FromVCSECMessage.NISessionStop:type_name -> tesla_protocol.VCSEC.NISessionStop
-	125, // 122: tesla_protocol.VCSEC.FromVCSECMessage.NIBatchRequest:type_name -> tesla_protocol.VCSEC.NIBatchRequest
-	105, // 123: tesla_protocol.VCSEC.FromVCSECMessage.CPDMessage:type_name -> tesla_protocol.VCSEC.CPDMessage
-	133, // 124: tesla_protocol.VCSEC.FromVCSECMessage.NIStatusUpdate:type_name -> tesla_protocol.VCSEC.NIStatusUpdate
-	99,  // 125: tesla_protocol.VCSEC.Alert.alertHandlePulledWithoutAuth:type_name -> tesla_protocol.VCSEC.AlertHandlePulledWithoutAuth
-	24,  // 126: tesla_protocol.VCSEC.Alert.alertConfirmation:type_name -> tesla_protocol.VCSEC.AlertConfirmation
-	44,  // 127: tesla_protocol.VCSEC.AlertHandlePulledWithoutAuth.handlePulled:type_name -> tesla_protocol.VCSEC.HandlePulled_E
-	124, // 128: tesla_protocol.VCSEC.AlertHandlePulledWithoutAuth.deviceSpecificPayload:type_name -> tesla_protocol.VCSEC.HandlePulledWithoutAuthDeviceSpecificPayload
-	26,  // 129: tesla_protocol.VCSEC.AppDeviceInfo.os:type_name -> tesla_protocol.VCSEC.AppOperatingSystem
-	56,  // 130: tesla_protocol.VCSEC.AppDeviceInfo.UWBAvailable:type_name -> tesla_protocol.VCSEC.UWBAvailability
-	137, // 131: tesla_protocol.VCSEC.AppDeviceInfo.phoneVersion:type_name -> tesla_protocol.VCSEC.PhoneVersionInfo
-	29,  // 132: tesla_protocol.VCSEC.AppDeviceInfo.batteryState:type_name -> tesla_protocol.VCSEC.BatteryState_E
-	51,  // 133: tesla_protocol.VCSEC.AppDeviceInfo.thermalState:type_name -> tesla_protocol.VCSEC.PhoneThermalState_E
-	103, // 134: tesla_protocol.VCSEC.AppEventLog.peerRemovedPairingInformation:type_name -> tesla_protocol.VCSEC.AppEventPeerRemovedPairingInformation
-	136, // 135: tesla_protocol.VCSEC.AppEventLog.phoneLogForHandlePulledWithoutAuthentication:type_name -> tesla_protocol.VCSEC.PhoneLogForHandlePulledWithoutAuthentication
-	101, // 136: tesla_protocol.VCSEC.AppEventLog.bondingStarted:type_name -> tesla_protocol.VCSEC.AppEventBondingStarted
-	70,  // 137: tesla_protocol.VCSEC.AppEventPeerRemovedPairingInformation.keyId:type_name -> tesla_protocol.VCSEC.KeyIdentifier
-	156, // 138: tesla_protocol.VCSEC.AppStateEvent.field_1:type_name -> tesla_protocol.VCSEC.WatchAppStateEvent
-	33,  // 139: tesla_protocol.VCSEC.CPDMessage.CPDNotification:type_name -> tesla_protocol.VCSEC.CPDNotification_E
-	32,  // 140: tesla_protocol.VCSEC.CPDResponse.CPDNotificationResponse:type_name -> tesla_protocol.VCSEC.CPDNotificationResponse_E
-	49,  // 141: tesla_protocol.VCSEC.ChangeOperationMode.operationMode:type_name -> tesla_protocol.VCSEC.OperationMode_E
-	57,  // 142: tesla_protocol.VCSEC.CodeDescriptor.codeDescriptorLocation:type_name -> tesla_protocol.VCSEC.UpdaterLocation
-	36,  // 143: tesla_protocol.VCSEC.DeviceMotion.states:type_name -> tesla_protocol.VCSEC.Device_Motion_State
-	35,  // 144: tesla_protocol.VCSEC.DeviceMotion.confidence:type_name -> tesla_protocol.VCSEC.Device_Motion_Confidence
-	115, // 145: tesla_protocol.VCSEC.FiraRequest.field_1:type_name -> tesla_protocol.VCSEC.FiraSessionRequest
-	116, // 146: tesla_protocol.VCSEC.FiraResponse.field_1:type_name -> tesla_protocol.VCSEC.FiraSessionResponse
-	70,  // 147: tesla_protocol.VCSEC.FiraResponse.field_3:type_name -> tesla_protocol.VCSEC.KeyIdentifier
-	38,  // 148: tesla_protocol.VCSEC.FiraSessionRequest.field_2:type_name -> tesla_protocol.VCSEC.FiraRangingType
-	39,  // 149: tesla_protocol.VCSEC.FiraSessionRequest.field_7:type_name -> tesla_protocol.VCSEC.FiraSTSMode
-	53,  // 150: tesla_protocol.VCSEC.FiraSessionRequest.field_9:type_name -> tesla_protocol.VCSEC.RangingUpdateRate
-	114, // 151: tesla_protocol.VCSEC.FiraSessionResponse.field_2:type_name -> tesla_protocol.VCSEC.FiraSessionData
-	37,  // 152: tesla_protocol.VCSEC.FiraSessionResponse.field_3:type_name -> tesla_protocol.VCSEC.FiraError_E
-	34,  // 153: tesla_protocol.VCSEC.FirmwareInfo.deviceTarget:type_name -> tesla_protocol.VCSEC.DeviceTarget
-	150, // 154: tesla_protocol.VCSEC.FromUIMessage.unsignedMessage:type_name -> tesla_protocol.VCSEC.UnsignedMessageUI
-	160, // 155: tesla_protocol.VCSEC.FromVCSECMessage_ResponseMessage.nominalError:type_name -> tesla_protocol.Errors.NominalError
-	120, // 156: tesla_protocol.VCSEC.GenealogyResponse.currentGenealogy:type_name -> tesla_protocol.VCSEC.Genealogy
-	42,  // 157: tesla_protocol.VCSEC.GenealogyResponse.status:type_name -> tesla_protocol.VCSEC.GenealogyStatus_E
-	57,  // 158: tesla_protocol.VCSEC.GetCodeDescriptor.location:type_name -> tesla_protocol.VCSEC.UpdaterLocation
-	43,  // 159: tesla_protocol.VCSEC.GetReaderKey.command:type_name -> tesla_protocol.VCSEC.GetReaderKeyCommand
-	8,   // 160: tesla_protocol.VCSEC.HandlePulledWithoutAuthDeviceSpecificPayload.authenticationLevel:type_name -> tesla_protocol.VCSEC.AuthenticationLevel_E
-	128, // 161: tesla_protocol.VCSEC.NIBatchRequest.requests:type_name -> tesla_protocol.VCSEC.NISessionRequest
-	129, // 162: tesla_protocol.VCSEC.NIBatchResponse.responses:type_name -> tesla_protocol.VCSEC.NISessionResponse
-	70,  // 163: tesla_protocol.VCSEC.NIBatchResponse.keyId:type_name -> tesla_protocol.VCSEC.KeyIdentifier
-	52,  // 164: tesla_protocol.VCSEC.NIBatchResponse.field_4:type_name -> tesla_protocol.VCSEC.RangingConfigType_E
-	28,  // 165: tesla_protocol.VCSEC.NISessionRequest.sessionId:type_name -> tesla_protocol.VCSEC.BLEEndpoint_E
-	28,  // 166: tesla_protocol.VCSEC.NISessionResponse.sessionId:type_name -> tesla_protocol.VCSEC.BLEEndpoint_E
-	127, // 167: tesla_protocol.VCSEC.NISessionResponse.NIConfigurationData:type_name -> tesla_protocol.VCSEC.NIConfigurationData
-	47,  // 168: tesla_protocol.VCSEC.NISessionResponse.errorCode:type_name -> tesla_protocol.VCSEC.NIError_E
-	28,  // 169: tesla_protocol.VCSEC.NISessionStatus.sessionId:type_name -> tesla_protocol.VCSEC.BLEEndpoint_E
-	48,  // 170: tesla_protocol.VCSEC.NISessionStatus.status:type_name -> tesla_protocol.VCSEC.NISessionStatus_E
-	28,  // 171: tesla_protocol.VCSEC.NISessionStop.sessionId:type_name -> tesla_protocol.VCSEC.BLEEndpoint_E
-	28,  // 172: tesla_protocol.VCSEC.NISessionStopped.sessionId:type_name -> tesla_protocol.VCSEC.BLEEndpoint_E
-	130, // 173: tesla_protocol.VCSEC.NIStatusUpdate.sessionStatus:type_name -> tesla_protocol.VCSEC.NISessionStatus
-	65,  // 174: tesla_protocol.VCSEC.PhoneKeyTelemetry_Android.serviceRunningState:type_name -> tesla_protocol.VCSEC.PhoneKeyTelemetry_Android.ServiceRunningState
-	66,  // 175: tesla_protocol.VCSEC.PhoneKeyTelemetry_Android.serviceStartReason:type_name -> tesla_protocol.VCSEC.PhoneKeyTelemetry_Android.ServiceStartReason
-	59,  // 176: tesla_protocol.VCSEC.PhoneKeyTelemetry_iOS.iBeaconState:type_name -> tesla_protocol.VCSEC.iBeaconState
-	31,  // 177: tesla_protocol.VCSEC.PhoneKeyTelemetry_iOS.CBManagerState:type_name -> tesla_protocol.VCSEC.CBManagerState
-	30,  // 178: tesla_protocol.VCSEC.PhoneKeyTelemetry_iOS.CBManagerAuthorization:type_name -> tesla_protocol.VCSEC.CBManagerAuthorization
-	62,  // 179: tesla_protocol.VCSEC.PhoneKeyTelemetry_iOS.CoreBTError:type_name -> tesla_protocol.VCSEC.iOS_CoreBTError
-	61,  // 180: tesla_protocol.VCSEC.PhoneKeyTelemetry_iOS.CoreBTATTErrorCode:type_name -> tesla_protocol.VCSEC.iOS_CoreBTATTErrorCode
-	63,  // 181: tesla_protocol.VCSEC.PhoneKeyTelemetry_iOS.launchReason:type_name -> tesla_protocol.VCSEC.iOS_LaunchReason
-	60,  // 182: tesla_protocol.VCSEC.PhoneKeyTelemetry_iOS.appState:type_name -> tesla_protocol.VCSEC.iOS_AppState
-	46,  // 183: tesla_protocol.VCSEC.PhoneLogForHandlePulledWithoutAuthentication.locationPermission:type_name -> tesla_protocol.VCSEC.LocationPermission
-	50,  // 184: tesla_protocol.VCSEC.PhoneLogForHandlePulledWithoutAuthentication.peripheralState:type_name -> tesla_protocol.VCSEC.PeripheralState
-	135, // 185: tesla_protocol.VCSEC.PhoneLogForHandlePulledWithoutAuthentication.iOS:type_name -> tesla_protocol.VCSEC.PhoneKeyTelemetry_iOS
-	134, // 186: tesla_protocol.VCSEC.PhoneLogForHandlePulledWithoutAuthentication.android:type_name -> tesla_protocol.VCSEC.PhoneKeyTelemetry_Android
-	67,  // 187: tesla_protocol.VCSEC.SecurityControl.immobilizationControl:type_name -> tesla_protocol.VCSEC.SecurityControl.ImmobilizationControl_E
-	57,  // 188: tesla_protocol.VCSEC.SetUpdaterLocation.updaterLocation:type_name -> tesla_protocol.VCSEC.UpdaterLocation
-	109, // 189: tesla_protocol.VCSEC.SleepManagerRequest.delaySleepRequest:type_name -> tesla_protocol.VCSEC.DelaySleepRequest
-	54,  // 190: tesla_protocol.VCSEC.SleepManagerRequest.sleepManagerCommand:type_name -> tesla_protocol.VCSEC.SleepManagerCommand_E
-	27,  // 191: tesla_protocol.VCSEC.SleepManagerStats.isBLETrimApplied:type_name -> tesla_protocol.VCSEC.BLEAdditionalTRIMApplied_E
-	82,  // 192: tesla_protocol.VCSEC.ToUIMessage.commandStatus:type_name -> tesla_protocol.VCSEC.CommandStatus
-	73,  // 193: tesla_protocol.VCSEC.ToUIMessage.whitelistInfo:type_name -> tesla_protocol.VCSEC.WhitelistInfo
-	74,  // 194: tesla_protocol.VCSEC.ToUIMessage.whitelistEntryInfo:type_name -> tesla_protocol.VCSEC.WhitelistEntryInfo
-	94,  // 195: tesla_protocol.VCSEC.ToUIMessage.keyStatusInfo:type_name -> tesla_protocol.VCSEC.KeyStatusInfo
-	148, // 196: tesla_protocol.VCSEC.ToUIMessage.unknownKeyInfo:type_name -> tesla_protocol.VCSEC.UnknownKeyInfo
-	55,  // 197: tesla_protocol.VCSEC.ToUIMessage.UIRequest:type_name -> tesla_protocol.VCSEC.UIRequest_E
-	68,  // 198: tesla_protocol.VCSEC.ToVCSECMessageV0Protocol.signedMessage:type_name -> tesla_protocol.VCSEC.SignedMessage
-	93,  // 199: tesla_protocol.VCSEC.UnknownKeyInfo.keyStatus:type_name -> tesla_protocol.VCSEC.KeyStatus
-	72,  // 200: tesla_protocol.VCSEC.UnknownKeyInfo.publicKey:type_name -> tesla_protocol.VCSEC.PublicKey
-	1,   // 201: tesla_protocol.VCSEC.UnknownKeyInfo.keyFormFactor:type_name -> tesla_protocol.VCSEC.KeyFormFactor
-	88,  // 202: tesla_protocol.VCSEC.UnsecureNotification.closureStatuses:type_name -> tesla_protocol.VCSEC.ClosureStatuses
-	75,  // 203: tesla_protocol.VCSEC.UnsignedMessageUI.InformationRequest:type_name -> tesla_protocol.VCSEC.InformationRequest
-	3,   // 204: tesla_protocol.VCSEC.UnsignedMessageUI.RKEAction:type_name -> tesla_protocol.VCSEC.RKEAction_E
-	79,  // 205: tesla_protocol.VCSEC.UnsignedMessageUI.WhitelistOperation:type_name -> tesla_protocol.VCSEC.WhitelistOperation
-	154, // 206: tesla_protocol.VCSEC.UnsignedMessageUI.BLENickName:type_name -> tesla_protocol.VCSEC.VehicleBLENickName
-	122, // 207: tesla_protocol.VCSEC.UpdaterCommand.getCodeDescriptor:type_name -> tesla_protocol.VCSEC.GetCodeDescriptor
-	142, // 208: tesla_protocol.VCSEC.UpdaterCommand.setUpdaterLocation:type_name -> tesla_protocol.VCSEC.SetUpdaterLocation
-	145, // 209: tesla_protocol.VCSEC.UpdaterCommand.stageBlock:type_name -> tesla_protocol.VCSEC.StageBlock
-	155, // 210: tesla_protocol.VCSEC.UpdaterCommand.verifyAndInstallApp:type_name -> tesla_protocol.VCSEC.VerifyAndInstallApp
-	108, // 211: tesla_protocol.VCSEC.UpdaterResponse.codeDescriptorMessage:type_name -> tesla_protocol.VCSEC.CodeDescriptor
-	153, // 212: tesla_protocol.VCSEC.UpdaterResponse.updaterStatus:type_name -> tesla_protocol.VCSEC.UpdaterStatus
-	58,  // 213: tesla_protocol.VCSEC.UpdaterStatus.statusCode:type_name -> tesla_protocol.VCSEC.UpdaterStatusCode
-	57,  // 214: tesla_protocol.VCSEC.UpdaterStatus.location:type_name -> tesla_protocol.VCSEC.UpdaterLocation
-	60,  // 215: tesla_protocol.VCSEC.WatchAppStateEvent.field_1:type_name -> tesla_protocol.VCSEC.iOS_AppState
-	216, // [216:216] is the sub-list for method output_type
-	216, // [216:216] is the sub-list for method input_type
-	216, // [216:216] is the sub-list for extension type_name
-	216, // [216:216] is the sub-list for extension extendee
-	0,   // [0:216] is the sub-list for field type_name
+	91,  // 101: tesla_protocol.VCSEC.VehicleStatus.keyLocationStatus:type_name -> tesla_protocol.VCSEC.KeyLocationStatus
+	23,  // 102: tesla_protocol.VCSEC.VehicleStatus.motionControlActivationState:type_name -> tesla_protocol.VCSEC.MotionControlActivationState_E
+	97,  // 103: tesla_protocol.VCSEC.FromVCSECMessage.vehicleStatus:type_name -> tesla_protocol.VCSEC.VehicleStatus
+	86,  // 104: tesla_protocol.VCSEC.FromVCSECMessage.authenticationRequest:type_name -> tesla_protocol.VCSEC.AuthenticationRequest
+	83,  // 105: tesla_protocol.VCSEC.FromVCSECMessage.commandStatus:type_name -> tesla_protocol.VCSEC.CommandStatus
+	92,  // 106: tesla_protocol.VCSEC.FromVCSECMessage.personalizationInformation:type_name -> tesla_protocol.VCSEC.PersonalizationInformation
+	74,  // 107: tesla_protocol.VCSEC.FromVCSECMessage.whitelistInfo:type_name -> tesla_protocol.VCSEC.WhitelistInfo
+	75,  // 108: tesla_protocol.VCSEC.FromVCSECMessage.whitelistEntryInfo:type_name -> tesla_protocol.VCSEC.WhitelistEntryInfo
+	93,  // 109: tesla_protocol.VCSEC.FromVCSECMessage.capabilities:type_name -> tesla_protocol.VCSEC.Capabilities
+	95,  // 110: tesla_protocol.VCSEC.FromVCSECMessage.keyStatusInfo:type_name -> tesla_protocol.VCSEC.KeyStatusInfo
+	96,  // 111: tesla_protocol.VCSEC.FromVCSECMessage.activeKey:type_name -> tesla_protocol.VCSEC.ActiveKey
+	161, // 112: tesla_protocol.VCSEC.FromVCSECMessage.nominalError:type_name -> tesla_protocol.Errors.NominalError
+	142, // 113: tesla_protocol.VCSEC.FromVCSECMessage.sessionInfo:type_name -> tesla_protocol.VCSEC.SessionInfo
+	149, // 114: tesla_protocol.VCSEC.FromVCSECMessage.unknownKeyInfo:type_name -> tesla_protocol.VCSEC.UnknownKeyInfo
+	42,  // 115: tesla_protocol.VCSEC.FromVCSECMessage.genealogyRequest:type_name -> tesla_protocol.VCSEC.GenealogyRequest_E
+	46,  // 116: tesla_protocol.VCSEC.FromVCSECMessage.imuRequest:type_name -> tesla_protocol.VCSEC.IMURequest_E
+	150, // 117: tesla_protocol.VCSEC.FromVCSECMessage.unsecureNotification:type_name -> tesla_protocol.VCSEC.UnsecureNotification
+	162, // 118: tesla_protocol.VCSEC.FromVCSECMessage.epochSessionInfo:type_name -> tesla_protocol.Signatures.SessionInfo
+	26,  // 119: tesla_protocol.VCSEC.FromVCSECMessage.appDeviceInfoRequest:type_name -> tesla_protocol.VCSEC.AppDeviceInfoRequest_E
+	99,  // 120: tesla_protocol.VCSEC.FromVCSECMessage.alert:type_name -> tesla_protocol.VCSEC.Alert
+	129, // 121: tesla_protocol.VCSEC.FromVCSECMessage.NISessionRequest:type_name -> tesla_protocol.VCSEC.NISessionRequest
+	132, // 122: tesla_protocol.VCSEC.FromVCSECMessage.NISessionStop:type_name -> tesla_protocol.VCSEC.NISessionStop
+	126, // 123: tesla_protocol.VCSEC.FromVCSECMessage.NIBatchRequest:type_name -> tesla_protocol.VCSEC.NIBatchRequest
+	106, // 124: tesla_protocol.VCSEC.FromVCSECMessage.CPDMessage:type_name -> tesla_protocol.VCSEC.CPDMessage
+	134, // 125: tesla_protocol.VCSEC.FromVCSECMessage.NIStatusUpdate:type_name -> tesla_protocol.VCSEC.NIStatusUpdate
+	100, // 126: tesla_protocol.VCSEC.Alert.alertHandlePulledWithoutAuth:type_name -> tesla_protocol.VCSEC.AlertHandlePulledWithoutAuth
+	25,  // 127: tesla_protocol.VCSEC.Alert.alertConfirmation:type_name -> tesla_protocol.VCSEC.AlertConfirmation
+	45,  // 128: tesla_protocol.VCSEC.AlertHandlePulledWithoutAuth.handlePulled:type_name -> tesla_protocol.VCSEC.HandlePulled_E
+	125, // 129: tesla_protocol.VCSEC.AlertHandlePulledWithoutAuth.deviceSpecificPayload:type_name -> tesla_protocol.VCSEC.HandlePulledWithoutAuthDeviceSpecificPayload
+	27,  // 130: tesla_protocol.VCSEC.AppDeviceInfo.os:type_name -> tesla_protocol.VCSEC.AppOperatingSystem
+	57,  // 131: tesla_protocol.VCSEC.AppDeviceInfo.UWBAvailable:type_name -> tesla_protocol.VCSEC.UWBAvailability
+	138, // 132: tesla_protocol.VCSEC.AppDeviceInfo.phoneVersion:type_name -> tesla_protocol.VCSEC.PhoneVersionInfo
+	30,  // 133: tesla_protocol.VCSEC.AppDeviceInfo.batteryState:type_name -> tesla_protocol.VCSEC.BatteryState_E
+	52,  // 134: tesla_protocol.VCSEC.AppDeviceInfo.thermalState:type_name -> tesla_protocol.VCSEC.PhoneThermalState_E
+	104, // 135: tesla_protocol.VCSEC.AppEventLog.peerRemovedPairingInformation:type_name -> tesla_protocol.VCSEC.AppEventPeerRemovedPairingInformation
+	137, // 136: tesla_protocol.VCSEC.AppEventLog.phoneLogForHandlePulledWithoutAuthentication:type_name -> tesla_protocol.VCSEC.PhoneLogForHandlePulledWithoutAuthentication
+	102, // 137: tesla_protocol.VCSEC.AppEventLog.bondingStarted:type_name -> tesla_protocol.VCSEC.AppEventBondingStarted
+	71,  // 138: tesla_protocol.VCSEC.AppEventPeerRemovedPairingInformation.keyId:type_name -> tesla_protocol.VCSEC.KeyIdentifier
+	157, // 139: tesla_protocol.VCSEC.AppStateEvent.field_1:type_name -> tesla_protocol.VCSEC.WatchAppStateEvent
+	34,  // 140: tesla_protocol.VCSEC.CPDMessage.CPDNotification:type_name -> tesla_protocol.VCSEC.CPDNotification_E
+	33,  // 141: tesla_protocol.VCSEC.CPDResponse.CPDNotificationResponse:type_name -> tesla_protocol.VCSEC.CPDNotificationResponse_E
+	50,  // 142: tesla_protocol.VCSEC.ChangeOperationMode.operationMode:type_name -> tesla_protocol.VCSEC.OperationMode_E
+	58,  // 143: tesla_protocol.VCSEC.CodeDescriptor.codeDescriptorLocation:type_name -> tesla_protocol.VCSEC.UpdaterLocation
+	37,  // 144: tesla_protocol.VCSEC.DeviceMotion.states:type_name -> tesla_protocol.VCSEC.Device_Motion_State
+	36,  // 145: tesla_protocol.VCSEC.DeviceMotion.confidence:type_name -> tesla_protocol.VCSEC.Device_Motion_Confidence
+	116, // 146: tesla_protocol.VCSEC.FiraRequest.field_1:type_name -> tesla_protocol.VCSEC.FiraSessionRequest
+	117, // 147: tesla_protocol.VCSEC.FiraResponse.field_1:type_name -> tesla_protocol.VCSEC.FiraSessionResponse
+	71,  // 148: tesla_protocol.VCSEC.FiraResponse.field_3:type_name -> tesla_protocol.VCSEC.KeyIdentifier
+	39,  // 149: tesla_protocol.VCSEC.FiraSessionRequest.field_2:type_name -> tesla_protocol.VCSEC.FiraRangingType
+	40,  // 150: tesla_protocol.VCSEC.FiraSessionRequest.field_7:type_name -> tesla_protocol.VCSEC.FiraSTSMode
+	54,  // 151: tesla_protocol.VCSEC.FiraSessionRequest.field_9:type_name -> tesla_protocol.VCSEC.RangingUpdateRate
+	115, // 152: tesla_protocol.VCSEC.FiraSessionResponse.field_2:type_name -> tesla_protocol.VCSEC.FiraSessionData
+	38,  // 153: tesla_protocol.VCSEC.FiraSessionResponse.field_3:type_name -> tesla_protocol.VCSEC.FiraError_E
+	35,  // 154: tesla_protocol.VCSEC.FirmwareInfo.deviceTarget:type_name -> tesla_protocol.VCSEC.DeviceTarget
+	151, // 155: tesla_protocol.VCSEC.FromUIMessage.unsignedMessage:type_name -> tesla_protocol.VCSEC.UnsignedMessageUI
+	161, // 156: tesla_protocol.VCSEC.FromVCSECMessage_ResponseMessage.nominalError:type_name -> tesla_protocol.Errors.NominalError
+	121, // 157: tesla_protocol.VCSEC.GenealogyResponse.currentGenealogy:type_name -> tesla_protocol.VCSEC.Genealogy
+	43,  // 158: tesla_protocol.VCSEC.GenealogyResponse.status:type_name -> tesla_protocol.VCSEC.GenealogyStatus_E
+	58,  // 159: tesla_protocol.VCSEC.GetCodeDescriptor.location:type_name -> tesla_protocol.VCSEC.UpdaterLocation
+	44,  // 160: tesla_protocol.VCSEC.GetReaderKey.command:type_name -> tesla_protocol.VCSEC.GetReaderKeyCommand
+	8,   // 161: tesla_protocol.VCSEC.HandlePulledWithoutAuthDeviceSpecificPayload.authenticationLevel:type_name -> tesla_protocol.VCSEC.AuthenticationLevel_E
+	129, // 162: tesla_protocol.VCSEC.NIBatchRequest.requests:type_name -> tesla_protocol.VCSEC.NISessionRequest
+	130, // 163: tesla_protocol.VCSEC.NIBatchResponse.responses:type_name -> tesla_protocol.VCSEC.NISessionResponse
+	71,  // 164: tesla_protocol.VCSEC.NIBatchResponse.keyId:type_name -> tesla_protocol.VCSEC.KeyIdentifier
+	53,  // 165: tesla_protocol.VCSEC.NIBatchResponse.field_4:type_name -> tesla_protocol.VCSEC.RangingConfigType_E
+	29,  // 166: tesla_protocol.VCSEC.NISessionRequest.sessionId:type_name -> tesla_protocol.VCSEC.BLEEndpoint_E
+	29,  // 167: tesla_protocol.VCSEC.NISessionResponse.sessionId:type_name -> tesla_protocol.VCSEC.BLEEndpoint_E
+	128, // 168: tesla_protocol.VCSEC.NISessionResponse.NIConfigurationData:type_name -> tesla_protocol.VCSEC.NIConfigurationData
+	48,  // 169: tesla_protocol.VCSEC.NISessionResponse.errorCode:type_name -> tesla_protocol.VCSEC.NIError_E
+	29,  // 170: tesla_protocol.VCSEC.NISessionStatus.sessionId:type_name -> tesla_protocol.VCSEC.BLEEndpoint_E
+	49,  // 171: tesla_protocol.VCSEC.NISessionStatus.status:type_name -> tesla_protocol.VCSEC.NISessionStatus_E
+	29,  // 172: tesla_protocol.VCSEC.NISessionStop.sessionId:type_name -> tesla_protocol.VCSEC.BLEEndpoint_E
+	29,  // 173: tesla_protocol.VCSEC.NISessionStopped.sessionId:type_name -> tesla_protocol.VCSEC.BLEEndpoint_E
+	131, // 174: tesla_protocol.VCSEC.NIStatusUpdate.sessionStatus:type_name -> tesla_protocol.VCSEC.NISessionStatus
+	66,  // 175: tesla_protocol.VCSEC.PhoneKeyTelemetry_Android.serviceRunningState:type_name -> tesla_protocol.VCSEC.PhoneKeyTelemetry_Android.ServiceRunningState
+	67,  // 176: tesla_protocol.VCSEC.PhoneKeyTelemetry_Android.serviceStartReason:type_name -> tesla_protocol.VCSEC.PhoneKeyTelemetry_Android.ServiceStartReason
+	60,  // 177: tesla_protocol.VCSEC.PhoneKeyTelemetry_iOS.iBeaconState:type_name -> tesla_protocol.VCSEC.iBeaconState
+	32,  // 178: tesla_protocol.VCSEC.PhoneKeyTelemetry_iOS.CBManagerState:type_name -> tesla_protocol.VCSEC.CBManagerState
+	31,  // 179: tesla_protocol.VCSEC.PhoneKeyTelemetry_iOS.CBManagerAuthorization:type_name -> tesla_protocol.VCSEC.CBManagerAuthorization
+	63,  // 180: tesla_protocol.VCSEC.PhoneKeyTelemetry_iOS.CoreBTError:type_name -> tesla_protocol.VCSEC.iOS_CoreBTError
+	62,  // 181: tesla_protocol.VCSEC.PhoneKeyTelemetry_iOS.CoreBTATTErrorCode:type_name -> tesla_protocol.VCSEC.iOS_CoreBTATTErrorCode
+	64,  // 182: tesla_protocol.VCSEC.PhoneKeyTelemetry_iOS.launchReason:type_name -> tesla_protocol.VCSEC.iOS_LaunchReason
+	61,  // 183: tesla_protocol.VCSEC.PhoneKeyTelemetry_iOS.appState:type_name -> tesla_protocol.VCSEC.iOS_AppState
+	47,  // 184: tesla_protocol.VCSEC.PhoneLogForHandlePulledWithoutAuthentication.locationPermission:type_name -> tesla_protocol.VCSEC.LocationPermission
+	51,  // 185: tesla_protocol.VCSEC.PhoneLogForHandlePulledWithoutAuthentication.peripheralState:type_name -> tesla_protocol.VCSEC.PeripheralState
+	136, // 186: tesla_protocol.VCSEC.PhoneLogForHandlePulledWithoutAuthentication.iOS:type_name -> tesla_protocol.VCSEC.PhoneKeyTelemetry_iOS
+	135, // 187: tesla_protocol.VCSEC.PhoneLogForHandlePulledWithoutAuthentication.android:type_name -> tesla_protocol.VCSEC.PhoneKeyTelemetry_Android
+	68,  // 188: tesla_protocol.VCSEC.SecurityControl.immobilizationControl:type_name -> tesla_protocol.VCSEC.SecurityControl.ImmobilizationControl_E
+	58,  // 189: tesla_protocol.VCSEC.SetUpdaterLocation.updaterLocation:type_name -> tesla_protocol.VCSEC.UpdaterLocation
+	110, // 190: tesla_protocol.VCSEC.SleepManagerRequest.delaySleepRequest:type_name -> tesla_protocol.VCSEC.DelaySleepRequest
+	55,  // 191: tesla_protocol.VCSEC.SleepManagerRequest.sleepManagerCommand:type_name -> tesla_protocol.VCSEC.SleepManagerCommand_E
+	28,  // 192: tesla_protocol.VCSEC.SleepManagerStats.isBLETrimApplied:type_name -> tesla_protocol.VCSEC.BLEAdditionalTRIMApplied_E
+	83,  // 193: tesla_protocol.VCSEC.ToUIMessage.commandStatus:type_name -> tesla_protocol.VCSEC.CommandStatus
+	74,  // 194: tesla_protocol.VCSEC.ToUIMessage.whitelistInfo:type_name -> tesla_protocol.VCSEC.WhitelistInfo
+	75,  // 195: tesla_protocol.VCSEC.ToUIMessage.whitelistEntryInfo:type_name -> tesla_protocol.VCSEC.WhitelistEntryInfo
+	95,  // 196: tesla_protocol.VCSEC.ToUIMessage.keyStatusInfo:type_name -> tesla_protocol.VCSEC.KeyStatusInfo
+	149, // 197: tesla_protocol.VCSEC.ToUIMessage.unknownKeyInfo:type_name -> tesla_protocol.VCSEC.UnknownKeyInfo
+	56,  // 198: tesla_protocol.VCSEC.ToUIMessage.UIRequest:type_name -> tesla_protocol.VCSEC.UIRequest_E
+	69,  // 199: tesla_protocol.VCSEC.ToVCSECMessageV0Protocol.signedMessage:type_name -> tesla_protocol.VCSEC.SignedMessage
+	94,  // 200: tesla_protocol.VCSEC.UnknownKeyInfo.keyStatus:type_name -> tesla_protocol.VCSEC.KeyStatus
+	73,  // 201: tesla_protocol.VCSEC.UnknownKeyInfo.publicKey:type_name -> tesla_protocol.VCSEC.PublicKey
+	1,   // 202: tesla_protocol.VCSEC.UnknownKeyInfo.keyFormFactor:type_name -> tesla_protocol.VCSEC.KeyFormFactor
+	89,  // 203: tesla_protocol.VCSEC.UnsecureNotification.closureStatuses:type_name -> tesla_protocol.VCSEC.ClosureStatuses
+	76,  // 204: tesla_protocol.VCSEC.UnsignedMessageUI.InformationRequest:type_name -> tesla_protocol.VCSEC.InformationRequest
+	3,   // 205: tesla_protocol.VCSEC.UnsignedMessageUI.RKEAction:type_name -> tesla_protocol.VCSEC.RKEAction_E
+	80,  // 206: tesla_protocol.VCSEC.UnsignedMessageUI.WhitelistOperation:type_name -> tesla_protocol.VCSEC.WhitelistOperation
+	155, // 207: tesla_protocol.VCSEC.UnsignedMessageUI.BLENickName:type_name -> tesla_protocol.VCSEC.VehicleBLENickName
+	123, // 208: tesla_protocol.VCSEC.UpdaterCommand.getCodeDescriptor:type_name -> tesla_protocol.VCSEC.GetCodeDescriptor
+	143, // 209: tesla_protocol.VCSEC.UpdaterCommand.setUpdaterLocation:type_name -> tesla_protocol.VCSEC.SetUpdaterLocation
+	146, // 210: tesla_protocol.VCSEC.UpdaterCommand.stageBlock:type_name -> tesla_protocol.VCSEC.StageBlock
+	156, // 211: tesla_protocol.VCSEC.UpdaterCommand.verifyAndInstallApp:type_name -> tesla_protocol.VCSEC.VerifyAndInstallApp
+	109, // 212: tesla_protocol.VCSEC.UpdaterResponse.codeDescriptorMessage:type_name -> tesla_protocol.VCSEC.CodeDescriptor
+	154, // 213: tesla_protocol.VCSEC.UpdaterResponse.updaterStatus:type_name -> tesla_protocol.VCSEC.UpdaterStatus
+	59,  // 214: tesla_protocol.VCSEC.UpdaterStatus.statusCode:type_name -> tesla_protocol.VCSEC.UpdaterStatusCode
+	58,  // 215: tesla_protocol.VCSEC.UpdaterStatus.location:type_name -> tesla_protocol.VCSEC.UpdaterLocation
+	61,  // 216: tesla_protocol.VCSEC.WatchAppStateEvent.field_1:type_name -> tesla_protocol.VCSEC.iOS_AppState
+	217, // [217:217] is the sub-list for method output_type
+	217, // [217:217] is the sub-list for method input_type
+	217, // [217:217] is the sub-list for extension type_name
+	217, // [217:217] is the sub-list for extension extendee
+	0,   // [0:217] is the sub-list for field type_name
 }
 
 func init() { file_tesla_protocol_command_vcsec_proto_init() }
@@ -12865,7 +12942,7 @@ func file_tesla_protocol_command_vcsec_proto_init() {
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_tesla_protocol_command_vcsec_proto_rawDesc), len(file_tesla_protocol_command_vcsec_proto_rawDesc)),
-			NumEnums:      68,
+			NumEnums:      69,
 			NumMessages:   90,
 			NumExtensions: 0,
 			NumServices:   0,

@@ -45,13 +45,21 @@ message VehicleData {
     VehicleImageState vehicle_image_state = 27;  // TESLEMETRY-EXT
     SuspensionState suspension_state = 29;  // TESLEMETRY-EXT
     ChildPresenceDetectionState child_presence_detection_state = 30;  // TESLEMETRY-EXT
+    MediaNowPlayingState media_now_playing_state = 31;  // TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle
+    MediaPlaybackProgress media_playback_progress = 32;  // TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle
+    MediaVolumeState media_volume_state = 33;  // TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle
+    MediaAuthorizationState media_authorization_state = 34;  // TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle
     DisplayState display_state = 36;  // TESLEMETRY-EXT
+    MediaLoginState media_login_state = 38;  // TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle
     KeepOnAccessoryPortsState keep_on_accessory_ports_state = 39;  // TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle
+    ArcadeState arcade_state = 41;  // TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle
+    MobileAppNotifyState mobile_app_notify_state = 42;  // TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle
     // Each entry is an encoded CarServer.PiiKeyResponse (car_server.proto), declared
     // as bytes because vehicle.proto cannot import car_server.proto.
     repeated bytes pii_key_responses = 900;  // TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle
     // An encrypted envelope whose message type this repo does not publish.
     bytes wrapped_key = 901;  // TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle
+    google.protobuf.Timestamp last_client_timestamp = 902;  // TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle
     oneof optional_supports_optional_fields { bool supports_optional_fields = 999; }  // TESLEMETRY-EXT
 }
 
@@ -264,6 +272,10 @@ message DriveState {
     FsdLast7DaysUsage fsd_last_7_days_usage = 23;  // TESLEMETRY-EXT
     oneof optional_rainbow_road_enabled { bool rainbow_road_enabled = 24; }  // TESLEMETRY-EXT
     oneof optional_fsd_active { bool fsd_active = 25; }  // TESLEMETRY-EXT
+    oneof optional_mileage_bound_trial_fsd_miles_total { float mileage_bound_trial_fsd_miles_total = 26; }  // TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle
+    oneof optional_mileage_bound_trial_fsd_miles_max { float mileage_bound_trial_fsd_miles_max = 27; }  // TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle
+    oneof optional_mileage_bound_trial_limit_reached { bool mileage_bound_trial_limit_reached = 28; }  // TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle
+    oneof optional_vehicle_managed_limit_reached { bool vehicle_managed_limit_reached = 29; }  // TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle
     reserved 5;  // TESLEMETRY-EXT obsolete: odometerInHundredthsOfAMileOBSOLETE (int32)
     reserved 6;  // TESLEMETRY-EXT obsolete: speedFloatOBSOLETE (float)
 }
@@ -399,6 +411,18 @@ message ChargeState {
         EcosystemChargeModeSmartChargingFaultedLong = 4;
     }
 
+    enum ChargerModel {  // TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle
+        ChargerModelNone = 0;
+        ChargerModelWallCharger = 1;
+        ChargerModelSupercharger = 2;
+        ChargerModelSuperchargerV4 = 3;
+        ChargerModelUMC = 4;
+        ChargerModelGenericCharger = 5;
+        ChargerModelGenericFastCharger = 6;
+        ChargerModelUMCV2L = 7;
+        ChargerModelWC3Powerwall = 8;
+    }
+
     ChargingState charging_state = 1;
     ChargerType   fast_charger_type = 2;
     ChargerBrand  fast_charger_brand = 3;
@@ -518,6 +542,7 @@ message ChargeState {
     oneof optional_manual_precon_allowed { bool manual_precon_allowed = 731430; }  // TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle
     oneof optional_manual_precon_status { ManualPreconStatus manual_precon_status = 731431; }  // TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle
     oneof optional_ecosystem_charge_mode { EcosystemChargeMode ecosystem_charge_mode = 732457; }  // TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle
+    oneof optional_charger_model { ChargerModel charger_model = 744301; }  // TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle
     reserved 11;  // TESLEMETRY-EXT obsolete: batteryRangeOBSOLETE (float)
     reserved 12;  // TESLEMETRY-EXT obsolete: estBatteryRangeOBSOLETE (float)
     reserved 13;  // TESLEMETRY-EXT obsolete: idealBatteryRangeOBSOLETE (float)
@@ -711,6 +736,24 @@ enum AutopilotOverrideState {
     AutopilotOverrideState_OPTION_OVERRIDE        = 6;
     AutopilotOverrideState_VEHICLE_MANAGED        = 7;
     AutopilotOverrideState_UNKNOWN                = 8;
+    AutopilotOverrideState_VEHICLE_MANAGED_MILEAGEBOUND_TRIAL = 9;  // UNCONFIRMED: not yet confirmed on a live vehicle
+    AutopilotOverrideState_VEHICLE_MANAGED_INSTANT_TRIAL = 10;  // UNCONFIRMED: not yet confirmed on a live vehicle
+}
+
+// Where the vehicle's active driver-assistance entitlement comes from.
+// UNCONFIRMED: not yet confirmed on a live vehicle.
+enum AutopilotEntitlementSource {
+    AutopilotEntitlementSource_BASE = 0;
+    AutopilotEntitlementSource_SUBSCRIPTION = 1;
+    AutopilotEntitlementSource_TRIAL = 2;
+    AutopilotEntitlementSource_TIMEBOUND_SUBSCRIPTION = 3;
+    AutopilotEntitlementSource_TIMEBOUND_TRIAL = 4;
+    AutopilotEntitlementSource_OPTION_CODE = 5;
+    AutopilotEntitlementSource_OPTION_OVERRIDE = 6;
+    AutopilotEntitlementSource_VEHICLE_MANAGED_MONTHLY_TRIAL = 7;
+    AutopilotEntitlementSource_VEHICLE_MANAGED_MILEAGEBOUND_TRIAL = 8;
+    AutopilotEntitlementSource_VEHICLE_MANAGED_INSTANT_TRIAL = 9;
+    AutopilotEntitlementSource_UNKNOWN = 10;
 }
 // ===== TESLEMETRY-EXT END =====
 
@@ -898,6 +941,7 @@ message CurrentVehicleState {
     oneof optional_mobile_dashcam_viewer_enabled { bool mobile_dashcam_viewer_enabled = 54; }  // UNCONFIRMED: not yet confirmed on a live vehicle
     oneof optional_car_wrap_enabled { bool car_wrap_enabled = 55; }  // UNCONFIRMED: not yet confirmed on a live vehicle
     oneof optional_dashcam_last_save_epoch { uint64 dashcam_last_save_epoch = 56; }  // confirmed on a live vehicle
+    oneof optional_upkeep_mode { bool upkeep_mode = 57; }  // UNCONFIRMED: not yet confirmed on a live vehicle
     oneof optional_wiper_service_request { bool wiper_service_request = 58; }  // UNCONFIRMED: not yet confirmed on a live vehicle
     oneof optional_remote_photobooth_available { bool remote_photobooth_available = 59; }  // UNCONFIRMED: not yet confirmed on a live vehicle
     oneof optional_dog_mode_live_activity_key { string dog_mode_live_activity_key = 60; }  // UNCONFIRMED: not yet confirmed on a live vehicle
@@ -912,6 +956,8 @@ message CurrentVehicleState {
     oneof optional_field_70 { uint64 field_70 = 70; }  // confirmed on a live vehicle (varint); name and type not recovered
     oneof optional_halloween_mode { bool halloween_mode = 71; }  // UNCONFIRMED: not yet confirmed on a live vehicle
     oneof optional_trick_or_treat_mode { bool trick_or_treat_mode = 72; }  // UNCONFIRMED: not yet confirmed on a live vehicle
+    oneof optional_hitch_accessory_mode_on { bool hitch_accessory_mode_on = 73; }  // UNCONFIRMED: not yet confirmed on a live vehicle
+    oneof optional_santa_mode { bool santa_mode = 76; }  // UNCONFIRMED: not yet confirmed on a live vehicle
 }
 
 message DashcamUtils {
@@ -1660,6 +1706,7 @@ message EfficiencyPackage {
         Void MS2024 = 22;
         Void MX2024 = 23;
         Void MY2023SRRWD = 24;
+        Void field_26 = 26;  // UNCONFIRMED: not yet confirmed on a live vehicle; name not recovered
         Void MY2024C = 27;
         Void MY2024GFSHExportSRRWD = 28;
         Void M3Poppyseed2024C = 29;
@@ -1680,6 +1727,8 @@ message EfficiencyPackage {
         Void MS2026B = 44;
         Void M32026B = 45;
         Void MY2026US = 46;
+        Void field_47 = 47;  // UNCONFIRMED: not yet confirmed on a live vehicle; name not recovered
+        Void field_48 = 48;  // UNCONFIRMED: not yet confirmed on a live vehicle; name not recovered
     }
 }
 
@@ -1764,6 +1813,7 @@ message VehicleConfig {
         FrontFasciaCameraTypeNone = 0;
         FrontFasciaCameraTypeIMX963 = 1;
         FrontFasciaCameraTypeIMX00N = 2;
+        FrontFasciaCameraTypeType3 = 3;  // TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle
     }
 
     enum HeadlampType_E {
@@ -1986,6 +2036,8 @@ message VehicleConfig {
     oneof optional_autopilot_override_expire_time { int64 autopilot_override_expire_time = 198; }
     oneof optional_supports_dynamic_environments { bool supports_dynamic_environments = 199; }  // TESLEMETRY-EXT
     oneof optional_wheel_caps_on { bool wheel_caps_on = 200; }  // TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle
+    oneof optional_autopilot_reports_entitlement { bool autopilot_reports_entitlement = 202; }  // TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle
+    AutopilotEntitlementSource effective_autopilot_source = 203;  // TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle
     reserved 20;  // TESLEMETRY-EXT obsolete: eceRestrictionsOBSOLETE (bool)
     reserved 21;  // TESLEMETRY-EXT obsolete: euVehicleOBSOLETE (bool)
     reserved 22;  // TESLEMETRY-EXT obsolete: motorizedChargePortOBSOLETE (bool)
@@ -2112,6 +2164,7 @@ enum VehicleImageStateType {
     APVIZ_INVALID = 0;
     APVIZ_WRAP = 1;
     APVIZ_LICENSE_PLATE = 2;
+    APVIZ_DECAL = 3;  // UNCONFIRMED: not yet confirmed on a live vehicle
 }
 
 message VehicleImageData {
@@ -2182,6 +2235,182 @@ message KeepOnAccessoryPortsState {
     oneof optional_keep_on_cabin_12v_port_request { KeepOnAccessoryPortRequest keep_on_cabin_12v_port_request = 1; }
     oneof optional_keep_on_cabin_48v_port_request { KeepOnAccessoryPortRequest keep_on_cabin_48v_port_request = 2; }
     google.protobuf.Timestamp timestamp = 2000;
+}
+
+// In-car media, arcade and app notification states.
+
+// UNCONFIRMED: not yet confirmed on a live vehicle.
+message Image {
+    string raw_url = 1;
+}
+
+// UNCONFIRMED: not yet confirmed on a live vehicle.
+message NowPlayingItem {
+    string field_1 = 1;  // name not recovered
+    string field_2 = 2;  // name not recovered
+    Image image = 3;
+    MediaSourceType deprecated_source = 4;
+    uint32 field_5 = 5;  // name not recovered
+    string field_6 = 6;  // name not recovered
+    string field_7 = 7;  // name not recovered
+    string container_id = 9;
+    bool is_live = 10;
+    MediaSourceType media_source = 11;
+    TheaterSource theater_source = 12;
+    string unknown_theater_source = 13;
+}
+
+// UNCONFIRMED: not yet confirmed on a live vehicle.
+message PlaybackButton {
+    enum Type {
+        PLAY = 0;
+        PAUSE = 1;
+        STOP = 2;
+    }
+    Type type = 1;
+    bool field_2 = 2;  // name not recovered
+}
+
+// UNCONFIRMED: not yet confirmed on a live vehicle.
+message PlaybackSpeedButton {
+    enum Speed {
+        SPEED_UNKNOWN = 0;
+        SPEED_0_8X = 1;
+        SPEED_1_0X = 2;
+        SPEED_1_2X = 3;
+        SPEED_1_5X = 4;
+        SPEED_2_0X = 5;
+    }
+    bool field_1 = 1;  // name not recovered
+    Speed speed = 2;
+}
+
+// UNCONFIRMED: not yet confirmed on a live vehicle.
+message ToggleButton {
+    bool field_1 = 1;  // name not recovered
+    bool field_2 = 2;  // name not recovered
+}
+
+// UNCONFIRMED: not yet confirmed on a live vehicle.
+enum RepeatMode {
+    REPEAT_MODE_UNDETERMINED = 0;
+    REPEAT_MODE_OFF = 1;
+    REPEAT_MODE_TRACK = 2;
+    REPEAT_MODE_ALL = 3;
+}
+
+// UNCONFIRMED: not yet confirmed on a live vehicle.
+message RepeatButton {
+    bool field_1 = 1;  // name not recovered
+    RepeatMode mode = 2;
+}
+
+// UNCONFIRMED: not yet confirmed on a live vehicle.
+message SkipControls {
+    enum Type {
+        TRACK = 0;
+        SECONDS_15 = 1;
+        SCAN = 2;
+    }
+    Type type = 1;
+    bool can_skip_next = 2;
+    bool can_skip_previous = 3;
+}
+
+// UNCONFIRMED: not yet confirmed on a live vehicle.
+message NowPlayingControls {
+    bool can_view_queue = 1;
+    PlaybackSpeedButton playback_speed = 2;
+    PlaybackButton playback = 3;
+    ToggleButton field_4 = 4;  // name not recovered
+    RepeatButton repeat = 5;
+    ToggleButton field_6 = 6;  // name not recovered
+    SkipControls skip = 7;
+    bool is_loading = 8;
+    bool can_seek = 9;
+}
+
+// UNCONFIRMED: not yet confirmed on a live vehicle.
+message MediaNowPlayingState {
+    google.protobuf.Timestamp timestamp = 1;
+    NowPlayingItem current_item = 2;
+    MediaPlaybackStatus playback_status = 3;
+    bool is_showing_error = 4;
+    NowPlayingControls controls = 5;
+    bool video_allowed_front = 6;
+}
+
+// UNCONFIRMED: not yet confirmed on a live vehicle.
+message MediaPlaybackProgress {
+    google.protobuf.Timestamp timestamp = 1;
+    uint32 field_2 = 2;  // name not recovered
+    uint32 field_3 = 3;  // name not recovered
+    bool is_live = 4;
+}
+
+// UNCONFIRMED: not yet confirmed on a live vehicle.
+message VolumeState {
+    float field_1 = 1;  // name not recovered
+    float field_2 = 2;  // name not recovered
+    float field_3 = 3;  // name not recovered
+}
+
+// UNCONFIRMED: not yet confirmed on a live vehicle.
+message MediaVolumeState {
+    google.protobuf.Timestamp timestamp = 1;
+    VolumeState volume = 2;
+    bool assistant_voice_active = 3;
+}
+
+// UNCONFIRMED: not yet confirmed on a live vehicle.
+message ProfileAuthorizedSources {
+    string profile_uuid = 1;
+    bytes authorized_sources = 2;
+}
+
+// UNCONFIRMED: not yet confirmed on a live vehicle.
+message MediaAuthorizationState {
+    google.protobuf.Timestamp timestamp = 1;
+    bytes authorized_sources = 2;
+    repeated ProfileAuthorizedSources per_profile_authorized_sources = 3;
+    bool hey_grok_enabled = 4;
+    bool autoplay_music = 5;
+    bool tts_voiceover = 6;
+    bytes visible_sources = 7;
+}
+
+// UNCONFIRMED: not yet confirmed on a live vehicle.
+message MediaLoginState {
+    google.protobuf.Timestamp timestamp = 1;
+    string login_url = 2;
+    MediaSourceType source = 3;
+    string login_session_id = 4;
+    google.protobuf.Timestamp expires_at = 5;
+    string notification_id = 6;
+}
+
+// UNCONFIRMED: not yet confirmed on a live vehicle.
+message ArcadeState {
+    google.protobuf.Timestamp timestamp = 1;
+    bool front_arcade_open = 2;
+    string front_active_game = 3;
+    bool rear_arcade_open = 4;
+    string rear_active_game = 5;
+    uint32 catalog_id = 6;
+    string status_version = 7;
+}
+
+// UNCONFIRMED: not yet confirmed on a live vehicle.
+message RemoteGamepadNotification {
+    string app_name = 1;
+}
+
+// UNCONFIRMED: not yet confirmed on a live vehicle.
+message MobileAppNotifyState {
+    google.protobuf.Timestamp timestamp = 1;
+    string notify_session_id = 2;
+    google.protobuf.Timestamp expires_at = 3;
+    RemoteGamepadNotification remote_gamepad = 4;
 }
 // ===== TESLEMETRY-EXT END =====
 
@@ -2267,10 +2496,16 @@ enum MobileAppFeature {
     MOBILE_APP_FEATURE_BLE_MESSAGE_FRAMING = 83;
     MOBILE_APP_FEATURE_WAYPOINTS_REQUEST_ACCEPTS_COORDINATES = 84;
     MOBILE_APP_FEATURE_PHONE_SETTING_PREFERENCES_SYNC = 85;
+    MOBILE_APP_FEATURE_GAME_CONTROLLER = 86;  // UNCONFIRMED: not yet confirmed on a live vehicle
+    MOBILE_APP_FEATURE_ROBOTAXI_APP_MEDIA = 88;  // UNCONFIRMED: not yet confirmed on a live vehicle
     MOBILE_APP_FEATURE_UPLOAD_CAR_WRAP = 90;
     MOBILE_APP_FEATURE_SHARE_URLS_X = 91;
     MOBILE_APP_FEATURE_DISPLAY_BRIGHTNESS = 93;
+    MOBILE_APP_FEATURE_BLE_MESSAGE_REASSEMBLY = 94;  // UNCONFIRMED: not yet confirmed on a live vehicle
     MOBILE_APP_FEATURE_ANDROID_BLE_BONDING = 95;
     MOBILE_APP_FEATURE_APVIZ_WHEEL_CAPS = 97;
+    MOBILE_APP_FEATURE_THEATER_BROWSER_SHARE = 98;  // UNCONFIRMED: not yet confirmed on a live vehicle
+    MOBILE_APP_FEATURE_CANCEL_NAVIGATION = 101;  // UNCONFIRMED: not yet confirmed on a live vehicle
+    MOBILE_APP_FEATURE_UPLOAD_DECAL = 102;  // UNCONFIRMED: not yet confirmed on a live vehicle
 }
 // ===== TESLEMETRY-EXT END =====

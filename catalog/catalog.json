@@ -346,9 +346,9 @@
         "typescript": "packages/typescript/src/command",
         "python": "packages/python/tesla_protocol/command"
       },
-      "messages": 437,
-      "enums": 159,
-      "fields": 2222,
+      "messages": 489,
+      "enums": 172,
+      "fields": 2445,
       "files": [
         {
           "package": "CarServer",
@@ -1428,10 +1428,114 @@
                   "oneof": "vehicle_action_msg"
                 },
                 {
+                  "number": 152,
+                  "name": "gamepadInputAction",
+                  "type": "TYPE_MESSAGE",
+                  "type_name": ".CarServer.GamepadInputAction",
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": "vehicle_action_msg"
+                },
+                {
+                  "number": 156,
+                  "name": "gamepadConnectAction",
+                  "type": "TYPE_MESSAGE",
+                  "type_name": ".CarServer.GamepadConnectAction",
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": "vehicle_action_msg"
+                },
+                {
+                  "number": 158,
+                  "name": "launchAppAction",
+                  "type": "TYPE_MESSAGE",
+                  "type_name": ".CarServer.LaunchAppAction",
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": "vehicle_action_msg"
+                },
+                {
+                  "number": 159,
+                  "name": "getAppCatalogAction",
+                  "type": "TYPE_MESSAGE",
+                  "type_name": ".CarServer.GetAppCatalogAction",
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": "vehicle_action_msg"
+                },
+                {
+                  "number": 160,
+                  "name": "mediaSearchAction",
+                  "type": "TYPE_MESSAGE",
+                  "type_name": ".CarServer.MediaSearchAction",
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": "vehicle_action_msg"
+                },
+                {
+                  "number": 161,
+                  "name": "playMediaAction",
+                  "type": "TYPE_MESSAGE",
+                  "type_name": ".CarServer.PlayMediaAction",
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": "vehicle_action_msg"
+                },
+                {
+                  "number": 162,
+                  "name": "getAppStatusesAction",
+                  "type": "TYPE_MESSAGE",
+                  "type_name": ".CarServer.GetAppStatusesAction",
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": "vehicle_action_msg"
+                },
+                {
+                  "number": 163,
+                  "name": "getUpNextQueueAction",
+                  "type": "TYPE_MESSAGE",
+                  "type_name": ".CarServer.GetUpNextQueueAction",
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": "vehicle_action_msg"
+                },
+                {
+                  "number": 168,
+                  "name": "mediaSeek",
+                  "type": "TYPE_MESSAGE",
+                  "type_name": ".CarServer.MediaSeek",
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": "vehicle_action_msg"
+                },
+                {
+                  "number": 169,
+                  "name": "mediaPlaybackControl",
+                  "type": "TYPE_MESSAGE",
+                  "type_name": ".CarServer.MediaPlaybackControl",
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": "vehicle_action_msg"
+                },
+                {
+                  "number": 170,
+                  "name": "playFromQueueAction",
+                  "type": "TYPE_MESSAGE",
+                  "type_name": ".CarServer.PlayFromQueueAction",
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": "vehicle_action_msg"
+                },
+                {
                   "number": 171,
                   "name": "cancelVehicleDataSubscription",
                   "type": "TYPE_MESSAGE",
                   "type_name": ".CarServer.CancelVehicleDataSubscription",
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": "vehicle_action_msg"
+                },
+                {
+                  "number": 172,
+                  "name": "mediaRequestLoginUrlAction",
+                  "type": "TYPE_MESSAGE",
+                  "type_name": ".CarServer.MediaRequestLoginUrlAction",
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": "vehicle_action_msg"
+                },
+                {
+                  "number": 173,
+                  "name": "mediaSignOutAction",
+                  "type": "TYPE_MESSAGE",
+                  "type_name": ".CarServer.MediaSignOutAction",
                   "label": "LABEL_OPTIONAL",
                   "oneof": "vehicle_action_msg"
                 },
@@ -1456,6 +1560,14 @@
                   "name": "displayStateAction",
                   "type": "TYPE_MESSAGE",
                   "type_name": ".CarServer.DisplayStateAction",
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": "vehicle_action_msg"
+                },
+                {
+                  "number": 182,
+                  "name": "acknowledgeMediaLoginAction",
+                  "type": "TYPE_MESSAGE",
+                  "type_name": ".CarServer.AcknowledgeMediaLoginAction",
                   "label": "LABEL_OPTIONAL",
                   "oneof": "vehicle_action_msg"
                 },
@@ -1500,10 +1612,26 @@
                   "oneof": "vehicle_action_msg"
                 },
                 {
+                  "number": 741147,
+                  "name": "setMobileAppCapabilitiesAction",
+                  "type": "TYPE_MESSAGE",
+                  "type_name": ".CarServer.SetMobileAppCapabilitiesAction",
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": "vehicle_action_msg"
+                },
+                {
                   "number": 185,
                   "name": "dropNominalSuccessResponses",
                   "type": "TYPE_BOOL",
                   "type_name": null,
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                },
+                {
+                  "number": 186,
+                  "name": "clientTimestamp",
+                  "type": "TYPE_MESSAGE",
+                  "type_name": ".google.protobuf.Timestamp",
                   "label": "LABEL_OPTIONAL",
                   "oneof": null
                 }
@@ -1726,6 +1854,38 @@
                   "oneof": null
                 },
                 {
+                  "number": 26,
+                  "name": "getMediaNowPlayingState",
+                  "type": "TYPE_MESSAGE",
+                  "type_name": ".CarServer.GetMediaNowPlayingState",
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                },
+                {
+                  "number": 27,
+                  "name": "getMediaPlaybackProgress",
+                  "type": "TYPE_MESSAGE",
+                  "type_name": ".CarServer.GetMediaPlaybackProgress",
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                },
+                {
+                  "number": 28,
+                  "name": "getMediaVolumeState",
+                  "type": "TYPE_MESSAGE",
+                  "type_name": ".CarServer.GetMediaVolumeState",
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                },
+                {
+                  "number": 29,
+                  "name": "getMediaAuthorizationState",
+                  "type": "TYPE_MESSAGE",
+                  "type_name": ".CarServer.GetMediaAuthorizationState",
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                },
+                {
                   "number": 31,
                   "name": "getDisplayState",
                   "type": "TYPE_MESSAGE",
@@ -1734,10 +1894,34 @@
                   "oneof": null
                 },
                 {
+                  "number": 33,
+                  "name": "getMediaLoginState",
+                  "type": "TYPE_MESSAGE",
+                  "type_name": ".CarServer.GetMediaLoginState",
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                },
+                {
                   "number": 34,
                   "name": "getKeepOnAccessoryPortsState",
                   "type": "TYPE_MESSAGE",
                   "type_name": ".CarServer.GetKeepOnAccessoryPortsState",
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                },
+                {
+                  "number": 36,
+                  "name": "getArcadeState",
+                  "type": "TYPE_MESSAGE",
+                  "type_name": ".CarServer.GetArcadeState",
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                },
+                {
+                  "number": 37,
+                  "name": "getMobileAppNotifyState",
+                  "type": "TYPE_MESSAGE",
+                  "type_name": ".CarServer.GetMobileAppNotifyState",
                   "label": "LABEL_OPTIONAL",
                   "oneof": null
                 }
@@ -1890,6 +2074,76 @@
             {
               "fqn": ".CarServer.GetDisplayState",
               "name": "GetDisplayState",
+              "fields": [],
+              "oneofs": [],
+              "reserved_ranges": [],
+              "reserved_names": [],
+              "nested_messages": [],
+              "nested_enums": []
+            },
+            {
+              "fqn": ".CarServer.GetMediaNowPlayingState",
+              "name": "GetMediaNowPlayingState",
+              "fields": [],
+              "oneofs": [],
+              "reserved_ranges": [],
+              "reserved_names": [],
+              "nested_messages": [],
+              "nested_enums": []
+            },
+            {
+              "fqn": ".CarServer.GetMediaPlaybackProgress",
+              "name": "GetMediaPlaybackProgress",
+              "fields": [],
+              "oneofs": [],
+              "reserved_ranges": [],
+              "reserved_names": [],
+              "nested_messages": [],
+              "nested_enums": []
+            },
+            {
+              "fqn": ".CarServer.GetMediaVolumeState",
+              "name": "GetMediaVolumeState",
+              "fields": [],
+              "oneofs": [],
+              "reserved_ranges": [],
+              "reserved_names": [],
+              "nested_messages": [],
+              "nested_enums": []
+            },
+            {
+              "fqn": ".CarServer.GetMediaAuthorizationState",
+              "name": "GetMediaAuthorizationState",
+              "fields": [],
+              "oneofs": [],
+              "reserved_ranges": [],
+              "reserved_names": [],
+              "nested_messages": [],
+              "nested_enums": []
+            },
+            {
+              "fqn": ".CarServer.GetMediaLoginState",
+              "name": "GetMediaLoginState",
+              "fields": [],
+              "oneofs": [],
+              "reserved_ranges": [],
+              "reserved_names": [],
+              "nested_messages": [],
+              "nested_enums": []
+            },
+            {
+              "fqn": ".CarServer.GetArcadeState",
+              "name": "GetArcadeState",
+              "fields": [],
+              "oneofs": [],
+              "reserved_ranges": [],
+              "reserved_names": [],
+              "nested_messages": [],
+              "nested_enums": []
+            },
+            {
+              "fqn": ".CarServer.GetMobileAppNotifyState",
+              "name": "GetMobileAppNotifyState",
               "fields": [],
               "oneofs": [],
               "reserved_ranges": [],
@@ -2716,6 +2970,30 @@
                   "oneof": "response_msg"
                 },
                 {
+                  "number": 26,
+                  "name": "mediaSearchResponse",
+                  "type": "TYPE_MESSAGE",
+                  "type_name": ".CarServer.MediaSearchResponse",
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": "response_msg"
+                },
+                {
+                  "number": 29,
+                  "name": "getUpNextQueueResponse",
+                  "type": "TYPE_MESSAGE",
+                  "type_name": ".CarServer.GetUpNextQueueResponse",
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": "response_msg"
+                },
+                {
+                  "number": 30,
+                  "name": "mediaLoginUrlResponse",
+                  "type": "TYPE_MESSAGE",
+                  "type_name": ".CarServer.MediaLoginUrlResponse",
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": "response_msg"
+                },
+                {
                   "number": 31,
                   "name": "prepareMobileUploadResponse",
                   "type": "TYPE_MESSAGE",
@@ -2728,6 +3006,46 @@
                   "name": "putMobileUploadChunkResponse",
                   "type": "TYPE_MESSAGE",
                   "type_name": ".CarServer.PutMobileUploadChunkResponse",
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": "response_msg"
+                },
+                {
+                  "number": 34,
+                  "name": "gamepadConnectResponse",
+                  "type": "TYPE_MESSAGE",
+                  "type_name": ".CarServer.GamepadConnectResponse",
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": "response_msg"
+                },
+                {
+                  "number": 35,
+                  "name": "gamepadHeartbeat",
+                  "type": "TYPE_MESSAGE",
+                  "type_name": ".CarServer.GamepadHeartbeat",
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": "response_msg"
+                },
+                {
+                  "number": 36,
+                  "name": "gamepadRumble",
+                  "type": "TYPE_MESSAGE",
+                  "type_name": ".CarServer.GamepadRumble",
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": "response_msg"
+                },
+                {
+                  "number": 37,
+                  "name": "appCatalogResponse",
+                  "type": "TYPE_MESSAGE",
+                  "type_name": ".CarServer.AppCatalogResponse",
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": "response_msg"
+                },
+                {
+                  "number": 38,
+                  "name": "appStatusesResponse",
+                  "type": "TYPE_MESSAGE",
+                  "type_name": ".CarServer.AppStatusesResponse",
                   "label": "LABEL_OPTIONAL",
                   "oneof": "response_msg"
                 }
@@ -5524,6 +5842,38 @@
                   "oneof": null
                 },
                 {
+                  "number": 23,
+                  "name": "media_now_playing_state_max_update_rate_ms",
+                  "type": "TYPE_INT32",
+                  "type_name": null,
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                },
+                {
+                  "number": 24,
+                  "name": "media_playback_progress_max_update_rate_ms",
+                  "type": "TYPE_INT32",
+                  "type_name": null,
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                },
+                {
+                  "number": 25,
+                  "name": "media_volume_state_max_update_rate_ms",
+                  "type": "TYPE_INT32",
+                  "type_name": null,
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                },
+                {
+                  "number": 26,
+                  "name": "media_authorization_state_max_update_rate_ms",
+                  "type": "TYPE_INT32",
+                  "type_name": null,
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                },
+                {
                   "number": 28,
                   "name": "display_state_max_update_rate_ms",
                   "type": "TYPE_INT32",
@@ -5532,8 +5882,32 @@
                   "oneof": null
                 },
                 {
+                  "number": 30,
+                  "name": "media_login_state_max_update_rate_ms",
+                  "type": "TYPE_INT32",
+                  "type_name": null,
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                },
+                {
                   "number": 31,
                   "name": "keep_on_accessory_ports_state_max_update_rate_ms",
+                  "type": "TYPE_INT32",
+                  "type_name": null,
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                },
+                {
+                  "number": 32,
+                  "name": "arcade_state_max_update_rate_ms",
+                  "type": "TYPE_INT32",
+                  "type_name": null,
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                },
+                {
+                  "number": 33,
+                  "name": "mobile_app_notify_state_max_update_rate_ms",
                   "type": "TYPE_INT32",
                   "type_name": null,
                   "label": "LABEL_OPTIONAL",
@@ -5675,8 +6049,64 @@
                   "oneof": null
                 },
                 {
+                  "number": 19,
+                  "name": "media_now_playing_state_timestamp",
+                  "type": "TYPE_MESSAGE",
+                  "type_name": ".google.protobuf.Timestamp",
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                },
+                {
+                  "number": 20,
+                  "name": "media_playback_progress_timestamp",
+                  "type": "TYPE_MESSAGE",
+                  "type_name": ".google.protobuf.Timestamp",
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                },
+                {
+                  "number": 21,
+                  "name": "media_volume_state_timestamp",
+                  "type": "TYPE_MESSAGE",
+                  "type_name": ".google.protobuf.Timestamp",
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                },
+                {
+                  "number": 22,
+                  "name": "media_authorization_state_timestamp",
+                  "type": "TYPE_MESSAGE",
+                  "type_name": ".google.protobuf.Timestamp",
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                },
+                {
                   "number": 24,
                   "name": "display_state_timestamp",
+                  "type": "TYPE_MESSAGE",
+                  "type_name": ".google.protobuf.Timestamp",
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                },
+                {
+                  "number": 26,
+                  "name": "media_login_state_timestamp",
+                  "type": "TYPE_MESSAGE",
+                  "type_name": ".google.protobuf.Timestamp",
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                },
+                {
+                  "number": 27,
+                  "name": "arcade_state_timestamp",
+                  "type": "TYPE_MESSAGE",
+                  "type_name": ".google.protobuf.Timestamp",
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                },
+                {
+                  "number": 28,
+                  "name": "mobile_app_notify_state_timestamp",
                   "type": "TYPE_MESSAGE",
                   "type_name": ".google.protobuf.Timestamp",
                   "label": "LABEL_OPTIONAL",
@@ -8221,6 +8651,986 @@
               "reserved_names": [],
               "nested_messages": [],
               "nested_enums": []
+            },
+            {
+              "fqn": ".CarServer.GamepadInputAction",
+              "name": "GamepadInputAction",
+              "fields": [
+                {
+                  "number": 1,
+                  "name": "field_1",
+                  "type": "TYPE_BYTES",
+                  "type_name": null,
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                },
+                {
+                  "number": 2,
+                  "name": "timestampMsDeprecated",
+                  "type": "TYPE_UINT64",
+                  "type_name": null,
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                }
+              ],
+              "oneofs": [],
+              "reserved_ranges": [],
+              "reserved_names": [],
+              "nested_messages": [],
+              "nested_enums": []
+            },
+            {
+              "fqn": ".CarServer.GamepadConnectAction",
+              "name": "GamepadConnectAction",
+              "fields": [
+                {
+                  "number": 1,
+                  "name": "field_1",
+                  "type": "TYPE_BOOL",
+                  "type_name": null,
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                }
+              ],
+              "oneofs": [],
+              "reserved_ranges": [],
+              "reserved_names": [],
+              "nested_messages": [],
+              "nested_enums": []
+            },
+            {
+              "fqn": ".CarServer.GamepadConnectResponse",
+              "name": "GamepadConnectResponse",
+              "fields": [
+                {
+                  "number": 1,
+                  "name": "status",
+                  "type": "TYPE_ENUM",
+                  "type_name": ".CarServer.GamepadConnectStatus",
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                },
+                {
+                  "number": 2,
+                  "name": "playerIndex",
+                  "type": "TYPE_UINT32",
+                  "type_name": null,
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                },
+                {
+                  "number": 3,
+                  "name": "maxPlayers",
+                  "type": "TYPE_UINT32",
+                  "type_name": null,
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                }
+              ],
+              "oneofs": [],
+              "reserved_ranges": [],
+              "reserved_names": [],
+              "nested_messages": [],
+              "nested_enums": []
+            },
+            {
+              "fqn": ".CarServer.GamepadHeartbeat",
+              "name": "GamepadHeartbeat",
+              "fields": [
+                {
+                  "number": 1,
+                  "name": "playerIndex",
+                  "type": "TYPE_UINT32",
+                  "type_name": null,
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                },
+                {
+                  "number": 2,
+                  "name": "activePlayers",
+                  "type": "TYPE_UINT32",
+                  "type_name": null,
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                },
+                {
+                  "number": 3,
+                  "name": "maxPlayers",
+                  "type": "TYPE_UINT32",
+                  "type_name": null,
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                },
+                {
+                  "number": 4,
+                  "name": "lastSequence",
+                  "type": "TYPE_UINT32",
+                  "type_name": null,
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                },
+                {
+                  "number": 5,
+                  "name": "framesReceived",
+                  "type": "TYPE_UINT32",
+                  "type_name": null,
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                },
+                {
+                  "number": 6,
+                  "name": "framesDropped",
+                  "type": "TYPE_UINT32",
+                  "type_name": null,
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                },
+                {
+                  "number": 7,
+                  "name": "activeGame",
+                  "type": "TYPE_STRING",
+                  "type_name": null,
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                }
+              ],
+              "oneofs": [],
+              "reserved_ranges": [],
+              "reserved_names": [],
+              "nested_messages": [],
+              "nested_enums": []
+            },
+            {
+              "fqn": ".CarServer.GamepadRumble",
+              "name": "GamepadRumble",
+              "fields": [
+                {
+                  "number": 1,
+                  "name": "strongMagnitude",
+                  "type": "TYPE_UINT32",
+                  "type_name": null,
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                },
+                {
+                  "number": 2,
+                  "name": "weakMagnitude",
+                  "type": "TYPE_UINT32",
+                  "type_name": null,
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                },
+                {
+                  "number": 3,
+                  "name": "durationMs",
+                  "type": "TYPE_UINT32",
+                  "type_name": null,
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                }
+              ],
+              "oneofs": [],
+              "reserved_ranges": [],
+              "reserved_names": [],
+              "nested_messages": [],
+              "nested_enums": []
+            },
+            {
+              "fqn": ".CarServer.LaunchAppAction",
+              "name": "LaunchAppAction",
+              "fields": [
+                {
+                  "number": 1,
+                  "name": "appName",
+                  "type": "TYPE_STRING",
+                  "type_name": null,
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                }
+              ],
+              "oneofs": [],
+              "reserved_ranges": [],
+              "reserved_names": [],
+              "nested_messages": [],
+              "nested_enums": []
+            },
+            {
+              "fqn": ".CarServer.GetAppCatalogAction",
+              "name": "GetAppCatalogAction",
+              "fields": [],
+              "oneofs": [],
+              "reserved_ranges": [],
+              "reserved_names": [],
+              "nested_messages": [],
+              "nested_enums": []
+            },
+            {
+              "fqn": ".CarServer.GetAppStatusesAction",
+              "name": "GetAppStatusesAction",
+              "fields": [],
+              "oneofs": [],
+              "reserved_ranges": [],
+              "reserved_names": [],
+              "nested_messages": [],
+              "nested_enums": []
+            },
+            {
+              "fqn": ".CarServer.AppCatalogEntry",
+              "name": "AppCatalogEntry",
+              "fields": [
+                {
+                  "number": 1,
+                  "name": "field_1",
+                  "type": "TYPE_STRING",
+                  "type_name": null,
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                },
+                {
+                  "number": 2,
+                  "name": "field_2",
+                  "type": "TYPE_STRING",
+                  "type_name": null,
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                },
+                {
+                  "number": 3,
+                  "name": "kind",
+                  "type": "TYPE_ENUM",
+                  "type_name": ".CarServer.AppKind",
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                },
+                {
+                  "number": 4,
+                  "name": "showInLauncher",
+                  "type": "TYPE_BOOL",
+                  "type_name": null,
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                },
+                {
+                  "number": 5,
+                  "name": "field_5",
+                  "type": "TYPE_STRING",
+                  "type_name": null,
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                },
+                {
+                  "number": 6,
+                  "name": "numPlayers",
+                  "type": "TYPE_STRING",
+                  "type_name": null,
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                },
+                {
+                  "number": 7,
+                  "name": "controls",
+                  "type": "TYPE_ENUM",
+                  "type_name": ".CarServer.AppControl",
+                  "label": "LABEL_REPEATED",
+                  "oneof": null
+                }
+              ],
+              "oneofs": [],
+              "reserved_ranges": [],
+              "reserved_names": [],
+              "nested_messages": [],
+              "nested_enums": []
+            },
+            {
+              "fqn": ".CarServer.AppCatalogResponse",
+              "name": "AppCatalogResponse",
+              "fields": [
+                {
+                  "number": 1,
+                  "name": "catalogId",
+                  "type": "TYPE_UINT32",
+                  "type_name": null,
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                },
+                {
+                  "number": 2,
+                  "name": "entries",
+                  "type": "TYPE_MESSAGE",
+                  "type_name": ".CarServer.AppCatalogEntry",
+                  "label": "LABEL_REPEATED",
+                  "oneof": null
+                }
+              ],
+              "oneofs": [],
+              "reserved_ranges": [],
+              "reserved_names": [],
+              "nested_messages": [],
+              "nested_enums": []
+            },
+            {
+              "fqn": ".CarServer.AppStatus",
+              "name": "AppStatus",
+              "fields": [
+                {
+                  "number": 1,
+                  "name": "field_1",
+                  "type": "TYPE_STRING",
+                  "type_name": null,
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                },
+                {
+                  "number": 2,
+                  "name": "installState",
+                  "type": "TYPE_ENUM",
+                  "type_name": ".CarServer.AppInstallState",
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                }
+              ],
+              "oneofs": [],
+              "reserved_ranges": [],
+              "reserved_names": [],
+              "nested_messages": [],
+              "nested_enums": []
+            },
+            {
+              "fqn": ".CarServer.AppStatusesResponse",
+              "name": "AppStatusesResponse",
+              "fields": [
+                {
+                  "number": 1,
+                  "name": "statusVersion",
+                  "type": "TYPE_STRING",
+                  "type_name": null,
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                },
+                {
+                  "number": 2,
+                  "name": "statuses",
+                  "type": "TYPE_MESSAGE",
+                  "type_name": ".CarServer.AppStatus",
+                  "label": "LABEL_REPEATED",
+                  "oneof": null
+                }
+              ],
+              "oneofs": [],
+              "reserved_ranges": [],
+              "reserved_names": [],
+              "nested_messages": [],
+              "nested_enums": []
+            },
+            {
+              "fqn": ".CarServer.MediaSearchAction",
+              "name": "MediaSearchAction",
+              "fields": [
+                {
+                  "number": 1,
+                  "name": "source",
+                  "type": "TYPE_ENUM",
+                  "type_name": ".CarServer.MediaSourceType",
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                },
+                {
+                  "number": 2,
+                  "name": "field_2",
+                  "type": "TYPE_STRING",
+                  "type_name": null,
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                },
+                {
+                  "number": 3,
+                  "name": "mediaType",
+                  "type": "TYPE_ENUM",
+                  "type_name": ".CarServer.MediaType",
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                }
+              ],
+              "oneofs": [],
+              "reserved_ranges": [],
+              "reserved_names": [],
+              "nested_messages": [],
+              "nested_enums": []
+            },
+            {
+              "fqn": ".CarServer.SearchItem",
+              "name": "SearchItem",
+              "fields": [
+                {
+                  "number": 1,
+                  "name": "field_1",
+                  "type": "TYPE_STRING",
+                  "type_name": null,
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                },
+                {
+                  "number": 2,
+                  "name": "field_2",
+                  "type": "TYPE_STRING",
+                  "type_name": null,
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                },
+                {
+                  "number": 3,
+                  "name": "field_3",
+                  "type": "TYPE_STRING",
+                  "type_name": null,
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                },
+                {
+                  "number": 4,
+                  "name": "field_4",
+                  "type": "TYPE_STRING",
+                  "type_name": null,
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                },
+                {
+                  "number": 5,
+                  "name": "image",
+                  "type": "TYPE_MESSAGE",
+                  "type_name": ".CarServer.Image",
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                },
+                {
+                  "number": 6,
+                  "name": "source",
+                  "type": "TYPE_ENUM",
+                  "type_name": ".CarServer.MediaSourceType",
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                },
+                {
+                  "number": 7,
+                  "name": "topResult",
+                  "type": "TYPE_BOOL",
+                  "type_name": null,
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                }
+              ],
+              "oneofs": [],
+              "reserved_ranges": [],
+              "reserved_names": [],
+              "nested_messages": [],
+              "nested_enums": []
+            },
+            {
+              "fqn": ".CarServer.SearchResults",
+              "name": "SearchResults",
+              "fields": [
+                {
+                  "number": 1,
+                  "name": "field_1",
+                  "type": "TYPE_MESSAGE",
+                  "type_name": ".CarServer.SearchItem",
+                  "label": "LABEL_REPEATED",
+                  "oneof": null
+                },
+                {
+                  "number": 2,
+                  "name": "field_2",
+                  "type": "TYPE_MESSAGE",
+                  "type_name": ".CarServer.SearchItem",
+                  "label": "LABEL_REPEATED",
+                  "oneof": null
+                },
+                {
+                  "number": 3,
+                  "name": "field_3",
+                  "type": "TYPE_MESSAGE",
+                  "type_name": ".CarServer.SearchItem",
+                  "label": "LABEL_REPEATED",
+                  "oneof": null
+                },
+                {
+                  "number": 4,
+                  "name": "field_4",
+                  "type": "TYPE_MESSAGE",
+                  "type_name": ".CarServer.SearchItem",
+                  "label": "LABEL_REPEATED",
+                  "oneof": null
+                },
+                {
+                  "number": 5,
+                  "name": "field_5",
+                  "type": "TYPE_MESSAGE",
+                  "type_name": ".CarServer.SearchItem",
+                  "label": "LABEL_REPEATED",
+                  "oneof": null
+                },
+                {
+                  "number": 6,
+                  "name": "field_6",
+                  "type": "TYPE_MESSAGE",
+                  "type_name": ".CarServer.SearchItem",
+                  "label": "LABEL_REPEATED",
+                  "oneof": null
+                },
+                {
+                  "number": 7,
+                  "name": "field_7",
+                  "type": "TYPE_MESSAGE",
+                  "type_name": ".CarServer.SearchItem",
+                  "label": "LABEL_REPEATED",
+                  "oneof": null
+                },
+                {
+                  "number": 8,
+                  "name": "field_8",
+                  "type": "TYPE_MESSAGE",
+                  "type_name": ".CarServer.SearchItem",
+                  "label": "LABEL_REPEATED",
+                  "oneof": null
+                },
+                {
+                  "number": 9,
+                  "name": "field_9",
+                  "type": "TYPE_MESSAGE",
+                  "type_name": ".CarServer.SearchItem",
+                  "label": "LABEL_REPEATED",
+                  "oneof": null
+                },
+                {
+                  "number": 10,
+                  "name": "field_10",
+                  "type": "TYPE_MESSAGE",
+                  "type_name": ".CarServer.SearchItem",
+                  "label": "LABEL_REPEATED",
+                  "oneof": null
+                },
+                {
+                  "number": 11,
+                  "name": "field_11",
+                  "type": "TYPE_MESSAGE",
+                  "type_name": ".CarServer.SearchItem",
+                  "label": "LABEL_REPEATED",
+                  "oneof": null
+                },
+                {
+                  "number": 12,
+                  "name": "field_12",
+                  "type": "TYPE_MESSAGE",
+                  "type_name": ".CarServer.SearchItem",
+                  "label": "LABEL_REPEATED",
+                  "oneof": null
+                },
+                {
+                  "number": 13,
+                  "name": "field_13",
+                  "type": "TYPE_MESSAGE",
+                  "type_name": ".CarServer.SearchItem",
+                  "label": "LABEL_REPEATED",
+                  "oneof": null
+                }
+              ],
+              "oneofs": [],
+              "reserved_ranges": [],
+              "reserved_names": [],
+              "nested_messages": [],
+              "nested_enums": []
+            },
+            {
+              "fqn": ".CarServer.MediaSearchResponse",
+              "name": "MediaSearchResponse",
+              "fields": [
+                {
+                  "number": 1,
+                  "name": "results",
+                  "type": "TYPE_MESSAGE",
+                  "type_name": ".CarServer.SearchResults",
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                }
+              ],
+              "oneofs": [],
+              "reserved_ranges": [],
+              "reserved_names": [],
+              "nested_messages": [],
+              "nested_enums": []
+            },
+            {
+              "fqn": ".CarServer.PlayMediaAction",
+              "name": "PlayMediaAction",
+              "fields": [
+                {
+                  "number": 1,
+                  "name": "field_1",
+                  "type": "TYPE_STRING",
+                  "type_name": null,
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                },
+                {
+                  "number": 2,
+                  "name": "mediaType",
+                  "type": "TYPE_ENUM",
+                  "type_name": ".CarServer.MediaType",
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                },
+                {
+                  "number": 3,
+                  "name": "source",
+                  "type": "TYPE_ENUM",
+                  "type_name": ".CarServer.MediaSourceType",
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                }
+              ],
+              "oneofs": [],
+              "reserved_ranges": [],
+              "reserved_names": [],
+              "nested_messages": [],
+              "nested_enums": []
+            },
+            {
+              "fqn": ".CarServer.GetUpNextQueueAction",
+              "name": "GetUpNextQueueAction",
+              "fields": [
+                {
+                  "number": 1,
+                  "name": "maxItems",
+                  "type": "TYPE_UINT32",
+                  "type_name": null,
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                }
+              ],
+              "oneofs": [],
+              "reserved_ranges": [],
+              "reserved_names": [],
+              "nested_messages": [],
+              "nested_enums": []
+            },
+            {
+              "fqn": ".CarServer.GetUpNextQueueResponse",
+              "name": "GetUpNextQueueResponse",
+              "fields": [
+                {
+                  "number": 1,
+                  "name": "items",
+                  "type": "TYPE_MESSAGE",
+                  "type_name": ".CarServer.NowPlayingItem",
+                  "label": "LABEL_REPEATED",
+                  "oneof": null
+                },
+                {
+                  "number": 2,
+                  "name": "currentIndex",
+                  "type": "TYPE_UINT32",
+                  "type_name": null,
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                },
+                {
+                  "number": 3,
+                  "name": "totalCount",
+                  "type": "TYPE_UINT32",
+                  "type_name": null,
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                }
+              ],
+              "oneofs": [],
+              "reserved_ranges": [],
+              "reserved_names": [],
+              "nested_messages": [],
+              "nested_enums": []
+            },
+            {
+              "fqn": ".CarServer.MediaSeek",
+              "name": "MediaSeek",
+              "fields": [
+                {
+                  "number": 2,
+                  "name": "field_2",
+                  "type": "TYPE_UINT32",
+                  "type_name": null,
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                }
+              ],
+              "oneofs": [],
+              "reserved_ranges": [],
+              "reserved_names": [],
+              "nested_messages": [],
+              "nested_enums": []
+            },
+            {
+              "fqn": ".CarServer.MediaPlaybackControl",
+              "name": "MediaPlaybackControl",
+              "fields": [
+                {
+                  "number": 1,
+                  "name": "action",
+                  "type": "TYPE_ENUM",
+                  "type_name": ".CarServer.MediaPlaybackControl.Action",
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                }
+              ],
+              "oneofs": [],
+              "reserved_ranges": [],
+              "reserved_names": [],
+              "nested_messages": [],
+              "nested_enums": [
+                {
+                  "fqn": ".CarServer.MediaPlaybackControl.Action",
+                  "name": "Action",
+                  "values": [
+                    {
+                      "number": 0,
+                      "name": "ACTION_UNKNOWN"
+                    },
+                    {
+                      "number": 1,
+                      "name": "LIKE"
+                    },
+                    {
+                      "number": 2,
+                      "name": "UNLIKE"
+                    },
+                    {
+                      "number": 3,
+                      "name": "DISLIKE"
+                    },
+                    {
+                      "number": 4,
+                      "name": "SHUFFLE_ON"
+                    },
+                    {
+                      "number": 5,
+                      "name": "SHUFFLE_OFF"
+                    },
+                    {
+                      "number": 6,
+                      "name": "REPEAT_OFF"
+                    },
+                    {
+                      "number": 7,
+                      "name": "REPEAT_TRACK"
+                    },
+                    {
+                      "number": 8,
+                      "name": "REPEAT_ALL"
+                    }
+                  ],
+                  "reserved_ranges": [],
+                  "reserved_names": []
+                }
+              ]
+            },
+            {
+              "fqn": ".CarServer.PlayFromQueueAction",
+              "name": "PlayFromQueueAction",
+              "fields": [
+                {
+                  "number": 1,
+                  "name": "field_1",
+                  "type": "TYPE_STRING",
+                  "type_name": null,
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                },
+                {
+                  "number": 2,
+                  "name": "source",
+                  "type": "TYPE_ENUM",
+                  "type_name": ".CarServer.MediaSourceType",
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                },
+                {
+                  "number": 3,
+                  "name": "containerId",
+                  "type": "TYPE_STRING",
+                  "type_name": null,
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                }
+              ],
+              "oneofs": [],
+              "reserved_ranges": [],
+              "reserved_names": [],
+              "nested_messages": [],
+              "nested_enums": []
+            },
+            {
+              "fqn": ".CarServer.MediaRequestLoginUrlAction",
+              "name": "MediaRequestLoginUrlAction",
+              "fields": [
+                {
+                  "number": 1,
+                  "name": "source",
+                  "type": "TYPE_ENUM",
+                  "type_name": ".CarServer.MediaSourceType",
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                },
+                {
+                  "number": 2,
+                  "name": "profileUuid",
+                  "type": "TYPE_STRING",
+                  "type_name": null,
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                }
+              ],
+              "oneofs": [],
+              "reserved_ranges": [],
+              "reserved_names": [],
+              "nested_messages": [],
+              "nested_enums": []
+            },
+            {
+              "fqn": ".CarServer.MediaLoginUrlResponse",
+              "name": "MediaLoginUrlResponse",
+              "fields": [
+                {
+                  "number": 1,
+                  "name": "source",
+                  "type": "TYPE_ENUM",
+                  "type_name": ".CarServer.MediaSourceType",
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                },
+                {
+                  "number": 2,
+                  "name": "loginUrl",
+                  "type": "TYPE_STRING",
+                  "type_name": null,
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                },
+                {
+                  "number": 3,
+                  "name": "errorMessage",
+                  "type": "TYPE_STRING",
+                  "type_name": null,
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                },
+                {
+                  "number": 4,
+                  "name": "expiresAtMs",
+                  "type": "TYPE_INT64",
+                  "type_name": null,
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                },
+                {
+                  "number": 5,
+                  "name": "loginSessionId",
+                  "type": "TYPE_STRING",
+                  "type_name": null,
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                },
+                {
+                  "number": 6,
+                  "name": "userCode",
+                  "type": "TYPE_STRING",
+                  "type_name": null,
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                },
+                {
+                  "number": 7,
+                  "name": "profileUuid",
+                  "type": "TYPE_STRING",
+                  "type_name": null,
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                }
+              ],
+              "oneofs": [],
+              "reserved_ranges": [],
+              "reserved_names": [],
+              "nested_messages": [],
+              "nested_enums": []
+            },
+            {
+              "fqn": ".CarServer.MediaSignOutAction",
+              "name": "MediaSignOutAction",
+              "fields": [
+                {
+                  "number": 1,
+                  "name": "source",
+                  "type": "TYPE_ENUM",
+                  "type_name": ".CarServer.MediaSourceType",
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                },
+                {
+                  "number": 2,
+                  "name": "profileUuid",
+                  "type": "TYPE_STRING",
+                  "type_name": null,
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                }
+              ],
+              "oneofs": [],
+              "reserved_ranges": [],
+              "reserved_names": [],
+              "nested_messages": [],
+              "nested_enums": []
+            },
+            {
+              "fqn": ".CarServer.AcknowledgeMediaLoginAction",
+              "name": "AcknowledgeMediaLoginAction",
+              "fields": [
+                {
+                  "number": 1,
+                  "name": "loginSessionId",
+                  "type": "TYPE_STRING",
+                  "type_name": null,
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                }
+              ],
+              "oneofs": [],
+              "reserved_ranges": [],
+              "reserved_names": [],
+              "nested_messages": [],
+              "nested_enums": []
+            },
+            {
+              "fqn": ".CarServer.SetMobileAppCapabilitiesAction",
+              "name": "SetMobileAppCapabilitiesAction",
+              "fields": [
+                {
+                  "number": 1,
+                  "name": "field_1",
+                  "type": "TYPE_BYTES",
+                  "type_name": null,
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                },
+                {
+                  "number": 2,
+                  "name": "appVersion",
+                  "type": "TYPE_STRING",
+                  "type_name": null,
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                }
+              ],
+              "oneofs": [],
+              "reserved_ranges": [],
+              "reserved_names": [],
+              "nested_messages": [],
+              "nested_enums": []
             }
           ],
           "enums": [
@@ -8341,12 +9751,40 @@
                   "name": "child_presence_detection_state"
                 },
                 {
+                  "number": 25,
+                  "name": "media_now_playing_state"
+                },
+                {
+                  "number": 26,
+                  "name": "media_playback_progress"
+                },
+                {
+                  "number": 27,
+                  "name": "media_volume_state"
+                },
+                {
+                  "number": 28,
+                  "name": "media_authorization_state"
+                },
+                {
                   "number": 30,
                   "name": "display_state"
                 },
                 {
+                  "number": 32,
+                  "name": "media_login_state"
+                },
+                {
                   "number": 33,
                   "name": "keep_on_accessory_ports_state"
+                },
+                {
+                  "number": 35,
+                  "name": "arcade_state"
+                },
+                {
+                  "number": 36,
+                  "name": "mobile_app_notify_state"
                 },
                 {
                   "number": 6072,
@@ -8371,6 +9809,178 @@
                 {
                   "number": 2,
                   "name": "RemoteNavTripOrderAppend"
+                }
+              ],
+              "reserved_ranges": [],
+              "reserved_names": []
+            },
+            {
+              "fqn": ".CarServer.GamepadConnectStatus",
+              "name": "GamepadConnectStatus",
+              "values": [
+                {
+                  "number": 0,
+                  "name": "GAMEPAD_CONNECT_UNSPECIFIED"
+                },
+                {
+                  "number": 1,
+                  "name": "GAMEPAD_CONNECT_CONNECTED"
+                },
+                {
+                  "number": 2,
+                  "name": "GAMEPAD_CONNECT_TOO_MANY_PLAYERS"
+                },
+                {
+                  "number": 3,
+                  "name": "GAMEPAD_CONNECT_DISCONNECTED"
+                },
+                {
+                  "number": 4,
+                  "name": "GAMEPAD_CONNECT_FAILED"
+                }
+              ],
+              "reserved_ranges": [],
+              "reserved_names": []
+            },
+            {
+              "fqn": ".CarServer.AppKind",
+              "name": "AppKind",
+              "values": [
+                {
+                  "number": 0,
+                  "name": "APP_KIND_UNSPECIFIED"
+                },
+                {
+                  "number": 1,
+                  "name": "APP_KIND_GAME"
+                },
+                {
+                  "number": 2,
+                  "name": "APP_KIND_THEATER"
+                }
+              ],
+              "reserved_ranges": [],
+              "reserved_names": []
+            },
+            {
+              "fqn": ".CarServer.AppControl",
+              "name": "AppControl",
+              "values": [
+                {
+                  "number": 0,
+                  "name": "APP_CONTROL_UNSPECIFIED"
+                },
+                {
+                  "number": 1,
+                  "name": "APP_CONTROL_TOUCH"
+                },
+                {
+                  "number": 2,
+                  "name": "APP_CONTROL_CONTROLLER"
+                },
+                {
+                  "number": 3,
+                  "name": "APP_CONTROL_STEERING"
+                }
+              ],
+              "reserved_ranges": [],
+              "reserved_names": []
+            },
+            {
+              "fqn": ".CarServer.AppInstallState",
+              "name": "AppInstallState",
+              "values": [
+                {
+                  "number": 0,
+                  "name": "APP_INSTALL_STATE_UNSPECIFIED"
+                },
+                {
+                  "number": 1,
+                  "name": "APP_INSTALL_STATE_BUILTIN"
+                },
+                {
+                  "number": 2,
+                  "name": "APP_INSTALL_STATE_INSTALLED"
+                },
+                {
+                  "number": 3,
+                  "name": "APP_INSTALL_STATE_NOT_INSTALLED"
+                },
+                {
+                  "number": 4,
+                  "name": "APP_INSTALL_STATE_FAILED"
+                },
+                {
+                  "number": 5,
+                  "name": "APP_INSTALL_STATE_DOWNLOADING"
+                },
+                {
+                  "number": 6,
+                  "name": "APP_INSTALL_STATE_INSTALL_REQUESTED"
+                }
+              ],
+              "reserved_ranges": [],
+              "reserved_names": []
+            },
+            {
+              "fqn": ".CarServer.MediaType",
+              "name": "MediaType",
+              "values": [
+                {
+                  "number": 0,
+                  "name": "MEDIA_TYPE_UNKNOWN"
+                },
+                {
+                  "number": 1,
+                  "name": "MEDIA_TYPE_SONG"
+                },
+                {
+                  "number": 2,
+                  "name": "MEDIA_TYPE_ALBUM"
+                },
+                {
+                  "number": 3,
+                  "name": "MEDIA_TYPE_PLAYLIST"
+                },
+                {
+                  "number": 4,
+                  "name": "MEDIA_TYPE_ARTIST"
+                },
+                {
+                  "number": 5,
+                  "name": "MEDIA_TYPE_PODCAST"
+                },
+                {
+                  "number": 6,
+                  "name": "MEDIA_TYPE_EPISODE"
+                },
+                {
+                  "number": 7,
+                  "name": "MEDIA_TYPE_STATION"
+                },
+                {
+                  "number": 8,
+                  "name": "MEDIA_TYPE_KARAOKE"
+                },
+                {
+                  "number": 9,
+                  "name": "MEDIA_TYPE_CHANNEL"
+                },
+                {
+                  "number": 10,
+                  "name": "MEDIA_TYPE_RADIO"
+                },
+                {
+                  "number": 11,
+                  "name": "MEDIA_TYPE_AUDIOBOOK"
+                },
+                {
+                  "number": 12,
+                  "name": "MEDIA_TYPE_SPORT"
+                },
+                {
+                  "number": 13,
+                  "name": "MEDIA_TYPE_COLLECTION"
                 }
               ],
               "reserved_ranges": [],
@@ -12514,6 +14124,14 @@
                   "type_name": ".VCSEC.KeyLocationStatus",
                   "label": "LABEL_OPTIONAL",
                   "oneof": null
+                },
+                {
+                  "number": 9,
+                  "name": "motionControlActivationState",
+                  "type": "TYPE_ENUM",
+                  "type_name": ".VCSEC.MotionControlActivationState_E",
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
                 }
               ],
               "oneofs": [],
@@ -16057,6 +17675,38 @@
               "reserved_names": []
             },
             {
+              "fqn": ".VCSEC.MotionControlActivationState_E",
+              "name": "MotionControlActivationState_E",
+              "values": [
+                {
+                  "number": 0,
+                  "name": "MOTION_CONTROL_ACTIVATION_STATE_UNKNOWN"
+                },
+                {
+                  "number": 1,
+                  "name": "MOTION_CONTROL_ACTIVATION_STATE_IDLE"
+                },
+                {
+                  "number": 2,
+                  "name": "MOTION_CONTROL_ACTIVATION_STATE_BLOCKED"
+                },
+                {
+                  "number": 3,
+                  "name": "MOTION_CONTROL_ACTIVATION_STATE_PENDING"
+                },
+                {
+                  "number": 4,
+                  "name": "MOTION_CONTROL_ACTIVATION_STATE_ENABLED"
+                },
+                {
+                  "number": 5,
+                  "name": "MOTION_CONTROL_ACTIVATION_STATE_BLOCKED_BY_AUTONOMY"
+                }
+              ],
+              "reserved_ranges": [],
+              "reserved_names": []
+            },
+            {
               "fqn": ".VCSEC.Activity_E",
               "name": "Activity_E",
               "values": [
@@ -17670,6 +19320,38 @@
                   "oneof": null
                 },
                 {
+                  "number": 31,
+                  "name": "media_now_playing_state",
+                  "type": "TYPE_MESSAGE",
+                  "type_name": ".CarServer.MediaNowPlayingState",
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                },
+                {
+                  "number": 32,
+                  "name": "media_playback_progress",
+                  "type": "TYPE_MESSAGE",
+                  "type_name": ".CarServer.MediaPlaybackProgress",
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                },
+                {
+                  "number": 33,
+                  "name": "media_volume_state",
+                  "type": "TYPE_MESSAGE",
+                  "type_name": ".CarServer.MediaVolumeState",
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                },
+                {
+                  "number": 34,
+                  "name": "media_authorization_state",
+                  "type": "TYPE_MESSAGE",
+                  "type_name": ".CarServer.MediaAuthorizationState",
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                },
+                {
                   "number": 36,
                   "name": "display_state",
                   "type": "TYPE_MESSAGE",
@@ -17678,10 +19360,34 @@
                   "oneof": null
                 },
                 {
+                  "number": 38,
+                  "name": "media_login_state",
+                  "type": "TYPE_MESSAGE",
+                  "type_name": ".CarServer.MediaLoginState",
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                },
+                {
                   "number": 39,
                   "name": "keep_on_accessory_ports_state",
                   "type": "TYPE_MESSAGE",
                   "type_name": ".CarServer.KeepOnAccessoryPortsState",
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                },
+                {
+                  "number": 41,
+                  "name": "arcade_state",
+                  "type": "TYPE_MESSAGE",
+                  "type_name": ".CarServer.ArcadeState",
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                },
+                {
+                  "number": 42,
+                  "name": "mobile_app_notify_state",
+                  "type": "TYPE_MESSAGE",
+                  "type_name": ".CarServer.MobileAppNotifyState",
                   "label": "LABEL_OPTIONAL",
                   "oneof": null
                 },
@@ -17698,6 +19404,14 @@
                   "name": "wrapped_key",
                   "type": "TYPE_BYTES",
                   "type_name": null,
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                },
+                {
+                  "number": 902,
+                  "name": "last_client_timestamp",
+                  "type": "TYPE_MESSAGE",
+                  "type_name": ".google.protobuf.Timestamp",
                   "label": "LABEL_OPTIONAL",
                   "oneof": null
                 },
@@ -18966,6 +20680,38 @@
                   "type_name": null,
                   "label": "LABEL_OPTIONAL",
                   "oneof": "optional_fsd_active"
+                },
+                {
+                  "number": 26,
+                  "name": "mileage_bound_trial_fsd_miles_total",
+                  "type": "TYPE_FLOAT",
+                  "type_name": null,
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": "optional_mileage_bound_trial_fsd_miles_total"
+                },
+                {
+                  "number": 27,
+                  "name": "mileage_bound_trial_fsd_miles_max",
+                  "type": "TYPE_FLOAT",
+                  "type_name": null,
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": "optional_mileage_bound_trial_fsd_miles_max"
+                },
+                {
+                  "number": 28,
+                  "name": "mileage_bound_trial_limit_reached",
+                  "type": "TYPE_BOOL",
+                  "type_name": null,
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": "optional_mileage_bound_trial_limit_reached"
+                },
+                {
+                  "number": 29,
+                  "name": "vehicle_managed_limit_reached",
+                  "type": "TYPE_BOOL",
+                  "type_name": null,
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": "optional_vehicle_managed_limit_reached"
                 }
               ],
               "oneofs": [
@@ -18986,7 +20732,11 @@
                 "optional_fsd_total_miles_this_month",
                 "optional_fsd_streak_days",
                 "optional_rainbow_road_enabled",
-                "optional_fsd_active"
+                "optional_fsd_active",
+                "optional_mileage_bound_trial_fsd_miles_total",
+                "optional_mileage_bound_trial_fsd_miles_max",
+                "optional_mileage_bound_trial_limit_reached",
+                "optional_vehicle_managed_limit_reached"
               ],
               "reserved_ranges": [
                 [
@@ -19828,6 +21578,14 @@
                   "type_name": ".CarServer.ChargeState.EcosystemChargeMode",
                   "label": "LABEL_OPTIONAL",
                   "oneof": "optional_ecosystem_charge_mode"
+                },
+                {
+                  "number": 744301,
+                  "name": "charger_model",
+                  "type": "TYPE_ENUM",
+                  "type_name": ".CarServer.ChargeState.ChargerModel",
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": "optional_charger_model"
                 }
               ],
               "oneofs": [
@@ -19914,7 +21672,8 @@
                 "optional_manual_precon_supported",
                 "optional_manual_precon_allowed",
                 "optional_manual_precon_status",
-                "optional_ecosystem_charge_mode"
+                "optional_ecosystem_charge_mode",
+                "optional_charger_model"
               ],
               "reserved_ranges": [
                 [
@@ -20625,6 +22384,50 @@
                     {
                       "number": 4,
                       "name": "EcosystemChargeModeSmartChargingFaultedLong"
+                    }
+                  ],
+                  "reserved_ranges": [],
+                  "reserved_names": []
+                },
+                {
+                  "fqn": ".CarServer.ChargeState.ChargerModel",
+                  "name": "ChargerModel",
+                  "values": [
+                    {
+                      "number": 0,
+                      "name": "ChargerModelNone"
+                    },
+                    {
+                      "number": 1,
+                      "name": "ChargerModelWallCharger"
+                    },
+                    {
+                      "number": 2,
+                      "name": "ChargerModelSupercharger"
+                    },
+                    {
+                      "number": 3,
+                      "name": "ChargerModelSuperchargerV4"
+                    },
+                    {
+                      "number": 4,
+                      "name": "ChargerModelUMC"
+                    },
+                    {
+                      "number": 5,
+                      "name": "ChargerModelGenericCharger"
+                    },
+                    {
+                      "number": 6,
+                      "name": "ChargerModelGenericFastCharger"
+                    },
+                    {
+                      "number": 7,
+                      "name": "ChargerModelUMCV2L"
+                    },
+                    {
+                      "number": 8,
+                      "name": "ChargerModelWC3Powerwall"
                     }
                   ],
                   "reserved_ranges": [],
@@ -22461,6 +24264,14 @@
                   "oneof": "optional_dashcam_last_save_epoch"
                 },
                 {
+                  "number": 57,
+                  "name": "upkeep_mode",
+                  "type": "TYPE_BOOL",
+                  "type_name": null,
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": "optional_upkeep_mode"
+                },
+                {
                   "number": 58,
                   "name": "wiper_service_request",
                   "type": "TYPE_BOOL",
@@ -22571,6 +24382,22 @@
                   "type_name": null,
                   "label": "LABEL_OPTIONAL",
                   "oneof": "optional_trick_or_treat_mode"
+                },
+                {
+                  "number": 73,
+                  "name": "hitch_accessory_mode_on",
+                  "type": "TYPE_BOOL",
+                  "type_name": null,
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": "optional_hitch_accessory_mode_on"
+                },
+                {
+                  "number": 76,
+                  "name": "santa_mode",
+                  "type": "TYPE_BOOL",
+                  "type_name": null,
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": "optional_santa_mode"
                 }
               ],
               "oneofs": [
@@ -22620,6 +24447,7 @@
                 "optional_mobile_dashcam_viewer_enabled",
                 "optional_car_wrap_enabled",
                 "optional_dashcam_last_save_epoch",
+                "optional_upkeep_mode",
                 "optional_wiper_service_request",
                 "optional_remote_photobooth_available",
                 "optional_dog_mode_live_activity_key",
@@ -22632,7 +24460,9 @@
                 "optional_deck_lights_allowed",
                 "optional_field_70",
                 "optional_halloween_mode",
-                "optional_trick_or_treat_mode"
+                "optional_trick_or_treat_mode",
+                "optional_hitch_accessory_mode_on",
+                "optional_santa_mode"
               ],
               "reserved_ranges": [],
               "reserved_names": [],
@@ -26795,6 +28625,14 @@
                   "oneof": "type"
                 },
                 {
+                  "number": 26,
+                  "name": "field_26",
+                  "type": "TYPE_MESSAGE",
+                  "type_name": ".CarServer.Void",
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": "type"
+                },
+                {
                   "number": 27,
                   "name": "MY2024C",
                   "type": "TYPE_MESSAGE",
@@ -26949,6 +28787,22 @@
                 {
                   "number": 46,
                   "name": "MY2026US",
+                  "type": "TYPE_MESSAGE",
+                  "type_name": ".CarServer.Void",
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": "type"
+                },
+                {
+                  "number": 47,
+                  "name": "field_47",
+                  "type": "TYPE_MESSAGE",
+                  "type_name": ".CarServer.Void",
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": "type"
+                },
+                {
+                  "number": 48,
+                  "name": "field_48",
                   "type": "TYPE_MESSAGE",
                   "type_name": ".CarServer.Void",
                   "label": "LABEL_OPTIONAL",
@@ -27988,6 +29842,22 @@
                   "type_name": null,
                   "label": "LABEL_OPTIONAL",
                   "oneof": "optional_wheel_caps_on"
+                },
+                {
+                  "number": 202,
+                  "name": "autopilot_reports_entitlement",
+                  "type": "TYPE_BOOL",
+                  "type_name": null,
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": "optional_autopilot_reports_entitlement"
+                },
+                {
+                  "number": 203,
+                  "name": "effective_autopilot_source",
+                  "type": "TYPE_ENUM",
+                  "type_name": ".CarServer.AutopilotEntitlementSource",
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
                 }
               ],
               "oneofs": [
@@ -28064,7 +29934,8 @@
                 "optional_rear_light_hardware_variant",
                 "optional_autopilot_override_expire_time",
                 "optional_supports_dynamic_environments",
-                "optional_wheel_caps_on"
+                "optional_wheel_caps_on",
+                "optional_autopilot_reports_entitlement"
               ],
               "reserved_ranges": [
                 [
@@ -28710,6 +30581,10 @@
                     {
                       "number": 2,
                       "name": "FrontFasciaCameraTypeIMX00N"
+                    },
+                    {
+                      "number": 3,
+                      "name": "FrontFasciaCameraTypeType3"
                     }
                   ],
                   "reserved_ranges": [],
@@ -29824,6 +31699,887 @@
               "reserved_names": [],
               "nested_messages": [],
               "nested_enums": []
+            },
+            {
+              "fqn": ".CarServer.Image",
+              "name": "Image",
+              "fields": [
+                {
+                  "number": 1,
+                  "name": "raw_url",
+                  "type": "TYPE_STRING",
+                  "type_name": null,
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                }
+              ],
+              "oneofs": [],
+              "reserved_ranges": [],
+              "reserved_names": [],
+              "nested_messages": [],
+              "nested_enums": []
+            },
+            {
+              "fqn": ".CarServer.NowPlayingItem",
+              "name": "NowPlayingItem",
+              "fields": [
+                {
+                  "number": 1,
+                  "name": "field_1",
+                  "type": "TYPE_STRING",
+                  "type_name": null,
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                },
+                {
+                  "number": 2,
+                  "name": "field_2",
+                  "type": "TYPE_STRING",
+                  "type_name": null,
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                },
+                {
+                  "number": 3,
+                  "name": "image",
+                  "type": "TYPE_MESSAGE",
+                  "type_name": ".CarServer.Image",
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                },
+                {
+                  "number": 4,
+                  "name": "deprecated_source",
+                  "type": "TYPE_ENUM",
+                  "type_name": ".CarServer.MediaSourceType",
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                },
+                {
+                  "number": 5,
+                  "name": "field_5",
+                  "type": "TYPE_UINT32",
+                  "type_name": null,
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                },
+                {
+                  "number": 6,
+                  "name": "field_6",
+                  "type": "TYPE_STRING",
+                  "type_name": null,
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                },
+                {
+                  "number": 7,
+                  "name": "field_7",
+                  "type": "TYPE_STRING",
+                  "type_name": null,
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                },
+                {
+                  "number": 9,
+                  "name": "container_id",
+                  "type": "TYPE_STRING",
+                  "type_name": null,
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                },
+                {
+                  "number": 10,
+                  "name": "is_live",
+                  "type": "TYPE_BOOL",
+                  "type_name": null,
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                },
+                {
+                  "number": 11,
+                  "name": "media_source",
+                  "type": "TYPE_ENUM",
+                  "type_name": ".CarServer.MediaSourceType",
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                },
+                {
+                  "number": 12,
+                  "name": "theater_source",
+                  "type": "TYPE_ENUM",
+                  "type_name": ".CarServer.TheaterSource",
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                },
+                {
+                  "number": 13,
+                  "name": "unknown_theater_source",
+                  "type": "TYPE_STRING",
+                  "type_name": null,
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                }
+              ],
+              "oneofs": [],
+              "reserved_ranges": [],
+              "reserved_names": [],
+              "nested_messages": [],
+              "nested_enums": []
+            },
+            {
+              "fqn": ".CarServer.PlaybackButton",
+              "name": "PlaybackButton",
+              "fields": [
+                {
+                  "number": 1,
+                  "name": "type",
+                  "type": "TYPE_ENUM",
+                  "type_name": ".CarServer.PlaybackButton.Type",
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                },
+                {
+                  "number": 2,
+                  "name": "field_2",
+                  "type": "TYPE_BOOL",
+                  "type_name": null,
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                }
+              ],
+              "oneofs": [],
+              "reserved_ranges": [],
+              "reserved_names": [],
+              "nested_messages": [],
+              "nested_enums": [
+                {
+                  "fqn": ".CarServer.PlaybackButton.Type",
+                  "name": "Type",
+                  "values": [
+                    {
+                      "number": 0,
+                      "name": "PLAY"
+                    },
+                    {
+                      "number": 1,
+                      "name": "PAUSE"
+                    },
+                    {
+                      "number": 2,
+                      "name": "STOP"
+                    }
+                  ],
+                  "reserved_ranges": [],
+                  "reserved_names": []
+                }
+              ]
+            },
+            {
+              "fqn": ".CarServer.PlaybackSpeedButton",
+              "name": "PlaybackSpeedButton",
+              "fields": [
+                {
+                  "number": 1,
+                  "name": "field_1",
+                  "type": "TYPE_BOOL",
+                  "type_name": null,
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                },
+                {
+                  "number": 2,
+                  "name": "speed",
+                  "type": "TYPE_ENUM",
+                  "type_name": ".CarServer.PlaybackSpeedButton.Speed",
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                }
+              ],
+              "oneofs": [],
+              "reserved_ranges": [],
+              "reserved_names": [],
+              "nested_messages": [],
+              "nested_enums": [
+                {
+                  "fqn": ".CarServer.PlaybackSpeedButton.Speed",
+                  "name": "Speed",
+                  "values": [
+                    {
+                      "number": 0,
+                      "name": "SPEED_UNKNOWN"
+                    },
+                    {
+                      "number": 1,
+                      "name": "SPEED_0_8X"
+                    },
+                    {
+                      "number": 2,
+                      "name": "SPEED_1_0X"
+                    },
+                    {
+                      "number": 3,
+                      "name": "SPEED_1_2X"
+                    },
+                    {
+                      "number": 4,
+                      "name": "SPEED_1_5X"
+                    },
+                    {
+                      "number": 5,
+                      "name": "SPEED_2_0X"
+                    }
+                  ],
+                  "reserved_ranges": [],
+                  "reserved_names": []
+                }
+              ]
+            },
+            {
+              "fqn": ".CarServer.ToggleButton",
+              "name": "ToggleButton",
+              "fields": [
+                {
+                  "number": 1,
+                  "name": "field_1",
+                  "type": "TYPE_BOOL",
+                  "type_name": null,
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                },
+                {
+                  "number": 2,
+                  "name": "field_2",
+                  "type": "TYPE_BOOL",
+                  "type_name": null,
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                }
+              ],
+              "oneofs": [],
+              "reserved_ranges": [],
+              "reserved_names": [],
+              "nested_messages": [],
+              "nested_enums": []
+            },
+            {
+              "fqn": ".CarServer.RepeatButton",
+              "name": "RepeatButton",
+              "fields": [
+                {
+                  "number": 1,
+                  "name": "field_1",
+                  "type": "TYPE_BOOL",
+                  "type_name": null,
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                },
+                {
+                  "number": 2,
+                  "name": "mode",
+                  "type": "TYPE_ENUM",
+                  "type_name": ".CarServer.RepeatMode",
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                }
+              ],
+              "oneofs": [],
+              "reserved_ranges": [],
+              "reserved_names": [],
+              "nested_messages": [],
+              "nested_enums": []
+            },
+            {
+              "fqn": ".CarServer.SkipControls",
+              "name": "SkipControls",
+              "fields": [
+                {
+                  "number": 1,
+                  "name": "type",
+                  "type": "TYPE_ENUM",
+                  "type_name": ".CarServer.SkipControls.Type",
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                },
+                {
+                  "number": 2,
+                  "name": "can_skip_next",
+                  "type": "TYPE_BOOL",
+                  "type_name": null,
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                },
+                {
+                  "number": 3,
+                  "name": "can_skip_previous",
+                  "type": "TYPE_BOOL",
+                  "type_name": null,
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                }
+              ],
+              "oneofs": [],
+              "reserved_ranges": [],
+              "reserved_names": [],
+              "nested_messages": [],
+              "nested_enums": [
+                {
+                  "fqn": ".CarServer.SkipControls.Type",
+                  "name": "Type",
+                  "values": [
+                    {
+                      "number": 0,
+                      "name": "TRACK"
+                    },
+                    {
+                      "number": 1,
+                      "name": "SECONDS_15"
+                    },
+                    {
+                      "number": 2,
+                      "name": "SCAN"
+                    }
+                  ],
+                  "reserved_ranges": [],
+                  "reserved_names": []
+                }
+              ]
+            },
+            {
+              "fqn": ".CarServer.NowPlayingControls",
+              "name": "NowPlayingControls",
+              "fields": [
+                {
+                  "number": 1,
+                  "name": "can_view_queue",
+                  "type": "TYPE_BOOL",
+                  "type_name": null,
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                },
+                {
+                  "number": 2,
+                  "name": "playback_speed",
+                  "type": "TYPE_MESSAGE",
+                  "type_name": ".CarServer.PlaybackSpeedButton",
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                },
+                {
+                  "number": 3,
+                  "name": "playback",
+                  "type": "TYPE_MESSAGE",
+                  "type_name": ".CarServer.PlaybackButton",
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                },
+                {
+                  "number": 4,
+                  "name": "field_4",
+                  "type": "TYPE_MESSAGE",
+                  "type_name": ".CarServer.ToggleButton",
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                },
+                {
+                  "number": 5,
+                  "name": "repeat",
+                  "type": "TYPE_MESSAGE",
+                  "type_name": ".CarServer.RepeatButton",
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                },
+                {
+                  "number": 6,
+                  "name": "field_6",
+                  "type": "TYPE_MESSAGE",
+                  "type_name": ".CarServer.ToggleButton",
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                },
+                {
+                  "number": 7,
+                  "name": "skip",
+                  "type": "TYPE_MESSAGE",
+                  "type_name": ".CarServer.SkipControls",
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                },
+                {
+                  "number": 8,
+                  "name": "is_loading",
+                  "type": "TYPE_BOOL",
+                  "type_name": null,
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                },
+                {
+                  "number": 9,
+                  "name": "can_seek",
+                  "type": "TYPE_BOOL",
+                  "type_name": null,
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                }
+              ],
+              "oneofs": [],
+              "reserved_ranges": [],
+              "reserved_names": [],
+              "nested_messages": [],
+              "nested_enums": []
+            },
+            {
+              "fqn": ".CarServer.MediaNowPlayingState",
+              "name": "MediaNowPlayingState",
+              "fields": [
+                {
+                  "number": 1,
+                  "name": "timestamp",
+                  "type": "TYPE_MESSAGE",
+                  "type_name": ".google.protobuf.Timestamp",
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                },
+                {
+                  "number": 2,
+                  "name": "current_item",
+                  "type": "TYPE_MESSAGE",
+                  "type_name": ".CarServer.NowPlayingItem",
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                },
+                {
+                  "number": 3,
+                  "name": "playback_status",
+                  "type": "TYPE_ENUM",
+                  "type_name": ".CarServer.MediaPlaybackStatus",
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                },
+                {
+                  "number": 4,
+                  "name": "is_showing_error",
+                  "type": "TYPE_BOOL",
+                  "type_name": null,
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                },
+                {
+                  "number": 5,
+                  "name": "controls",
+                  "type": "TYPE_MESSAGE",
+                  "type_name": ".CarServer.NowPlayingControls",
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                },
+                {
+                  "number": 6,
+                  "name": "video_allowed_front",
+                  "type": "TYPE_BOOL",
+                  "type_name": null,
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                }
+              ],
+              "oneofs": [],
+              "reserved_ranges": [],
+              "reserved_names": [],
+              "nested_messages": [],
+              "nested_enums": []
+            },
+            {
+              "fqn": ".CarServer.MediaPlaybackProgress",
+              "name": "MediaPlaybackProgress",
+              "fields": [
+                {
+                  "number": 1,
+                  "name": "timestamp",
+                  "type": "TYPE_MESSAGE",
+                  "type_name": ".google.protobuf.Timestamp",
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                },
+                {
+                  "number": 2,
+                  "name": "field_2",
+                  "type": "TYPE_UINT32",
+                  "type_name": null,
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                },
+                {
+                  "number": 3,
+                  "name": "field_3",
+                  "type": "TYPE_UINT32",
+                  "type_name": null,
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                },
+                {
+                  "number": 4,
+                  "name": "is_live",
+                  "type": "TYPE_BOOL",
+                  "type_name": null,
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                }
+              ],
+              "oneofs": [],
+              "reserved_ranges": [],
+              "reserved_names": [],
+              "nested_messages": [],
+              "nested_enums": []
+            },
+            {
+              "fqn": ".CarServer.VolumeState",
+              "name": "VolumeState",
+              "fields": [
+                {
+                  "number": 1,
+                  "name": "field_1",
+                  "type": "TYPE_FLOAT",
+                  "type_name": null,
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                },
+                {
+                  "number": 2,
+                  "name": "field_2",
+                  "type": "TYPE_FLOAT",
+                  "type_name": null,
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                },
+                {
+                  "number": 3,
+                  "name": "field_3",
+                  "type": "TYPE_FLOAT",
+                  "type_name": null,
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                }
+              ],
+              "oneofs": [],
+              "reserved_ranges": [],
+              "reserved_names": [],
+              "nested_messages": [],
+              "nested_enums": []
+            },
+            {
+              "fqn": ".CarServer.MediaVolumeState",
+              "name": "MediaVolumeState",
+              "fields": [
+                {
+                  "number": 1,
+                  "name": "timestamp",
+                  "type": "TYPE_MESSAGE",
+                  "type_name": ".google.protobuf.Timestamp",
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                },
+                {
+                  "number": 2,
+                  "name": "volume",
+                  "type": "TYPE_MESSAGE",
+                  "type_name": ".CarServer.VolumeState",
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                },
+                {
+                  "number": 3,
+                  "name": "assistant_voice_active",
+                  "type": "TYPE_BOOL",
+                  "type_name": null,
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                }
+              ],
+              "oneofs": [],
+              "reserved_ranges": [],
+              "reserved_names": [],
+              "nested_messages": [],
+              "nested_enums": []
+            },
+            {
+              "fqn": ".CarServer.ProfileAuthorizedSources",
+              "name": "ProfileAuthorizedSources",
+              "fields": [
+                {
+                  "number": 1,
+                  "name": "profile_uuid",
+                  "type": "TYPE_STRING",
+                  "type_name": null,
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                },
+                {
+                  "number": 2,
+                  "name": "authorized_sources",
+                  "type": "TYPE_BYTES",
+                  "type_name": null,
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                }
+              ],
+              "oneofs": [],
+              "reserved_ranges": [],
+              "reserved_names": [],
+              "nested_messages": [],
+              "nested_enums": []
+            },
+            {
+              "fqn": ".CarServer.MediaAuthorizationState",
+              "name": "MediaAuthorizationState",
+              "fields": [
+                {
+                  "number": 1,
+                  "name": "timestamp",
+                  "type": "TYPE_MESSAGE",
+                  "type_name": ".google.protobuf.Timestamp",
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                },
+                {
+                  "number": 2,
+                  "name": "authorized_sources",
+                  "type": "TYPE_BYTES",
+                  "type_name": null,
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                },
+                {
+                  "number": 3,
+                  "name": "per_profile_authorized_sources",
+                  "type": "TYPE_MESSAGE",
+                  "type_name": ".CarServer.ProfileAuthorizedSources",
+                  "label": "LABEL_REPEATED",
+                  "oneof": null
+                },
+                {
+                  "number": 4,
+                  "name": "hey_grok_enabled",
+                  "type": "TYPE_BOOL",
+                  "type_name": null,
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                },
+                {
+                  "number": 5,
+                  "name": "autoplay_music",
+                  "type": "TYPE_BOOL",
+                  "type_name": null,
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                },
+                {
+                  "number": 6,
+                  "name": "tts_voiceover",
+                  "type": "TYPE_BOOL",
+                  "type_name": null,
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                },
+                {
+                  "number": 7,
+                  "name": "visible_sources",
+                  "type": "TYPE_BYTES",
+                  "type_name": null,
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                }
+              ],
+              "oneofs": [],
+              "reserved_ranges": [],
+              "reserved_names": [],
+              "nested_messages": [],
+              "nested_enums": []
+            },
+            {
+              "fqn": ".CarServer.MediaLoginState",
+              "name": "MediaLoginState",
+              "fields": [
+                {
+                  "number": 1,
+                  "name": "timestamp",
+                  "type": "TYPE_MESSAGE",
+                  "type_name": ".google.protobuf.Timestamp",
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                },
+                {
+                  "number": 2,
+                  "name": "login_url",
+                  "type": "TYPE_STRING",
+                  "type_name": null,
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                },
+                {
+                  "number": 3,
+                  "name": "source",
+                  "type": "TYPE_ENUM",
+                  "type_name": ".CarServer.MediaSourceType",
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                },
+                {
+                  "number": 4,
+                  "name": "login_session_id",
+                  "type": "TYPE_STRING",
+                  "type_name": null,
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                },
+                {
+                  "number": 5,
+                  "name": "expires_at",
+                  "type": "TYPE_MESSAGE",
+                  "type_name": ".google.protobuf.Timestamp",
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                },
+                {
+                  "number": 6,
+                  "name": "notification_id",
+                  "type": "TYPE_STRING",
+                  "type_name": null,
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                }
+              ],
+              "oneofs": [],
+              "reserved_ranges": [],
+              "reserved_names": [],
+              "nested_messages": [],
+              "nested_enums": []
+            },
+            {
+              "fqn": ".CarServer.ArcadeState",
+              "name": "ArcadeState",
+              "fields": [
+                {
+                  "number": 1,
+                  "name": "timestamp",
+                  "type": "TYPE_MESSAGE",
+                  "type_name": ".google.protobuf.Timestamp",
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                },
+                {
+                  "number": 2,
+                  "name": "front_arcade_open",
+                  "type": "TYPE_BOOL",
+                  "type_name": null,
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                },
+                {
+                  "number": 3,
+                  "name": "front_active_game",
+                  "type": "TYPE_STRING",
+                  "type_name": null,
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                },
+                {
+                  "number": 4,
+                  "name": "rear_arcade_open",
+                  "type": "TYPE_BOOL",
+                  "type_name": null,
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                },
+                {
+                  "number": 5,
+                  "name": "rear_active_game",
+                  "type": "TYPE_STRING",
+                  "type_name": null,
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                },
+                {
+                  "number": 6,
+                  "name": "catalog_id",
+                  "type": "TYPE_UINT32",
+                  "type_name": null,
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                },
+                {
+                  "number": 7,
+                  "name": "status_version",
+                  "type": "TYPE_STRING",
+                  "type_name": null,
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                }
+              ],
+              "oneofs": [],
+              "reserved_ranges": [],
+              "reserved_names": [],
+              "nested_messages": [],
+              "nested_enums": []
+            },
+            {
+              "fqn": ".CarServer.RemoteGamepadNotification",
+              "name": "RemoteGamepadNotification",
+              "fields": [
+                {
+                  "number": 1,
+                  "name": "app_name",
+                  "type": "TYPE_STRING",
+                  "type_name": null,
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                }
+              ],
+              "oneofs": [],
+              "reserved_ranges": [],
+              "reserved_names": [],
+              "nested_messages": [],
+              "nested_enums": []
+            },
+            {
+              "fqn": ".CarServer.MobileAppNotifyState",
+              "name": "MobileAppNotifyState",
+              "fields": [
+                {
+                  "number": 1,
+                  "name": "timestamp",
+                  "type": "TYPE_MESSAGE",
+                  "type_name": ".google.protobuf.Timestamp",
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                },
+                {
+                  "number": 2,
+                  "name": "notify_session_id",
+                  "type": "TYPE_STRING",
+                  "type_name": null,
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                },
+                {
+                  "number": 3,
+                  "name": "expires_at",
+                  "type": "TYPE_MESSAGE",
+                  "type_name": ".google.protobuf.Timestamp",
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                },
+                {
+                  "number": 4,
+                  "name": "remote_gamepad",
+                  "type": "TYPE_MESSAGE",
+                  "type_name": ".CarServer.RemoteGamepadNotification",
+                  "label": "LABEL_OPTIONAL",
+                  "oneof": null
+                }
+              ],
+              "oneofs": [],
+              "reserved_ranges": [],
+              "reserved_names": [],
+              "nested_messages": [],
+              "nested_enums": []
             }
           ],
           "enums": [
@@ -29894,6 +32650,66 @@
                 {
                   "number": 8,
                   "name": "AutopilotOverrideState_UNKNOWN"
+                },
+                {
+                  "number": 9,
+                  "name": "AutopilotOverrideState_VEHICLE_MANAGED_MILEAGEBOUND_TRIAL"
+                },
+                {
+                  "number": 10,
+                  "name": "AutopilotOverrideState_VEHICLE_MANAGED_INSTANT_TRIAL"
+                }
+              ],
+              "reserved_ranges": [],
+              "reserved_names": []
+            },
+            {
+              "fqn": ".CarServer.AutopilotEntitlementSource",
+              "name": "AutopilotEntitlementSource",
+              "values": [
+                {
+                  "number": 0,
+                  "name": "AutopilotEntitlementSource_BASE"
+                },
+                {
+                  "number": 1,
+                  "name": "AutopilotEntitlementSource_SUBSCRIPTION"
+                },
+                {
+                  "number": 2,
+                  "name": "AutopilotEntitlementSource_TRIAL"
+                },
+                {
+                  "number": 3,
+                  "name": "AutopilotEntitlementSource_TIMEBOUND_SUBSCRIPTION"
+                },
+                {
+                  "number": 4,
+                  "name": "AutopilotEntitlementSource_TIMEBOUND_TRIAL"
+                },
+                {
+                  "number": 5,
+                  "name": "AutopilotEntitlementSource_OPTION_CODE"
+                },
+                {
+                  "number": 6,
+                  "name": "AutopilotEntitlementSource_OPTION_OVERRIDE"
+                },
+                {
+                  "number": 7,
+                  "name": "AutopilotEntitlementSource_VEHICLE_MANAGED_MONTHLY_TRIAL"
+                },
+                {
+                  "number": 8,
+                  "name": "AutopilotEntitlementSource_VEHICLE_MANAGED_MILEAGEBOUND_TRIAL"
+                },
+                {
+                  "number": 9,
+                  "name": "AutopilotEntitlementSource_VEHICLE_MANAGED_INSTANT_TRIAL"
+                },
+                {
+                  "number": 10,
+                  "name": "AutopilotEntitlementSource_UNKNOWN"
                 }
               ],
               "reserved_ranges": [],
@@ -30210,6 +33026,10 @@
                 {
                   "number": 2,
                   "name": "APVIZ_LICENSE_PLATE"
+                },
+                {
+                  "number": 3,
+                  "name": "APVIZ_DECAL"
                 }
               ],
               "reserved_ranges": [],
@@ -30226,6 +33046,30 @@
                 {
                   "number": 1,
                   "name": "KeepOnAccessoryPortRequest_On"
+                }
+              ],
+              "reserved_ranges": [],
+              "reserved_names": []
+            },
+            {
+              "fqn": ".CarServer.RepeatMode",
+              "name": "RepeatMode",
+              "values": [
+                {
+                  "number": 0,
+                  "name": "REPEAT_MODE_UNDETERMINED"
+                },
+                {
+                  "number": 1,
+                  "name": "REPEAT_MODE_OFF"
+                },
+                {
+                  "number": 2,
+                  "name": "REPEAT_MODE_TRACK"
+                },
+                {
+                  "number": 3,
+                  "name": "REPEAT_MODE_ALL"
                 }
               ],
               "reserved_ranges": [],
@@ -30536,6 +33380,14 @@
                   "name": "MOBILE_APP_FEATURE_PHONE_SETTING_PREFERENCES_SYNC"
                 },
                 {
+                  "number": 86,
+                  "name": "MOBILE_APP_FEATURE_GAME_CONTROLLER"
+                },
+                {
+                  "number": 88,
+                  "name": "MOBILE_APP_FEATURE_ROBOTAXI_APP_MEDIA"
+                },
+                {
                   "number": 90,
                   "name": "MOBILE_APP_FEATURE_UPLOAD_CAR_WRAP"
                 },
@@ -30548,12 +33400,28 @@
                   "name": "MOBILE_APP_FEATURE_DISPLAY_BRIGHTNESS"
                 },
                 {
+                  "number": 94,
+                  "name": "MOBILE_APP_FEATURE_BLE_MESSAGE_REASSEMBLY"
+                },
+                {
                   "number": 95,
                   "name": "MOBILE_APP_FEATURE_ANDROID_BLE_BONDING"
                 },
                 {
                   "number": 97,
                   "name": "MOBILE_APP_FEATURE_APVIZ_WHEEL_CAPS"
+                },
+                {
+                  "number": 98,
+                  "name": "MOBILE_APP_FEATURE_THEATER_BROWSER_SHARE"
+                },
+                {
+                  "number": 101,
+                  "name": "MOBILE_APP_FEATURE_CANCEL_NAVIGATION"
+                },
+                {
+                  "number": 102,
+                  "name": "MOBILE_APP_FEATURE_UPLOAD_DECAL"
                 }
               ],
               "reserved_ranges": [],
@@ -59142,9 +62010,9 @@
   "totals": {
     "source_files": 46,
     "groups": 6,
-    "messages": 1136,
-    "enums": 328,
-    "fields": 4028
+    "messages": 1188,
+    "enums": 341,
+    "fields": 4251
   },
   "registration": {
     "consistent": true,

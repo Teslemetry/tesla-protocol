@@ -107,8 +107,15 @@ const (
 	VehicleDataFields_soh_state                       VehicleDataFields = 22
 	VehicleDataFields_suspension_state                VehicleDataFields = 23
 	VehicleDataFields_child_presence_detection_state  VehicleDataFields = 24
+	VehicleDataFields_media_now_playing_state         VehicleDataFields = 25
+	VehicleDataFields_media_playback_progress         VehicleDataFields = 26
+	VehicleDataFields_media_volume_state              VehicleDataFields = 27
+	VehicleDataFields_media_authorization_state       VehicleDataFields = 28
 	VehicleDataFields_display_state                   VehicleDataFields = 30
+	VehicleDataFields_media_login_state               VehicleDataFields = 32
 	VehicleDataFields_keep_on_accessory_ports_state   VehicleDataFields = 33
+	VehicleDataFields_arcade_state                    VehicleDataFields = 35
+	VehicleDataFields_mobile_app_notify_state         VehicleDataFields = 36
 	VehicleDataFields_legacy_vehicle_state_media_info VehicleDataFields = 6072
 )
 
@@ -139,8 +146,15 @@ var (
 		22:   "soh_state",
 		23:   "suspension_state",
 		24:   "child_presence_detection_state",
+		25:   "media_now_playing_state",
+		26:   "media_playback_progress",
+		27:   "media_volume_state",
+		28:   "media_authorization_state",
 		30:   "display_state",
+		32:   "media_login_state",
 		33:   "keep_on_accessory_ports_state",
+		35:   "arcade_state",
+		36:   "mobile_app_notify_state",
 		6072: "legacy_vehicle_state_media_info",
 	}
 	VehicleDataFields_value = map[string]int32{
@@ -168,8 +182,15 @@ var (
 		"soh_state":                       22,
 		"suspension_state":                23,
 		"child_presence_detection_state":  24,
+		"media_now_playing_state":         25,
+		"media_playback_progress":         26,
+		"media_volume_state":              27,
+		"media_authorization_state":       28,
 		"display_state":                   30,
+		"media_login_state":               32,
 		"keep_on_accessory_ports_state":   33,
+		"arcade_state":                    35,
+		"mobile_app_notify_state":         36,
 		"legacy_vehicle_state_media_info": 6072,
 	}
 )
@@ -250,6 +271,310 @@ func (RemoteNavTripOrder_E) EnumDescriptor() ([]byte, []int) {
 	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{2}
 }
 
+// UNCONFIRMED: not yet confirmed on a live vehicle.
+type GamepadConnectStatus int32
+
+const (
+	GamepadConnectStatus_GAMEPAD_CONNECT_UNSPECIFIED      GamepadConnectStatus = 0
+	GamepadConnectStatus_GAMEPAD_CONNECT_CONNECTED        GamepadConnectStatus = 1
+	GamepadConnectStatus_GAMEPAD_CONNECT_TOO_MANY_PLAYERS GamepadConnectStatus = 2
+	GamepadConnectStatus_GAMEPAD_CONNECT_DISCONNECTED     GamepadConnectStatus = 3
+	GamepadConnectStatus_GAMEPAD_CONNECT_FAILED           GamepadConnectStatus = 4
+)
+
+// Enum value maps for GamepadConnectStatus.
+var (
+	GamepadConnectStatus_name = map[int32]string{
+		0: "GAMEPAD_CONNECT_UNSPECIFIED",
+		1: "GAMEPAD_CONNECT_CONNECTED",
+		2: "GAMEPAD_CONNECT_TOO_MANY_PLAYERS",
+		3: "GAMEPAD_CONNECT_DISCONNECTED",
+		4: "GAMEPAD_CONNECT_FAILED",
+	}
+	GamepadConnectStatus_value = map[string]int32{
+		"GAMEPAD_CONNECT_UNSPECIFIED":      0,
+		"GAMEPAD_CONNECT_CONNECTED":        1,
+		"GAMEPAD_CONNECT_TOO_MANY_PLAYERS": 2,
+		"GAMEPAD_CONNECT_DISCONNECTED":     3,
+		"GAMEPAD_CONNECT_FAILED":           4,
+	}
+)
+
+func (x GamepadConnectStatus) Enum() *GamepadConnectStatus {
+	p := new(GamepadConnectStatus)
+	*p = x
+	return p
+}
+
+func (x GamepadConnectStatus) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (GamepadConnectStatus) Descriptor() protoreflect.EnumDescriptor {
+	return file_tesla_protocol_command_car_server_proto_enumTypes[3].Descriptor()
+}
+
+func (GamepadConnectStatus) Type() protoreflect.EnumType {
+	return &file_tesla_protocol_command_car_server_proto_enumTypes[3]
+}
+
+func (x GamepadConnectStatus) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use GamepadConnectStatus.Descriptor instead.
+func (GamepadConnectStatus) EnumDescriptor() ([]byte, []int) {
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{3}
+}
+
+// UNCONFIRMED: not yet confirmed on a live vehicle.
+type AppKind int32
+
+const (
+	AppKind_APP_KIND_UNSPECIFIED AppKind = 0
+	AppKind_APP_KIND_GAME        AppKind = 1
+	AppKind_APP_KIND_THEATER     AppKind = 2
+)
+
+// Enum value maps for AppKind.
+var (
+	AppKind_name = map[int32]string{
+		0: "APP_KIND_UNSPECIFIED",
+		1: "APP_KIND_GAME",
+		2: "APP_KIND_THEATER",
+	}
+	AppKind_value = map[string]int32{
+		"APP_KIND_UNSPECIFIED": 0,
+		"APP_KIND_GAME":        1,
+		"APP_KIND_THEATER":     2,
+	}
+)
+
+func (x AppKind) Enum() *AppKind {
+	p := new(AppKind)
+	*p = x
+	return p
+}
+
+func (x AppKind) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (AppKind) Descriptor() protoreflect.EnumDescriptor {
+	return file_tesla_protocol_command_car_server_proto_enumTypes[4].Descriptor()
+}
+
+func (AppKind) Type() protoreflect.EnumType {
+	return &file_tesla_protocol_command_car_server_proto_enumTypes[4]
+}
+
+func (x AppKind) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use AppKind.Descriptor instead.
+func (AppKind) EnumDescriptor() ([]byte, []int) {
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{4}
+}
+
+// UNCONFIRMED: not yet confirmed on a live vehicle.
+type AppControl int32
+
+const (
+	AppControl_APP_CONTROL_UNSPECIFIED AppControl = 0
+	AppControl_APP_CONTROL_TOUCH       AppControl = 1
+	AppControl_APP_CONTROL_CONTROLLER  AppControl = 2
+	AppControl_APP_CONTROL_STEERING    AppControl = 3
+)
+
+// Enum value maps for AppControl.
+var (
+	AppControl_name = map[int32]string{
+		0: "APP_CONTROL_UNSPECIFIED",
+		1: "APP_CONTROL_TOUCH",
+		2: "APP_CONTROL_CONTROLLER",
+		3: "APP_CONTROL_STEERING",
+	}
+	AppControl_value = map[string]int32{
+		"APP_CONTROL_UNSPECIFIED": 0,
+		"APP_CONTROL_TOUCH":       1,
+		"APP_CONTROL_CONTROLLER":  2,
+		"APP_CONTROL_STEERING":    3,
+	}
+)
+
+func (x AppControl) Enum() *AppControl {
+	p := new(AppControl)
+	*p = x
+	return p
+}
+
+func (x AppControl) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (AppControl) Descriptor() protoreflect.EnumDescriptor {
+	return file_tesla_protocol_command_car_server_proto_enumTypes[5].Descriptor()
+}
+
+func (AppControl) Type() protoreflect.EnumType {
+	return &file_tesla_protocol_command_car_server_proto_enumTypes[5]
+}
+
+func (x AppControl) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use AppControl.Descriptor instead.
+func (AppControl) EnumDescriptor() ([]byte, []int) {
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{5}
+}
+
+// UNCONFIRMED: not yet confirmed on a live vehicle.
+type AppInstallState int32
+
+const (
+	AppInstallState_APP_INSTALL_STATE_UNSPECIFIED       AppInstallState = 0
+	AppInstallState_APP_INSTALL_STATE_BUILTIN           AppInstallState = 1
+	AppInstallState_APP_INSTALL_STATE_INSTALLED         AppInstallState = 2
+	AppInstallState_APP_INSTALL_STATE_NOT_INSTALLED     AppInstallState = 3
+	AppInstallState_APP_INSTALL_STATE_FAILED            AppInstallState = 4
+	AppInstallState_APP_INSTALL_STATE_DOWNLOADING       AppInstallState = 5
+	AppInstallState_APP_INSTALL_STATE_INSTALL_REQUESTED AppInstallState = 6
+)
+
+// Enum value maps for AppInstallState.
+var (
+	AppInstallState_name = map[int32]string{
+		0: "APP_INSTALL_STATE_UNSPECIFIED",
+		1: "APP_INSTALL_STATE_BUILTIN",
+		2: "APP_INSTALL_STATE_INSTALLED",
+		3: "APP_INSTALL_STATE_NOT_INSTALLED",
+		4: "APP_INSTALL_STATE_FAILED",
+		5: "APP_INSTALL_STATE_DOWNLOADING",
+		6: "APP_INSTALL_STATE_INSTALL_REQUESTED",
+	}
+	AppInstallState_value = map[string]int32{
+		"APP_INSTALL_STATE_UNSPECIFIED":       0,
+		"APP_INSTALL_STATE_BUILTIN":           1,
+		"APP_INSTALL_STATE_INSTALLED":         2,
+		"APP_INSTALL_STATE_NOT_INSTALLED":     3,
+		"APP_INSTALL_STATE_FAILED":            4,
+		"APP_INSTALL_STATE_DOWNLOADING":       5,
+		"APP_INSTALL_STATE_INSTALL_REQUESTED": 6,
+	}
+)
+
+func (x AppInstallState) Enum() *AppInstallState {
+	p := new(AppInstallState)
+	*p = x
+	return p
+}
+
+func (x AppInstallState) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (AppInstallState) Descriptor() protoreflect.EnumDescriptor {
+	return file_tesla_protocol_command_car_server_proto_enumTypes[6].Descriptor()
+}
+
+func (AppInstallState) Type() protoreflect.EnumType {
+	return &file_tesla_protocol_command_car_server_proto_enumTypes[6]
+}
+
+func (x AppInstallState) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use AppInstallState.Descriptor instead.
+func (AppInstallState) EnumDescriptor() ([]byte, []int) {
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{6}
+}
+
+// UNCONFIRMED: not yet confirmed on a live vehicle.
+type MediaType int32
+
+const (
+	MediaType_MEDIA_TYPE_UNKNOWN    MediaType = 0
+	MediaType_MEDIA_TYPE_SONG       MediaType = 1
+	MediaType_MEDIA_TYPE_ALBUM      MediaType = 2
+	MediaType_MEDIA_TYPE_PLAYLIST   MediaType = 3
+	MediaType_MEDIA_TYPE_ARTIST     MediaType = 4
+	MediaType_MEDIA_TYPE_PODCAST    MediaType = 5
+	MediaType_MEDIA_TYPE_EPISODE    MediaType = 6
+	MediaType_MEDIA_TYPE_STATION    MediaType = 7
+	MediaType_MEDIA_TYPE_KARAOKE    MediaType = 8
+	MediaType_MEDIA_TYPE_CHANNEL    MediaType = 9
+	MediaType_MEDIA_TYPE_RADIO      MediaType = 10
+	MediaType_MEDIA_TYPE_AUDIOBOOK  MediaType = 11
+	MediaType_MEDIA_TYPE_SPORT      MediaType = 12
+	MediaType_MEDIA_TYPE_COLLECTION MediaType = 13
+)
+
+// Enum value maps for MediaType.
+var (
+	MediaType_name = map[int32]string{
+		0:  "MEDIA_TYPE_UNKNOWN",
+		1:  "MEDIA_TYPE_SONG",
+		2:  "MEDIA_TYPE_ALBUM",
+		3:  "MEDIA_TYPE_PLAYLIST",
+		4:  "MEDIA_TYPE_ARTIST",
+		5:  "MEDIA_TYPE_PODCAST",
+		6:  "MEDIA_TYPE_EPISODE",
+		7:  "MEDIA_TYPE_STATION",
+		8:  "MEDIA_TYPE_KARAOKE",
+		9:  "MEDIA_TYPE_CHANNEL",
+		10: "MEDIA_TYPE_RADIO",
+		11: "MEDIA_TYPE_AUDIOBOOK",
+		12: "MEDIA_TYPE_SPORT",
+		13: "MEDIA_TYPE_COLLECTION",
+	}
+	MediaType_value = map[string]int32{
+		"MEDIA_TYPE_UNKNOWN":    0,
+		"MEDIA_TYPE_SONG":       1,
+		"MEDIA_TYPE_ALBUM":      2,
+		"MEDIA_TYPE_PLAYLIST":   3,
+		"MEDIA_TYPE_ARTIST":     4,
+		"MEDIA_TYPE_PODCAST":    5,
+		"MEDIA_TYPE_EPISODE":    6,
+		"MEDIA_TYPE_STATION":    7,
+		"MEDIA_TYPE_KARAOKE":    8,
+		"MEDIA_TYPE_CHANNEL":    9,
+		"MEDIA_TYPE_RADIO":      10,
+		"MEDIA_TYPE_AUDIOBOOK":  11,
+		"MEDIA_TYPE_SPORT":      12,
+		"MEDIA_TYPE_COLLECTION": 13,
+	}
+)
+
+func (x MediaType) Enum() *MediaType {
+	p := new(MediaType)
+	*p = x
+	return p
+}
+
+func (x MediaType) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (MediaType) Descriptor() protoreflect.EnumDescriptor {
+	return file_tesla_protocol_command_car_server_proto_enumTypes[7].Descriptor()
+}
+
+func (MediaType) Type() protoreflect.EnumType {
+	return &file_tesla_protocol_command_car_server_proto_enumTypes[7]
+}
+
+func (x MediaType) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use MediaType.Descriptor instead.
+func (MediaType) EnumDescriptor() ([]byte, []int) {
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{7}
+}
+
 type VehicleImageRequest_Type int32
 
 const (
@@ -280,11 +605,11 @@ func (x VehicleImageRequest_Type) String() string {
 }
 
 func (VehicleImageRequest_Type) Descriptor() protoreflect.EnumDescriptor {
-	return file_tesla_protocol_command_car_server_proto_enumTypes[3].Descriptor()
+	return file_tesla_protocol_command_car_server_proto_enumTypes[8].Descriptor()
 }
 
 func (VehicleImageRequest_Type) Type() protoreflect.EnumType {
-	return &file_tesla_protocol_command_car_server_proto_enumTypes[3]
+	return &file_tesla_protocol_command_car_server_proto_enumTypes[8]
 }
 
 func (x VehicleImageRequest_Type) Number() protoreflect.EnumNumber {
@@ -293,7 +618,7 @@ func (x VehicleImageRequest_Type) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use VehicleImageRequest_Type.Descriptor instead.
 func (VehicleImageRequest_Type) EnumDescriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{18, 0}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{25, 0}
 }
 
 type PrepareMobileUploadResponse_Status int32
@@ -353,11 +678,11 @@ func (x PrepareMobileUploadResponse_Status) String() string {
 }
 
 func (PrepareMobileUploadResponse_Status) Descriptor() protoreflect.EnumDescriptor {
-	return file_tesla_protocol_command_car_server_proto_enumTypes[4].Descriptor()
+	return file_tesla_protocol_command_car_server_proto_enumTypes[9].Descriptor()
 }
 
 func (PrepareMobileUploadResponse_Status) Type() protoreflect.EnumType {
-	return &file_tesla_protocol_command_car_server_proto_enumTypes[4]
+	return &file_tesla_protocol_command_car_server_proto_enumTypes[9]
 }
 
 func (x PrepareMobileUploadResponse_Status) Number() protoreflect.EnumNumber {
@@ -366,7 +691,7 @@ func (x PrepareMobileUploadResponse_Status) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use PrepareMobileUploadResponse_Status.Descriptor instead.
 func (PrepareMobileUploadResponse_Status) EnumDescriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{22, 0}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{29, 0}
 }
 
 type PutMobileUploadChunkResponse_Status int32
@@ -420,11 +745,11 @@ func (x PutMobileUploadChunkResponse_Status) String() string {
 }
 
 func (PutMobileUploadChunkResponse_Status) Descriptor() protoreflect.EnumDescriptor {
-	return file_tesla_protocol_command_car_server_proto_enumTypes[5].Descriptor()
+	return file_tesla_protocol_command_car_server_proto_enumTypes[10].Descriptor()
 }
 
 func (PutMobileUploadChunkResponse_Status) Type() protoreflect.EnumType {
-	return &file_tesla_protocol_command_car_server_proto_enumTypes[5]
+	return &file_tesla_protocol_command_car_server_proto_enumTypes[10]
 }
 
 func (x PutMobileUploadChunkResponse_Status) Number() protoreflect.EnumNumber {
@@ -433,7 +758,7 @@ func (x PutMobileUploadChunkResponse_Status) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use PutMobileUploadChunkResponse_Status.Descriptor instead.
 func (PutMobileUploadChunkResponse_Status) EnumDescriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{24, 0}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{31, 0}
 }
 
 type DogModeLiveActivityData_DisabledReason int32
@@ -472,11 +797,11 @@ func (x DogModeLiveActivityData_DisabledReason) String() string {
 }
 
 func (DogModeLiveActivityData_DisabledReason) Descriptor() protoreflect.EnumDescriptor {
-	return file_tesla_protocol_command_car_server_proto_enumTypes[6].Descriptor()
+	return file_tesla_protocol_command_car_server_proto_enumTypes[11].Descriptor()
 }
 
 func (DogModeLiveActivityData_DisabledReason) Type() protoreflect.EnumType {
-	return &file_tesla_protocol_command_car_server_proto_enumTypes[6]
+	return &file_tesla_protocol_command_car_server_proto_enumTypes[11]
 }
 
 func (x DogModeLiveActivityData_DisabledReason) Number() protoreflect.EnumNumber {
@@ -485,7 +810,7 @@ func (x DogModeLiveActivityData_DisabledReason) Number() protoreflect.EnumNumber
 
 // Deprecated: Use DogModeLiveActivityData_DisabledReason.Descriptor instead.
 func (DogModeLiveActivityData_DisabledReason) EnumDescriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{25, 0}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{32, 0}
 }
 
 type NavigationRouteResponse_TrafficStatus int32
@@ -527,11 +852,11 @@ func (x NavigationRouteResponse_TrafficStatus) String() string {
 }
 
 func (NavigationRouteResponse_TrafficStatus) Descriptor() protoreflect.EnumDescriptor {
-	return file_tesla_protocol_command_car_server_proto_enumTypes[7].Descriptor()
+	return file_tesla_protocol_command_car_server_proto_enumTypes[12].Descriptor()
 }
 
 func (NavigationRouteResponse_TrafficStatus) Type() protoreflect.EnumType {
-	return &file_tesla_protocol_command_car_server_proto_enumTypes[7]
+	return &file_tesla_protocol_command_car_server_proto_enumTypes[12]
 }
 
 func (x NavigationRouteResponse_TrafficStatus) Number() protoreflect.EnumNumber {
@@ -540,7 +865,7 @@ func (x NavigationRouteResponse_TrafficStatus) Number() protoreflect.EnumNumber 
 
 // Deprecated: Use NavigationRouteResponse_TrafficStatus.Descriptor instead.
 func (NavigationRouteResponse_TrafficStatus) EnumDescriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{44, 0}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{51, 0}
 }
 
 type HvacSeatCoolerActions_HvacSeatCoolerLevel_E int32
@@ -582,11 +907,11 @@ func (x HvacSeatCoolerActions_HvacSeatCoolerLevel_E) String() string {
 }
 
 func (HvacSeatCoolerActions_HvacSeatCoolerLevel_E) Descriptor() protoreflect.EnumDescriptor {
-	return file_tesla_protocol_command_car_server_proto_enumTypes[8].Descriptor()
+	return file_tesla_protocol_command_car_server_proto_enumTypes[13].Descriptor()
 }
 
 func (HvacSeatCoolerActions_HvacSeatCoolerLevel_E) Type() protoreflect.EnumType {
-	return &file_tesla_protocol_command_car_server_proto_enumTypes[8]
+	return &file_tesla_protocol_command_car_server_proto_enumTypes[13]
 }
 
 func (x HvacSeatCoolerActions_HvacSeatCoolerLevel_E) Number() protoreflect.EnumNumber {
@@ -595,7 +920,7 @@ func (x HvacSeatCoolerActions_HvacSeatCoolerLevel_E) Number() protoreflect.EnumN
 
 // Deprecated: Use HvacSeatCoolerActions_HvacSeatCoolerLevel_E.Descriptor instead.
 func (HvacSeatCoolerActions_HvacSeatCoolerLevel_E) EnumDescriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{68, 0}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{75, 0}
 }
 
 type HvacSeatCoolerActions_HvacSeatCoolerPosition_E int32
@@ -637,11 +962,11 @@ func (x HvacSeatCoolerActions_HvacSeatCoolerPosition_E) String() string {
 }
 
 func (HvacSeatCoolerActions_HvacSeatCoolerPosition_E) Descriptor() protoreflect.EnumDescriptor {
-	return file_tesla_protocol_command_car_server_proto_enumTypes[9].Descriptor()
+	return file_tesla_protocol_command_car_server_proto_enumTypes[14].Descriptor()
 }
 
 func (HvacSeatCoolerActions_HvacSeatCoolerPosition_E) Type() protoreflect.EnumType {
-	return &file_tesla_protocol_command_car_server_proto_enumTypes[9]
+	return &file_tesla_protocol_command_car_server_proto_enumTypes[14]
 }
 
 func (x HvacSeatCoolerActions_HvacSeatCoolerPosition_E) Number() protoreflect.EnumNumber {
@@ -650,7 +975,7 @@ func (x HvacSeatCoolerActions_HvacSeatCoolerPosition_E) Number() protoreflect.En
 
 // Deprecated: Use HvacSeatCoolerActions_HvacSeatCoolerPosition_E.Descriptor instead.
 func (HvacSeatCoolerActions_HvacSeatCoolerPosition_E) EnumDescriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{68, 1}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{75, 1}
 }
 
 type HvacSetPreconditioningMaxAction_ManualOverrideMode_E int32
@@ -686,11 +1011,11 @@ func (x HvacSetPreconditioningMaxAction_ManualOverrideMode_E) String() string {
 }
 
 func (HvacSetPreconditioningMaxAction_ManualOverrideMode_E) Descriptor() protoreflect.EnumDescriptor {
-	return file_tesla_protocol_command_car_server_proto_enumTypes[10].Descriptor()
+	return file_tesla_protocol_command_car_server_proto_enumTypes[15].Descriptor()
 }
 
 func (HvacSetPreconditioningMaxAction_ManualOverrideMode_E) Type() protoreflect.EnumType {
-	return &file_tesla_protocol_command_car_server_proto_enumTypes[10]
+	return &file_tesla_protocol_command_car_server_proto_enumTypes[15]
 }
 
 func (x HvacSetPreconditioningMaxAction_ManualOverrideMode_E) Number() protoreflect.EnumNumber {
@@ -699,7 +1024,7 @@ func (x HvacSetPreconditioningMaxAction_ManualOverrideMode_E) Number() protorefl
 
 // Deprecated: Use HvacSetPreconditioningMaxAction_ManualOverrideMode_E.Descriptor instead.
 func (HvacSetPreconditioningMaxAction_ManualOverrideMode_E) EnumDescriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{69, 0}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{76, 0}
 }
 
 type AutoSeatClimateAction_AutoSeatPosition_E int32
@@ -735,11 +1060,11 @@ func (x AutoSeatClimateAction_AutoSeatPosition_E) String() string {
 }
 
 func (AutoSeatClimateAction_AutoSeatPosition_E) Descriptor() protoreflect.EnumDescriptor {
-	return file_tesla_protocol_command_car_server_proto_enumTypes[11].Descriptor()
+	return file_tesla_protocol_command_car_server_proto_enumTypes[16].Descriptor()
 }
 
 func (AutoSeatClimateAction_AutoSeatPosition_E) Type() protoreflect.EnumType {
-	return &file_tesla_protocol_command_car_server_proto_enumTypes[11]
+	return &file_tesla_protocol_command_car_server_proto_enumTypes[16]
 }
 
 func (x AutoSeatClimateAction_AutoSeatPosition_E) Number() protoreflect.EnumNumber {
@@ -748,7 +1073,7 @@ func (x AutoSeatClimateAction_AutoSeatPosition_E) Number() protoreflect.EnumNumb
 
 // Deprecated: Use AutoSeatClimateAction_AutoSeatPosition_E.Descriptor instead.
 func (AutoSeatClimateAction_AutoSeatPosition_E) EnumDescriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{93, 0}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{100, 0}
 }
 
 type HvacClimateKeeperAction_ClimateKeeperAction_E int32
@@ -787,11 +1112,11 @@ func (x HvacClimateKeeperAction_ClimateKeeperAction_E) String() string {
 }
 
 func (HvacClimateKeeperAction_ClimateKeeperAction_E) Descriptor() protoreflect.EnumDescriptor {
-	return file_tesla_protocol_command_car_server_proto_enumTypes[12].Descriptor()
+	return file_tesla_protocol_command_car_server_proto_enumTypes[17].Descriptor()
 }
 
 func (HvacClimateKeeperAction_ClimateKeeperAction_E) Type() protoreflect.EnumType {
-	return &file_tesla_protocol_command_car_server_proto_enumTypes[12]
+	return &file_tesla_protocol_command_car_server_proto_enumTypes[17]
 }
 
 func (x HvacClimateKeeperAction_ClimateKeeperAction_E) Number() protoreflect.EnumNumber {
@@ -800,7 +1125,7 @@ func (x HvacClimateKeeperAction_ClimateKeeperAction_E) Number() protoreflect.Enu
 
 // Deprecated: Use HvacClimateKeeperAction_ClimateKeeperAction_E.Descriptor instead.
 func (HvacClimateKeeperAction_ClimateKeeperAction_E) EnumDescriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{97, 0}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{104, 0}
 }
 
 type HvacClimateKeeperAction_ManualOverrideMode_E int32
@@ -833,11 +1158,11 @@ func (x HvacClimateKeeperAction_ManualOverrideMode_E) String() string {
 }
 
 func (HvacClimateKeeperAction_ManualOverrideMode_E) Descriptor() protoreflect.EnumDescriptor {
-	return file_tesla_protocol_command_car_server_proto_enumTypes[13].Descriptor()
+	return file_tesla_protocol_command_car_server_proto_enumTypes[18].Descriptor()
 }
 
 func (HvacClimateKeeperAction_ManualOverrideMode_E) Type() protoreflect.EnumType {
-	return &file_tesla_protocol_command_car_server_proto_enumTypes[13]
+	return &file_tesla_protocol_command_car_server_proto_enumTypes[18]
 }
 
 func (x HvacClimateKeeperAction_ManualOverrideMode_E) Number() protoreflect.EnumNumber {
@@ -846,7 +1171,7 @@ func (x HvacClimateKeeperAction_ManualOverrideMode_E) Number() protoreflect.Enum
 
 // Deprecated: Use HvacClimateKeeperAction_ManualOverrideMode_E.Descriptor instead.
 func (HvacClimateKeeperAction_ManualOverrideMode_E) EnumDescriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{97, 1}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{104, 1}
 }
 
 // UNCONFIRMED: not yet confirmed on a live vehicle.
@@ -883,11 +1208,11 @@ func (x SetOutletsOnOffAction_OutletRequest) String() string {
 }
 
 func (SetOutletsOnOffAction_OutletRequest) Descriptor() protoreflect.EnumDescriptor {
-	return file_tesla_protocol_command_car_server_proto_enumTypes[14].Descriptor()
+	return file_tesla_protocol_command_car_server_proto_enumTypes[19].Descriptor()
 }
 
 func (SetOutletsOnOffAction_OutletRequest) Type() protoreflect.EnumType {
-	return &file_tesla_protocol_command_car_server_proto_enumTypes[14]
+	return &file_tesla_protocol_command_car_server_proto_enumTypes[19]
 }
 
 func (x SetOutletsOnOffAction_OutletRequest) Number() protoreflect.EnumNumber {
@@ -896,7 +1221,7 @@ func (x SetOutletsOnOffAction_OutletRequest) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use SetOutletsOnOffAction_OutletRequest.Descriptor instead.
 func (SetOutletsOnOffAction_OutletRequest) EnumDescriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{145, 0}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{152, 0}
 }
 
 // UNCONFIRMED: not yet confirmed on a live vehicle.
@@ -936,11 +1261,11 @@ func (x SetPowerFeedOnOffAction_PowerFeedRequest) String() string {
 }
 
 func (SetPowerFeedOnOffAction_PowerFeedRequest) Descriptor() protoreflect.EnumDescriptor {
-	return file_tesla_protocol_command_car_server_proto_enumTypes[15].Descriptor()
+	return file_tesla_protocol_command_car_server_proto_enumTypes[20].Descriptor()
 }
 
 func (SetPowerFeedOnOffAction_PowerFeedRequest) Type() protoreflect.EnumType {
-	return &file_tesla_protocol_command_car_server_proto_enumTypes[15]
+	return &file_tesla_protocol_command_car_server_proto_enumTypes[20]
 }
 
 func (x SetPowerFeedOnOffAction_PowerFeedRequest) Number() protoreflect.EnumNumber {
@@ -949,7 +1274,7 @@ func (x SetPowerFeedOnOffAction_PowerFeedRequest) Number() protoreflect.EnumNumb
 
 // Deprecated: Use SetPowerFeedOnOffAction_PowerFeedRequest.Descriptor instead.
 func (SetPowerFeedOnOffAction_PowerFeedRequest) EnumDescriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{148, 0}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{155, 0}
 }
 
 // UNCONFIRMED: not yet confirmed on a live vehicle.
@@ -983,11 +1308,11 @@ func (x SetPowershareFeatureAction_PowershareFeatureRequest) String() string {
 }
 
 func (SetPowershareFeatureAction_PowershareFeatureRequest) Descriptor() protoreflect.EnumDescriptor {
-	return file_tesla_protocol_command_car_server_proto_enumTypes[16].Descriptor()
+	return file_tesla_protocol_command_car_server_proto_enumTypes[21].Descriptor()
 }
 
 func (SetPowershareFeatureAction_PowershareFeatureRequest) Type() protoreflect.EnumType {
-	return &file_tesla_protocol_command_car_server_proto_enumTypes[16]
+	return &file_tesla_protocol_command_car_server_proto_enumTypes[21]
 }
 
 func (x SetPowershareFeatureAction_PowershareFeatureRequest) Number() protoreflect.EnumNumber {
@@ -996,7 +1321,7 @@ func (x SetPowershareFeatureAction_PowershareFeatureRequest) Number() protorefle
 
 // Deprecated: Use SetPowershareFeatureAction_PowershareFeatureRequest.Descriptor instead.
 func (SetPowershareFeatureAction_PowershareFeatureRequest) EnumDescriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{156, 0}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{163, 0}
 }
 
 // UNCONFIRMED: not yet confirmed on a live vehicle.
@@ -1030,11 +1355,11 @@ func (x SetPowershareRequestAction_PowershareRequest) String() string {
 }
 
 func (SetPowershareRequestAction_PowershareRequest) Descriptor() protoreflect.EnumDescriptor {
-	return file_tesla_protocol_command_car_server_proto_enumTypes[17].Descriptor()
+	return file_tesla_protocol_command_car_server_proto_enumTypes[22].Descriptor()
 }
 
 func (SetPowershareRequestAction_PowershareRequest) Type() protoreflect.EnumType {
-	return &file_tesla_protocol_command_car_server_proto_enumTypes[17]
+	return &file_tesla_protocol_command_car_server_proto_enumTypes[22]
 }
 
 func (x SetPowershareRequestAction_PowershareRequest) Number() protoreflect.EnumNumber {
@@ -1043,7 +1368,7 @@ func (x SetPowershareRequestAction_PowershareRequest) Number() protoreflect.Enum
 
 // Deprecated: Use SetPowershareRequestAction_PowershareRequest.Descriptor instead.
 func (SetPowershareRequestAction_PowershareRequest) EnumDescriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{158, 0}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{165, 0}
 }
 
 type SetZoneLightRequestAction_ZoneLightRequest int32
@@ -1082,11 +1407,11 @@ func (x SetZoneLightRequestAction_ZoneLightRequest) String() string {
 }
 
 func (SetZoneLightRequestAction_ZoneLightRequest) Descriptor() protoreflect.EnumDescriptor {
-	return file_tesla_protocol_command_car_server_proto_enumTypes[18].Descriptor()
+	return file_tesla_protocol_command_car_server_proto_enumTypes[23].Descriptor()
 }
 
 func (SetZoneLightRequestAction_ZoneLightRequest) Type() protoreflect.EnumType {
-	return &file_tesla_protocol_command_car_server_proto_enumTypes[18]
+	return &file_tesla_protocol_command_car_server_proto_enumTypes[23]
 }
 
 func (x SetZoneLightRequestAction_ZoneLightRequest) Number() protoreflect.EnumNumber {
@@ -1095,7 +1420,7 @@ func (x SetZoneLightRequestAction_ZoneLightRequest) Number() protoreflect.EnumNu
 
 // Deprecated: Use SetZoneLightRequestAction_ZoneLightRequest.Descriptor instead.
 func (SetZoneLightRequestAction_ZoneLightRequest) EnumDescriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{160, 0}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{167, 0}
 }
 
 type ParentalControlsEnableSettingsAction_ParentalControlsSetting_E int32
@@ -1143,11 +1468,11 @@ func (x ParentalControlsEnableSettingsAction_ParentalControlsSetting_E) String()
 }
 
 func (ParentalControlsEnableSettingsAction_ParentalControlsSetting_E) Descriptor() protoreflect.EnumDescriptor {
-	return file_tesla_protocol_command_car_server_proto_enumTypes[19].Descriptor()
+	return file_tesla_protocol_command_car_server_proto_enumTypes[24].Descriptor()
 }
 
 func (ParentalControlsEnableSettingsAction_ParentalControlsSetting_E) Type() protoreflect.EnumType {
-	return &file_tesla_protocol_command_car_server_proto_enumTypes[19]
+	return &file_tesla_protocol_command_car_server_proto_enumTypes[24]
 }
 
 func (x ParentalControlsEnableSettingsAction_ParentalControlsSetting_E) Number() protoreflect.EnumNumber {
@@ -1156,7 +1481,7 @@ func (x ParentalControlsEnableSettingsAction_ParentalControlsSetting_E) Number()
 
 // Deprecated: Use ParentalControlsEnableSettingsAction_ParentalControlsSetting_E.Descriptor instead.
 func (ParentalControlsEnableSettingsAction_ParentalControlsSetting_E) EnumDescriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{170, 0}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{177, 0}
 }
 
 type SetSuspensionLevelAction_SuspensionLevel int32
@@ -1204,11 +1529,11 @@ func (x SetSuspensionLevelAction_SuspensionLevel) String() string {
 }
 
 func (SetSuspensionLevelAction_SuspensionLevel) Descriptor() protoreflect.EnumDescriptor {
-	return file_tesla_protocol_command_car_server_proto_enumTypes[20].Descriptor()
+	return file_tesla_protocol_command_car_server_proto_enumTypes[25].Descriptor()
 }
 
 func (SetSuspensionLevelAction_SuspensionLevel) Type() protoreflect.EnumType {
-	return &file_tesla_protocol_command_car_server_proto_enumTypes[20]
+	return &file_tesla_protocol_command_car_server_proto_enumTypes[25]
 }
 
 func (x SetSuspensionLevelAction_SuspensionLevel) Number() protoreflect.EnumNumber {
@@ -1217,7 +1542,7 @@ func (x SetSuspensionLevelAction_SuspensionLevel) Number() protoreflect.EnumNumb
 
 // Deprecated: Use SetSuspensionLevelAction_SuspensionLevel.Descriptor instead.
 func (SetSuspensionLevelAction_SuspensionLevel) EnumDescriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{175, 0}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{182, 0}
 }
 
 type SetTemperatureUnitAction_Unit int32
@@ -1250,11 +1575,11 @@ func (x SetTemperatureUnitAction_Unit) String() string {
 }
 
 func (SetTemperatureUnitAction_Unit) Descriptor() protoreflect.EnumDescriptor {
-	return file_tesla_protocol_command_car_server_proto_enumTypes[21].Descriptor()
+	return file_tesla_protocol_command_car_server_proto_enumTypes[26].Descriptor()
 }
 
 func (SetTemperatureUnitAction_Unit) Type() protoreflect.EnumType {
-	return &file_tesla_protocol_command_car_server_proto_enumTypes[21]
+	return &file_tesla_protocol_command_car_server_proto_enumTypes[26]
 }
 
 func (x SetTemperatureUnitAction_Unit) Number() protoreflect.EnumNumber {
@@ -1263,7 +1588,7 @@ func (x SetTemperatureUnitAction_Unit) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use SetTemperatureUnitAction_Unit.Descriptor instead.
 func (SetTemperatureUnitAction_Unit) EnumDescriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{178, 0}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{185, 0}
 }
 
 type SetDistanceUnitAction_Unit int32
@@ -1296,11 +1621,11 @@ func (x SetDistanceUnitAction_Unit) String() string {
 }
 
 func (SetDistanceUnitAction_Unit) Descriptor() protoreflect.EnumDescriptor {
-	return file_tesla_protocol_command_car_server_proto_enumTypes[22].Descriptor()
+	return file_tesla_protocol_command_car_server_proto_enumTypes[27].Descriptor()
 }
 
 func (SetDistanceUnitAction_Unit) Type() protoreflect.EnumType {
-	return &file_tesla_protocol_command_car_server_proto_enumTypes[22]
+	return &file_tesla_protocol_command_car_server_proto_enumTypes[27]
 }
 
 func (x SetDistanceUnitAction_Unit) Number() protoreflect.EnumNumber {
@@ -1309,7 +1634,7 @@ func (x SetDistanceUnitAction_Unit) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use SetDistanceUnitAction_Unit.Descriptor instead.
 func (SetDistanceUnitAction_Unit) EnumDescriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{179, 0}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{186, 0}
 }
 
 type SetTimeDisplayFormatAction_Format int32
@@ -1342,11 +1667,11 @@ func (x SetTimeDisplayFormatAction_Format) String() string {
 }
 
 func (SetTimeDisplayFormatAction_Format) Descriptor() protoreflect.EnumDescriptor {
-	return file_tesla_protocol_command_car_server_proto_enumTypes[23].Descriptor()
+	return file_tesla_protocol_command_car_server_proto_enumTypes[28].Descriptor()
 }
 
 func (SetTimeDisplayFormatAction_Format) Type() protoreflect.EnumType {
-	return &file_tesla_protocol_command_car_server_proto_enumTypes[23]
+	return &file_tesla_protocol_command_car_server_proto_enumTypes[28]
 }
 
 func (x SetTimeDisplayFormatAction_Format) Number() protoreflect.EnumNumber {
@@ -1355,7 +1680,7 @@ func (x SetTimeDisplayFormatAction_Format) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use SetTimeDisplayFormatAction_Format.Descriptor instead.
 func (SetTimeDisplayFormatAction_Format) EnumDescriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{180, 0}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{187, 0}
 }
 
 type SetTirePressureUnitAction_Unit int32
@@ -1388,11 +1713,11 @@ func (x SetTirePressureUnitAction_Unit) String() string {
 }
 
 func (SetTirePressureUnitAction_Unit) Descriptor() protoreflect.EnumDescriptor {
-	return file_tesla_protocol_command_car_server_proto_enumTypes[24].Descriptor()
+	return file_tesla_protocol_command_car_server_proto_enumTypes[29].Descriptor()
 }
 
 func (SetTirePressureUnitAction_Unit) Type() protoreflect.EnumType {
-	return &file_tesla_protocol_command_car_server_proto_enumTypes[24]
+	return &file_tesla_protocol_command_car_server_proto_enumTypes[29]
 }
 
 func (x SetTirePressureUnitAction_Unit) Number() protoreflect.EnumNumber {
@@ -1401,7 +1726,7 @@ func (x SetTirePressureUnitAction_Unit) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use SetTirePressureUnitAction_Unit.Descriptor instead.
 func (SetTirePressureUnitAction_Unit) EnumDescriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{181, 0}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{188, 0}
 }
 
 type SetEnergyDisplayFormatAction_Format int32
@@ -1434,11 +1759,11 @@ func (x SetEnergyDisplayFormatAction_Format) String() string {
 }
 
 func (SetEnergyDisplayFormatAction_Format) Descriptor() protoreflect.EnumDescriptor {
-	return file_tesla_protocol_command_car_server_proto_enumTypes[25].Descriptor()
+	return file_tesla_protocol_command_car_server_proto_enumTypes[30].Descriptor()
 }
 
 func (SetEnergyDisplayFormatAction_Format) Type() protoreflect.EnumType {
-	return &file_tesla_protocol_command_car_server_proto_enumTypes[25]
+	return &file_tesla_protocol_command_car_server_proto_enumTypes[30]
 }
 
 func (x SetEnergyDisplayFormatAction_Format) Number() protoreflect.EnumNumber {
@@ -1447,7 +1772,7 @@ func (x SetEnergyDisplayFormatAction_Format) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use SetEnergyDisplayFormatAction_Format.Descriptor instead.
 func (SetEnergyDisplayFormatAction_Format) EnumDescriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{182, 0}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{189, 0}
 }
 
 type SetPhoneSettingPreferencesAction_FontSize int32
@@ -1480,11 +1805,11 @@ func (x SetPhoneSettingPreferencesAction_FontSize) String() string {
 }
 
 func (SetPhoneSettingPreferencesAction_FontSize) Descriptor() protoreflect.EnumDescriptor {
-	return file_tesla_protocol_command_car_server_proto_enumTypes[26].Descriptor()
+	return file_tesla_protocol_command_car_server_proto_enumTypes[31].Descriptor()
 }
 
 func (SetPhoneSettingPreferencesAction_FontSize) Type() protoreflect.EnumType {
-	return &file_tesla_protocol_command_car_server_proto_enumTypes[26]
+	return &file_tesla_protocol_command_car_server_proto_enumTypes[31]
 }
 
 func (x SetPhoneSettingPreferencesAction_FontSize) Number() protoreflect.EnumNumber {
@@ -1493,7 +1818,74 @@ func (x SetPhoneSettingPreferencesAction_FontSize) Number() protoreflect.EnumNum
 
 // Deprecated: Use SetPhoneSettingPreferencesAction_FontSize.Descriptor instead.
 func (SetPhoneSettingPreferencesAction_FontSize) EnumDescriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{192, 0}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{199, 0}
+}
+
+type MediaPlaybackControl_Action int32
+
+const (
+	MediaPlaybackControl_ACTION_UNKNOWN MediaPlaybackControl_Action = 0
+	MediaPlaybackControl_LIKE           MediaPlaybackControl_Action = 1
+	MediaPlaybackControl_UNLIKE         MediaPlaybackControl_Action = 2
+	MediaPlaybackControl_DISLIKE        MediaPlaybackControl_Action = 3
+	MediaPlaybackControl_SHUFFLE_ON     MediaPlaybackControl_Action = 4
+	MediaPlaybackControl_SHUFFLE_OFF    MediaPlaybackControl_Action = 5
+	MediaPlaybackControl_REPEAT_OFF     MediaPlaybackControl_Action = 6
+	MediaPlaybackControl_REPEAT_TRACK   MediaPlaybackControl_Action = 7
+	MediaPlaybackControl_REPEAT_ALL     MediaPlaybackControl_Action = 8
+)
+
+// Enum value maps for MediaPlaybackControl_Action.
+var (
+	MediaPlaybackControl_Action_name = map[int32]string{
+		0: "ACTION_UNKNOWN",
+		1: "LIKE",
+		2: "UNLIKE",
+		3: "DISLIKE",
+		4: "SHUFFLE_ON",
+		5: "SHUFFLE_OFF",
+		6: "REPEAT_OFF",
+		7: "REPEAT_TRACK",
+		8: "REPEAT_ALL",
+	}
+	MediaPlaybackControl_Action_value = map[string]int32{
+		"ACTION_UNKNOWN": 0,
+		"LIKE":           1,
+		"UNLIKE":         2,
+		"DISLIKE":        3,
+		"SHUFFLE_ON":     4,
+		"SHUFFLE_OFF":    5,
+		"REPEAT_OFF":     6,
+		"REPEAT_TRACK":   7,
+		"REPEAT_ALL":     8,
+	}
+)
+
+func (x MediaPlaybackControl_Action) Enum() *MediaPlaybackControl_Action {
+	p := new(MediaPlaybackControl_Action)
+	*p = x
+	return p
+}
+
+func (x MediaPlaybackControl_Action) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (MediaPlaybackControl_Action) Descriptor() protoreflect.EnumDescriptor {
+	return file_tesla_protocol_command_car_server_proto_enumTypes[32].Descriptor()
+}
+
+func (MediaPlaybackControl_Action) Type() protoreflect.EnumType {
+	return &file_tesla_protocol_command_car_server_proto_enumTypes[32]
+}
+
+func (x MediaPlaybackControl_Action) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use MediaPlaybackControl_Action.Descriptor instead.
+func (MediaPlaybackControl_Action) EnumDescriptor() ([]byte, []int) {
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{227, 0}
 }
 
 type Action struct {
@@ -1695,18 +2087,34 @@ type VehicleAction struct {
 	//	*VehicleAction_SetUpkeepUsernameAction
 	//	*VehicleAction_BandwidthTest
 	//	*VehicleAction_SetPhoneSettingPreferencesAction
+	//	*VehicleAction_GamepadInputAction
+	//	*VehicleAction_GamepadConnectAction
+	//	*VehicleAction_LaunchAppAction
+	//	*VehicleAction_GetAppCatalogAction
+	//	*VehicleAction_MediaSearchAction
+	//	*VehicleAction_PlayMediaAction
+	//	*VehicleAction_GetAppStatusesAction
+	//	*VehicleAction_GetUpNextQueueAction
+	//	*VehicleAction_MediaSeek
+	//	*VehicleAction_MediaPlaybackControl
+	//	*VehicleAction_PlayFromQueueAction
 	//	*VehicleAction_CancelVehicleDataSubscription
+	//	*VehicleAction_MediaRequestLoginUrlAction
+	//	*VehicleAction_MediaSignOutAction
 	//	*VehicleAction_PrepareMobileUploadAction
 	//	*VehicleAction_PutMobileUploadChunkAction
 	//	*VehicleAction_DisplayStateAction
+	//	*VehicleAction_AcknowledgeMediaLoginAction
 	//	*VehicleAction_DrivingSetCruiseSpeedLimitAction
 	//	*VehicleAction_SetDeckLightAction
 	//	*VehicleAction_SetKeepOnCabin12VPortAction
 	//	*VehicleAction_SetKeepOnCabin48VPortAction
 	//	*VehicleAction_ManualPreconditioningAction
+	//	*VehicleAction_SetMobileAppCapabilitiesAction
 	VehicleActionMsg isVehicleAction_VehicleActionMsg `protobuf_oneof:"vehicle_action_msg"`
 	// Asks the vehicle not to send the routine success reply to this action.  // TESLEMETRY-EXT
-	DropNominalSuccessResponses bool `protobuf:"varint,185,opt,name=dropNominalSuccessResponses,proto3" json:"dropNominalSuccessResponses,omitempty"` // TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle
+	DropNominalSuccessResponses bool                   `protobuf:"varint,185,opt,name=dropNominalSuccessResponses,proto3" json:"dropNominalSuccessResponses,omitempty"` // TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle
+	ClientTimestamp             *timestamppb.Timestamp `protobuf:"bytes,186,opt,name=clientTimestamp,proto3" json:"clientTimestamp,omitempty"`                          // TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle
 	unknownFields               protoimpl.UnknownFields
 	sizeCache                   protoimpl.SizeCache
 }
@@ -2909,10 +3317,127 @@ func (x *VehicleAction) GetSetPhoneSettingPreferencesAction() *SetPhoneSettingPr
 	return nil
 }
 
+func (x *VehicleAction) GetGamepadInputAction() *GamepadInputAction {
+	if x != nil {
+		if x, ok := x.VehicleActionMsg.(*VehicleAction_GamepadInputAction); ok {
+			return x.GamepadInputAction
+		}
+	}
+	return nil
+}
+
+func (x *VehicleAction) GetGamepadConnectAction() *GamepadConnectAction {
+	if x != nil {
+		if x, ok := x.VehicleActionMsg.(*VehicleAction_GamepadConnectAction); ok {
+			return x.GamepadConnectAction
+		}
+	}
+	return nil
+}
+
+func (x *VehicleAction) GetLaunchAppAction() *LaunchAppAction {
+	if x != nil {
+		if x, ok := x.VehicleActionMsg.(*VehicleAction_LaunchAppAction); ok {
+			return x.LaunchAppAction
+		}
+	}
+	return nil
+}
+
+func (x *VehicleAction) GetGetAppCatalogAction() *GetAppCatalogAction {
+	if x != nil {
+		if x, ok := x.VehicleActionMsg.(*VehicleAction_GetAppCatalogAction); ok {
+			return x.GetAppCatalogAction
+		}
+	}
+	return nil
+}
+
+func (x *VehicleAction) GetMediaSearchAction() *MediaSearchAction {
+	if x != nil {
+		if x, ok := x.VehicleActionMsg.(*VehicleAction_MediaSearchAction); ok {
+			return x.MediaSearchAction
+		}
+	}
+	return nil
+}
+
+func (x *VehicleAction) GetPlayMediaAction() *PlayMediaAction {
+	if x != nil {
+		if x, ok := x.VehicleActionMsg.(*VehicleAction_PlayMediaAction); ok {
+			return x.PlayMediaAction
+		}
+	}
+	return nil
+}
+
+func (x *VehicleAction) GetGetAppStatusesAction() *GetAppStatusesAction {
+	if x != nil {
+		if x, ok := x.VehicleActionMsg.(*VehicleAction_GetAppStatusesAction); ok {
+			return x.GetAppStatusesAction
+		}
+	}
+	return nil
+}
+
+func (x *VehicleAction) GetGetUpNextQueueAction() *GetUpNextQueueAction {
+	if x != nil {
+		if x, ok := x.VehicleActionMsg.(*VehicleAction_GetUpNextQueueAction); ok {
+			return x.GetUpNextQueueAction
+		}
+	}
+	return nil
+}
+
+func (x *VehicleAction) GetMediaSeek() *MediaSeek {
+	if x != nil {
+		if x, ok := x.VehicleActionMsg.(*VehicleAction_MediaSeek); ok {
+			return x.MediaSeek
+		}
+	}
+	return nil
+}
+
+func (x *VehicleAction) GetMediaPlaybackControl() *MediaPlaybackControl {
+	if x != nil {
+		if x, ok := x.VehicleActionMsg.(*VehicleAction_MediaPlaybackControl); ok {
+			return x.MediaPlaybackControl
+		}
+	}
+	return nil
+}
+
+func (x *VehicleAction) GetPlayFromQueueAction() *PlayFromQueueAction {
+	if x != nil {
+		if x, ok := x.VehicleActionMsg.(*VehicleAction_PlayFromQueueAction); ok {
+			return x.PlayFromQueueAction
+		}
+	}
+	return nil
+}
+
 func (x *VehicleAction) GetCancelVehicleDataSubscription() *CancelVehicleDataSubscription {
 	if x != nil {
 		if x, ok := x.VehicleActionMsg.(*VehicleAction_CancelVehicleDataSubscription); ok {
 			return x.CancelVehicleDataSubscription
+		}
+	}
+	return nil
+}
+
+func (x *VehicleAction) GetMediaRequestLoginUrlAction() *MediaRequestLoginUrlAction {
+	if x != nil {
+		if x, ok := x.VehicleActionMsg.(*VehicleAction_MediaRequestLoginUrlAction); ok {
+			return x.MediaRequestLoginUrlAction
+		}
+	}
+	return nil
+}
+
+func (x *VehicleAction) GetMediaSignOutAction() *MediaSignOutAction {
+	if x != nil {
+		if x, ok := x.VehicleActionMsg.(*VehicleAction_MediaSignOutAction); ok {
+			return x.MediaSignOutAction
 		}
 	}
 	return nil
@@ -2940,6 +3465,15 @@ func (x *VehicleAction) GetDisplayStateAction() *DisplayStateAction {
 	if x != nil {
 		if x, ok := x.VehicleActionMsg.(*VehicleAction_DisplayStateAction); ok {
 			return x.DisplayStateAction
+		}
+	}
+	return nil
+}
+
+func (x *VehicleAction) GetAcknowledgeMediaLoginAction() *AcknowledgeMediaLoginAction {
+	if x != nil {
+		if x, ok := x.VehicleActionMsg.(*VehicleAction_AcknowledgeMediaLoginAction); ok {
+			return x.AcknowledgeMediaLoginAction
 		}
 	}
 	return nil
@@ -2990,11 +3524,27 @@ func (x *VehicleAction) GetManualPreconditioningAction() *ManualPreconditioningA
 	return nil
 }
 
+func (x *VehicleAction) GetSetMobileAppCapabilitiesAction() *SetMobileAppCapabilitiesAction {
+	if x != nil {
+		if x, ok := x.VehicleActionMsg.(*VehicleAction_SetMobileAppCapabilitiesAction); ok {
+			return x.SetMobileAppCapabilitiesAction
+		}
+	}
+	return nil
+}
+
 func (x *VehicleAction) GetDropNominalSuccessResponses() bool {
 	if x != nil {
 		return x.DropNominalSuccessResponses
 	}
 	return false
+}
+
+func (x *VehicleAction) GetClientTimestamp() *timestamppb.Timestamp {
+	if x != nil {
+		return x.ClientTimestamp
+	}
+	return nil
 }
 
 type isVehicleAction_VehicleActionMsg interface {
@@ -3519,8 +4069,60 @@ type VehicleAction_SetPhoneSettingPreferencesAction struct {
 	SetPhoneSettingPreferencesAction *SetPhoneSettingPreferencesAction `protobuf:"bytes,151,opt,name=setPhoneSettingPreferencesAction,proto3,oneof"` // TESLEMETRY-EXT
 }
 
+type VehicleAction_GamepadInputAction struct {
+	GamepadInputAction *GamepadInputAction `protobuf:"bytes,152,opt,name=gamepadInputAction,proto3,oneof"` // TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle
+}
+
+type VehicleAction_GamepadConnectAction struct {
+	GamepadConnectAction *GamepadConnectAction `protobuf:"bytes,156,opt,name=gamepadConnectAction,proto3,oneof"` // TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle
+}
+
+type VehicleAction_LaunchAppAction struct {
+	LaunchAppAction *LaunchAppAction `protobuf:"bytes,158,opt,name=launchAppAction,proto3,oneof"` // TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle
+}
+
+type VehicleAction_GetAppCatalogAction struct {
+	GetAppCatalogAction *GetAppCatalogAction `protobuf:"bytes,159,opt,name=getAppCatalogAction,proto3,oneof"` // TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle
+}
+
+type VehicleAction_MediaSearchAction struct {
+	MediaSearchAction *MediaSearchAction `protobuf:"bytes,160,opt,name=mediaSearchAction,proto3,oneof"` // TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle
+}
+
+type VehicleAction_PlayMediaAction struct {
+	PlayMediaAction *PlayMediaAction `protobuf:"bytes,161,opt,name=playMediaAction,proto3,oneof"` // TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle
+}
+
+type VehicleAction_GetAppStatusesAction struct {
+	GetAppStatusesAction *GetAppStatusesAction `protobuf:"bytes,162,opt,name=getAppStatusesAction,proto3,oneof"` // TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle
+}
+
+type VehicleAction_GetUpNextQueueAction struct {
+	GetUpNextQueueAction *GetUpNextQueueAction `protobuf:"bytes,163,opt,name=getUpNextQueueAction,proto3,oneof"` // TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle
+}
+
+type VehicleAction_MediaSeek struct {
+	MediaSeek *MediaSeek `protobuf:"bytes,168,opt,name=mediaSeek,proto3,oneof"` // TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle
+}
+
+type VehicleAction_MediaPlaybackControl struct {
+	MediaPlaybackControl *MediaPlaybackControl `protobuf:"bytes,169,opt,name=mediaPlaybackControl,proto3,oneof"` // TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle
+}
+
+type VehicleAction_PlayFromQueueAction struct {
+	PlayFromQueueAction *PlayFromQueueAction `protobuf:"bytes,170,opt,name=playFromQueueAction,proto3,oneof"` // TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle
+}
+
 type VehicleAction_CancelVehicleDataSubscription struct {
 	CancelVehicleDataSubscription *CancelVehicleDataSubscription `protobuf:"bytes,171,opt,name=cancelVehicleDataSubscription,proto3,oneof"` // TESLEMETRY-EXT
+}
+
+type VehicleAction_MediaRequestLoginUrlAction struct {
+	MediaRequestLoginUrlAction *MediaRequestLoginUrlAction `protobuf:"bytes,172,opt,name=mediaRequestLoginUrlAction,proto3,oneof"` // TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle
+}
+
+type VehicleAction_MediaSignOutAction struct {
+	MediaSignOutAction *MediaSignOutAction `protobuf:"bytes,173,opt,name=mediaSignOutAction,proto3,oneof"` // TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle
 }
 
 type VehicleAction_PrepareMobileUploadAction struct {
@@ -3533,6 +4135,10 @@ type VehicleAction_PutMobileUploadChunkAction struct {
 
 type VehicleAction_DisplayStateAction struct {
 	DisplayStateAction *DisplayStateAction `protobuf:"bytes,180,opt,name=displayStateAction,proto3,oneof"` // TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle
+}
+
+type VehicleAction_AcknowledgeMediaLoginAction struct {
+	AcknowledgeMediaLoginAction *AcknowledgeMediaLoginAction `protobuf:"bytes,182,opt,name=acknowledgeMediaLoginAction,proto3,oneof"` // TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle
 }
 
 type VehicleAction_DrivingSetCruiseSpeedLimitAction struct {
@@ -3553,6 +4159,10 @@ type VehicleAction_SetKeepOnCabin48VPortAction struct {
 
 type VehicleAction_ManualPreconditioningAction struct {
 	ManualPreconditioningAction *ManualPreconditioningAction `protobuf:"bytes,731429,opt,name=manualPreconditioningAction,proto3,oneof"` // TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle
+}
+
+type VehicleAction_SetMobileAppCapabilitiesAction struct {
+	SetMobileAppCapabilitiesAction *SetMobileAppCapabilitiesAction `protobuf:"bytes,741147,opt,name=setMobileAppCapabilitiesAction,proto3,oneof"` // TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle
 }
 
 func (*VehicleAction_GetVehicleData) isVehicleAction_VehicleActionMsg() {}
@@ -3814,13 +4424,41 @@ func (*VehicleAction_BandwidthTest) isVehicleAction_VehicleActionMsg() {}
 
 func (*VehicleAction_SetPhoneSettingPreferencesAction) isVehicleAction_VehicleActionMsg() {}
 
+func (*VehicleAction_GamepadInputAction) isVehicleAction_VehicleActionMsg() {}
+
+func (*VehicleAction_GamepadConnectAction) isVehicleAction_VehicleActionMsg() {}
+
+func (*VehicleAction_LaunchAppAction) isVehicleAction_VehicleActionMsg() {}
+
+func (*VehicleAction_GetAppCatalogAction) isVehicleAction_VehicleActionMsg() {}
+
+func (*VehicleAction_MediaSearchAction) isVehicleAction_VehicleActionMsg() {}
+
+func (*VehicleAction_PlayMediaAction) isVehicleAction_VehicleActionMsg() {}
+
+func (*VehicleAction_GetAppStatusesAction) isVehicleAction_VehicleActionMsg() {}
+
+func (*VehicleAction_GetUpNextQueueAction) isVehicleAction_VehicleActionMsg() {}
+
+func (*VehicleAction_MediaSeek) isVehicleAction_VehicleActionMsg() {}
+
+func (*VehicleAction_MediaPlaybackControl) isVehicleAction_VehicleActionMsg() {}
+
+func (*VehicleAction_PlayFromQueueAction) isVehicleAction_VehicleActionMsg() {}
+
 func (*VehicleAction_CancelVehicleDataSubscription) isVehicleAction_VehicleActionMsg() {}
+
+func (*VehicleAction_MediaRequestLoginUrlAction) isVehicleAction_VehicleActionMsg() {}
+
+func (*VehicleAction_MediaSignOutAction) isVehicleAction_VehicleActionMsg() {}
 
 func (*VehicleAction_PrepareMobileUploadAction) isVehicleAction_VehicleActionMsg() {}
 
 func (*VehicleAction_PutMobileUploadChunkAction) isVehicleAction_VehicleActionMsg() {}
 
 func (*VehicleAction_DisplayStateAction) isVehicleAction_VehicleActionMsg() {}
+
+func (*VehicleAction_AcknowledgeMediaLoginAction) isVehicleAction_VehicleActionMsg() {}
 
 func (*VehicleAction_DrivingSetCruiseSpeedLimitAction) isVehicleAction_VehicleActionMsg() {}
 
@@ -3831,6 +4469,8 @@ func (*VehicleAction_SetKeepOnCabin12VPortAction) isVehicleAction_VehicleActionM
 func (*VehicleAction_SetKeepOnCabin48VPortAction) isVehicleAction_VehicleActionMsg() {}
 
 func (*VehicleAction_ManualPreconditioningAction) isVehicleAction_VehicleActionMsg() {}
+
+func (*VehicleAction_SetMobileAppCapabilitiesAction) isVehicleAction_VehicleActionMsg() {}
 
 type GetVehicleData struct {
 	state                           protoimpl.MessageState           `protogen:"open.v1"`
@@ -3858,8 +4498,15 @@ type GetVehicleData struct {
 	GetVehicleImageState            *GetVehicleImageState            `protobuf:"bytes,22,opt,name=getVehicleImageState,proto3" json:"getVehicleImageState,omitempty"`                     // TESLEMETRY-EXT
 	GetSuspensionState              *GetSuspensionState              `protobuf:"bytes,23,opt,name=getSuspensionState,proto3" json:"getSuspensionState,omitempty"`                         // TESLEMETRY-EXT
 	GetChildPresenceDetectionState  *GetChildPresenceDetectionState  `protobuf:"bytes,25,opt,name=getChildPresenceDetectionState,proto3" json:"getChildPresenceDetectionState,omitempty"` // TESLEMETRY-EXT
+	GetMediaNowPlayingState         *GetMediaNowPlayingState         `protobuf:"bytes,26,opt,name=getMediaNowPlayingState,proto3" json:"getMediaNowPlayingState,omitempty"`               // TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle
+	GetMediaPlaybackProgress        *GetMediaPlaybackProgress        `protobuf:"bytes,27,opt,name=getMediaPlaybackProgress,proto3" json:"getMediaPlaybackProgress,omitempty"`             // TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle
+	GetMediaVolumeState             *GetMediaVolumeState             `protobuf:"bytes,28,opt,name=getMediaVolumeState,proto3" json:"getMediaVolumeState,omitempty"`                       // TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle
+	GetMediaAuthorizationState      *GetMediaAuthorizationState      `protobuf:"bytes,29,opt,name=getMediaAuthorizationState,proto3" json:"getMediaAuthorizationState,omitempty"`         // TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle
 	GetDisplayState                 *GetDisplayState                 `protobuf:"bytes,31,opt,name=getDisplayState,proto3" json:"getDisplayState,omitempty"`                               // TESLEMETRY-EXT
+	GetMediaLoginState              *GetMediaLoginState              `protobuf:"bytes,33,opt,name=getMediaLoginState,proto3" json:"getMediaLoginState,omitempty"`                         // TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle
 	GetKeepOnAccessoryPortsState    *GetKeepOnAccessoryPortsState    `protobuf:"bytes,34,opt,name=getKeepOnAccessoryPortsState,proto3" json:"getKeepOnAccessoryPortsState,omitempty"`     // TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle
+	GetArcadeState                  *GetArcadeState                  `protobuf:"bytes,36,opt,name=getArcadeState,proto3" json:"getArcadeState,omitempty"`                                 // TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle
+	GetMobileAppNotifyState         *GetMobileAppNotifyState         `protobuf:"bytes,37,opt,name=getMobileAppNotifyState,proto3" json:"getMobileAppNotifyState,omitempty"`               // TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle
 	unknownFields                   protoimpl.UnknownFields
 	sizeCache                       protoimpl.SizeCache
 }
@@ -4062,6 +4709,34 @@ func (x *GetVehicleData) GetGetChildPresenceDetectionState() *GetChildPresenceDe
 	return nil
 }
 
+func (x *GetVehicleData) GetGetMediaNowPlayingState() *GetMediaNowPlayingState {
+	if x != nil {
+		return x.GetMediaNowPlayingState
+	}
+	return nil
+}
+
+func (x *GetVehicleData) GetGetMediaPlaybackProgress() *GetMediaPlaybackProgress {
+	if x != nil {
+		return x.GetMediaPlaybackProgress
+	}
+	return nil
+}
+
+func (x *GetVehicleData) GetGetMediaVolumeState() *GetMediaVolumeState {
+	if x != nil {
+		return x.GetMediaVolumeState
+	}
+	return nil
+}
+
+func (x *GetVehicleData) GetGetMediaAuthorizationState() *GetMediaAuthorizationState {
+	if x != nil {
+		return x.GetMediaAuthorizationState
+	}
+	return nil
+}
+
 func (x *GetVehicleData) GetGetDisplayState() *GetDisplayState {
 	if x != nil {
 		return x.GetDisplayState
@@ -4069,9 +4744,30 @@ func (x *GetVehicleData) GetGetDisplayState() *GetDisplayState {
 	return nil
 }
 
+func (x *GetVehicleData) GetGetMediaLoginState() *GetMediaLoginState {
+	if x != nil {
+		return x.GetMediaLoginState
+	}
+	return nil
+}
+
 func (x *GetVehicleData) GetGetKeepOnAccessoryPortsState() *GetKeepOnAccessoryPortsState {
 	if x != nil {
 		return x.GetKeepOnAccessoryPortsState
+	}
+	return nil
+}
+
+func (x *GetVehicleData) GetGetArcadeState() *GetArcadeState {
+	if x != nil {
+		return x.GetArcadeState
+	}
+	return nil
+}
+
+func (x *GetVehicleData) GetGetMobileAppNotifyState() *GetMobileAppNotifyState {
+	if x != nil {
+		return x.GetMobileAppNotifyState
 	}
 	return nil
 }
@@ -4589,6 +5285,258 @@ func (*GetDisplayState) Descriptor() ([]byte, []int) {
 	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{16}
 }
 
+type GetMediaNowPlayingState struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetMediaNowPlayingState) Reset() {
+	*x = GetMediaNowPlayingState{}
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[17]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetMediaNowPlayingState) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetMediaNowPlayingState) ProtoMessage() {}
+
+func (x *GetMediaNowPlayingState) ProtoReflect() protoreflect.Message {
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[17]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetMediaNowPlayingState.ProtoReflect.Descriptor instead.
+func (*GetMediaNowPlayingState) Descriptor() ([]byte, []int) {
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{17}
+}
+
+type GetMediaPlaybackProgress struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetMediaPlaybackProgress) Reset() {
+	*x = GetMediaPlaybackProgress{}
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[18]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetMediaPlaybackProgress) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetMediaPlaybackProgress) ProtoMessage() {}
+
+func (x *GetMediaPlaybackProgress) ProtoReflect() protoreflect.Message {
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[18]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetMediaPlaybackProgress.ProtoReflect.Descriptor instead.
+func (*GetMediaPlaybackProgress) Descriptor() ([]byte, []int) {
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{18}
+}
+
+type GetMediaVolumeState struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetMediaVolumeState) Reset() {
+	*x = GetMediaVolumeState{}
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[19]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetMediaVolumeState) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetMediaVolumeState) ProtoMessage() {}
+
+func (x *GetMediaVolumeState) ProtoReflect() protoreflect.Message {
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[19]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetMediaVolumeState.ProtoReflect.Descriptor instead.
+func (*GetMediaVolumeState) Descriptor() ([]byte, []int) {
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{19}
+}
+
+type GetMediaAuthorizationState struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetMediaAuthorizationState) Reset() {
+	*x = GetMediaAuthorizationState{}
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[20]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetMediaAuthorizationState) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetMediaAuthorizationState) ProtoMessage() {}
+
+func (x *GetMediaAuthorizationState) ProtoReflect() protoreflect.Message {
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[20]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetMediaAuthorizationState.ProtoReflect.Descriptor instead.
+func (*GetMediaAuthorizationState) Descriptor() ([]byte, []int) {
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{20}
+}
+
+type GetMediaLoginState struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetMediaLoginState) Reset() {
+	*x = GetMediaLoginState{}
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[21]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetMediaLoginState) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetMediaLoginState) ProtoMessage() {}
+
+func (x *GetMediaLoginState) ProtoReflect() protoreflect.Message {
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[21]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetMediaLoginState.ProtoReflect.Descriptor instead.
+func (*GetMediaLoginState) Descriptor() ([]byte, []int) {
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{21}
+}
+
+type GetArcadeState struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetArcadeState) Reset() {
+	*x = GetArcadeState{}
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[22]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetArcadeState) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetArcadeState) ProtoMessage() {}
+
+func (x *GetArcadeState) ProtoReflect() protoreflect.Message {
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[22]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetArcadeState.ProtoReflect.Descriptor instead.
+func (*GetArcadeState) Descriptor() ([]byte, []int) {
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{22}
+}
+
+type GetMobileAppNotifyState struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetMobileAppNotifyState) Reset() {
+	*x = GetMobileAppNotifyState{}
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[23]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetMobileAppNotifyState) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetMobileAppNotifyState) ProtoMessage() {}
+
+func (x *GetMobileAppNotifyState) ProtoReflect() protoreflect.Message {
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[23]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetMobileAppNotifyState.ProtoReflect.Descriptor instead.
+func (*GetMobileAppNotifyState) Descriptor() ([]byte, []int) {
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{23}
+}
+
 type VehicleImageDataChunkRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	ChunkOffset   uint32                 `protobuf:"varint,1,opt,name=chunk_offset,json=chunkOffset,proto3" json:"chunk_offset,omitempty"`
@@ -4599,7 +5547,7 @@ type VehicleImageDataChunkRequest struct {
 
 func (x *VehicleImageDataChunkRequest) Reset() {
 	*x = VehicleImageDataChunkRequest{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[17]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[24]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4611,7 +5559,7 @@ func (x *VehicleImageDataChunkRequest) String() string {
 func (*VehicleImageDataChunkRequest) ProtoMessage() {}
 
 func (x *VehicleImageDataChunkRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[17]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[24]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4624,7 +5572,7 @@ func (x *VehicleImageDataChunkRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use VehicleImageDataChunkRequest.ProtoReflect.Descriptor instead.
 func (*VehicleImageDataChunkRequest) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{17}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{24}
 }
 
 func (x *VehicleImageDataChunkRequest) GetChunkOffset() uint32 {
@@ -4652,7 +5600,7 @@ type VehicleImageRequest struct {
 
 func (x *VehicleImageRequest) Reset() {
 	*x = VehicleImageRequest{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[18]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[25]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4664,7 +5612,7 @@ func (x *VehicleImageRequest) String() string {
 func (*VehicleImageRequest) ProtoMessage() {}
 
 func (x *VehicleImageRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[18]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[25]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4677,7 +5625,7 @@ func (x *VehicleImageRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use VehicleImageRequest.ProtoReflect.Descriptor instead.
 func (*VehicleImageRequest) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{18}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{25}
 }
 
 func (x *VehicleImageRequest) GetDataType() VehicleImageRequest_Type {
@@ -4713,7 +5661,7 @@ type MobileImageUploadParams struct {
 
 func (x *MobileImageUploadParams) Reset() {
 	*x = MobileImageUploadParams{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[19]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[26]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4725,7 +5673,7 @@ func (x *MobileImageUploadParams) String() string {
 func (*MobileImageUploadParams) ProtoMessage() {}
 
 func (x *MobileImageUploadParams) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[19]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[26]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4738,7 +5686,7 @@ func (x *MobileImageUploadParams) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MobileImageUploadParams.ProtoReflect.Descriptor instead.
 func (*MobileImageUploadParams) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{19}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{26}
 }
 
 func (x *MobileImageUploadParams) GetImageType() VehicleImageStateType {
@@ -4779,7 +5727,7 @@ type MobileUploadParams struct {
 
 func (x *MobileUploadParams) Reset() {
 	*x = MobileUploadParams{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[20]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[27]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4791,7 +5739,7 @@ func (x *MobileUploadParams) String() string {
 func (*MobileUploadParams) ProtoMessage() {}
 
 func (x *MobileUploadParams) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[20]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[27]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4804,7 +5752,7 @@ func (x *MobileUploadParams) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MobileUploadParams.ProtoReflect.Descriptor instead.
 func (*MobileUploadParams) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{20}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{27}
 }
 
 func (x *MobileUploadParams) GetTotalSize() uint32 {
@@ -4833,7 +5781,7 @@ type PrepareMobileUploadAction struct {
 
 func (x *PrepareMobileUploadAction) Reset() {
 	*x = PrepareMobileUploadAction{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[21]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[28]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4845,7 +5793,7 @@ func (x *PrepareMobileUploadAction) String() string {
 func (*PrepareMobileUploadAction) ProtoMessage() {}
 
 func (x *PrepareMobileUploadAction) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[21]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[28]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4858,7 +5806,7 @@ func (x *PrepareMobileUploadAction) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PrepareMobileUploadAction.ProtoReflect.Descriptor instead.
 func (*PrepareMobileUploadAction) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{21}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{28}
 }
 
 func (x *PrepareMobileUploadAction) GetUploadParams() *MobileUploadParams {
@@ -4900,7 +5848,7 @@ type PrepareMobileUploadResponse struct {
 
 func (x *PrepareMobileUploadResponse) Reset() {
 	*x = PrepareMobileUploadResponse{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[22]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[29]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4912,7 +5860,7 @@ func (x *PrepareMobileUploadResponse) String() string {
 func (*PrepareMobileUploadResponse) ProtoMessage() {}
 
 func (x *PrepareMobileUploadResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[22]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[29]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4925,7 +5873,7 @@ func (x *PrepareMobileUploadResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PrepareMobileUploadResponse.ProtoReflect.Descriptor instead.
 func (*PrepareMobileUploadResponse) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{22}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{29}
 }
 
 func (x *PrepareMobileUploadResponse) GetStatus() PrepareMobileUploadResponse_Status {
@@ -4960,7 +5908,7 @@ type PutMobileUploadChunkAction struct {
 
 func (x *PutMobileUploadChunkAction) Reset() {
 	*x = PutMobileUploadChunkAction{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[23]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[30]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4972,7 +5920,7 @@ func (x *PutMobileUploadChunkAction) String() string {
 func (*PutMobileUploadChunkAction) ProtoMessage() {}
 
 func (x *PutMobileUploadChunkAction) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[23]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[30]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4985,7 +5933,7 @@ func (x *PutMobileUploadChunkAction) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PutMobileUploadChunkAction.ProtoReflect.Descriptor instead.
 func (*PutMobileUploadChunkAction) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{23}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{30}
 }
 
 func (x *PutMobileUploadChunkAction) GetUploadId() string {
@@ -5019,7 +5967,7 @@ type PutMobileUploadChunkResponse struct {
 
 func (x *PutMobileUploadChunkResponse) Reset() {
 	*x = PutMobileUploadChunkResponse{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[24]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[31]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5031,7 +5979,7 @@ func (x *PutMobileUploadChunkResponse) String() string {
 func (*PutMobileUploadChunkResponse) ProtoMessage() {}
 
 func (x *PutMobileUploadChunkResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[24]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[31]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5044,7 +5992,7 @@ func (x *PutMobileUploadChunkResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PutMobileUploadChunkResponse.ProtoReflect.Descriptor instead.
 func (*PutMobileUploadChunkResponse) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{24}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{31}
 }
 
 func (x *PutMobileUploadChunkResponse) GetStatus() PutMobileUploadChunkResponse_Status {
@@ -5078,7 +6026,7 @@ type DogModeLiveActivityData struct {
 
 func (x *DogModeLiveActivityData) Reset() {
 	*x = DogModeLiveActivityData{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[25]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[32]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5090,7 +6038,7 @@ func (x *DogModeLiveActivityData) String() string {
 func (*DogModeLiveActivityData) ProtoMessage() {}
 
 func (x *DogModeLiveActivityData) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[25]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[32]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5103,7 +6051,7 @@ func (x *DogModeLiveActivityData) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DogModeLiveActivityData.ProtoReflect.Descriptor instead.
 func (*DogModeLiveActivityData) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{25}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{32}
 }
 
 func (x *DogModeLiveActivityData) GetDisabledReason() DogModeLiveActivityData_DisabledReason {
@@ -5170,7 +6118,7 @@ type GetTirePressureState struct {
 
 func (x *GetTirePressureState) Reset() {
 	*x = GetTirePressureState{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[26]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[33]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5182,7 +6130,7 @@ func (x *GetTirePressureState) String() string {
 func (*GetTirePressureState) ProtoMessage() {}
 
 func (x *GetTirePressureState) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[26]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[33]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5195,7 +6143,7 @@ func (x *GetTirePressureState) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetTirePressureState.ProtoReflect.Descriptor instead.
 func (*GetTirePressureState) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{26}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{33}
 }
 
 type GetMediaState struct {
@@ -5206,7 +6154,7 @@ type GetMediaState struct {
 
 func (x *GetMediaState) Reset() {
 	*x = GetMediaState{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[27]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[34]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5218,7 +6166,7 @@ func (x *GetMediaState) String() string {
 func (*GetMediaState) ProtoMessage() {}
 
 func (x *GetMediaState) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[27]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[34]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5231,7 +6179,7 @@ func (x *GetMediaState) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetMediaState.ProtoReflect.Descriptor instead.
 func (*GetMediaState) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{27}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{34}
 }
 
 type GetMediaDetailState struct {
@@ -5242,7 +6190,7 @@ type GetMediaDetailState struct {
 
 func (x *GetMediaDetailState) Reset() {
 	*x = GetMediaDetailState{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[28]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[35]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5254,7 +6202,7 @@ func (x *GetMediaDetailState) String() string {
 func (*GetMediaDetailState) ProtoMessage() {}
 
 func (x *GetMediaDetailState) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[28]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[35]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5267,7 +6215,7 @@ func (x *GetMediaDetailState) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetMediaDetailState.ProtoReflect.Descriptor instead.
 func (*GetMediaDetailState) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{28}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{35}
 }
 
 type GetSoftwareUpdateState struct {
@@ -5278,7 +6226,7 @@ type GetSoftwareUpdateState struct {
 
 func (x *GetSoftwareUpdateState) Reset() {
 	*x = GetSoftwareUpdateState{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[29]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[36]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5290,7 +6238,7 @@ func (x *GetSoftwareUpdateState) String() string {
 func (*GetSoftwareUpdateState) ProtoMessage() {}
 
 func (x *GetSoftwareUpdateState) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[29]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[36]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5303,7 +6251,7 @@ func (x *GetSoftwareUpdateState) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetSoftwareUpdateState.ProtoReflect.Descriptor instead.
 func (*GetSoftwareUpdateState) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{29}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{36}
 }
 
 type GetChargeState struct {
@@ -5314,7 +6262,7 @@ type GetChargeState struct {
 
 func (x *GetChargeState) Reset() {
 	*x = GetChargeState{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[30]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[37]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5326,7 +6274,7 @@ func (x *GetChargeState) String() string {
 func (*GetChargeState) ProtoMessage() {}
 
 func (x *GetChargeState) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[30]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[37]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5339,7 +6287,7 @@ func (x *GetChargeState) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetChargeState.ProtoReflect.Descriptor instead.
 func (*GetChargeState) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{30}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{37}
 }
 
 type GetClimateState struct {
@@ -5350,7 +6298,7 @@ type GetClimateState struct {
 
 func (x *GetClimateState) Reset() {
 	*x = GetClimateState{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[31]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[38]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5362,7 +6310,7 @@ func (x *GetClimateState) String() string {
 func (*GetClimateState) ProtoMessage() {}
 
 func (x *GetClimateState) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[31]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[38]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5375,7 +6323,7 @@ func (x *GetClimateState) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetClimateState.ProtoReflect.Descriptor instead.
 func (*GetClimateState) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{31}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{38}
 }
 
 type GetDriveState struct {
@@ -5386,7 +6334,7 @@ type GetDriveState struct {
 
 func (x *GetDriveState) Reset() {
 	*x = GetDriveState{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[32]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[39]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5398,7 +6346,7 @@ func (x *GetDriveState) String() string {
 func (*GetDriveState) ProtoMessage() {}
 
 func (x *GetDriveState) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[32]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[39]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5411,7 +6359,7 @@ func (x *GetDriveState) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetDriveState.ProtoReflect.Descriptor instead.
 func (*GetDriveState) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{32}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{39}
 }
 
 type GetLocationState struct {
@@ -5422,7 +6370,7 @@ type GetLocationState struct {
 
 func (x *GetLocationState) Reset() {
 	*x = GetLocationState{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[33]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[40]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5434,7 +6382,7 @@ func (x *GetLocationState) String() string {
 func (*GetLocationState) ProtoMessage() {}
 
 func (x *GetLocationState) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[33]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[40]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5447,7 +6395,7 @@ func (x *GetLocationState) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetLocationState.ProtoReflect.Descriptor instead.
 func (*GetLocationState) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{33}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{40}
 }
 
 type GetClosuresState struct {
@@ -5458,7 +6406,7 @@ type GetClosuresState struct {
 
 func (x *GetClosuresState) Reset() {
 	*x = GetClosuresState{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[34]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[41]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5470,7 +6418,7 @@ func (x *GetClosuresState) String() string {
 func (*GetClosuresState) ProtoMessage() {}
 
 func (x *GetClosuresState) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[34]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[41]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5483,7 +6431,7 @@ func (x *GetClosuresState) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetClosuresState.ProtoReflect.Descriptor instead.
 func (*GetClosuresState) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{34}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{41}
 }
 
 type GetChargeScheduleState struct {
@@ -5494,7 +6442,7 @@ type GetChargeScheduleState struct {
 
 func (x *GetChargeScheduleState) Reset() {
 	*x = GetChargeScheduleState{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[35]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[42]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5506,7 +6454,7 @@ func (x *GetChargeScheduleState) String() string {
 func (*GetChargeScheduleState) ProtoMessage() {}
 
 func (x *GetChargeScheduleState) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[35]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[42]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5519,7 +6467,7 @@ func (x *GetChargeScheduleState) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetChargeScheduleState.ProtoReflect.Descriptor instead.
 func (*GetChargeScheduleState) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{35}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{42}
 }
 
 type GetPreconditioningScheduleState struct {
@@ -5530,7 +6478,7 @@ type GetPreconditioningScheduleState struct {
 
 func (x *GetPreconditioningScheduleState) Reset() {
 	*x = GetPreconditioningScheduleState{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[36]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[43]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5542,7 +6490,7 @@ func (x *GetPreconditioningScheduleState) String() string {
 func (*GetPreconditioningScheduleState) ProtoMessage() {}
 
 func (x *GetPreconditioningScheduleState) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[36]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[43]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5555,7 +6503,7 @@ func (x *GetPreconditioningScheduleState) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetPreconditioningScheduleState.ProtoReflect.Descriptor instead.
 func (*GetPreconditioningScheduleState) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{36}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{43}
 }
 
 type GetParentalControlsState struct {
@@ -5566,7 +6514,7 @@ type GetParentalControlsState struct {
 
 func (x *GetParentalControlsState) Reset() {
 	*x = GetParentalControlsState{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[37]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[44]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5578,7 +6526,7 @@ func (x *GetParentalControlsState) String() string {
 func (*GetParentalControlsState) ProtoMessage() {}
 
 func (x *GetParentalControlsState) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[37]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[44]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5591,7 +6539,7 @@ func (x *GetParentalControlsState) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetParentalControlsState.ProtoReflect.Descriptor instead.
 func (*GetParentalControlsState) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{37}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{44}
 }
 
 type EraseUserDataAction struct {
@@ -5604,7 +6552,7 @@ type EraseUserDataAction struct {
 
 func (x *EraseUserDataAction) Reset() {
 	*x = EraseUserDataAction{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[38]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[45]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5616,7 +6564,7 @@ func (x *EraseUserDataAction) String() string {
 func (*EraseUserDataAction) ProtoMessage() {}
 
 func (x *EraseUserDataAction) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[38]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[45]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5629,7 +6577,7 @@ func (x *EraseUserDataAction) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EraseUserDataAction.ProtoReflect.Descriptor instead.
 func (*EraseUserDataAction) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{38}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{45}
 }
 
 func (x *EraseUserDataAction) GetReason() string {
@@ -5669,8 +6617,16 @@ type Response struct {
 	//	*Response_GetLocalProfilesResponse
 	//	*Response_KeysInfoResponse
 	//	*Response_BandwidthTestResponse
+	//	*Response_MediaSearchResponse
+	//	*Response_GetUpNextQueueResponse
+	//	*Response_MediaLoginUrlResponse
 	//	*Response_PrepareMobileUploadResponse
 	//	*Response_PutMobileUploadChunkResponse
+	//	*Response_GamepadConnectResponse
+	//	*Response_GamepadHeartbeat
+	//	*Response_GamepadRumble
+	//	*Response_AppCatalogResponse
+	//	*Response_AppStatusesResponse
 	ResponseMsg   isResponse_ResponseMsg `protobuf_oneof:"response_msg"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -5678,7 +6634,7 @@ type Response struct {
 
 func (x *Response) Reset() {
 	*x = Response{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[39]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[46]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5690,7 +6646,7 @@ func (x *Response) String() string {
 func (*Response) ProtoMessage() {}
 
 func (x *Response) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[39]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[46]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5703,7 +6659,7 @@ func (x *Response) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Response.ProtoReflect.Descriptor instead.
 func (*Response) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{39}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{46}
 }
 
 func (x *Response) GetActionStatus() *ActionStatus {
@@ -5882,6 +6838,33 @@ func (x *Response) GetBandwidthTestResponse() *BandwidthTestResponse {
 	return nil
 }
 
+func (x *Response) GetMediaSearchResponse() *MediaSearchResponse {
+	if x != nil {
+		if x, ok := x.ResponseMsg.(*Response_MediaSearchResponse); ok {
+			return x.MediaSearchResponse
+		}
+	}
+	return nil
+}
+
+func (x *Response) GetGetUpNextQueueResponse() *GetUpNextQueueResponse {
+	if x != nil {
+		if x, ok := x.ResponseMsg.(*Response_GetUpNextQueueResponse); ok {
+			return x.GetUpNextQueueResponse
+		}
+	}
+	return nil
+}
+
+func (x *Response) GetMediaLoginUrlResponse() *MediaLoginUrlResponse {
+	if x != nil {
+		if x, ok := x.ResponseMsg.(*Response_MediaLoginUrlResponse); ok {
+			return x.MediaLoginUrlResponse
+		}
+	}
+	return nil
+}
+
 func (x *Response) GetPrepareMobileUploadResponse() *PrepareMobileUploadResponse {
 	if x != nil {
 		if x, ok := x.ResponseMsg.(*Response_PrepareMobileUploadResponse); ok {
@@ -5895,6 +6878,51 @@ func (x *Response) GetPutMobileUploadChunkResponse() *PutMobileUploadChunkRespon
 	if x != nil {
 		if x, ok := x.ResponseMsg.(*Response_PutMobileUploadChunkResponse); ok {
 			return x.PutMobileUploadChunkResponse
+		}
+	}
+	return nil
+}
+
+func (x *Response) GetGamepadConnectResponse() *GamepadConnectResponse {
+	if x != nil {
+		if x, ok := x.ResponseMsg.(*Response_GamepadConnectResponse); ok {
+			return x.GamepadConnectResponse
+		}
+	}
+	return nil
+}
+
+func (x *Response) GetGamepadHeartbeat() *GamepadHeartbeat {
+	if x != nil {
+		if x, ok := x.ResponseMsg.(*Response_GamepadHeartbeat); ok {
+			return x.GamepadHeartbeat
+		}
+	}
+	return nil
+}
+
+func (x *Response) GetGamepadRumble() *GamepadRumble {
+	if x != nil {
+		if x, ok := x.ResponseMsg.(*Response_GamepadRumble); ok {
+			return x.GamepadRumble
+		}
+	}
+	return nil
+}
+
+func (x *Response) GetAppCatalogResponse() *AppCatalogResponse {
+	if x != nil {
+		if x, ok := x.ResponseMsg.(*Response_AppCatalogResponse); ok {
+			return x.AppCatalogResponse
+		}
+	}
+	return nil
+}
+
+func (x *Response) GetAppStatusesResponse() *AppStatusesResponse {
+	if x != nil {
+		if x, ok := x.ResponseMsg.(*Response_AppStatusesResponse); ok {
+			return x.AppStatusesResponse
 		}
 	}
 	return nil
@@ -5976,12 +7004,44 @@ type Response_BandwidthTestResponse struct {
 	BandwidthTestResponse *BandwidthTestResponse `protobuf:"bytes,25,opt,name=bandwidthTestResponse,proto3,oneof"` // TESLEMETRY-EXT
 }
 
+type Response_MediaSearchResponse struct {
+	MediaSearchResponse *MediaSearchResponse `protobuf:"bytes,26,opt,name=mediaSearchResponse,proto3,oneof"` // TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle
+}
+
+type Response_GetUpNextQueueResponse struct {
+	GetUpNextQueueResponse *GetUpNextQueueResponse `protobuf:"bytes,29,opt,name=getUpNextQueueResponse,proto3,oneof"` // TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle
+}
+
+type Response_MediaLoginUrlResponse struct {
+	MediaLoginUrlResponse *MediaLoginUrlResponse `protobuf:"bytes,30,opt,name=mediaLoginUrlResponse,proto3,oneof"` // TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle
+}
+
 type Response_PrepareMobileUploadResponse struct {
 	PrepareMobileUploadResponse *PrepareMobileUploadResponse `protobuf:"bytes,31,opt,name=prepareMobileUploadResponse,proto3,oneof"` // TESLEMETRY-EXT
 }
 
 type Response_PutMobileUploadChunkResponse struct {
 	PutMobileUploadChunkResponse *PutMobileUploadChunkResponse `protobuf:"bytes,32,opt,name=putMobileUploadChunkResponse,proto3,oneof"` // TESLEMETRY-EXT
+}
+
+type Response_GamepadConnectResponse struct {
+	GamepadConnectResponse *GamepadConnectResponse `protobuf:"bytes,34,opt,name=gamepadConnectResponse,proto3,oneof"` // TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle
+}
+
+type Response_GamepadHeartbeat struct {
+	GamepadHeartbeat *GamepadHeartbeat `protobuf:"bytes,35,opt,name=gamepadHeartbeat,proto3,oneof"` // TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle
+}
+
+type Response_GamepadRumble struct {
+	GamepadRumble *GamepadRumble `protobuf:"bytes,36,opt,name=gamepadRumble,proto3,oneof"` // TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle
+}
+
+type Response_AppCatalogResponse struct {
+	AppCatalogResponse *AppCatalogResponse `protobuf:"bytes,37,opt,name=appCatalogResponse,proto3,oneof"` // TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle
+}
+
+type Response_AppStatusesResponse struct {
+	AppStatusesResponse *AppStatusesResponse `protobuf:"bytes,38,opt,name=appStatusesResponse,proto3,oneof"` // TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle
 }
 
 func (*Response_VehicleData) isResponse_ResponseMsg() {}
@@ -6020,9 +7080,25 @@ func (*Response_KeysInfoResponse) isResponse_ResponseMsg() {}
 
 func (*Response_BandwidthTestResponse) isResponse_ResponseMsg() {}
 
+func (*Response_MediaSearchResponse) isResponse_ResponseMsg() {}
+
+func (*Response_GetUpNextQueueResponse) isResponse_ResponseMsg() {}
+
+func (*Response_MediaLoginUrlResponse) isResponse_ResponseMsg() {}
+
 func (*Response_PrepareMobileUploadResponse) isResponse_ResponseMsg() {}
 
 func (*Response_PutMobileUploadChunkResponse) isResponse_ResponseMsg() {}
+
+func (*Response_GamepadConnectResponse) isResponse_ResponseMsg() {}
+
+func (*Response_GamepadHeartbeat) isResponse_ResponseMsg() {}
+
+func (*Response_GamepadRumble) isResponse_ResponseMsg() {}
+
+func (*Response_AppCatalogResponse) isResponse_ResponseMsg() {}
+
+func (*Response_AppStatusesResponse) isResponse_ResponseMsg() {}
 
 // ===== TESLEMETRY-EXT BEGIN =====
 type VehicleDataSubscriptionResponse struct {
@@ -6035,7 +7111,7 @@ type VehicleDataSubscriptionResponse struct {
 
 func (x *VehicleDataSubscriptionResponse) Reset() {
 	*x = VehicleDataSubscriptionResponse{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[40]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[47]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6047,7 +7123,7 @@ func (x *VehicleDataSubscriptionResponse) String() string {
 func (*VehicleDataSubscriptionResponse) ProtoMessage() {}
 
 func (x *VehicleDataSubscriptionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[40]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[47]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6060,7 +7136,7 @@ func (x *VehicleDataSubscriptionResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use VehicleDataSubscriptionResponse.ProtoReflect.Descriptor instead.
 func (*VehicleDataSubscriptionResponse) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{40}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{47}
 }
 
 func (x *VehicleDataSubscriptionResponse) GetError() string {
@@ -6087,7 +7163,7 @@ type VitalsSubscriptionResponse struct {
 
 func (x *VitalsSubscriptionResponse) Reset() {
 	*x = VitalsSubscriptionResponse{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[41]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[48]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6099,7 +7175,7 @@ func (x *VitalsSubscriptionResponse) String() string {
 func (*VitalsSubscriptionResponse) ProtoMessage() {}
 
 func (x *VitalsSubscriptionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[41]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[48]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6112,7 +7188,7 @@ func (x *VitalsSubscriptionResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use VitalsSubscriptionResponse.ProtoReflect.Descriptor instead.
 func (*VitalsSubscriptionResponse) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{41}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{48}
 }
 
 func (x *VitalsSubscriptionResponse) GetSessionId() int32 {
@@ -6140,7 +7216,7 @@ type PiiKeyResponse struct {
 
 func (x *PiiKeyResponse) Reset() {
 	*x = PiiKeyResponse{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[42]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[49]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6152,7 +7228,7 @@ func (x *PiiKeyResponse) String() string {
 func (*PiiKeyResponse) ProtoMessage() {}
 
 func (x *PiiKeyResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[42]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[49]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6165,7 +7241,7 @@ func (x *PiiKeyResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PiiKeyResponse.ProtoReflect.Descriptor instead.
 func (*PiiKeyResponse) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{42}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{49}
 }
 
 func (x *PiiKeyResponse) GetEncryptedPiiKey() []byte {
@@ -6198,7 +7274,7 @@ type PseudonymSyncResponse struct {
 
 func (x *PseudonymSyncResponse) Reset() {
 	*x = PseudonymSyncResponse{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[43]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[50]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6210,7 +7286,7 @@ func (x *PseudonymSyncResponse) String() string {
 func (*PseudonymSyncResponse) ProtoMessage() {}
 
 func (x *PseudonymSyncResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[43]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[50]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6223,7 +7299,7 @@ func (x *PseudonymSyncResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PseudonymSyncResponse.ProtoReflect.Descriptor instead.
 func (*PseudonymSyncResponse) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{43}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{50}
 }
 
 func (x *PseudonymSyncResponse) GetPseudonym() string {
@@ -6243,7 +7319,7 @@ type NavigationRouteResponse struct {
 
 func (x *NavigationRouteResponse) Reset() {
 	*x = NavigationRouteResponse{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[44]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[51]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6255,7 +7331,7 @@ func (x *NavigationRouteResponse) String() string {
 func (*NavigationRouteResponse) ProtoMessage() {}
 
 func (x *NavigationRouteResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[44]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[51]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6268,7 +7344,7 @@ func (x *NavigationRouteResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NavigationRouteResponse.ProtoReflect.Descriptor instead.
 func (*NavigationRouteResponse) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{44}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{51}
 }
 
 func (x *NavigationRouteResponse) GetRoute() string {
@@ -6294,7 +7370,7 @@ type GetManagedChargingSitesResponse struct {
 
 func (x *GetManagedChargingSitesResponse) Reset() {
 	*x = GetManagedChargingSitesResponse{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[45]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[52]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6306,7 +7382,7 @@ func (x *GetManagedChargingSitesResponse) String() string {
 func (*GetManagedChargingSitesResponse) ProtoMessage() {}
 
 func (x *GetManagedChargingSitesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[45]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[52]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6319,7 +7395,7 @@ func (x *GetManagedChargingSitesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetManagedChargingSitesResponse.ProtoReflect.Descriptor instead.
 func (*GetManagedChargingSitesResponse) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{45}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{52}
 }
 
 func (x *GetManagedChargingSitesResponse) GetSites() []*ManagedChargingSite {
@@ -6337,7 +7413,7 @@ type ManagedChargingSiteAddedOrUpdated struct {
 
 func (x *ManagedChargingSiteAddedOrUpdated) Reset() {
 	*x = ManagedChargingSiteAddedOrUpdated{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[46]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[53]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6349,7 +7425,7 @@ func (x *ManagedChargingSiteAddedOrUpdated) String() string {
 func (*ManagedChargingSiteAddedOrUpdated) ProtoMessage() {}
 
 func (x *ManagedChargingSiteAddedOrUpdated) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[46]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[53]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6362,7 +7438,7 @@ func (x *ManagedChargingSiteAddedOrUpdated) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use ManagedChargingSiteAddedOrUpdated.ProtoReflect.Descriptor instead.
 func (*ManagedChargingSiteAddedOrUpdated) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{46}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{53}
 }
 
 type ExistingManagedChargingSiteNearby struct {
@@ -6373,7 +7449,7 @@ type ExistingManagedChargingSiteNearby struct {
 
 func (x *ExistingManagedChargingSiteNearby) Reset() {
 	*x = ExistingManagedChargingSiteNearby{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[47]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[54]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6385,7 +7461,7 @@ func (x *ExistingManagedChargingSiteNearby) String() string {
 func (*ExistingManagedChargingSiteNearby) ProtoMessage() {}
 
 func (x *ExistingManagedChargingSiteNearby) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[47]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[54]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6398,7 +7474,7 @@ func (x *ExistingManagedChargingSiteNearby) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use ExistingManagedChargingSiteNearby.ProtoReflect.Descriptor instead.
 func (*ExistingManagedChargingSiteNearby) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{47}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{54}
 }
 
 type AddManagedChargingSiteResponse struct {
@@ -6411,7 +7487,7 @@ type AddManagedChargingSiteResponse struct {
 
 func (x *AddManagedChargingSiteResponse) Reset() {
 	*x = AddManagedChargingSiteResponse{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[48]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[55]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6423,7 +7499,7 @@ func (x *AddManagedChargingSiteResponse) String() string {
 func (*AddManagedChargingSiteResponse) ProtoMessage() {}
 
 func (x *AddManagedChargingSiteResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[48]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[55]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6436,7 +7512,7 @@ func (x *AddManagedChargingSiteResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AddManagedChargingSiteResponse.ProtoReflect.Descriptor instead.
 func (*AddManagedChargingSiteResponse) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{48}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{55}
 }
 
 func (x *AddManagedChargingSiteResponse) GetAddedOrUpdated() *ManagedChargingSiteAddedOrUpdated {
@@ -6464,7 +7540,7 @@ type RequestTeslaAuthCommand struct {
 
 func (x *RequestTeslaAuthCommand) Reset() {
 	*x = RequestTeslaAuthCommand{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[49]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[56]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6476,7 +7552,7 @@ func (x *RequestTeslaAuthCommand) String() string {
 func (*RequestTeslaAuthCommand) ProtoMessage() {}
 
 func (x *RequestTeslaAuthCommand) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[49]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[56]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6489,7 +7565,7 @@ func (x *RequestTeslaAuthCommand) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RequestTeslaAuthCommand.ProtoReflect.Descriptor instead.
 func (*RequestTeslaAuthCommand) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{49}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{56}
 }
 
 func (x *RequestTeslaAuthCommand) GetClientId() string {
@@ -6522,7 +7598,7 @@ type MobileAppMessage struct {
 
 func (x *MobileAppMessage) Reset() {
 	*x = MobileAppMessage{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[50]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[57]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6534,7 +7610,7 @@ func (x *MobileAppMessage) String() string {
 func (*MobileAppMessage) ProtoMessage() {}
 
 func (x *MobileAppMessage) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[50]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[57]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6547,7 +7623,7 @@ func (x *MobileAppMessage) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MobileAppMessage.ProtoReflect.Descriptor instead.
 func (*MobileAppMessage) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{50}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{57}
 }
 
 func (x *MobileAppMessage) GetRequestTeslaAuthCommand() *RequestTeslaAuthCommand {
@@ -6566,7 +7642,7 @@ type GetMessagesResponse struct {
 
 func (x *GetMessagesResponse) Reset() {
 	*x = GetMessagesResponse{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[51]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[58]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6578,7 +7654,7 @@ func (x *GetMessagesResponse) String() string {
 func (*GetMessagesResponse) ProtoMessage() {}
 
 func (x *GetMessagesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[51]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[58]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6591,7 +7667,7 @@ func (x *GetMessagesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetMessagesResponse.ProtoReflect.Descriptor instead.
 func (*GetMessagesResponse) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{51}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{58}
 }
 
 func (x *GetMessagesResponse) GetMobileAppMessages() []*MobileAppMessage {
@@ -6611,7 +7687,7 @@ type Profile struct {
 
 func (x *Profile) Reset() {
 	*x = Profile{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[52]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[59]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6623,7 +7699,7 @@ func (x *Profile) String() string {
 func (*Profile) ProtoMessage() {}
 
 func (x *Profile) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[52]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[59]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6636,7 +7712,7 @@ func (x *Profile) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Profile.ProtoReflect.Descriptor instead.
 func (*Profile) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{52}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{59}
 }
 
 func (x *Profile) GetUuid() string {
@@ -6662,7 +7738,7 @@ type GetLocalProfilesResponse struct {
 
 func (x *GetLocalProfilesResponse) Reset() {
 	*x = GetLocalProfilesResponse{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[53]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[60]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6674,7 +7750,7 @@ func (x *GetLocalProfilesResponse) String() string {
 func (*GetLocalProfilesResponse) ProtoMessage() {}
 
 func (x *GetLocalProfilesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[53]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[60]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6687,7 +7763,7 @@ func (x *GetLocalProfilesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetLocalProfilesResponse.ProtoReflect.Descriptor instead.
 func (*GetLocalProfilesResponse) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{53}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{60}
 }
 
 func (x *GetLocalProfilesResponse) GetProfiles() []*Profile {
@@ -6711,7 +7787,7 @@ type KeyInfo struct {
 
 func (x *KeyInfo) Reset() {
 	*x = KeyInfo{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[54]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[61]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6723,7 +7799,7 @@ func (x *KeyInfo) String() string {
 func (*KeyInfo) ProtoMessage() {}
 
 func (x *KeyInfo) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[54]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[61]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6736,7 +7812,7 @@ func (x *KeyInfo) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use KeyInfo.ProtoReflect.Descriptor instead.
 func (*KeyInfo) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{54}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{61}
 }
 
 func (x *KeyInfo) GetName() string {
@@ -6790,7 +7866,7 @@ type KeysInfoResponse struct {
 
 func (x *KeysInfoResponse) Reset() {
 	*x = KeysInfoResponse{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[55]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[62]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6802,7 +7878,7 @@ func (x *KeysInfoResponse) String() string {
 func (*KeysInfoResponse) ProtoMessage() {}
 
 func (x *KeysInfoResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[55]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[62]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6815,7 +7891,7 @@ func (x *KeysInfoResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use KeysInfoResponse.ProtoReflect.Descriptor instead.
 func (*KeysInfoResponse) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{55}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{62}
 }
 
 func (x *KeysInfoResponse) GetKeysInfo() []*KeyInfo {
@@ -6835,7 +7911,7 @@ type BandwidthTestResponse struct {
 
 func (x *BandwidthTestResponse) Reset() {
 	*x = BandwidthTestResponse{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[56]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[63]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6847,7 +7923,7 @@ func (x *BandwidthTestResponse) String() string {
 func (*BandwidthTestResponse) ProtoMessage() {}
 
 func (x *BandwidthTestResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[56]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[63]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6860,7 +7936,7 @@ func (x *BandwidthTestResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BandwidthTestResponse.ProtoReflect.Descriptor instead.
 func (*BandwidthTestResponse) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{56}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{63}
 }
 
 func (x *BandwidthTestResponse) GetData() []byte {
@@ -6891,7 +7967,7 @@ type GetRateTariffResponse struct {
 
 func (x *GetRateTariffResponse) Reset() {
 	*x = GetRateTariffResponse{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[57]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[64]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6903,7 +7979,7 @@ func (x *GetRateTariffResponse) String() string {
 func (*GetRateTariffResponse) ProtoMessage() {}
 
 func (x *GetRateTariffResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[57]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[64]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6916,7 +7992,7 @@ func (x *GetRateTariffResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetRateTariffResponse.ProtoReflect.Descriptor instead.
 func (*GetRateTariffResponse) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{57}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{64}
 }
 
 func (x *GetRateTariffResponse) GetTariffDocument() *SetRateTariffRequest {
@@ -6950,7 +8026,7 @@ type ActionStatus struct {
 
 func (x *ActionStatus) Reset() {
 	*x = ActionStatus{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[58]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[65]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6962,7 +8038,7 @@ func (x *ActionStatus) String() string {
 func (*ActionStatus) ProtoMessage() {}
 
 func (x *ActionStatus) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[58]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[65]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6975,7 +8051,7 @@ func (x *ActionStatus) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ActionStatus.ProtoReflect.Descriptor instead.
 func (*ActionStatus) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{58}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{65}
 }
 
 func (x *ActionStatus) GetResult() OperationStatus_E {
@@ -7004,7 +8080,7 @@ type ResultReason struct {
 
 func (x *ResultReason) Reset() {
 	*x = ResultReason{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[59]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[66]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7016,7 +8092,7 @@ func (x *ResultReason) String() string {
 func (*ResultReason) ProtoMessage() {}
 
 func (x *ResultReason) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[59]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[66]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7029,7 +8105,7 @@ func (x *ResultReason) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ResultReason.ProtoReflect.Descriptor instead.
 func (*ResultReason) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{59}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{66}
 }
 
 func (x *ResultReason) GetReason() isResultReason_Reason {
@@ -7069,7 +8145,7 @@ type EncryptedData struct {
 
 func (x *EncryptedData) Reset() {
 	*x = EncryptedData{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[60]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[67]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7081,7 +8157,7 @@ func (x *EncryptedData) String() string {
 func (*EncryptedData) ProtoMessage() {}
 
 func (x *EncryptedData) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[60]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[67]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7094,7 +8170,7 @@ func (x *EncryptedData) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EncryptedData.ProtoReflect.Descriptor instead.
 func (*EncryptedData) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{60}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{67}
 }
 
 func (x *EncryptedData) GetFieldNumber() int32 {
@@ -7128,7 +8204,7 @@ type ChargingSetLimitAction struct {
 
 func (x *ChargingSetLimitAction) Reset() {
 	*x = ChargingSetLimitAction{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[61]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[68]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7140,7 +8216,7 @@ func (x *ChargingSetLimitAction) String() string {
 func (*ChargingSetLimitAction) ProtoMessage() {}
 
 func (x *ChargingSetLimitAction) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[61]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[68]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7153,7 +8229,7 @@ func (x *ChargingSetLimitAction) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ChargingSetLimitAction.ProtoReflect.Descriptor instead.
 func (*ChargingSetLimitAction) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{61}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{68}
 }
 
 func (x *ChargingSetLimitAction) GetPercent() int32 {
@@ -7186,7 +8262,7 @@ type ChargingStartStopAction struct {
 
 func (x *ChargingStartStopAction) Reset() {
 	*x = ChargingStartStopAction{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[62]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[69]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7198,7 +8274,7 @@ func (x *ChargingStartStopAction) String() string {
 func (*ChargingStartStopAction) ProtoMessage() {}
 
 func (x *ChargingStartStopAction) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[62]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[69]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7211,7 +8287,7 @@ func (x *ChargingStartStopAction) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ChargingStartStopAction.ProtoReflect.Descriptor instead.
 func (*ChargingStartStopAction) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{62}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{69}
 }
 
 func (x *ChargingStartStopAction) GetChargingAction() isChargingStartStopAction_ChargingAction {
@@ -7309,7 +8385,7 @@ type DrivingClearSpeedLimitPinAction struct {
 
 func (x *DrivingClearSpeedLimitPinAction) Reset() {
 	*x = DrivingClearSpeedLimitPinAction{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[63]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[70]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7321,7 +8397,7 @@ func (x *DrivingClearSpeedLimitPinAction) String() string {
 func (*DrivingClearSpeedLimitPinAction) ProtoMessage() {}
 
 func (x *DrivingClearSpeedLimitPinAction) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[63]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[70]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7334,7 +8410,7 @@ func (x *DrivingClearSpeedLimitPinAction) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DrivingClearSpeedLimitPinAction.ProtoReflect.Descriptor instead.
 func (*DrivingClearSpeedLimitPinAction) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{63}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{70}
 }
 
 func (x *DrivingClearSpeedLimitPinAction) GetPin() string {
@@ -7353,7 +8429,7 @@ type DrivingSetSpeedLimitAction struct {
 
 func (x *DrivingSetSpeedLimitAction) Reset() {
 	*x = DrivingSetSpeedLimitAction{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[64]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[71]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7365,7 +8441,7 @@ func (x *DrivingSetSpeedLimitAction) String() string {
 func (*DrivingSetSpeedLimitAction) ProtoMessage() {}
 
 func (x *DrivingSetSpeedLimitAction) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[64]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[71]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7378,7 +8454,7 @@ func (x *DrivingSetSpeedLimitAction) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DrivingSetSpeedLimitAction.ProtoReflect.Descriptor instead.
 func (*DrivingSetSpeedLimitAction) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{64}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{71}
 }
 
 func (x *DrivingSetSpeedLimitAction) GetLimitMph() float64 {
@@ -7398,7 +8474,7 @@ type DrivingSpeedLimitAction struct {
 
 func (x *DrivingSpeedLimitAction) Reset() {
 	*x = DrivingSpeedLimitAction{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[65]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[72]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7410,7 +8486,7 @@ func (x *DrivingSpeedLimitAction) String() string {
 func (*DrivingSpeedLimitAction) ProtoMessage() {}
 
 func (x *DrivingSpeedLimitAction) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[65]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[72]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7423,7 +8499,7 @@ func (x *DrivingSpeedLimitAction) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DrivingSpeedLimitAction.ProtoReflect.Descriptor instead.
 func (*DrivingSpeedLimitAction) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{65}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{72}
 }
 
 func (x *DrivingSpeedLimitAction) GetActivate() bool {
@@ -7450,7 +8526,7 @@ type HvacAutoAction struct {
 
 func (x *HvacAutoAction) Reset() {
 	*x = HvacAutoAction{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[66]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[73]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7462,7 +8538,7 @@ func (x *HvacAutoAction) String() string {
 func (*HvacAutoAction) ProtoMessage() {}
 
 func (x *HvacAutoAction) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[66]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[73]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7475,7 +8551,7 @@ func (x *HvacAutoAction) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use HvacAutoAction.ProtoReflect.Descriptor instead.
 func (*HvacAutoAction) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{66}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{73}
 }
 
 func (x *HvacAutoAction) GetPowerOn() bool {
@@ -7501,7 +8577,7 @@ type HvacSeatHeaterActions struct {
 
 func (x *HvacSeatHeaterActions) Reset() {
 	*x = HvacSeatHeaterActions{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[67]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[74]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7513,7 +8589,7 @@ func (x *HvacSeatHeaterActions) String() string {
 func (*HvacSeatHeaterActions) ProtoMessage() {}
 
 func (x *HvacSeatHeaterActions) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[67]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[74]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7526,7 +8602,7 @@ func (x *HvacSeatHeaterActions) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use HvacSeatHeaterActions.ProtoReflect.Descriptor instead.
 func (*HvacSeatHeaterActions) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{67}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{74}
 }
 
 func (x *HvacSeatHeaterActions) GetHvacSeatHeaterAction() []*HvacSeatHeaterActions_HvacSeatHeaterAction {
@@ -7545,7 +8621,7 @@ type HvacSeatCoolerActions struct {
 
 func (x *HvacSeatCoolerActions) Reset() {
 	*x = HvacSeatCoolerActions{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[68]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[75]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7557,7 +8633,7 @@ func (x *HvacSeatCoolerActions) String() string {
 func (*HvacSeatCoolerActions) ProtoMessage() {}
 
 func (x *HvacSeatCoolerActions) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[68]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[75]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7570,7 +8646,7 @@ func (x *HvacSeatCoolerActions) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use HvacSeatCoolerActions.ProtoReflect.Descriptor instead.
 func (*HvacSeatCoolerActions) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{68}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{75}
 }
 
 func (x *HvacSeatCoolerActions) GetHvacSeatCoolerAction() []*HvacSeatCoolerActions_HvacSeatCoolerAction {
@@ -7591,7 +8667,7 @@ type HvacSetPreconditioningMaxAction struct {
 
 func (x *HvacSetPreconditioningMaxAction) Reset() {
 	*x = HvacSetPreconditioningMaxAction{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[69]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[76]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7603,7 +8679,7 @@ func (x *HvacSetPreconditioningMaxAction) String() string {
 func (*HvacSetPreconditioningMaxAction) ProtoMessage() {}
 
 func (x *HvacSetPreconditioningMaxAction) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[69]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[76]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7616,7 +8692,7 @@ func (x *HvacSetPreconditioningMaxAction) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use HvacSetPreconditioningMaxAction.ProtoReflect.Descriptor instead.
 func (*HvacSetPreconditioningMaxAction) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{69}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{76}
 }
 
 func (x *HvacSetPreconditioningMaxAction) GetOn() bool {
@@ -7649,7 +8725,7 @@ type HvacSteeringWheelHeaterAction struct {
 
 func (x *HvacSteeringWheelHeaterAction) Reset() {
 	*x = HvacSteeringWheelHeaterAction{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[70]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[77]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7661,7 +8737,7 @@ func (x *HvacSteeringWheelHeaterAction) String() string {
 func (*HvacSteeringWheelHeaterAction) ProtoMessage() {}
 
 func (x *HvacSteeringWheelHeaterAction) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[70]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[77]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7674,7 +8750,7 @@ func (x *HvacSteeringWheelHeaterAction) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use HvacSteeringWheelHeaterAction.ProtoReflect.Descriptor instead.
 func (*HvacSteeringWheelHeaterAction) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{70}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{77}
 }
 
 func (x *HvacSteeringWheelHeaterAction) GetPowerOn() bool {
@@ -7699,7 +8775,7 @@ type HvacTemperatureAdjustmentAction struct {
 
 func (x *HvacTemperatureAdjustmentAction) Reset() {
 	*x = HvacTemperatureAdjustmentAction{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[71]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[78]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7711,7 +8787,7 @@ func (x *HvacTemperatureAdjustmentAction) String() string {
 func (*HvacTemperatureAdjustmentAction) ProtoMessage() {}
 
 func (x *HvacTemperatureAdjustmentAction) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[71]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[78]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7724,7 +8800,7 @@ func (x *HvacTemperatureAdjustmentAction) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use HvacTemperatureAdjustmentAction.ProtoReflect.Descriptor instead.
 func (*HvacTemperatureAdjustmentAction) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{71}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{78}
 }
 
 func (x *HvacTemperatureAdjustmentAction) GetDeltaCelsius() float32 {
@@ -7787,7 +8863,7 @@ type GetNearbyChargingSites struct {
 
 func (x *GetNearbyChargingSites) Reset() {
 	*x = GetNearbyChargingSites{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[72]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[79]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7799,7 +8875,7 @@ func (x *GetNearbyChargingSites) String() string {
 func (*GetNearbyChargingSites) ProtoMessage() {}
 
 func (x *GetNearbyChargingSites) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[72]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[79]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7812,7 +8888,7 @@ func (x *GetNearbyChargingSites) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetNearbyChargingSites.ProtoReflect.Descriptor instead.
 func (*GetNearbyChargingSites) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{72}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{79}
 }
 
 func (x *GetNearbyChargingSites) GetIncludeMetaData() bool {
@@ -7848,7 +8924,7 @@ type NearbyChargingSites struct {
 
 func (x *NearbyChargingSites) Reset() {
 	*x = NearbyChargingSites{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[73]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[80]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7860,7 +8936,7 @@ func (x *NearbyChargingSites) String() string {
 func (*NearbyChargingSites) ProtoMessage() {}
 
 func (x *NearbyChargingSites) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[73]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[80]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7873,7 +8949,7 @@ func (x *NearbyChargingSites) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NearbyChargingSites.ProtoReflect.Descriptor instead.
 func (*NearbyChargingSites) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{73}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{80}
 }
 
 func (x *NearbyChargingSites) GetTimestamp() *timestamppb.Timestamp {
@@ -7927,7 +9003,7 @@ type DestinationCharging struct {
 
 func (x *DestinationCharging) Reset() {
 	*x = DestinationCharging{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[74]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[81]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7939,7 +9015,7 @@ func (x *DestinationCharging) String() string {
 func (*DestinationCharging) ProtoMessage() {}
 
 func (x *DestinationCharging) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[74]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[81]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7952,7 +9028,7 @@ func (x *DestinationCharging) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DestinationCharging.ProtoReflect.Descriptor instead.
 func (*DestinationCharging) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{74}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{81}
 }
 
 func (x *DestinationCharging) GetId() int64 {
@@ -8067,7 +9143,7 @@ type Superchargers struct {
 
 func (x *Superchargers) Reset() {
 	*x = Superchargers{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[75]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[82]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8079,7 +9155,7 @@ func (x *Superchargers) String() string {
 func (*Superchargers) ProtoMessage() {}
 
 func (x *Superchargers) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[75]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[82]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8092,7 +9168,7 @@ func (x *Superchargers) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Superchargers.ProtoReflect.Descriptor instead.
 func (*Superchargers) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{75}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{82}
 }
 
 func (x *Superchargers) GetId() int64 {
@@ -8244,7 +9320,7 @@ type MediaPlayAction struct {
 
 func (x *MediaPlayAction) Reset() {
 	*x = MediaPlayAction{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[76]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[83]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8256,7 +9332,7 @@ func (x *MediaPlayAction) String() string {
 func (*MediaPlayAction) ProtoMessage() {}
 
 func (x *MediaPlayAction) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[76]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[83]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8269,7 +9345,7 @@ func (x *MediaPlayAction) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MediaPlayAction.ProtoReflect.Descriptor instead.
 func (*MediaPlayAction) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{76}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{83}
 }
 
 func (x *MediaPlayAction) GetMediaPlaybackStatus() MediaPlaybackStatus {
@@ -8292,7 +9368,7 @@ type MediaUpdateVolume struct {
 
 func (x *MediaUpdateVolume) Reset() {
 	*x = MediaUpdateVolume{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[77]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[84]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8304,7 +9380,7 @@ func (x *MediaUpdateVolume) String() string {
 func (*MediaUpdateVolume) ProtoMessage() {}
 
 func (x *MediaUpdateVolume) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[77]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[84]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8317,7 +9393,7 @@ func (x *MediaUpdateVolume) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MediaUpdateVolume.ProtoReflect.Descriptor instead.
 func (*MediaUpdateVolume) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{77}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{84}
 }
 
 func (x *MediaUpdateVolume) GetMediaVolume() isMediaUpdateVolume_MediaVolume {
@@ -8369,7 +9445,7 @@ type MediaNextFavorite struct {
 
 func (x *MediaNextFavorite) Reset() {
 	*x = MediaNextFavorite{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[78]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[85]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8381,7 +9457,7 @@ func (x *MediaNextFavorite) String() string {
 func (*MediaNextFavorite) ProtoMessage() {}
 
 func (x *MediaNextFavorite) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[78]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[85]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8394,7 +9470,7 @@ func (x *MediaNextFavorite) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MediaNextFavorite.ProtoReflect.Descriptor instead.
 func (*MediaNextFavorite) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{78}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{85}
 }
 
 type MediaPreviousFavorite struct {
@@ -8405,7 +9481,7 @@ type MediaPreviousFavorite struct {
 
 func (x *MediaPreviousFavorite) Reset() {
 	*x = MediaPreviousFavorite{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[79]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[86]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8417,7 +9493,7 @@ func (x *MediaPreviousFavorite) String() string {
 func (*MediaPreviousFavorite) ProtoMessage() {}
 
 func (x *MediaPreviousFavorite) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[79]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[86]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8430,7 +9506,7 @@ func (x *MediaPreviousFavorite) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MediaPreviousFavorite.ProtoReflect.Descriptor instead.
 func (*MediaPreviousFavorite) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{79}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{86}
 }
 
 type MediaNextTrack struct {
@@ -8441,7 +9517,7 @@ type MediaNextTrack struct {
 
 func (x *MediaNextTrack) Reset() {
 	*x = MediaNextTrack{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[80]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[87]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8453,7 +9529,7 @@ func (x *MediaNextTrack) String() string {
 func (*MediaNextTrack) ProtoMessage() {}
 
 func (x *MediaNextTrack) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[80]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[87]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8466,7 +9542,7 @@ func (x *MediaNextTrack) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MediaNextTrack.ProtoReflect.Descriptor instead.
 func (*MediaNextTrack) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{80}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{87}
 }
 
 type MediaPreviousTrack struct {
@@ -8477,7 +9553,7 @@ type MediaPreviousTrack struct {
 
 func (x *MediaPreviousTrack) Reset() {
 	*x = MediaPreviousTrack{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[81]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[88]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8489,7 +9565,7 @@ func (x *MediaPreviousTrack) String() string {
 func (*MediaPreviousTrack) ProtoMessage() {}
 
 func (x *MediaPreviousTrack) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[81]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[88]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8502,7 +9578,7 @@ func (x *MediaPreviousTrack) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MediaPreviousTrack.ProtoReflect.Descriptor instead.
 func (*MediaPreviousTrack) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{81}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{88}
 }
 
 type VehicleControlCancelSoftwareUpdateAction struct {
@@ -8513,7 +9589,7 @@ type VehicleControlCancelSoftwareUpdateAction struct {
 
 func (x *VehicleControlCancelSoftwareUpdateAction) Reset() {
 	*x = VehicleControlCancelSoftwareUpdateAction{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[82]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[89]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8525,7 +9601,7 @@ func (x *VehicleControlCancelSoftwareUpdateAction) String() string {
 func (*VehicleControlCancelSoftwareUpdateAction) ProtoMessage() {}
 
 func (x *VehicleControlCancelSoftwareUpdateAction) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[82]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[89]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8538,7 +9614,7 @@ func (x *VehicleControlCancelSoftwareUpdateAction) ProtoReflect() protoreflect.M
 
 // Deprecated: Use VehicleControlCancelSoftwareUpdateAction.ProtoReflect.Descriptor instead.
 func (*VehicleControlCancelSoftwareUpdateAction) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{82}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{89}
 }
 
 type VehicleControlFlashLightsAction struct {
@@ -8549,7 +9625,7 @@ type VehicleControlFlashLightsAction struct {
 
 func (x *VehicleControlFlashLightsAction) Reset() {
 	*x = VehicleControlFlashLightsAction{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[83]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[90]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8561,7 +9637,7 @@ func (x *VehicleControlFlashLightsAction) String() string {
 func (*VehicleControlFlashLightsAction) ProtoMessage() {}
 
 func (x *VehicleControlFlashLightsAction) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[83]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[90]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8574,7 +9650,7 @@ func (x *VehicleControlFlashLightsAction) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use VehicleControlFlashLightsAction.ProtoReflect.Descriptor instead.
 func (*VehicleControlFlashLightsAction) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{83}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{90}
 }
 
 type VehicleControlHonkHornAction struct {
@@ -8585,7 +9661,7 @@ type VehicleControlHonkHornAction struct {
 
 func (x *VehicleControlHonkHornAction) Reset() {
 	*x = VehicleControlHonkHornAction{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[84]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[91]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8597,7 +9673,7 @@ func (x *VehicleControlHonkHornAction) String() string {
 func (*VehicleControlHonkHornAction) ProtoMessage() {}
 
 func (x *VehicleControlHonkHornAction) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[84]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[91]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8610,7 +9686,7 @@ func (x *VehicleControlHonkHornAction) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use VehicleControlHonkHornAction.ProtoReflect.Descriptor instead.
 func (*VehicleControlHonkHornAction) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{84}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{91}
 }
 
 type VehicleControlResetValetPinAction struct {
@@ -8621,7 +9697,7 @@ type VehicleControlResetValetPinAction struct {
 
 func (x *VehicleControlResetValetPinAction) Reset() {
 	*x = VehicleControlResetValetPinAction{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[85]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[92]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8633,7 +9709,7 @@ func (x *VehicleControlResetValetPinAction) String() string {
 func (*VehicleControlResetValetPinAction) ProtoMessage() {}
 
 func (x *VehicleControlResetValetPinAction) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[85]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[92]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8646,7 +9722,7 @@ func (x *VehicleControlResetValetPinAction) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use VehicleControlResetValetPinAction.ProtoReflect.Descriptor instead.
 func (*VehicleControlResetValetPinAction) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{85}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{92}
 }
 
 type VehicleControlScheduleSoftwareUpdateAction struct {
@@ -8658,7 +9734,7 @@ type VehicleControlScheduleSoftwareUpdateAction struct {
 
 func (x *VehicleControlScheduleSoftwareUpdateAction) Reset() {
 	*x = VehicleControlScheduleSoftwareUpdateAction{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[86]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[93]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8670,7 +9746,7 @@ func (x *VehicleControlScheduleSoftwareUpdateAction) String() string {
 func (*VehicleControlScheduleSoftwareUpdateAction) ProtoMessage() {}
 
 func (x *VehicleControlScheduleSoftwareUpdateAction) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[86]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[93]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8683,7 +9759,7 @@ func (x *VehicleControlScheduleSoftwareUpdateAction) ProtoReflect() protoreflect
 
 // Deprecated: Use VehicleControlScheduleSoftwareUpdateAction.ProtoReflect.Descriptor instead.
 func (*VehicleControlScheduleSoftwareUpdateAction) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{86}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{93}
 }
 
 func (x *VehicleControlScheduleSoftwareUpdateAction) GetOffsetSec() int32 {
@@ -8702,7 +9778,7 @@ type VehicleControlSetSentryModeAction struct {
 
 func (x *VehicleControlSetSentryModeAction) Reset() {
 	*x = VehicleControlSetSentryModeAction{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[87]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[94]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8714,7 +9790,7 @@ func (x *VehicleControlSetSentryModeAction) String() string {
 func (*VehicleControlSetSentryModeAction) ProtoMessage() {}
 
 func (x *VehicleControlSetSentryModeAction) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[87]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[94]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8727,7 +9803,7 @@ func (x *VehicleControlSetSentryModeAction) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use VehicleControlSetSentryModeAction.ProtoReflect.Descriptor instead.
 func (*VehicleControlSetSentryModeAction) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{87}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{94}
 }
 
 func (x *VehicleControlSetSentryModeAction) GetOn() bool {
@@ -8747,7 +9823,7 @@ type VehicleControlSetValetModeAction struct {
 
 func (x *VehicleControlSetValetModeAction) Reset() {
 	*x = VehicleControlSetValetModeAction{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[88]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[95]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8759,7 +9835,7 @@ func (x *VehicleControlSetValetModeAction) String() string {
 func (*VehicleControlSetValetModeAction) ProtoMessage() {}
 
 func (x *VehicleControlSetValetModeAction) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[88]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[95]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8772,7 +9848,7 @@ func (x *VehicleControlSetValetModeAction) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use VehicleControlSetValetModeAction.ProtoReflect.Descriptor instead.
 func (*VehicleControlSetValetModeAction) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{88}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{95}
 }
 
 func (x *VehicleControlSetValetModeAction) GetOn() bool {
@@ -8808,7 +9884,7 @@ type VehicleControlSunroofOpenCloseAction struct {
 
 func (x *VehicleControlSunroofOpenCloseAction) Reset() {
 	*x = VehicleControlSunroofOpenCloseAction{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[89]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[96]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8820,7 +9896,7 @@ func (x *VehicleControlSunroofOpenCloseAction) String() string {
 func (*VehicleControlSunroofOpenCloseAction) ProtoMessage() {}
 
 func (x *VehicleControlSunroofOpenCloseAction) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[89]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[96]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8833,7 +9909,7 @@ func (x *VehicleControlSunroofOpenCloseAction) ProtoReflect() protoreflect.Messa
 
 // Deprecated: Use VehicleControlSunroofOpenCloseAction.ProtoReflect.Descriptor instead.
 func (*VehicleControlSunroofOpenCloseAction) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{89}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{96}
 }
 
 func (x *VehicleControlSunroofOpenCloseAction) GetSunroofLevel() isVehicleControlSunroofOpenCloseAction_SunroofLevel {
@@ -8945,7 +10021,7 @@ type VehicleControlTriggerHomelinkAction struct {
 
 func (x *VehicleControlTriggerHomelinkAction) Reset() {
 	*x = VehicleControlTriggerHomelinkAction{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[90]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[97]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8957,7 +10033,7 @@ func (x *VehicleControlTriggerHomelinkAction) String() string {
 func (*VehicleControlTriggerHomelinkAction) ProtoMessage() {}
 
 func (x *VehicleControlTriggerHomelinkAction) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[90]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[97]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8970,7 +10046,7 @@ func (x *VehicleControlTriggerHomelinkAction) ProtoReflect() protoreflect.Messag
 
 // Deprecated: Use VehicleControlTriggerHomelinkAction.ProtoReflect.Descriptor instead.
 func (*VehicleControlTriggerHomelinkAction) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{90}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{97}
 }
 
 func (x *VehicleControlTriggerHomelinkAction) GetLocation() *LatLong {
@@ -9001,7 +10077,7 @@ type VehicleControlWindowAction struct {
 
 func (x *VehicleControlWindowAction) Reset() {
 	*x = VehicleControlWindowAction{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[91]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[98]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9013,7 +10089,7 @@ func (x *VehicleControlWindowAction) String() string {
 func (*VehicleControlWindowAction) ProtoMessage() {}
 
 func (x *VehicleControlWindowAction) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[91]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[98]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9026,7 +10102,7 @@ func (x *VehicleControlWindowAction) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use VehicleControlWindowAction.ProtoReflect.Descriptor instead.
 func (*VehicleControlWindowAction) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{91}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{98}
 }
 
 func (x *VehicleControlWindowAction) GetAction() isVehicleControlWindowAction_Action {
@@ -9095,7 +10171,7 @@ type HvacBioweaponModeAction struct {
 
 func (x *HvacBioweaponModeAction) Reset() {
 	*x = HvacBioweaponModeAction{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[92]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[99]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9107,7 +10183,7 @@ func (x *HvacBioweaponModeAction) String() string {
 func (*HvacBioweaponModeAction) ProtoMessage() {}
 
 func (x *HvacBioweaponModeAction) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[92]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[99]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9120,7 +10196,7 @@ func (x *HvacBioweaponModeAction) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use HvacBioweaponModeAction.ProtoReflect.Descriptor instead.
 func (*HvacBioweaponModeAction) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{92}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{99}
 }
 
 func (x *HvacBioweaponModeAction) GetOn() bool {
@@ -9146,7 +10222,7 @@ type AutoSeatClimateAction struct {
 
 func (x *AutoSeatClimateAction) Reset() {
 	*x = AutoSeatClimateAction{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[93]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[100]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9158,7 +10234,7 @@ func (x *AutoSeatClimateAction) String() string {
 func (*AutoSeatClimateAction) ProtoMessage() {}
 
 func (x *AutoSeatClimateAction) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[93]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[100]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9171,7 +10247,7 @@ func (x *AutoSeatClimateAction) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AutoSeatClimateAction.ProtoReflect.Descriptor instead.
 func (*AutoSeatClimateAction) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{93}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{100}
 }
 
 func (x *AutoSeatClimateAction) GetCarseat() []*AutoSeatClimateAction_CarSeat {
@@ -9192,7 +10268,7 @@ type Ping struct {
 
 func (x *Ping) Reset() {
 	*x = Ping{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[94]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[101]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9204,7 +10280,7 @@ func (x *Ping) String() string {
 func (*Ping) ProtoMessage() {}
 
 func (x *Ping) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[94]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[101]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9217,7 +10293,7 @@ func (x *Ping) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Ping.ProtoReflect.Descriptor instead.
 func (*Ping) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{94}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{101}
 }
 
 func (x *Ping) GetPingId() int32 {
@@ -9251,7 +10327,7 @@ type ScheduledChargingAction struct {
 
 func (x *ScheduledChargingAction) Reset() {
 	*x = ScheduledChargingAction{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[95]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[102]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9263,7 +10339,7 @@ func (x *ScheduledChargingAction) String() string {
 func (*ScheduledChargingAction) ProtoMessage() {}
 
 func (x *ScheduledChargingAction) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[95]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[102]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9276,7 +10352,7 @@ func (x *ScheduledChargingAction) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ScheduledChargingAction.ProtoReflect.Descriptor instead.
 func (*ScheduledChargingAction) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{95}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{102}
 }
 
 func (x *ScheduledChargingAction) GetEnabled() bool {
@@ -9306,7 +10382,7 @@ type ScheduledDepartureAction struct {
 
 func (x *ScheduledDepartureAction) Reset() {
 	*x = ScheduledDepartureAction{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[96]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[103]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9318,7 +10394,7 @@ func (x *ScheduledDepartureAction) String() string {
 func (*ScheduledDepartureAction) ProtoMessage() {}
 
 func (x *ScheduledDepartureAction) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[96]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[103]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9331,7 +10407,7 @@ func (x *ScheduledDepartureAction) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ScheduledDepartureAction.ProtoReflect.Descriptor instead.
 func (*ScheduledDepartureAction) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{96}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{103}
 }
 
 func (x *ScheduledDepartureAction) GetEnabled() bool {
@@ -9380,7 +10456,7 @@ type HvacClimateKeeperAction struct {
 
 func (x *HvacClimateKeeperAction) Reset() {
 	*x = HvacClimateKeeperAction{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[97]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[104]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9392,7 +10468,7 @@ func (x *HvacClimateKeeperAction) String() string {
 func (*HvacClimateKeeperAction) ProtoMessage() {}
 
 func (x *HvacClimateKeeperAction) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[97]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[104]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9405,7 +10481,7 @@ func (x *HvacClimateKeeperAction) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use HvacClimateKeeperAction.ProtoReflect.Descriptor instead.
 func (*HvacClimateKeeperAction) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{97}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{104}
 }
 
 func (x *HvacClimateKeeperAction) GetClimateKeeperAction() HvacClimateKeeperAction_ClimateKeeperAction_E {
@@ -9439,7 +10515,7 @@ type HvacRecirculationAction struct {
 
 func (x *HvacRecirculationAction) Reset() {
 	*x = HvacRecirculationAction{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[98]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[105]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9451,7 +10527,7 @@ func (x *HvacRecirculationAction) String() string {
 func (*HvacRecirculationAction) ProtoMessage() {}
 
 func (x *HvacRecirculationAction) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[98]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[105]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9464,7 +10540,7 @@ func (x *HvacRecirculationAction) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use HvacRecirculationAction.ProtoReflect.Descriptor instead.
 func (*HvacRecirculationAction) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{98}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{105}
 }
 
 func (x *HvacRecirculationAction) GetOn() bool {
@@ -9483,7 +10559,7 @@ type SetChargingAmpsAction struct {
 
 func (x *SetChargingAmpsAction) Reset() {
 	*x = SetChargingAmpsAction{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[99]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[106]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9495,7 +10571,7 @@ func (x *SetChargingAmpsAction) String() string {
 func (*SetChargingAmpsAction) ProtoMessage() {}
 
 func (x *SetChargingAmpsAction) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[99]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[106]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9508,7 +10584,7 @@ func (x *SetChargingAmpsAction) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetChargingAmpsAction.ProtoReflect.Descriptor instead.
 func (*SetChargingAmpsAction) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{99}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{106}
 }
 
 func (x *SetChargingAmpsAction) GetChargingAmps() int32 {
@@ -9527,7 +10603,7 @@ type RemoveChargeScheduleAction struct {
 
 func (x *RemoveChargeScheduleAction) Reset() {
 	*x = RemoveChargeScheduleAction{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[100]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[107]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9539,7 +10615,7 @@ func (x *RemoveChargeScheduleAction) String() string {
 func (*RemoveChargeScheduleAction) ProtoMessage() {}
 
 func (x *RemoveChargeScheduleAction) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[100]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[107]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9552,7 +10628,7 @@ func (x *RemoveChargeScheduleAction) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RemoveChargeScheduleAction.ProtoReflect.Descriptor instead.
 func (*RemoveChargeScheduleAction) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{100}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{107}
 }
 
 func (x *RemoveChargeScheduleAction) GetId() uint64 {
@@ -9573,7 +10649,7 @@ type BatchRemoveChargeSchedulesAction struct {
 
 func (x *BatchRemoveChargeSchedulesAction) Reset() {
 	*x = BatchRemoveChargeSchedulesAction{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[101]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[108]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9585,7 +10661,7 @@ func (x *BatchRemoveChargeSchedulesAction) String() string {
 func (*BatchRemoveChargeSchedulesAction) ProtoMessage() {}
 
 func (x *BatchRemoveChargeSchedulesAction) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[101]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[108]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9598,7 +10674,7 @@ func (x *BatchRemoveChargeSchedulesAction) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BatchRemoveChargeSchedulesAction.ProtoReflect.Descriptor instead.
 func (*BatchRemoveChargeSchedulesAction) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{101}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{108}
 }
 
 func (x *BatchRemoveChargeSchedulesAction) GetHome() bool {
@@ -9633,7 +10709,7 @@ type BatchRemovePreconditionSchedulesAction struct {
 
 func (x *BatchRemovePreconditionSchedulesAction) Reset() {
 	*x = BatchRemovePreconditionSchedulesAction{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[102]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[109]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9645,7 +10721,7 @@ func (x *BatchRemovePreconditionSchedulesAction) String() string {
 func (*BatchRemovePreconditionSchedulesAction) ProtoMessage() {}
 
 func (x *BatchRemovePreconditionSchedulesAction) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[102]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[109]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9658,7 +10734,7 @@ func (x *BatchRemovePreconditionSchedulesAction) ProtoReflect() protoreflect.Mes
 
 // Deprecated: Use BatchRemovePreconditionSchedulesAction.ProtoReflect.Descriptor instead.
 func (*BatchRemovePreconditionSchedulesAction) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{102}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{109}
 }
 
 func (x *BatchRemovePreconditionSchedulesAction) GetHome() bool {
@@ -9691,7 +10767,7 @@ type RemovePreconditionScheduleAction struct {
 
 func (x *RemovePreconditionScheduleAction) Reset() {
 	*x = RemovePreconditionScheduleAction{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[103]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[110]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9703,7 +10779,7 @@ func (x *RemovePreconditionScheduleAction) String() string {
 func (*RemovePreconditionScheduleAction) ProtoMessage() {}
 
 func (x *RemovePreconditionScheduleAction) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[103]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[110]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9716,7 +10792,7 @@ func (x *RemovePreconditionScheduleAction) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RemovePreconditionScheduleAction.ProtoReflect.Descriptor instead.
 func (*RemovePreconditionScheduleAction) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{103}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{110}
 }
 
 func (x *RemovePreconditionScheduleAction) GetId() uint64 {
@@ -9736,7 +10812,7 @@ type SetCabinOverheatProtectionAction struct {
 
 func (x *SetCabinOverheatProtectionAction) Reset() {
 	*x = SetCabinOverheatProtectionAction{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[104]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[111]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9748,7 +10824,7 @@ func (x *SetCabinOverheatProtectionAction) String() string {
 func (*SetCabinOverheatProtectionAction) ProtoMessage() {}
 
 func (x *SetCabinOverheatProtectionAction) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[104]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[111]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9761,7 +10837,7 @@ func (x *SetCabinOverheatProtectionAction) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetCabinOverheatProtectionAction.ProtoReflect.Descriptor instead.
 func (*SetCabinOverheatProtectionAction) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{104}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{111}
 }
 
 func (x *SetCabinOverheatProtectionAction) GetOn() bool {
@@ -9787,7 +10863,7 @@ type SetVehicleNameAction struct {
 
 func (x *SetVehicleNameAction) Reset() {
 	*x = SetVehicleNameAction{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[105]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[112]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9799,7 +10875,7 @@ func (x *SetVehicleNameAction) String() string {
 func (*SetVehicleNameAction) ProtoMessage() {}
 
 func (x *SetVehicleNameAction) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[105]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[112]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9812,7 +10888,7 @@ func (x *SetVehicleNameAction) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetVehicleNameAction.ProtoReflect.Descriptor instead.
 func (*SetVehicleNameAction) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{105}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{112}
 }
 
 func (x *SetVehicleNameAction) GetVehicleName() string {
@@ -9830,7 +10906,7 @@ type ChargePortDoorClose struct {
 
 func (x *ChargePortDoorClose) Reset() {
 	*x = ChargePortDoorClose{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[106]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[113]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9842,7 +10918,7 @@ func (x *ChargePortDoorClose) String() string {
 func (*ChargePortDoorClose) ProtoMessage() {}
 
 func (x *ChargePortDoorClose) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[106]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[113]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9855,7 +10931,7 @@ func (x *ChargePortDoorClose) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ChargePortDoorClose.ProtoReflect.Descriptor instead.
 func (*ChargePortDoorClose) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{106}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{113}
 }
 
 type ChargePortDoorOpen struct {
@@ -9866,7 +10942,7 @@ type ChargePortDoorOpen struct {
 
 func (x *ChargePortDoorOpen) Reset() {
 	*x = ChargePortDoorOpen{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[107]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[114]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9878,7 +10954,7 @@ func (x *ChargePortDoorOpen) String() string {
 func (*ChargePortDoorOpen) ProtoMessage() {}
 
 func (x *ChargePortDoorOpen) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[107]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[114]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9891,7 +10967,7 @@ func (x *ChargePortDoorOpen) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ChargePortDoorOpen.ProtoReflect.Descriptor instead.
 func (*ChargePortDoorOpen) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{107}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{114}
 }
 
 // ===== TESLEMETRY-EXT BEGIN =====
@@ -9904,7 +10980,7 @@ type BoomboxAction struct {
 
 func (x *BoomboxAction) Reset() {
 	*x = BoomboxAction{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[108]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[115]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9916,7 +10992,7 @@ func (x *BoomboxAction) String() string {
 func (*BoomboxAction) ProtoMessage() {}
 
 func (x *BoomboxAction) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[108]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[115]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9929,7 +11005,7 @@ func (x *BoomboxAction) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BoomboxAction.ProtoReflect.Descriptor instead.
 func (*BoomboxAction) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{108}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{115}
 }
 
 func (x *BoomboxAction) GetSound() uint32 {
@@ -9948,7 +11024,7 @@ type SetCopTempAction struct {
 
 func (x *SetCopTempAction) Reset() {
 	*x = SetCopTempAction{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[109]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[116]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9960,7 +11036,7 @@ func (x *SetCopTempAction) String() string {
 func (*SetCopTempAction) ProtoMessage() {}
 
 func (x *SetCopTempAction) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[109]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[116]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9973,7 +11049,7 @@ func (x *SetCopTempAction) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetCopTempAction.ProtoReflect.Descriptor instead.
 func (*SetCopTempAction) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{109}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{116}
 }
 
 func (x *SetCopTempAction) GetCopActivationTemp() ClimateState_CopActivationTemp {
@@ -9993,7 +11069,7 @@ type VehicleControlSetPinToDriveAction struct {
 
 func (x *VehicleControlSetPinToDriveAction) Reset() {
 	*x = VehicleControlSetPinToDriveAction{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[110]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[117]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10005,7 +11081,7 @@ func (x *VehicleControlSetPinToDriveAction) String() string {
 func (*VehicleControlSetPinToDriveAction) ProtoMessage() {}
 
 func (x *VehicleControlSetPinToDriveAction) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[110]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[117]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10018,7 +11094,7 @@ func (x *VehicleControlSetPinToDriveAction) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use VehicleControlSetPinToDriveAction.ProtoReflect.Descriptor instead.
 func (*VehicleControlSetPinToDriveAction) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{110}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{117}
 }
 
 func (x *VehicleControlSetPinToDriveAction) GetOn() bool {
@@ -10043,7 +11119,7 @@ type VehicleControlResetPinToDriveAction struct {
 
 func (x *VehicleControlResetPinToDriveAction) Reset() {
 	*x = VehicleControlResetPinToDriveAction{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[111]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[118]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10055,7 +11131,7 @@ func (x *VehicleControlResetPinToDriveAction) String() string {
 func (*VehicleControlResetPinToDriveAction) ProtoMessage() {}
 
 func (x *VehicleControlResetPinToDriveAction) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[111]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[118]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10068,7 +11144,7 @@ func (x *VehicleControlResetPinToDriveAction) ProtoReflect() protoreflect.Messag
 
 // Deprecated: Use VehicleControlResetPinToDriveAction.ProtoReflect.Descriptor instead.
 func (*VehicleControlResetPinToDriveAction) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{111}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{118}
 }
 
 // ===== TESLEMETRY-EXT BEGIN =====
@@ -10080,7 +11156,7 @@ type RemoteStartDrive struct {
 
 func (x *RemoteStartDrive) Reset() {
 	*x = RemoteStartDrive{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[112]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[119]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10092,7 +11168,7 @@ func (x *RemoteStartDrive) String() string {
 func (*RemoteStartDrive) ProtoMessage() {}
 
 func (x *RemoteStartDrive) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[112]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[119]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10105,7 +11181,7 @@ func (x *RemoteStartDrive) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RemoteStartDrive.ProtoReflect.Descriptor instead.
 func (*RemoteStartDrive) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{112}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{119}
 }
 
 type CreateStreamSession struct {
@@ -10117,7 +11193,7 @@ type CreateStreamSession struct {
 
 func (x *CreateStreamSession) Reset() {
 	*x = CreateStreamSession{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[113]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[120]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10129,7 +11205,7 @@ func (x *CreateStreamSession) String() string {
 func (*CreateStreamSession) ProtoMessage() {}
 
 func (x *CreateStreamSession) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[113]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[120]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10142,7 +11218,7 @@ func (x *CreateStreamSession) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateStreamSession.ProtoReflect.Descriptor instead.
 func (*CreateStreamSession) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{113}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{120}
 }
 
 func (x *CreateStreamSession) GetSessionId() string {
@@ -10162,7 +11238,7 @@ type StreamMessage struct {
 
 func (x *StreamMessage) Reset() {
 	*x = StreamMessage{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[114]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[121]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10174,7 +11250,7 @@ func (x *StreamMessage) String() string {
 func (*StreamMessage) ProtoMessage() {}
 
 func (x *StreamMessage) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[114]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[121]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10187,7 +11263,7 @@ func (x *StreamMessage) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StreamMessage.ProtoReflect.Descriptor instead.
 func (*StreamMessage) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{114}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{121}
 }
 
 func (x *StreamMessage) GetSessionId() string {
@@ -10214,7 +11290,7 @@ type NavigationRequest struct {
 
 func (x *NavigationRequest) Reset() {
 	*x = NavigationRequest{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[115]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[122]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10226,7 +11302,7 @@ func (x *NavigationRequest) String() string {
 func (*NavigationRequest) ProtoMessage() {}
 
 func (x *NavigationRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[115]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[122]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10239,7 +11315,7 @@ func (x *NavigationRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NavigationRequest.ProtoReflect.Descriptor instead.
 func (*NavigationRequest) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{115}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{122}
 }
 
 func (x *NavigationRequest) GetDestination() string {
@@ -10267,7 +11343,7 @@ type NavigationSuperchargerRequest struct {
 
 func (x *NavigationSuperchargerRequest) Reset() {
 	*x = NavigationSuperchargerRequest{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[116]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[123]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10279,7 +11355,7 @@ func (x *NavigationSuperchargerRequest) String() string {
 func (*NavigationSuperchargerRequest) ProtoMessage() {}
 
 func (x *NavigationSuperchargerRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[116]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[123]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10292,7 +11368,7 @@ func (x *NavigationSuperchargerRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NavigationSuperchargerRequest.ProtoReflect.Descriptor instead.
 func (*NavigationSuperchargerRequest) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{116}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{123}
 }
 
 func (x *NavigationSuperchargerRequest) GetId() int64 {
@@ -10318,7 +11394,7 @@ type UiSetUpcomingCalendarEntries struct {
 
 func (x *UiSetUpcomingCalendarEntries) Reset() {
 	*x = UiSetUpcomingCalendarEntries{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[117]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[124]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10330,7 +11406,7 @@ func (x *UiSetUpcomingCalendarEntries) String() string {
 func (*UiSetUpcomingCalendarEntries) ProtoMessage() {}
 
 func (x *UiSetUpcomingCalendarEntries) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[117]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[124]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10343,7 +11419,7 @@ func (x *UiSetUpcomingCalendarEntries) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UiSetUpcomingCalendarEntries.ProtoReflect.Descriptor instead.
 func (*UiSetUpcomingCalendarEntries) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{117}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{124}
 }
 
 func (x *UiSetUpcomingCalendarEntries) GetCalendarData() string {
@@ -10375,15 +11451,22 @@ type VehicleDataSubscription struct {
 	AlertStateMaxUpdateRateMs                   int32 `protobuf:"varint,17,opt,name=alert_state_max_update_rate_ms,json=alertStateMaxUpdateRateMs,proto3" json:"alert_state_max_update_rate_ms,omitempty"`
 	SuspensionStateMaxUpdateRateMs              int32 `protobuf:"varint,18,opt,name=suspension_state_max_update_rate_ms,json=suspensionStateMaxUpdateRateMs,proto3" json:"suspension_state_max_update_rate_ms,omitempty"`
 	ChildPresenceDetectionStateMaxUpdateRateMs  int32 `protobuf:"varint,19,opt,name=child_presence_detection_state_max_update_rate_ms,json=childPresenceDetectionStateMaxUpdateRateMs,proto3" json:"child_presence_detection_state_max_update_rate_ms,omitempty"`
+	MediaNowPlayingStateMaxUpdateRateMs         int32 `protobuf:"varint,23,opt,name=media_now_playing_state_max_update_rate_ms,json=mediaNowPlayingStateMaxUpdateRateMs,proto3" json:"media_now_playing_state_max_update_rate_ms,omitempty"`                  // TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle
+	MediaPlaybackProgressMaxUpdateRateMs        int32 `protobuf:"varint,24,opt,name=media_playback_progress_max_update_rate_ms,json=mediaPlaybackProgressMaxUpdateRateMs,proto3" json:"media_playback_progress_max_update_rate_ms,omitempty"`                 // TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle
+	MediaVolumeStateMaxUpdateRateMs             int32 `protobuf:"varint,25,opt,name=media_volume_state_max_update_rate_ms,json=mediaVolumeStateMaxUpdateRateMs,proto3" json:"media_volume_state_max_update_rate_ms,omitempty"`                                // TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle
+	MediaAuthorizationStateMaxUpdateRateMs      int32 `protobuf:"varint,26,opt,name=media_authorization_state_max_update_rate_ms,json=mediaAuthorizationStateMaxUpdateRateMs,proto3" json:"media_authorization_state_max_update_rate_ms,omitempty"`           // TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle
 	DisplayStateMaxUpdateRateMs                 int32 `protobuf:"varint,28,opt,name=display_state_max_update_rate_ms,json=displayStateMaxUpdateRateMs,proto3" json:"display_state_max_update_rate_ms,omitempty"`                                              // TESLEMETRY-EXT
+	MediaLoginStateMaxUpdateRateMs              int32 `protobuf:"varint,30,opt,name=media_login_state_max_update_rate_ms,json=mediaLoginStateMaxUpdateRateMs,proto3" json:"media_login_state_max_update_rate_ms,omitempty"`                                   // TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle
 	KeepOnAccessoryPortsStateMaxUpdateRateMs    int32 `protobuf:"varint,31,opt,name=keep_on_accessory_ports_state_max_update_rate_ms,json=keepOnAccessoryPortsStateMaxUpdateRateMs,proto3" json:"keep_on_accessory_ports_state_max_update_rate_ms,omitempty"` // TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle
+	ArcadeStateMaxUpdateRateMs                  int32 `protobuf:"varint,32,opt,name=arcade_state_max_update_rate_ms,json=arcadeStateMaxUpdateRateMs,proto3" json:"arcade_state_max_update_rate_ms,omitempty"`                                                 // TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle
+	MobileAppNotifyStateMaxUpdateRateMs         int32 `protobuf:"varint,33,opt,name=mobile_app_notify_state_max_update_rate_ms,json=mobileAppNotifyStateMaxUpdateRateMs,proto3" json:"mobile_app_notify_state_max_update_rate_ms,omitempty"`                  // TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle
 	unknownFields                               protoimpl.UnknownFields
 	sizeCache                                   protoimpl.SizeCache
 }
 
 func (x *VehicleDataSubscription) Reset() {
 	*x = VehicleDataSubscription{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[118]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[125]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10395,7 +11478,7 @@ func (x *VehicleDataSubscription) String() string {
 func (*VehicleDataSubscription) ProtoMessage() {}
 
 func (x *VehicleDataSubscription) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[118]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[125]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10408,7 +11491,7 @@ func (x *VehicleDataSubscription) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use VehicleDataSubscription.ProtoReflect.Descriptor instead.
 func (*VehicleDataSubscription) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{118}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{125}
 }
 
 func (x *VehicleDataSubscription) GetPiiKeyRequest() *VehicleDataSubscription_PiiKeyRequest {
@@ -10530,6 +11613,34 @@ func (x *VehicleDataSubscription) GetChildPresenceDetectionStateMaxUpdateRateMs(
 	return 0
 }
 
+func (x *VehicleDataSubscription) GetMediaNowPlayingStateMaxUpdateRateMs() int32 {
+	if x != nil {
+		return x.MediaNowPlayingStateMaxUpdateRateMs
+	}
+	return 0
+}
+
+func (x *VehicleDataSubscription) GetMediaPlaybackProgressMaxUpdateRateMs() int32 {
+	if x != nil {
+		return x.MediaPlaybackProgressMaxUpdateRateMs
+	}
+	return 0
+}
+
+func (x *VehicleDataSubscription) GetMediaVolumeStateMaxUpdateRateMs() int32 {
+	if x != nil {
+		return x.MediaVolumeStateMaxUpdateRateMs
+	}
+	return 0
+}
+
+func (x *VehicleDataSubscription) GetMediaAuthorizationStateMaxUpdateRateMs() int32 {
+	if x != nil {
+		return x.MediaAuthorizationStateMaxUpdateRateMs
+	}
+	return 0
+}
+
 func (x *VehicleDataSubscription) GetDisplayStateMaxUpdateRateMs() int32 {
 	if x != nil {
 		return x.DisplayStateMaxUpdateRateMs
@@ -10537,9 +11648,30 @@ func (x *VehicleDataSubscription) GetDisplayStateMaxUpdateRateMs() int32 {
 	return 0
 }
 
+func (x *VehicleDataSubscription) GetMediaLoginStateMaxUpdateRateMs() int32 {
+	if x != nil {
+		return x.MediaLoginStateMaxUpdateRateMs
+	}
+	return 0
+}
+
 func (x *VehicleDataSubscription) GetKeepOnAccessoryPortsStateMaxUpdateRateMs() int32 {
 	if x != nil {
 		return x.KeepOnAccessoryPortsStateMaxUpdateRateMs
+	}
+	return 0
+}
+
+func (x *VehicleDataSubscription) GetArcadeStateMaxUpdateRateMs() int32 {
+	if x != nil {
+		return x.ArcadeStateMaxUpdateRateMs
+	}
+	return 0
+}
+
+func (x *VehicleDataSubscription) GetMobileAppNotifyStateMaxUpdateRateMs() int32 {
+	if x != nil {
+		return x.MobileAppNotifyStateMaxUpdateRateMs
 	}
 	return 0
 }
@@ -10560,7 +11692,14 @@ type VehicleDataAck struct {
 	PreconditioningScheduleStateTimestamp *timestamppb.Timestamp `protobuf:"bytes,13,opt,name=preconditioning_schedule_state_timestamp,json=preconditioningScheduleStateTimestamp,proto3" json:"preconditioning_schedule_state_timestamp,omitempty"`
 	AlertStateTimestamp                   *timestamppb.Timestamp `protobuf:"bytes,14,opt,name=alert_state_timestamp,json=alertStateTimestamp,proto3" json:"alert_state_timestamp,omitempty"`
 	SuspensionStateTimestamp              *timestamppb.Timestamp `protobuf:"bytes,15,opt,name=suspension_state_timestamp,json=suspensionStateTimestamp,proto3" json:"suspension_state_timestamp,omitempty"`
-	DisplayStateTimestamp                 *timestamppb.Timestamp `protobuf:"bytes,24,opt,name=display_state_timestamp,json=displayStateTimestamp,proto3" json:"display_state_timestamp,omitempty"` // TESLEMETRY-EXT
+	MediaNowPlayingStateTimestamp         *timestamppb.Timestamp `protobuf:"bytes,19,opt,name=media_now_playing_state_timestamp,json=mediaNowPlayingStateTimestamp,proto3" json:"media_now_playing_state_timestamp,omitempty"`        // TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle
+	MediaPlaybackProgressTimestamp        *timestamppb.Timestamp `protobuf:"bytes,20,opt,name=media_playback_progress_timestamp,json=mediaPlaybackProgressTimestamp,proto3" json:"media_playback_progress_timestamp,omitempty"`       // TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle
+	MediaVolumeStateTimestamp             *timestamppb.Timestamp `protobuf:"bytes,21,opt,name=media_volume_state_timestamp,json=mediaVolumeStateTimestamp,proto3" json:"media_volume_state_timestamp,omitempty"`                      // TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle
+	MediaAuthorizationStateTimestamp      *timestamppb.Timestamp `protobuf:"bytes,22,opt,name=media_authorization_state_timestamp,json=mediaAuthorizationStateTimestamp,proto3" json:"media_authorization_state_timestamp,omitempty"` // TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle
+	DisplayStateTimestamp                 *timestamppb.Timestamp `protobuf:"bytes,24,opt,name=display_state_timestamp,json=displayStateTimestamp,proto3" json:"display_state_timestamp,omitempty"`                                    // TESLEMETRY-EXT
+	MediaLoginStateTimestamp              *timestamppb.Timestamp `protobuf:"bytes,26,opt,name=media_login_state_timestamp,json=mediaLoginStateTimestamp,proto3" json:"media_login_state_timestamp,omitempty"`                         // TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle
+	ArcadeStateTimestamp                  *timestamppb.Timestamp `protobuf:"bytes,27,opt,name=arcade_state_timestamp,json=arcadeStateTimestamp,proto3" json:"arcade_state_timestamp,omitempty"`                                       // TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle
+	MobileAppNotifyStateTimestamp         *timestamppb.Timestamp `protobuf:"bytes,28,opt,name=mobile_app_notify_state_timestamp,json=mobileAppNotifyStateTimestamp,proto3" json:"mobile_app_notify_state_timestamp,omitempty"`        // TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle
 	// Field to report decryption errors encountered during processing
 	DecryptionErrorField []int32 `protobuf:"varint,10,rep,packed,name=decryption_error_field,json=decryptionErrorField,proto3" json:"decryption_error_field,omitempty"`
 	unknownFields        protoimpl.UnknownFields
@@ -10569,7 +11708,7 @@ type VehicleDataAck struct {
 
 func (x *VehicleDataAck) Reset() {
 	*x = VehicleDataAck{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[119]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[126]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10581,7 +11720,7 @@ func (x *VehicleDataAck) String() string {
 func (*VehicleDataAck) ProtoMessage() {}
 
 func (x *VehicleDataAck) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[119]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[126]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10594,7 +11733,7 @@ func (x *VehicleDataAck) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use VehicleDataAck.ProtoReflect.Descriptor instead.
 func (*VehicleDataAck) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{119}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{126}
 }
 
 func (x *VehicleDataAck) GetChargeStateTimestamp() *timestamppb.Timestamp {
@@ -10688,9 +11827,58 @@ func (x *VehicleDataAck) GetSuspensionStateTimestamp() *timestamppb.Timestamp {
 	return nil
 }
 
+func (x *VehicleDataAck) GetMediaNowPlayingStateTimestamp() *timestamppb.Timestamp {
+	if x != nil {
+		return x.MediaNowPlayingStateTimestamp
+	}
+	return nil
+}
+
+func (x *VehicleDataAck) GetMediaPlaybackProgressTimestamp() *timestamppb.Timestamp {
+	if x != nil {
+		return x.MediaPlaybackProgressTimestamp
+	}
+	return nil
+}
+
+func (x *VehicleDataAck) GetMediaVolumeStateTimestamp() *timestamppb.Timestamp {
+	if x != nil {
+		return x.MediaVolumeStateTimestamp
+	}
+	return nil
+}
+
+func (x *VehicleDataAck) GetMediaAuthorizationStateTimestamp() *timestamppb.Timestamp {
+	if x != nil {
+		return x.MediaAuthorizationStateTimestamp
+	}
+	return nil
+}
+
 func (x *VehicleDataAck) GetDisplayStateTimestamp() *timestamppb.Timestamp {
 	if x != nil {
 		return x.DisplayStateTimestamp
+	}
+	return nil
+}
+
+func (x *VehicleDataAck) GetMediaLoginStateTimestamp() *timestamppb.Timestamp {
+	if x != nil {
+		return x.MediaLoginStateTimestamp
+	}
+	return nil
+}
+
+func (x *VehicleDataAck) GetArcadeStateTimestamp() *timestamppb.Timestamp {
+	if x != nil {
+		return x.ArcadeStateTimestamp
+	}
+	return nil
+}
+
+func (x *VehicleDataAck) GetMobileAppNotifyStateTimestamp() *timestamppb.Timestamp {
+	if x != nil {
+		return x.MobileAppNotifyStateTimestamp
 	}
 	return nil
 }
@@ -10711,7 +11899,7 @@ type VitalsSubscription struct {
 
 func (x *VitalsSubscription) Reset() {
 	*x = VitalsSubscription{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[120]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[127]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10723,7 +11911,7 @@ func (x *VitalsSubscription) String() string {
 func (*VitalsSubscription) ProtoMessage() {}
 
 func (x *VitalsSubscription) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[120]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[127]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10736,7 +11924,7 @@ func (x *VitalsSubscription) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use VitalsSubscription.ProtoReflect.Descriptor instead.
 func (*VitalsSubscription) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{120}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{127}
 }
 
 func (x *VitalsSubscription) GetSessionId() int32 {
@@ -10754,7 +11942,7 @@ type VitalsAck struct {
 
 func (x *VitalsAck) Reset() {
 	*x = VitalsAck{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[121]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[128]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10766,7 +11954,7 @@ func (x *VitalsAck) String() string {
 func (*VitalsAck) ProtoMessage() {}
 
 func (x *VitalsAck) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[121]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[128]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10779,7 +11967,7 @@ func (x *VitalsAck) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use VitalsAck.ProtoReflect.Descriptor instead.
 func (*VitalsAck) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{121}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{128}
 }
 
 type DashcamSaveClipAction struct {
@@ -10790,7 +11978,7 @@ type DashcamSaveClipAction struct {
 
 func (x *DashcamSaveClipAction) Reset() {
 	*x = DashcamSaveClipAction{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[122]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[129]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10802,7 +11990,7 @@ func (x *DashcamSaveClipAction) String() string {
 func (*DashcamSaveClipAction) ProtoMessage() {}
 
 func (x *DashcamSaveClipAction) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[122]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[129]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10815,7 +12003,7 @@ func (x *DashcamSaveClipAction) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DashcamSaveClipAction.ProtoReflect.Descriptor instead.
 func (*DashcamSaveClipAction) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{122}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{129}
 }
 
 type PiiKeyRequest struct {
@@ -10828,7 +12016,7 @@ type PiiKeyRequest struct {
 
 func (x *PiiKeyRequest) Reset() {
 	*x = PiiKeyRequest{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[123]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[130]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10840,7 +12028,7 @@ func (x *PiiKeyRequest) String() string {
 func (*PiiKeyRequest) ProtoMessage() {}
 
 func (x *PiiKeyRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[123]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[130]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10853,7 +12041,7 @@ func (x *PiiKeyRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PiiKeyRequest.ProtoReflect.Descriptor instead.
 func (*PiiKeyRequest) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{123}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{130}
 }
 
 func (x *PiiKeyRequest) GetSubscriberPublicKey() string {
@@ -10879,7 +12067,7 @@ type PseudonymSyncRequest struct {
 
 func (x *PseudonymSyncRequest) Reset() {
 	*x = PseudonymSyncRequest{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[124]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[131]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10891,7 +12079,7 @@ func (x *PseudonymSyncRequest) String() string {
 func (*PseudonymSyncRequest) ProtoMessage() {}
 
 func (x *PseudonymSyncRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[124]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[131]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10904,7 +12092,7 @@ func (x *PseudonymSyncRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PseudonymSyncRequest.ProtoReflect.Descriptor instead.
 func (*PseudonymSyncRequest) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{124}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{131}
 }
 
 func (x *PseudonymSyncRequest) GetLastKnownPseudonymHashed() []byte {
@@ -10925,7 +12113,7 @@ type NavigationGpsRequest struct {
 
 func (x *NavigationGpsRequest) Reset() {
 	*x = NavigationGpsRequest{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[125]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[132]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10937,7 +12125,7 @@ func (x *NavigationGpsRequest) String() string {
 func (*NavigationGpsRequest) ProtoMessage() {}
 
 func (x *NavigationGpsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[125]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[132]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10950,7 +12138,7 @@ func (x *NavigationGpsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NavigationGpsRequest.ProtoReflect.Descriptor instead.
 func (*NavigationGpsRequest) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{125}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{132}
 }
 
 func (x *NavigationGpsRequest) GetLat() float64 {
@@ -11000,7 +12188,7 @@ type SetRateTariffRequest struct {
 
 func (x *SetRateTariffRequest) Reset() {
 	*x = SetRateTariffRequest{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[126]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[133]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11012,7 +12200,7 @@ func (x *SetRateTariffRequest) String() string {
 func (*SetRateTariffRequest) ProtoMessage() {}
 
 func (x *SetRateTariffRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[126]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[133]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11025,7 +12213,7 @@ func (x *SetRateTariffRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetRateTariffRequest.ProtoReflect.Descriptor instead.
 func (*SetRateTariffRequest) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{126}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{133}
 }
 
 func (x *SetRateTariffRequest) GetCode() string {
@@ -11134,7 +12322,7 @@ type GetRateTariffRequest struct {
 
 func (x *GetRateTariffRequest) Reset() {
 	*x = GetRateTariffRequest{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[127]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[134]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11146,7 +12334,7 @@ func (x *GetRateTariffRequest) String() string {
 func (*GetRateTariffRequest) ProtoMessage() {}
 
 func (x *GetRateTariffRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[127]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[134]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11159,7 +12347,7 @@ func (x *GetRateTariffRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetRateTariffRequest.ProtoReflect.Descriptor instead.
 func (*GetRateTariffRequest) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{127}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{134}
 }
 
 type VideoRequestAction struct {
@@ -11171,7 +12359,7 @@ type VideoRequestAction struct {
 
 func (x *VideoRequestAction) Reset() {
 	*x = VideoRequestAction{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[128]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[135]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11183,7 +12371,7 @@ func (x *VideoRequestAction) String() string {
 func (*VideoRequestAction) ProtoMessage() {}
 
 func (x *VideoRequestAction) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[128]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[135]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11196,7 +12384,7 @@ func (x *VideoRequestAction) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use VideoRequestAction.ProtoReflect.Descriptor instead.
 func (*VideoRequestAction) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{128}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{135}
 }
 
 func (x *VideoRequestAction) GetUrl() string {
@@ -11215,7 +12403,7 @@ type TakeDrivenoteAction struct {
 
 func (x *TakeDrivenoteAction) Reset() {
 	*x = TakeDrivenoteAction{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[129]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[136]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11227,7 +12415,7 @@ func (x *TakeDrivenoteAction) String() string {
 func (*TakeDrivenoteAction) ProtoMessage() {}
 
 func (x *TakeDrivenoteAction) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[129]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[136]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11240,7 +12428,7 @@ func (x *TakeDrivenoteAction) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TakeDrivenoteAction.ProtoReflect.Descriptor instead.
 func (*TakeDrivenoteAction) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{129}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{136}
 }
 
 func (x *TakeDrivenoteAction) GetNote() string {
@@ -11260,7 +12448,7 @@ type BluetoothClassicPairingRequest struct {
 
 func (x *BluetoothClassicPairingRequest) Reset() {
 	*x = BluetoothClassicPairingRequest{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[130]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[137]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11272,7 +12460,7 @@ func (x *BluetoothClassicPairingRequest) String() string {
 func (*BluetoothClassicPairingRequest) ProtoMessage() {}
 
 func (x *BluetoothClassicPairingRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[130]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[137]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11285,7 +12473,7 @@ func (x *BluetoothClassicPairingRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BluetoothClassicPairingRequest.ProtoReflect.Descriptor instead.
 func (*BluetoothClassicPairingRequest) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{130}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{137}
 }
 
 func (x *BluetoothClassicPairingRequest) GetUtf8Name() string {
@@ -11311,7 +12499,7 @@ type AddManagedChargingSiteRequest struct {
 
 func (x *AddManagedChargingSiteRequest) Reset() {
 	*x = AddManagedChargingSiteRequest{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[131]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[138]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11323,7 +12511,7 @@ func (x *AddManagedChargingSiteRequest) String() string {
 func (*AddManagedChargingSiteRequest) ProtoMessage() {}
 
 func (x *AddManagedChargingSiteRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[131]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[138]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11336,7 +12524,7 @@ func (x *AddManagedChargingSiteRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AddManagedChargingSiteRequest.ProtoReflect.Descriptor instead.
 func (*AddManagedChargingSiteRequest) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{131}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{138}
 }
 
 func (x *AddManagedChargingSiteRequest) GetSite() *ManagedChargingSite {
@@ -11357,7 +12545,7 @@ type ManagedChargingSite struct {
 
 func (x *ManagedChargingSite) Reset() {
 	*x = ManagedChargingSite{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[132]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[139]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11369,7 +12557,7 @@ func (x *ManagedChargingSite) String() string {
 func (*ManagedChargingSite) ProtoMessage() {}
 
 func (x *ManagedChargingSite) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[132]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[139]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11382,7 +12570,7 @@ func (x *ManagedChargingSite) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ManagedChargingSite.ProtoReflect.Descriptor instead.
 func (*ManagedChargingSite) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{132}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{139}
 }
 
 func (x *ManagedChargingSite) GetPublicKey() string {
@@ -11415,7 +12603,7 @@ type ManagerType struct {
 
 func (x *ManagerType) Reset() {
 	*x = ManagerType{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[133]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[140]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11427,7 +12615,7 @@ func (x *ManagerType) String() string {
 func (*ManagerType) ProtoMessage() {}
 
 func (x *ManagerType) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[133]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[140]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11440,7 +12628,7 @@ func (x *ManagerType) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ManagerType.ProtoReflect.Descriptor instead.
 func (*ManagerType) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{133}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{140}
 }
 
 func (x *ManagerType) GetSiteController() *SiteController {
@@ -11460,7 +12648,7 @@ type SiteController struct {
 
 func (x *SiteController) Reset() {
 	*x = SiteController{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[134]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[141]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11472,7 +12660,7 @@ func (x *SiteController) String() string {
 func (*SiteController) ProtoMessage() {}
 
 func (x *SiteController) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[134]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[141]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11485,7 +12673,7 @@ func (x *SiteController) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SiteController.ProtoReflect.Descriptor instead.
 func (*SiteController) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{134}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{141}
 }
 
 func (x *SiteController) GetDin() string {
@@ -11504,7 +12692,7 @@ type RemoveManagedChargingSiteRequest struct {
 
 func (x *RemoveManagedChargingSiteRequest) Reset() {
 	*x = RemoveManagedChargingSiteRequest{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[135]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[142]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11516,7 +12704,7 @@ func (x *RemoveManagedChargingSiteRequest) String() string {
 func (*RemoveManagedChargingSiteRequest) ProtoMessage() {}
 
 func (x *RemoveManagedChargingSiteRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[135]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[142]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11529,7 +12717,7 @@ func (x *RemoveManagedChargingSiteRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RemoveManagedChargingSiteRequest.ProtoReflect.Descriptor instead.
 func (*RemoveManagedChargingSiteRequest) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{135}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{142}
 }
 
 func (x *RemoveManagedChargingSiteRequest) GetPublicKey() string {
@@ -11547,7 +12735,7 @@ type NavigationRouteAction struct {
 
 func (x *NavigationRouteAction) Reset() {
 	*x = NavigationRouteAction{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[136]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[143]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11559,7 +12747,7 @@ func (x *NavigationRouteAction) String() string {
 func (*NavigationRouteAction) ProtoMessage() {}
 
 func (x *NavigationRouteAction) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[136]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[143]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11572,7 +12760,7 @@ func (x *NavigationRouteAction) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NavigationRouteAction.ProtoReflect.Descriptor instead.
 func (*NavigationRouteAction) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{136}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{143}
 }
 
 type AutoStwHeatAction struct {
@@ -11584,7 +12772,7 @@ type AutoStwHeatAction struct {
 
 func (x *AutoStwHeatAction) Reset() {
 	*x = AutoStwHeatAction{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[137]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[144]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11596,7 +12784,7 @@ func (x *AutoStwHeatAction) String() string {
 func (*AutoStwHeatAction) ProtoMessage() {}
 
 func (x *AutoStwHeatAction) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[137]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[144]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11609,7 +12797,7 @@ func (x *AutoStwHeatAction) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AutoStwHeatAction.ProtoReflect.Descriptor instead.
 func (*AutoStwHeatAction) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{137}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{144}
 }
 
 func (x *AutoStwHeatAction) GetOn() bool {
@@ -11628,7 +12816,7 @@ type StwHeatLevelAction struct {
 
 func (x *StwHeatLevelAction) Reset() {
 	*x = StwHeatLevelAction{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[138]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[145]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11640,7 +12828,7 @@ func (x *StwHeatLevelAction) String() string {
 func (*StwHeatLevelAction) ProtoMessage() {}
 
 func (x *StwHeatLevelAction) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[138]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[145]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11653,7 +12841,7 @@ func (x *StwHeatLevelAction) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StwHeatLevelAction.ProtoReflect.Descriptor instead.
 func (*StwHeatLevelAction) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{138}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{145}
 }
 
 func (x *StwHeatLevelAction) GetStwHeatLevel() StwHeatLevel {
@@ -11671,7 +12859,7 @@ type GetManagedChargingSitesRequest struct {
 
 func (x *GetManagedChargingSitesRequest) Reset() {
 	*x = GetManagedChargingSitesRequest{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[139]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[146]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11683,7 +12871,7 @@ func (x *GetManagedChargingSitesRequest) String() string {
 func (*GetManagedChargingSitesRequest) ProtoMessage() {}
 
 func (x *GetManagedChargingSitesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[139]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[146]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11696,7 +12884,7 @@ func (x *GetManagedChargingSitesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetManagedChargingSitesRequest.ProtoReflect.Descriptor instead.
 func (*GetManagedChargingSitesRequest) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{139}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{146}
 }
 
 type UpdateChargeOnSolarFeatureRequest struct {
@@ -11708,7 +12896,7 @@ type UpdateChargeOnSolarFeatureRequest struct {
 
 func (x *UpdateChargeOnSolarFeatureRequest) Reset() {
 	*x = UpdateChargeOnSolarFeatureRequest{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[140]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[147]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11720,7 +12908,7 @@ func (x *UpdateChargeOnSolarFeatureRequest) String() string {
 func (*UpdateChargeOnSolarFeatureRequest) ProtoMessage() {}
 
 func (x *UpdateChargeOnSolarFeatureRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[140]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[147]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11733,7 +12921,7 @@ func (x *UpdateChargeOnSolarFeatureRequest) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use UpdateChargeOnSolarFeatureRequest.ProtoReflect.Descriptor instead.
 func (*UpdateChargeOnSolarFeatureRequest) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{140}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{147}
 }
 
 func (x *UpdateChargeOnSolarFeatureRequest) GetChargeOnSolar() *ChargeOnSolarFeature {
@@ -11751,7 +12939,7 @@ type GetChargeOnSolarFeatureRequest struct {
 
 func (x *GetChargeOnSolarFeatureRequest) Reset() {
 	*x = GetChargeOnSolarFeatureRequest{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[141]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[148]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11763,7 +12951,7 @@ func (x *GetChargeOnSolarFeatureRequest) String() string {
 func (*GetChargeOnSolarFeatureRequest) ProtoMessage() {}
 
 func (x *GetChargeOnSolarFeatureRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[141]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[148]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11776,7 +12964,7 @@ func (x *GetChargeOnSolarFeatureRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetChargeOnSolarFeatureRequest.ProtoReflect.Descriptor instead.
 func (*GetChargeOnSolarFeatureRequest) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{141}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{148}
 }
 
 type GetChargeOnSolarFeatureResponse struct {
@@ -11788,7 +12976,7 @@ type GetChargeOnSolarFeatureResponse struct {
 
 func (x *GetChargeOnSolarFeatureResponse) Reset() {
 	*x = GetChargeOnSolarFeatureResponse{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[142]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[149]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11800,7 +12988,7 @@ func (x *GetChargeOnSolarFeatureResponse) String() string {
 func (*GetChargeOnSolarFeatureResponse) ProtoMessage() {}
 
 func (x *GetChargeOnSolarFeatureResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[142]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[149]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11813,7 +13001,7 @@ func (x *GetChargeOnSolarFeatureResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetChargeOnSolarFeatureResponse.ProtoReflect.Descriptor instead.
 func (*GetChargeOnSolarFeatureResponse) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{142}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{149}
 }
 
 func (x *GetChargeOnSolarFeatureResponse) GetChargeOnSolar() *ChargeOnSolarFeature {
@@ -11834,7 +13022,7 @@ type ChargeOnSolarFeature struct {
 
 func (x *ChargeOnSolarFeature) Reset() {
 	*x = ChargeOnSolarFeature{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[143]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[150]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11846,7 +13034,7 @@ func (x *ChargeOnSolarFeature) String() string {
 func (*ChargeOnSolarFeature) ProtoMessage() {}
 
 func (x *ChargeOnSolarFeature) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[143]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[150]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11859,7 +13047,7 @@ func (x *ChargeOnSolarFeature) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ChargeOnSolarFeature.ProtoReflect.Descriptor instead.
 func (*ChargeOnSolarFeature) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{143}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{150}
 }
 
 func (x *ChargeOnSolarFeature) GetEnabled() bool {
@@ -11891,7 +13079,7 @@ type DrivingClearSpeedLimitPinAdminAction struct {
 
 func (x *DrivingClearSpeedLimitPinAdminAction) Reset() {
 	*x = DrivingClearSpeedLimitPinAdminAction{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[144]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[151]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11903,7 +13091,7 @@ func (x *DrivingClearSpeedLimitPinAdminAction) String() string {
 func (*DrivingClearSpeedLimitPinAdminAction) ProtoMessage() {}
 
 func (x *DrivingClearSpeedLimitPinAdminAction) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[144]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[151]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11916,7 +13104,7 @@ func (x *DrivingClearSpeedLimitPinAdminAction) ProtoReflect() protoreflect.Messa
 
 // Deprecated: Use DrivingClearSpeedLimitPinAdminAction.ProtoReflect.Descriptor instead.
 func (*DrivingClearSpeedLimitPinAdminAction) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{144}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{151}
 }
 
 // ===== TESLEMETRY-EXT BEGIN =====
@@ -11929,7 +13117,7 @@ type SetOutletsOnOffAction struct {
 
 func (x *SetOutletsOnOffAction) Reset() {
 	*x = SetOutletsOnOffAction{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[145]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[152]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11941,7 +13129,7 @@ func (x *SetOutletsOnOffAction) String() string {
 func (*SetOutletsOnOffAction) ProtoMessage() {}
 
 func (x *SetOutletsOnOffAction) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[145]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[152]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11954,7 +13142,7 @@ func (x *SetOutletsOnOffAction) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetOutletsOnOffAction.ProtoReflect.Descriptor instead.
 func (*SetOutletsOnOffAction) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{145}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{152}
 }
 
 func (x *SetOutletsOnOffAction) GetOutletRequest() SetOutletsOnOffAction_OutletRequest {
@@ -11973,7 +13161,7 @@ type SetOutletTimerAction struct {
 
 func (x *SetOutletTimerAction) Reset() {
 	*x = SetOutletTimerAction{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[146]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[153]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11985,7 +13173,7 @@ func (x *SetOutletTimerAction) String() string {
 func (*SetOutletTimerAction) ProtoMessage() {}
 
 func (x *SetOutletTimerAction) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[146]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[153]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11998,7 +13186,7 @@ func (x *SetOutletTimerAction) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetOutletTimerAction.ProtoReflect.Descriptor instead.
 func (*SetOutletTimerAction) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{146}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{153}
 }
 
 func (x *SetOutletTimerAction) GetNumMinutes() int32 {
@@ -12017,7 +13205,7 @@ type SetOutletSocLimitAction struct {
 
 func (x *SetOutletSocLimitAction) Reset() {
 	*x = SetOutletSocLimitAction{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[147]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[154]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12029,7 +13217,7 @@ func (x *SetOutletSocLimitAction) String() string {
 func (*SetOutletSocLimitAction) ProtoMessage() {}
 
 func (x *SetOutletSocLimitAction) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[147]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[154]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12042,7 +13230,7 @@ func (x *SetOutletSocLimitAction) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetOutletSocLimitAction.ProtoReflect.Descriptor instead.
 func (*SetOutletSocLimitAction) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{147}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{154}
 }
 
 func (x *SetOutletSocLimitAction) GetPercent() int32 {
@@ -12061,7 +13249,7 @@ type SetPowerFeedOnOffAction struct {
 
 func (x *SetPowerFeedOnOffAction) Reset() {
 	*x = SetPowerFeedOnOffAction{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[148]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[155]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12073,7 +13261,7 @@ func (x *SetPowerFeedOnOffAction) String() string {
 func (*SetPowerFeedOnOffAction) ProtoMessage() {}
 
 func (x *SetPowerFeedOnOffAction) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[148]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[155]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12086,7 +13274,7 @@ func (x *SetPowerFeedOnOffAction) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetPowerFeedOnOffAction.ProtoReflect.Descriptor instead.
 func (*SetPowerFeedOnOffAction) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{148}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{155}
 }
 
 func (x *SetPowerFeedOnOffAction) GetPowerFeedRequest() SetPowerFeedOnOffAction_PowerFeedRequest {
@@ -12105,7 +13293,7 @@ type SetPowerFeedTimerAction struct {
 
 func (x *SetPowerFeedTimerAction) Reset() {
 	*x = SetPowerFeedTimerAction{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[149]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[156]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12117,7 +13305,7 @@ func (x *SetPowerFeedTimerAction) String() string {
 func (*SetPowerFeedTimerAction) ProtoMessage() {}
 
 func (x *SetPowerFeedTimerAction) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[149]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[156]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12130,7 +13318,7 @@ func (x *SetPowerFeedTimerAction) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetPowerFeedTimerAction.ProtoReflect.Descriptor instead.
 func (*SetPowerFeedTimerAction) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{149}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{156}
 }
 
 func (x *SetPowerFeedTimerAction) GetNumMinutes() int32 {
@@ -12149,7 +13337,7 @@ type SetPowerFeedSocLimitAction struct {
 
 func (x *SetPowerFeedSocLimitAction) Reset() {
 	*x = SetPowerFeedSocLimitAction{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[150]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[157]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12161,7 +13349,7 @@ func (x *SetPowerFeedSocLimitAction) String() string {
 func (*SetPowerFeedSocLimitAction) ProtoMessage() {}
 
 func (x *SetPowerFeedSocLimitAction) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[150]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[157]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12174,7 +13362,7 @@ func (x *SetPowerFeedSocLimitAction) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetPowerFeedSocLimitAction.ProtoReflect.Descriptor instead.
 func (*SetPowerFeedSocLimitAction) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{150}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{157}
 }
 
 func (x *SetPowerFeedSocLimitAction) GetPercent() int32 {
@@ -12193,7 +13381,7 @@ type SetTrailerLightTestStartStopAction struct {
 
 func (x *SetTrailerLightTestStartStopAction) Reset() {
 	*x = SetTrailerLightTestStartStopAction{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[151]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[158]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12205,7 +13393,7 @@ func (x *SetTrailerLightTestStartStopAction) String() string {
 func (*SetTrailerLightTestStartStopAction) ProtoMessage() {}
 
 func (x *SetTrailerLightTestStartStopAction) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[151]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[158]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12218,7 +13406,7 @@ func (x *SetTrailerLightTestStartStopAction) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use SetTrailerLightTestStartStopAction.ProtoReflect.Descriptor instead.
 func (*SetTrailerLightTestStartStopAction) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{151}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{158}
 }
 
 func (x *SetTrailerLightTestStartStopAction) GetStartStop() bool {
@@ -12237,7 +13425,7 @@ type SetTruckBedLightAutoStateAction struct {
 
 func (x *SetTruckBedLightAutoStateAction) Reset() {
 	*x = SetTruckBedLightAutoStateAction{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[152]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[159]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12249,7 +13437,7 @@ func (x *SetTruckBedLightAutoStateAction) String() string {
 func (*SetTruckBedLightAutoStateAction) ProtoMessage() {}
 
 func (x *SetTruckBedLightAutoStateAction) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[152]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[159]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12262,7 +13450,7 @@ func (x *SetTruckBedLightAutoStateAction) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetTruckBedLightAutoStateAction.ProtoReflect.Descriptor instead.
 func (*SetTruckBedLightAutoStateAction) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{152}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{159}
 }
 
 func (x *SetTruckBedLightAutoStateAction) GetPowerState() bool {
@@ -12281,7 +13469,7 @@ type SetTruckBedLightBrightnessAction struct {
 
 func (x *SetTruckBedLightBrightnessAction) Reset() {
 	*x = SetTruckBedLightBrightnessAction{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[153]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[160]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12293,7 +13481,7 @@ func (x *SetTruckBedLightBrightnessAction) String() string {
 func (*SetTruckBedLightBrightnessAction) ProtoMessage() {}
 
 func (x *SetTruckBedLightBrightnessAction) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[153]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[160]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12306,7 +13494,7 @@ func (x *SetTruckBedLightBrightnessAction) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetTruckBedLightBrightnessAction.ProtoReflect.Descriptor instead.
 func (*SetTruckBedLightBrightnessAction) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{153}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{160}
 }
 
 func (x *SetTruckBedLightBrightnessAction) GetBrightness() uint32 {
@@ -12324,7 +13512,7 @@ type VehicleControlResetPinToDriveAdminAction struct {
 
 func (x *VehicleControlResetPinToDriveAdminAction) Reset() {
 	*x = VehicleControlResetPinToDriveAdminAction{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[154]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[161]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12336,7 +13524,7 @@ func (x *VehicleControlResetPinToDriveAdminAction) String() string {
 func (*VehicleControlResetPinToDriveAdminAction) ProtoMessage() {}
 
 func (x *VehicleControlResetPinToDriveAdminAction) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[154]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[161]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12349,7 +13537,7 @@ func (x *VehicleControlResetPinToDriveAdminAction) ProtoReflect() protoreflect.M
 
 // Deprecated: Use VehicleControlResetPinToDriveAdminAction.ProtoReflect.Descriptor instead.
 func (*VehicleControlResetPinToDriveAdminAction) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{154}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{161}
 }
 
 // ===== TESLEMETRY-EXT BEGIN =====
@@ -12363,7 +13551,7 @@ type NavigationWaypointsRequest struct {
 
 func (x *NavigationWaypointsRequest) Reset() {
 	*x = NavigationWaypointsRequest{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[155]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[162]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12375,7 +13563,7 @@ func (x *NavigationWaypointsRequest) String() string {
 func (*NavigationWaypointsRequest) ProtoMessage() {}
 
 func (x *NavigationWaypointsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[155]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[162]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12388,7 +13576,7 @@ func (x *NavigationWaypointsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NavigationWaypointsRequest.ProtoReflect.Descriptor instead.
 func (*NavigationWaypointsRequest) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{155}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{162}
 }
 
 func (x *NavigationWaypointsRequest) GetWaypoints() string {
@@ -12414,7 +13602,7 @@ type SetPowershareFeatureAction struct {
 
 func (x *SetPowershareFeatureAction) Reset() {
 	*x = SetPowershareFeatureAction{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[156]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[163]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12426,7 +13614,7 @@ func (x *SetPowershareFeatureAction) String() string {
 func (*SetPowershareFeatureAction) ProtoMessage() {}
 
 func (x *SetPowershareFeatureAction) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[156]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[163]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12439,7 +13627,7 @@ func (x *SetPowershareFeatureAction) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetPowershareFeatureAction.ProtoReflect.Descriptor instead.
 func (*SetPowershareFeatureAction) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{156}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{163}
 }
 
 func (x *SetPowershareFeatureAction) GetPowershareFeatureRequest() SetPowershareFeatureAction_PowershareFeatureRequest {
@@ -12458,7 +13646,7 @@ type SetPowershareDischargeLimitAction struct {
 
 func (x *SetPowershareDischargeLimitAction) Reset() {
 	*x = SetPowershareDischargeLimitAction{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[157]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[164]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12470,7 +13658,7 @@ func (x *SetPowershareDischargeLimitAction) String() string {
 func (*SetPowershareDischargeLimitAction) ProtoMessage() {}
 
 func (x *SetPowershareDischargeLimitAction) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[157]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[164]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12483,7 +13671,7 @@ func (x *SetPowershareDischargeLimitAction) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use SetPowershareDischargeLimitAction.ProtoReflect.Descriptor instead.
 func (*SetPowershareDischargeLimitAction) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{157}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{164}
 }
 
 func (x *SetPowershareDischargeLimitAction) GetPowershareDischargeLimit() int32 {
@@ -12502,7 +13690,7 @@ type SetPowershareRequestAction struct {
 
 func (x *SetPowershareRequestAction) Reset() {
 	*x = SetPowershareRequestAction{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[158]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[165]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12514,7 +13702,7 @@ func (x *SetPowershareRequestAction) String() string {
 func (*SetPowershareRequestAction) ProtoMessage() {}
 
 func (x *SetPowershareRequestAction) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[158]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[165]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12527,7 +13715,7 @@ func (x *SetPowershareRequestAction) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetPowershareRequestAction.ProtoReflect.Descriptor instead.
 func (*SetPowershareRequestAction) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{158}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{165}
 }
 
 func (x *SetPowershareRequestAction) GetPowershareRequest() SetPowershareRequestAction_PowershareRequest {
@@ -12546,7 +13734,7 @@ type SetTentModeRequestAction struct {
 
 func (x *SetTentModeRequestAction) Reset() {
 	*x = SetTentModeRequestAction{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[159]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[166]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12558,7 +13746,7 @@ func (x *SetTentModeRequestAction) String() string {
 func (*SetTentModeRequestAction) ProtoMessage() {}
 
 func (x *SetTentModeRequestAction) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[159]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[166]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12571,7 +13759,7 @@ func (x *SetTentModeRequestAction) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetTentModeRequestAction.ProtoReflect.Descriptor instead.
 func (*SetTentModeRequestAction) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{159}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{166}
 }
 
 func (x *SetTentModeRequestAction) GetOn() bool {
@@ -12590,7 +13778,7 @@ type SetZoneLightRequestAction struct {
 
 func (x *SetZoneLightRequestAction) Reset() {
 	*x = SetZoneLightRequestAction{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[160]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[167]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12602,7 +13790,7 @@ func (x *SetZoneLightRequestAction) String() string {
 func (*SetZoneLightRequestAction) ProtoMessage() {}
 
 func (x *SetZoneLightRequestAction) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[160]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[167]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12615,7 +13803,7 @@ func (x *SetZoneLightRequestAction) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetZoneLightRequestAction.ProtoReflect.Descriptor instead.
 func (*SetZoneLightRequestAction) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{160}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{167}
 }
 
 func (x *SetZoneLightRequestAction) GetZoneLightRequest() SetZoneLightRequestAction_ZoneLightRequest {
@@ -12634,7 +13822,7 @@ type SetLightbarBrightnessAction struct {
 
 func (x *SetLightbarBrightnessAction) Reset() {
 	*x = SetLightbarBrightnessAction{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[161]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[168]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12646,7 +13834,7 @@ func (x *SetLightbarBrightnessAction) String() string {
 func (*SetLightbarBrightnessAction) ProtoMessage() {}
 
 func (x *SetLightbarBrightnessAction) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[161]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[168]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12659,7 +13847,7 @@ func (x *SetLightbarBrightnessAction) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetLightbarBrightnessAction.ProtoReflect.Descriptor instead.
 func (*SetLightbarBrightnessAction) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{161}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{168}
 }
 
 func (x *SetLightbarBrightnessAction) GetBrightnessRequest() uint32 {
@@ -12678,7 +13866,7 @@ type SetLightbarMiddleAction struct {
 
 func (x *SetLightbarMiddleAction) Reset() {
 	*x = SetLightbarMiddleAction{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[162]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[169]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12690,7 +13878,7 @@ func (x *SetLightbarMiddleAction) String() string {
 func (*SetLightbarMiddleAction) ProtoMessage() {}
 
 func (x *SetLightbarMiddleAction) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[162]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[169]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12703,7 +13891,7 @@ func (x *SetLightbarMiddleAction) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetLightbarMiddleAction.ProtoReflect.Descriptor instead.
 func (*SetLightbarMiddleAction) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{162}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{169}
 }
 
 func (x *SetLightbarMiddleAction) GetMiddleLightRequest() bool {
@@ -12722,7 +13910,7 @@ type SetLightbarDitchAction struct {
 
 func (x *SetLightbarDitchAction) Reset() {
 	*x = SetLightbarDitchAction{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[163]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[170]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12734,7 +13922,7 @@ func (x *SetLightbarDitchAction) String() string {
 func (*SetLightbarDitchAction) ProtoMessage() {}
 
 func (x *SetLightbarDitchAction) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[163]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[170]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12747,7 +13935,7 @@ func (x *SetLightbarDitchAction) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetLightbarDitchAction.ProtoReflect.Descriptor instead.
 func (*SetLightbarDitchAction) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{163}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{170}
 }
 
 func (x *SetLightbarDitchAction) GetDitchLightsRequest() bool {
@@ -12765,7 +13953,7 @@ type GetMessagesAction struct {
 
 func (x *GetMessagesAction) Reset() {
 	*x = GetMessagesAction{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[164]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[171]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12777,7 +13965,7 @@ func (x *GetMessagesAction) String() string {
 func (*GetMessagesAction) ProtoMessage() {}
 
 func (x *GetMessagesAction) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[164]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[171]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12790,7 +13978,7 @@ func (x *GetMessagesAction) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetMessagesAction.ProtoReflect.Descriptor instead.
 func (*GetMessagesAction) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{164}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{171}
 }
 
 type TeslaAuthResponseAction struct {
@@ -12808,7 +13996,7 @@ type TeslaAuthResponseAction struct {
 
 func (x *TeslaAuthResponseAction) Reset() {
 	*x = TeslaAuthResponseAction{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[165]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[172]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12820,7 +14008,7 @@ func (x *TeslaAuthResponseAction) String() string {
 func (*TeslaAuthResponseAction) ProtoMessage() {}
 
 func (x *TeslaAuthResponseAction) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[165]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[172]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12833,7 +14021,7 @@ func (x *TeslaAuthResponseAction) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TeslaAuthResponseAction.ProtoReflect.Descriptor instead.
 func (*TeslaAuthResponseAction) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{165}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{172}
 }
 
 func (x *TeslaAuthResponseAction) GetClientId() string {
@@ -12897,7 +14085,7 @@ type NavigationGpsDestinationRequest struct {
 
 func (x *NavigationGpsDestinationRequest) Reset() {
 	*x = NavigationGpsDestinationRequest{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[166]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[173]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12909,7 +14097,7 @@ func (x *NavigationGpsDestinationRequest) String() string {
 func (*NavigationGpsDestinationRequest) ProtoMessage() {}
 
 func (x *NavigationGpsDestinationRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[166]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[173]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12922,7 +14110,7 @@ func (x *NavigationGpsDestinationRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NavigationGpsDestinationRequest.ProtoReflect.Descriptor instead.
 func (*NavigationGpsDestinationRequest) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{166}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{173}
 }
 
 func (x *NavigationGpsDestinationRequest) GetLat() float64 {
@@ -12962,7 +14150,7 @@ type ParentalControlsClearPinAction struct {
 
 func (x *ParentalControlsClearPinAction) Reset() {
 	*x = ParentalControlsClearPinAction{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[167]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[174]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12974,7 +14162,7 @@ func (x *ParentalControlsClearPinAction) String() string {
 func (*ParentalControlsClearPinAction) ProtoMessage() {}
 
 func (x *ParentalControlsClearPinAction) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[167]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[174]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12987,7 +14175,7 @@ func (x *ParentalControlsClearPinAction) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ParentalControlsClearPinAction.ProtoReflect.Descriptor instead.
 func (*ParentalControlsClearPinAction) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{167}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{174}
 }
 
 func (x *ParentalControlsClearPinAction) GetPin() string {
@@ -13005,7 +14193,7 @@ type ParentalControlsClearPinAdminAction struct {
 
 func (x *ParentalControlsClearPinAdminAction) Reset() {
 	*x = ParentalControlsClearPinAdminAction{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[168]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[175]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13017,7 +14205,7 @@ func (x *ParentalControlsClearPinAdminAction) String() string {
 func (*ParentalControlsClearPinAdminAction) ProtoMessage() {}
 
 func (x *ParentalControlsClearPinAdminAction) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[168]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[175]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13030,7 +14218,7 @@ func (x *ParentalControlsClearPinAdminAction) ProtoReflect() protoreflect.Messag
 
 // Deprecated: Use ParentalControlsClearPinAdminAction.ProtoReflect.Descriptor instead.
 func (*ParentalControlsClearPinAdminAction) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{168}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{175}
 }
 
 type ParentalControlsAction struct {
@@ -13043,7 +14231,7 @@ type ParentalControlsAction struct {
 
 func (x *ParentalControlsAction) Reset() {
 	*x = ParentalControlsAction{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[169]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[176]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13055,7 +14243,7 @@ func (x *ParentalControlsAction) String() string {
 func (*ParentalControlsAction) ProtoMessage() {}
 
 func (x *ParentalControlsAction) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[169]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[176]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13068,7 +14256,7 @@ func (x *ParentalControlsAction) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ParentalControlsAction.ProtoReflect.Descriptor instead.
 func (*ParentalControlsAction) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{169}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{176}
 }
 
 func (x *ParentalControlsAction) GetActivate() bool {
@@ -13095,7 +14283,7 @@ type ParentalControlsEnableSettingsAction struct {
 
 func (x *ParentalControlsEnableSettingsAction) Reset() {
 	*x = ParentalControlsEnableSettingsAction{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[170]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[177]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13107,7 +14295,7 @@ func (x *ParentalControlsEnableSettingsAction) String() string {
 func (*ParentalControlsEnableSettingsAction) ProtoMessage() {}
 
 func (x *ParentalControlsEnableSettingsAction) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[170]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[177]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13120,7 +14308,7 @@ func (x *ParentalControlsEnableSettingsAction) ProtoReflect() protoreflect.Messa
 
 // Deprecated: Use ParentalControlsEnableSettingsAction.ProtoReflect.Descriptor instead.
 func (*ParentalControlsEnableSettingsAction) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{170}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{177}
 }
 
 func (x *ParentalControlsEnableSettingsAction) GetSetting() ParentalControlsEnableSettingsAction_ParentalControlsSetting_E {
@@ -13146,7 +14334,7 @@ type ParentalControlsSetSpeedLimitAction struct {
 
 func (x *ParentalControlsSetSpeedLimitAction) Reset() {
 	*x = ParentalControlsSetSpeedLimitAction{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[171]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[178]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13158,7 +14346,7 @@ func (x *ParentalControlsSetSpeedLimitAction) String() string {
 func (*ParentalControlsSetSpeedLimitAction) ProtoMessage() {}
 
 func (x *ParentalControlsSetSpeedLimitAction) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[171]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[178]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13171,7 +14359,7 @@ func (x *ParentalControlsSetSpeedLimitAction) ProtoReflect() protoreflect.Messag
 
 // Deprecated: Use ParentalControlsSetSpeedLimitAction.ProtoReflect.Descriptor instead.
 func (*ParentalControlsSetSpeedLimitAction) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{171}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{178}
 }
 
 func (x *ParentalControlsSetSpeedLimitAction) GetLimitMph() float64 {
@@ -13190,7 +14378,7 @@ type CancelSohTestAction struct {
 
 func (x *CancelSohTestAction) Reset() {
 	*x = CancelSohTestAction{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[172]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[179]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13202,7 +14390,7 @@ func (x *CancelSohTestAction) String() string {
 func (*CancelSohTestAction) ProtoMessage() {}
 
 func (x *CancelSohTestAction) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[172]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[179]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13215,7 +14403,7 @@ func (x *CancelSohTestAction) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CancelSohTestAction.ProtoReflect.Descriptor instead.
 func (*CancelSohTestAction) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{172}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{179}
 }
 
 type StopLightShowAction struct {
@@ -13226,7 +14414,7 @@ type StopLightShowAction struct {
 
 func (x *StopLightShowAction) Reset() {
 	*x = StopLightShowAction{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[173]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[180]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13238,7 +14426,7 @@ func (x *StopLightShowAction) String() string {
 func (*StopLightShowAction) ProtoMessage() {}
 
 func (x *StopLightShowAction) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[173]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[180]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13251,7 +14439,7 @@ func (x *StopLightShowAction) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StopLightShowAction.ProtoReflect.Descriptor instead.
 func (*StopLightShowAction) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{173}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{180}
 }
 
 type StartLightShowAction struct {
@@ -13266,7 +14454,7 @@ type StartLightShowAction struct {
 
 func (x *StartLightShowAction) Reset() {
 	*x = StartLightShowAction{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[174]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[181]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13278,7 +14466,7 @@ func (x *StartLightShowAction) String() string {
 func (*StartLightShowAction) ProtoMessage() {}
 
 func (x *StartLightShowAction) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[174]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[181]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13291,7 +14479,7 @@ func (x *StartLightShowAction) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StartLightShowAction.ProtoReflect.Descriptor instead.
 func (*StartLightShowAction) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{174}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{181}
 }
 
 func (x *StartLightShowAction) GetShowIndex() int32 {
@@ -13331,7 +14519,7 @@ type SetSuspensionLevelAction struct {
 
 func (x *SetSuspensionLevelAction) Reset() {
 	*x = SetSuspensionLevelAction{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[175]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[182]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13343,7 +14531,7 @@ func (x *SetSuspensionLevelAction) String() string {
 func (*SetSuspensionLevelAction) ProtoMessage() {}
 
 func (x *SetSuspensionLevelAction) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[175]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[182]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13356,7 +14544,7 @@ func (x *SetSuspensionLevelAction) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetSuspensionLevelAction.ProtoReflect.Descriptor instead.
 func (*SetSuspensionLevelAction) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{175}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{182}
 }
 
 func (x *SetSuspensionLevelAction) GetSuspensionLevel() SetSuspensionLevelAction_SuspensionLevel {
@@ -13375,7 +14563,7 @@ type SetDischargeLimitAction struct {
 
 func (x *SetDischargeLimitAction) Reset() {
 	*x = SetDischargeLimitAction{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[176]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[183]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13387,7 +14575,7 @@ func (x *SetDischargeLimitAction) String() string {
 func (*SetDischargeLimitAction) ProtoMessage() {}
 
 func (x *SetDischargeLimitAction) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[176]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[183]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13400,7 +14588,7 @@ func (x *SetDischargeLimitAction) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetDischargeLimitAction.ProtoReflect.Descriptor instead.
 func (*SetDischargeLimitAction) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{176}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{183}
 }
 
 func (x *SetDischargeLimitAction) GetDischargeLimit() int32 {
@@ -13419,7 +14607,7 @@ type SetLowPowerModeAction struct {
 
 func (x *SetLowPowerModeAction) Reset() {
 	*x = SetLowPowerModeAction{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[177]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[184]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13431,7 +14619,7 @@ func (x *SetLowPowerModeAction) String() string {
 func (*SetLowPowerModeAction) ProtoMessage() {}
 
 func (x *SetLowPowerModeAction) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[177]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[184]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13444,7 +14632,7 @@ func (x *SetLowPowerModeAction) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetLowPowerModeAction.ProtoReflect.Descriptor instead.
 func (*SetLowPowerModeAction) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{177}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{184}
 }
 
 func (x *SetLowPowerModeAction) GetLowPowerMode() bool {
@@ -13464,7 +14652,7 @@ type SetTemperatureUnitAction struct {
 
 func (x *SetTemperatureUnitAction) Reset() {
 	*x = SetTemperatureUnitAction{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[178]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[185]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13476,7 +14664,7 @@ func (x *SetTemperatureUnitAction) String() string {
 func (*SetTemperatureUnitAction) ProtoMessage() {}
 
 func (x *SetTemperatureUnitAction) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[178]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[185]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13489,7 +14677,7 @@ func (x *SetTemperatureUnitAction) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetTemperatureUnitAction.ProtoReflect.Descriptor instead.
 func (*SetTemperatureUnitAction) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{178}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{185}
 }
 
 func (x *SetTemperatureUnitAction) GetUnit() SetTemperatureUnitAction_Unit {
@@ -13508,7 +14696,7 @@ type SetDistanceUnitAction struct {
 
 func (x *SetDistanceUnitAction) Reset() {
 	*x = SetDistanceUnitAction{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[179]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[186]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13520,7 +14708,7 @@ func (x *SetDistanceUnitAction) String() string {
 func (*SetDistanceUnitAction) ProtoMessage() {}
 
 func (x *SetDistanceUnitAction) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[179]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[186]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13533,7 +14721,7 @@ func (x *SetDistanceUnitAction) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetDistanceUnitAction.ProtoReflect.Descriptor instead.
 func (*SetDistanceUnitAction) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{179}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{186}
 }
 
 func (x *SetDistanceUnitAction) GetUnit() SetDistanceUnitAction_Unit {
@@ -13552,7 +14740,7 @@ type SetTimeDisplayFormatAction struct {
 
 func (x *SetTimeDisplayFormatAction) Reset() {
 	*x = SetTimeDisplayFormatAction{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[180]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[187]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13564,7 +14752,7 @@ func (x *SetTimeDisplayFormatAction) String() string {
 func (*SetTimeDisplayFormatAction) ProtoMessage() {}
 
 func (x *SetTimeDisplayFormatAction) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[180]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[187]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13577,7 +14765,7 @@ func (x *SetTimeDisplayFormatAction) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetTimeDisplayFormatAction.ProtoReflect.Descriptor instead.
 func (*SetTimeDisplayFormatAction) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{180}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{187}
 }
 
 func (x *SetTimeDisplayFormatAction) GetFormat() SetTimeDisplayFormatAction_Format {
@@ -13596,7 +14784,7 @@ type SetTirePressureUnitAction struct {
 
 func (x *SetTirePressureUnitAction) Reset() {
 	*x = SetTirePressureUnitAction{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[181]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[188]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13608,7 +14796,7 @@ func (x *SetTirePressureUnitAction) String() string {
 func (*SetTirePressureUnitAction) ProtoMessage() {}
 
 func (x *SetTirePressureUnitAction) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[181]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[188]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13621,7 +14809,7 @@ func (x *SetTirePressureUnitAction) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetTirePressureUnitAction.ProtoReflect.Descriptor instead.
 func (*SetTirePressureUnitAction) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{181}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{188}
 }
 
 func (x *SetTirePressureUnitAction) GetUnit() SetTirePressureUnitAction_Unit {
@@ -13640,7 +14828,7 @@ type SetEnergyDisplayFormatAction struct {
 
 func (x *SetEnergyDisplayFormatAction) Reset() {
 	*x = SetEnergyDisplayFormatAction{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[182]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[189]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13652,7 +14840,7 @@ func (x *SetEnergyDisplayFormatAction) String() string {
 func (*SetEnergyDisplayFormatAction) ProtoMessage() {}
 
 func (x *SetEnergyDisplayFormatAction) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[182]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[189]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13665,7 +14853,7 @@ func (x *SetEnergyDisplayFormatAction) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetEnergyDisplayFormatAction.ProtoReflect.Descriptor instead.
 func (*SetEnergyDisplayFormatAction) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{182}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{189}
 }
 
 func (x *SetEnergyDisplayFormatAction) GetFormat() SetEnergyDisplayFormatAction_Format {
@@ -13685,7 +14873,7 @@ type DisplayStateAction struct {
 
 func (x *DisplayStateAction) Reset() {
 	*x = DisplayStateAction{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[183]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[190]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13697,7 +14885,7 @@ func (x *DisplayStateAction) String() string {
 func (*DisplayStateAction) ProtoMessage() {}
 
 func (x *DisplayStateAction) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[183]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[190]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13710,7 +14898,7 @@ func (x *DisplayStateAction) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DisplayStateAction.ProtoReflect.Descriptor instead.
 func (*DisplayStateAction) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{183}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{190}
 }
 
 func (x *DisplayStateAction) GetDisplayBrightnessAutoRequest() bool {
@@ -13736,7 +14924,7 @@ type SetKeepAccessoryPowerModeAction struct {
 
 func (x *SetKeepAccessoryPowerModeAction) Reset() {
 	*x = SetKeepAccessoryPowerModeAction{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[184]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[191]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13748,7 +14936,7 @@ func (x *SetKeepAccessoryPowerModeAction) String() string {
 func (*SetKeepAccessoryPowerModeAction) ProtoMessage() {}
 
 func (x *SetKeepAccessoryPowerModeAction) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[184]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[191]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13761,7 +14949,7 @@ func (x *SetKeepAccessoryPowerModeAction) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetKeepAccessoryPowerModeAction.ProtoReflect.Descriptor instead.
 func (*SetKeepAccessoryPowerModeAction) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{184}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{191}
 }
 
 func (x *SetKeepAccessoryPowerModeAction) GetKeepAccessoryPowerMode() bool {
@@ -13783,7 +14971,7 @@ type SetupCloudProfileWithLocalProfileUuidAction struct {
 
 func (x *SetupCloudProfileWithLocalProfileUuidAction) Reset() {
 	*x = SetupCloudProfileWithLocalProfileUuidAction{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[185]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[192]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13795,7 +14983,7 @@ func (x *SetupCloudProfileWithLocalProfileUuidAction) String() string {
 func (*SetupCloudProfileWithLocalProfileUuidAction) ProtoMessage() {}
 
 func (x *SetupCloudProfileWithLocalProfileUuidAction) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[185]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[192]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13808,7 +14996,7 @@ func (x *SetupCloudProfileWithLocalProfileUuidAction) ProtoReflect() protoreflec
 
 // Deprecated: Use SetupCloudProfileWithLocalProfileUuidAction.ProtoReflect.Descriptor instead.
 func (*SetupCloudProfileWithLocalProfileUuidAction) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{185}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{192}
 }
 
 func (x *SetupCloudProfileWithLocalProfileUuidAction) GetCloudVaultUuid() string {
@@ -13841,7 +15029,7 @@ type GetLocalProfilesForVaultUuidAction struct {
 
 func (x *GetLocalProfilesForVaultUuidAction) Reset() {
 	*x = GetLocalProfilesForVaultUuidAction{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[186]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[193]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13853,7 +15041,7 @@ func (x *GetLocalProfilesForVaultUuidAction) String() string {
 func (*GetLocalProfilesForVaultUuidAction) ProtoMessage() {}
 
 func (x *GetLocalProfilesForVaultUuidAction) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[186]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[193]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13866,7 +15054,7 @@ func (x *GetLocalProfilesForVaultUuidAction) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use GetLocalProfilesForVaultUuidAction.ProtoReflect.Descriptor instead.
 func (*GetLocalProfilesForVaultUuidAction) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{186}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{193}
 }
 
 func (x *GetLocalProfilesForVaultUuidAction) GetVaultUuid() string {
@@ -13884,7 +15072,7 @@ type FetchKeysInfoAction struct {
 
 func (x *FetchKeysInfoAction) Reset() {
 	*x = FetchKeysInfoAction{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[187]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[194]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13896,7 +15084,7 @@ func (x *FetchKeysInfoAction) String() string {
 func (*FetchKeysInfoAction) ProtoMessage() {}
 
 func (x *FetchKeysInfoAction) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[187]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[194]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13909,7 +15097,7 @@ func (x *FetchKeysInfoAction) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FetchKeysInfoAction.ProtoReflect.Descriptor instead.
 func (*FetchKeysInfoAction) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{187}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{194}
 }
 
 type DeleteDashcamClipsAction struct {
@@ -13921,7 +15109,7 @@ type DeleteDashcamClipsAction struct {
 
 func (x *DeleteDashcamClipsAction) Reset() {
 	*x = DeleteDashcamClipsAction{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[188]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[195]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13933,7 +15121,7 @@ func (x *DeleteDashcamClipsAction) String() string {
 func (*DeleteDashcamClipsAction) ProtoMessage() {}
 
 func (x *DeleteDashcamClipsAction) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[188]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[195]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13946,7 +15134,7 @@ func (x *DeleteDashcamClipsAction) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteDashcamClipsAction.ProtoReflect.Descriptor instead.
 func (*DeleteDashcamClipsAction) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{188}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{195}
 }
 
 func (x *DeleteDashcamClipsAction) GetDeleteClips() bool {
@@ -13965,7 +15153,7 @@ type FormatUSBAction struct {
 
 func (x *FormatUSBAction) Reset() {
 	*x = FormatUSBAction{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[189]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[196]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13977,7 +15165,7 @@ func (x *FormatUSBAction) String() string {
 func (*FormatUSBAction) ProtoMessage() {}
 
 func (x *FormatUSBAction) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[189]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[196]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13990,7 +15178,7 @@ func (x *FormatUSBAction) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FormatUSBAction.ProtoReflect.Descriptor instead.
 func (*FormatUSBAction) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{189}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{196}
 }
 
 func (x *FormatUSBAction) GetFormatUsb() bool {
@@ -14009,7 +15197,7 @@ type BandwidthTest struct {
 
 func (x *BandwidthTest) Reset() {
 	*x = BandwidthTest{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[190]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[197]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14021,7 +15209,7 @@ func (x *BandwidthTest) String() string {
 func (*BandwidthTest) ProtoMessage() {}
 
 func (x *BandwidthTest) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[190]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[197]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14034,7 +15222,7 @@ func (x *BandwidthTest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BandwidthTest.ProtoReflect.Descriptor instead.
 func (*BandwidthTest) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{190}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{197}
 }
 
 func (x *BandwidthTest) GetRequestedSize() uint32 {
@@ -14054,7 +15242,7 @@ type PhoneUnitPreferences struct {
 
 func (x *PhoneUnitPreferences) Reset() {
 	*x = PhoneUnitPreferences{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[191]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[198]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14066,7 +15254,7 @@ func (x *PhoneUnitPreferences) String() string {
 func (*PhoneUnitPreferences) ProtoMessage() {}
 
 func (x *PhoneUnitPreferences) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[191]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[198]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14079,7 +15267,7 @@ func (x *PhoneUnitPreferences) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PhoneUnitPreferences.ProtoReflect.Descriptor instead.
 func (*PhoneUnitPreferences) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{191}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{198}
 }
 
 func (x *PhoneUnitPreferences) GetDistanceUnit() SetDistanceUnitAction_Unit {
@@ -14107,7 +15295,7 @@ type SetPhoneSettingPreferencesAction struct {
 
 func (x *SetPhoneSettingPreferencesAction) Reset() {
 	*x = SetPhoneSettingPreferencesAction{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[192]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[199]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14119,7 +15307,7 @@ func (x *SetPhoneSettingPreferencesAction) String() string {
 func (*SetPhoneSettingPreferencesAction) ProtoMessage() {}
 
 func (x *SetPhoneSettingPreferencesAction) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[192]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[199]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14132,7 +15320,7 @@ func (x *SetPhoneSettingPreferencesAction) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetPhoneSettingPreferencesAction.ProtoReflect.Descriptor instead.
 func (*SetPhoneSettingPreferencesAction) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{192}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{199}
 }
 
 func (x *SetPhoneSettingPreferencesAction) GetFontSize() SetPhoneSettingPreferencesAction_FontSize {
@@ -14164,7 +15352,7 @@ type CancelVehicleDataSubscription struct {
 
 func (x *CancelVehicleDataSubscription) Reset() {
 	*x = CancelVehicleDataSubscription{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[193]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[200]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14176,7 +15364,7 @@ func (x *CancelVehicleDataSubscription) String() string {
 func (*CancelVehicleDataSubscription) ProtoMessage() {}
 
 func (x *CancelVehicleDataSubscription) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[193]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[200]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14189,7 +15377,7 @@ func (x *CancelVehicleDataSubscription) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CancelVehicleDataSubscription.ProtoReflect.Descriptor instead.
 func (*CancelVehicleDataSubscription) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{193}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{200}
 }
 
 // UNCONFIRMED: not yet confirmed on a live vehicle.
@@ -14202,7 +15390,7 @@ type SetUpkeepUsernameAction struct {
 
 func (x *SetUpkeepUsernameAction) Reset() {
 	*x = SetUpkeepUsernameAction{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[194]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[201]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14214,7 +15402,7 @@ func (x *SetUpkeepUsernameAction) String() string {
 func (*SetUpkeepUsernameAction) ProtoMessage() {}
 
 func (x *SetUpkeepUsernameAction) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[194]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[201]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14227,7 +15415,7 @@ func (x *SetUpkeepUsernameAction) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetUpkeepUsernameAction.ProtoReflect.Descriptor instead.
 func (*SetUpkeepUsernameAction) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{194}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{201}
 }
 
 func (x *SetUpkeepUsernameAction) GetUsername() string {
@@ -14249,7 +15437,7 @@ type DrivingSetCruiseSpeedLimitAction struct {
 
 func (x *DrivingSetCruiseSpeedLimitAction) Reset() {
 	*x = DrivingSetCruiseSpeedLimitAction{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[195]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[202]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14261,7 +15449,7 @@ func (x *DrivingSetCruiseSpeedLimitAction) String() string {
 func (*DrivingSetCruiseSpeedLimitAction) ProtoMessage() {}
 
 func (x *DrivingSetCruiseSpeedLimitAction) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[195]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[202]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14274,7 +15462,7 @@ func (x *DrivingSetCruiseSpeedLimitAction) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DrivingSetCruiseSpeedLimitAction.ProtoReflect.Descriptor instead.
 func (*DrivingSetCruiseSpeedLimitAction) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{195}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{202}
 }
 
 func (x *DrivingSetCruiseSpeedLimitAction) GetLimitMph() float64 {
@@ -14294,7 +15482,7 @@ type SetDeckLightAction struct {
 
 func (x *SetDeckLightAction) Reset() {
 	*x = SetDeckLightAction{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[196]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[203]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14306,7 +15494,7 @@ func (x *SetDeckLightAction) String() string {
 func (*SetDeckLightAction) ProtoMessage() {}
 
 func (x *SetDeckLightAction) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[196]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[203]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14319,7 +15507,7 @@ func (x *SetDeckLightAction) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetDeckLightAction.ProtoReflect.Descriptor instead.
 func (*SetDeckLightAction) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{196}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{203}
 }
 
 func (x *SetDeckLightAction) GetOn() bool {
@@ -14340,7 +15528,7 @@ type SetKeepOnCabin12VPortAction struct {
 
 func (x *SetKeepOnCabin12VPortAction) Reset() {
 	*x = SetKeepOnCabin12VPortAction{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[197]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[204]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14352,7 +15540,7 @@ func (x *SetKeepOnCabin12VPortAction) String() string {
 func (*SetKeepOnCabin12VPortAction) ProtoMessage() {}
 
 func (x *SetKeepOnCabin12VPortAction) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[197]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[204]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14365,7 +15553,7 @@ func (x *SetKeepOnCabin12VPortAction) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetKeepOnCabin12VPortAction.ProtoReflect.Descriptor instead.
 func (*SetKeepOnCabin12VPortAction) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{197}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{204}
 }
 
 func (x *SetKeepOnCabin12VPortAction) GetKeepOnMode() KeepOnAccessoryPortRequest {
@@ -14386,7 +15574,7 @@ type SetKeepOnCabin48VPortAction struct {
 
 func (x *SetKeepOnCabin48VPortAction) Reset() {
 	*x = SetKeepOnCabin48VPortAction{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[198]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[205]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14398,7 +15586,7 @@ func (x *SetKeepOnCabin48VPortAction) String() string {
 func (*SetKeepOnCabin48VPortAction) ProtoMessage() {}
 
 func (x *SetKeepOnCabin48VPortAction) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[198]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[205]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14411,7 +15599,7 @@ func (x *SetKeepOnCabin48VPortAction) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetKeepOnCabin48VPortAction.ProtoReflect.Descriptor instead.
 func (*SetKeepOnCabin48VPortAction) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{198}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{205}
 }
 
 func (x *SetKeepOnCabin48VPortAction) GetKeepOnMode() KeepOnAccessoryPortRequest {
@@ -14436,7 +15624,7 @@ type ManualPreconditioningAction struct {
 
 func (x *ManualPreconditioningAction) Reset() {
 	*x = ManualPreconditioningAction{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[199]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[206]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14448,7 +15636,7 @@ func (x *ManualPreconditioningAction) String() string {
 func (*ManualPreconditioningAction) ProtoMessage() {}
 
 func (x *ManualPreconditioningAction) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[199]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[206]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14461,7 +15649,7 @@ func (x *ManualPreconditioningAction) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ManualPreconditioningAction.ProtoReflect.Descriptor instead.
 func (*ManualPreconditioningAction) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{199}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{206}
 }
 
 func (x *ManualPreconditioningAction) GetManualPreconditioningAction() isManualPreconditioningAction_ManualPreconditioningAction {
@@ -14507,6 +15695,1645 @@ func (*ManualPreconditioningAction_Start) isManualPreconditioningAction_ManualPr
 func (*ManualPreconditioningAction_Stop) isManualPreconditioningAction_ManualPreconditioningAction() {
 }
 
+// UNCONFIRMED: not yet confirmed on a live vehicle.
+type GamepadInputAction struct {
+	state                 protoimpl.MessageState `protogen:"open.v1"`
+	Field_1               []byte                 `protobuf:"bytes,1,opt,name=field_1,json=field1,proto3" json:"field_1,omitempty"` // name not recovered
+	TimestampMsDeprecated uint64                 `protobuf:"varint,2,opt,name=timestampMsDeprecated,proto3" json:"timestampMsDeprecated,omitempty"`
+	unknownFields         protoimpl.UnknownFields
+	sizeCache             protoimpl.SizeCache
+}
+
+func (x *GamepadInputAction) Reset() {
+	*x = GamepadInputAction{}
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[207]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GamepadInputAction) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GamepadInputAction) ProtoMessage() {}
+
+func (x *GamepadInputAction) ProtoReflect() protoreflect.Message {
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[207]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GamepadInputAction.ProtoReflect.Descriptor instead.
+func (*GamepadInputAction) Descriptor() ([]byte, []int) {
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{207}
+}
+
+func (x *GamepadInputAction) GetField_1() []byte {
+	if x != nil {
+		return x.Field_1
+	}
+	return nil
+}
+
+func (x *GamepadInputAction) GetTimestampMsDeprecated() uint64 {
+	if x != nil {
+		return x.TimestampMsDeprecated
+	}
+	return 0
+}
+
+// UNCONFIRMED: not yet confirmed on a live vehicle.
+type GamepadConnectAction struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Field_1       bool                   `protobuf:"varint,1,opt,name=field_1,json=field1,proto3" json:"field_1,omitempty"` // name not recovered
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GamepadConnectAction) Reset() {
+	*x = GamepadConnectAction{}
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[208]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GamepadConnectAction) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GamepadConnectAction) ProtoMessage() {}
+
+func (x *GamepadConnectAction) ProtoReflect() protoreflect.Message {
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[208]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GamepadConnectAction.ProtoReflect.Descriptor instead.
+func (*GamepadConnectAction) Descriptor() ([]byte, []int) {
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{208}
+}
+
+func (x *GamepadConnectAction) GetField_1() bool {
+	if x != nil {
+		return x.Field_1
+	}
+	return false
+}
+
+// UNCONFIRMED: not yet confirmed on a live vehicle.
+type GamepadConnectResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Status        GamepadConnectStatus   `protobuf:"varint,1,opt,name=status,proto3,enum=tesla_protocol.CarServer.GamepadConnectStatus" json:"status,omitempty"`
+	PlayerIndex   uint32                 `protobuf:"varint,2,opt,name=playerIndex,proto3" json:"playerIndex,omitempty"`
+	MaxPlayers    uint32                 `protobuf:"varint,3,opt,name=maxPlayers,proto3" json:"maxPlayers,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GamepadConnectResponse) Reset() {
+	*x = GamepadConnectResponse{}
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[209]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GamepadConnectResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GamepadConnectResponse) ProtoMessage() {}
+
+func (x *GamepadConnectResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[209]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GamepadConnectResponse.ProtoReflect.Descriptor instead.
+func (*GamepadConnectResponse) Descriptor() ([]byte, []int) {
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{209}
+}
+
+func (x *GamepadConnectResponse) GetStatus() GamepadConnectStatus {
+	if x != nil {
+		return x.Status
+	}
+	return GamepadConnectStatus_GAMEPAD_CONNECT_UNSPECIFIED
+}
+
+func (x *GamepadConnectResponse) GetPlayerIndex() uint32 {
+	if x != nil {
+		return x.PlayerIndex
+	}
+	return 0
+}
+
+func (x *GamepadConnectResponse) GetMaxPlayers() uint32 {
+	if x != nil {
+		return x.MaxPlayers
+	}
+	return 0
+}
+
+// UNCONFIRMED: not yet confirmed on a live vehicle.
+type GamepadHeartbeat struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	PlayerIndex    uint32                 `protobuf:"varint,1,opt,name=playerIndex,proto3" json:"playerIndex,omitempty"`
+	ActivePlayers  uint32                 `protobuf:"varint,2,opt,name=activePlayers,proto3" json:"activePlayers,omitempty"`
+	MaxPlayers     uint32                 `protobuf:"varint,3,opt,name=maxPlayers,proto3" json:"maxPlayers,omitempty"`
+	LastSequence   uint32                 `protobuf:"varint,4,opt,name=lastSequence,proto3" json:"lastSequence,omitempty"`
+	FramesReceived uint32                 `protobuf:"varint,5,opt,name=framesReceived,proto3" json:"framesReceived,omitempty"`
+	FramesDropped  uint32                 `protobuf:"varint,6,opt,name=framesDropped,proto3" json:"framesDropped,omitempty"`
+	ActiveGame     string                 `protobuf:"bytes,7,opt,name=activeGame,proto3" json:"activeGame,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *GamepadHeartbeat) Reset() {
+	*x = GamepadHeartbeat{}
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[210]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GamepadHeartbeat) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GamepadHeartbeat) ProtoMessage() {}
+
+func (x *GamepadHeartbeat) ProtoReflect() protoreflect.Message {
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[210]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GamepadHeartbeat.ProtoReflect.Descriptor instead.
+func (*GamepadHeartbeat) Descriptor() ([]byte, []int) {
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{210}
+}
+
+func (x *GamepadHeartbeat) GetPlayerIndex() uint32 {
+	if x != nil {
+		return x.PlayerIndex
+	}
+	return 0
+}
+
+func (x *GamepadHeartbeat) GetActivePlayers() uint32 {
+	if x != nil {
+		return x.ActivePlayers
+	}
+	return 0
+}
+
+func (x *GamepadHeartbeat) GetMaxPlayers() uint32 {
+	if x != nil {
+		return x.MaxPlayers
+	}
+	return 0
+}
+
+func (x *GamepadHeartbeat) GetLastSequence() uint32 {
+	if x != nil {
+		return x.LastSequence
+	}
+	return 0
+}
+
+func (x *GamepadHeartbeat) GetFramesReceived() uint32 {
+	if x != nil {
+		return x.FramesReceived
+	}
+	return 0
+}
+
+func (x *GamepadHeartbeat) GetFramesDropped() uint32 {
+	if x != nil {
+		return x.FramesDropped
+	}
+	return 0
+}
+
+func (x *GamepadHeartbeat) GetActiveGame() string {
+	if x != nil {
+		return x.ActiveGame
+	}
+	return ""
+}
+
+// UNCONFIRMED: not yet confirmed on a live vehicle.
+type GamepadRumble struct {
+	state           protoimpl.MessageState `protogen:"open.v1"`
+	StrongMagnitude uint32                 `protobuf:"varint,1,opt,name=strongMagnitude,proto3" json:"strongMagnitude,omitempty"`
+	WeakMagnitude   uint32                 `protobuf:"varint,2,opt,name=weakMagnitude,proto3" json:"weakMagnitude,omitempty"`
+	DurationMs      uint32                 `protobuf:"varint,3,opt,name=durationMs,proto3" json:"durationMs,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
+}
+
+func (x *GamepadRumble) Reset() {
+	*x = GamepadRumble{}
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[211]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GamepadRumble) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GamepadRumble) ProtoMessage() {}
+
+func (x *GamepadRumble) ProtoReflect() protoreflect.Message {
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[211]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GamepadRumble.ProtoReflect.Descriptor instead.
+func (*GamepadRumble) Descriptor() ([]byte, []int) {
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{211}
+}
+
+func (x *GamepadRumble) GetStrongMagnitude() uint32 {
+	if x != nil {
+		return x.StrongMagnitude
+	}
+	return 0
+}
+
+func (x *GamepadRumble) GetWeakMagnitude() uint32 {
+	if x != nil {
+		return x.WeakMagnitude
+	}
+	return 0
+}
+
+func (x *GamepadRumble) GetDurationMs() uint32 {
+	if x != nil {
+		return x.DurationMs
+	}
+	return 0
+}
+
+// UNCONFIRMED: not yet confirmed on a live vehicle.
+type LaunchAppAction struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	AppName       string                 `protobuf:"bytes,1,opt,name=appName,proto3" json:"appName,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *LaunchAppAction) Reset() {
+	*x = LaunchAppAction{}
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[212]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *LaunchAppAction) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*LaunchAppAction) ProtoMessage() {}
+
+func (x *LaunchAppAction) ProtoReflect() protoreflect.Message {
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[212]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use LaunchAppAction.ProtoReflect.Descriptor instead.
+func (*LaunchAppAction) Descriptor() ([]byte, []int) {
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{212}
+}
+
+func (x *LaunchAppAction) GetAppName() string {
+	if x != nil {
+		return x.AppName
+	}
+	return ""
+}
+
+// UNCONFIRMED: not yet confirmed on a live vehicle.
+type GetAppCatalogAction struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetAppCatalogAction) Reset() {
+	*x = GetAppCatalogAction{}
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[213]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetAppCatalogAction) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetAppCatalogAction) ProtoMessage() {}
+
+func (x *GetAppCatalogAction) ProtoReflect() protoreflect.Message {
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[213]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetAppCatalogAction.ProtoReflect.Descriptor instead.
+func (*GetAppCatalogAction) Descriptor() ([]byte, []int) {
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{213}
+}
+
+// UNCONFIRMED: not yet confirmed on a live vehicle.
+type GetAppStatusesAction struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetAppStatusesAction) Reset() {
+	*x = GetAppStatusesAction{}
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[214]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetAppStatusesAction) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetAppStatusesAction) ProtoMessage() {}
+
+func (x *GetAppStatusesAction) ProtoReflect() protoreflect.Message {
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[214]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetAppStatusesAction.ProtoReflect.Descriptor instead.
+func (*GetAppStatusesAction) Descriptor() ([]byte, []int) {
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{214}
+}
+
+// UNCONFIRMED: not yet confirmed on a live vehicle.
+type AppCatalogEntry struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	Field_1        string                 `protobuf:"bytes,1,opt,name=field_1,json=field1,proto3" json:"field_1,omitempty"` // name not recovered
+	Field_2        string                 `protobuf:"bytes,2,opt,name=field_2,json=field2,proto3" json:"field_2,omitempty"` // name not recovered
+	Kind           AppKind                `protobuf:"varint,3,opt,name=kind,proto3,enum=tesla_protocol.CarServer.AppKind" json:"kind,omitempty"`
+	ShowInLauncher bool                   `protobuf:"varint,4,opt,name=showInLauncher,proto3" json:"showInLauncher,omitempty"`
+	Field_5        string                 `protobuf:"bytes,5,opt,name=field_5,json=field5,proto3" json:"field_5,omitempty"` // name not recovered
+	NumPlayers     string                 `protobuf:"bytes,6,opt,name=numPlayers,proto3" json:"numPlayers,omitempty"`
+	Controls       []AppControl           `protobuf:"varint,7,rep,packed,name=controls,proto3,enum=tesla_protocol.CarServer.AppControl" json:"controls,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *AppCatalogEntry) Reset() {
+	*x = AppCatalogEntry{}
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[215]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AppCatalogEntry) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AppCatalogEntry) ProtoMessage() {}
+
+func (x *AppCatalogEntry) ProtoReflect() protoreflect.Message {
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[215]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AppCatalogEntry.ProtoReflect.Descriptor instead.
+func (*AppCatalogEntry) Descriptor() ([]byte, []int) {
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{215}
+}
+
+func (x *AppCatalogEntry) GetField_1() string {
+	if x != nil {
+		return x.Field_1
+	}
+	return ""
+}
+
+func (x *AppCatalogEntry) GetField_2() string {
+	if x != nil {
+		return x.Field_2
+	}
+	return ""
+}
+
+func (x *AppCatalogEntry) GetKind() AppKind {
+	if x != nil {
+		return x.Kind
+	}
+	return AppKind_APP_KIND_UNSPECIFIED
+}
+
+func (x *AppCatalogEntry) GetShowInLauncher() bool {
+	if x != nil {
+		return x.ShowInLauncher
+	}
+	return false
+}
+
+func (x *AppCatalogEntry) GetField_5() string {
+	if x != nil {
+		return x.Field_5
+	}
+	return ""
+}
+
+func (x *AppCatalogEntry) GetNumPlayers() string {
+	if x != nil {
+		return x.NumPlayers
+	}
+	return ""
+}
+
+func (x *AppCatalogEntry) GetControls() []AppControl {
+	if x != nil {
+		return x.Controls
+	}
+	return nil
+}
+
+// UNCONFIRMED: not yet confirmed on a live vehicle.
+type AppCatalogResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	CatalogId     uint32                 `protobuf:"varint,1,opt,name=catalogId,proto3" json:"catalogId,omitempty"`
+	Entries       []*AppCatalogEntry     `protobuf:"bytes,2,rep,name=entries,proto3" json:"entries,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AppCatalogResponse) Reset() {
+	*x = AppCatalogResponse{}
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[216]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AppCatalogResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AppCatalogResponse) ProtoMessage() {}
+
+func (x *AppCatalogResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[216]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AppCatalogResponse.ProtoReflect.Descriptor instead.
+func (*AppCatalogResponse) Descriptor() ([]byte, []int) {
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{216}
+}
+
+func (x *AppCatalogResponse) GetCatalogId() uint32 {
+	if x != nil {
+		return x.CatalogId
+	}
+	return 0
+}
+
+func (x *AppCatalogResponse) GetEntries() []*AppCatalogEntry {
+	if x != nil {
+		return x.Entries
+	}
+	return nil
+}
+
+// UNCONFIRMED: not yet confirmed on a live vehicle.
+type AppStatus struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Field_1       string                 `protobuf:"bytes,1,opt,name=field_1,json=field1,proto3" json:"field_1,omitempty"` // name not recovered
+	InstallState  AppInstallState        `protobuf:"varint,2,opt,name=installState,proto3,enum=tesla_protocol.CarServer.AppInstallState" json:"installState,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AppStatus) Reset() {
+	*x = AppStatus{}
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[217]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AppStatus) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AppStatus) ProtoMessage() {}
+
+func (x *AppStatus) ProtoReflect() protoreflect.Message {
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[217]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AppStatus.ProtoReflect.Descriptor instead.
+func (*AppStatus) Descriptor() ([]byte, []int) {
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{217}
+}
+
+func (x *AppStatus) GetField_1() string {
+	if x != nil {
+		return x.Field_1
+	}
+	return ""
+}
+
+func (x *AppStatus) GetInstallState() AppInstallState {
+	if x != nil {
+		return x.InstallState
+	}
+	return AppInstallState_APP_INSTALL_STATE_UNSPECIFIED
+}
+
+// UNCONFIRMED: not yet confirmed on a live vehicle.
+type AppStatusesResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	StatusVersion string                 `protobuf:"bytes,1,opt,name=statusVersion,proto3" json:"statusVersion,omitempty"`
+	Statuses      []*AppStatus           `protobuf:"bytes,2,rep,name=statuses,proto3" json:"statuses,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AppStatusesResponse) Reset() {
+	*x = AppStatusesResponse{}
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[218]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AppStatusesResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AppStatusesResponse) ProtoMessage() {}
+
+func (x *AppStatusesResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[218]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AppStatusesResponse.ProtoReflect.Descriptor instead.
+func (*AppStatusesResponse) Descriptor() ([]byte, []int) {
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{218}
+}
+
+func (x *AppStatusesResponse) GetStatusVersion() string {
+	if x != nil {
+		return x.StatusVersion
+	}
+	return ""
+}
+
+func (x *AppStatusesResponse) GetStatuses() []*AppStatus {
+	if x != nil {
+		return x.Statuses
+	}
+	return nil
+}
+
+// UNCONFIRMED: not yet confirmed on a live vehicle.
+type MediaSearchAction struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Source        MediaSourceType        `protobuf:"varint,1,opt,name=source,proto3,enum=tesla_protocol.CarServer.MediaSourceType" json:"source,omitempty"`
+	Field_2       string                 `protobuf:"bytes,2,opt,name=field_2,json=field2,proto3" json:"field_2,omitempty"` // name not recovered
+	MediaType     MediaType              `protobuf:"varint,3,opt,name=mediaType,proto3,enum=tesla_protocol.CarServer.MediaType" json:"mediaType,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MediaSearchAction) Reset() {
+	*x = MediaSearchAction{}
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[219]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MediaSearchAction) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MediaSearchAction) ProtoMessage() {}
+
+func (x *MediaSearchAction) ProtoReflect() protoreflect.Message {
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[219]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MediaSearchAction.ProtoReflect.Descriptor instead.
+func (*MediaSearchAction) Descriptor() ([]byte, []int) {
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{219}
+}
+
+func (x *MediaSearchAction) GetSource() MediaSourceType {
+	if x != nil {
+		return x.Source
+	}
+	return MediaSourceType_MediaSourceType_None
+}
+
+func (x *MediaSearchAction) GetField_2() string {
+	if x != nil {
+		return x.Field_2
+	}
+	return ""
+}
+
+func (x *MediaSearchAction) GetMediaType() MediaType {
+	if x != nil {
+		return x.MediaType
+	}
+	return MediaType_MEDIA_TYPE_UNKNOWN
+}
+
+// UNCONFIRMED: not yet confirmed on a live vehicle.
+type SearchItem struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Field_1       string                 `protobuf:"bytes,1,opt,name=field_1,json=field1,proto3" json:"field_1,omitempty"` // name not recovered
+	Field_2       string                 `protobuf:"bytes,2,opt,name=field_2,json=field2,proto3" json:"field_2,omitempty"` // name not recovered
+	Field_3       string                 `protobuf:"bytes,3,opt,name=field_3,json=field3,proto3" json:"field_3,omitempty"` // name not recovered
+	Field_4       string                 `protobuf:"bytes,4,opt,name=field_4,json=field4,proto3" json:"field_4,omitempty"` // name not recovered
+	Image         *Image                 `protobuf:"bytes,5,opt,name=image,proto3" json:"image,omitempty"`
+	Source        MediaSourceType        `protobuf:"varint,6,opt,name=source,proto3,enum=tesla_protocol.CarServer.MediaSourceType" json:"source,omitempty"`
+	TopResult     bool                   `protobuf:"varint,7,opt,name=topResult,proto3" json:"topResult,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SearchItem) Reset() {
+	*x = SearchItem{}
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[220]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SearchItem) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SearchItem) ProtoMessage() {}
+
+func (x *SearchItem) ProtoReflect() protoreflect.Message {
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[220]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SearchItem.ProtoReflect.Descriptor instead.
+func (*SearchItem) Descriptor() ([]byte, []int) {
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{220}
+}
+
+func (x *SearchItem) GetField_1() string {
+	if x != nil {
+		return x.Field_1
+	}
+	return ""
+}
+
+func (x *SearchItem) GetField_2() string {
+	if x != nil {
+		return x.Field_2
+	}
+	return ""
+}
+
+func (x *SearchItem) GetField_3() string {
+	if x != nil {
+		return x.Field_3
+	}
+	return ""
+}
+
+func (x *SearchItem) GetField_4() string {
+	if x != nil {
+		return x.Field_4
+	}
+	return ""
+}
+
+func (x *SearchItem) GetImage() *Image {
+	if x != nil {
+		return x.Image
+	}
+	return nil
+}
+
+func (x *SearchItem) GetSource() MediaSourceType {
+	if x != nil {
+		return x.Source
+	}
+	return MediaSourceType_MediaSourceType_None
+}
+
+func (x *SearchItem) GetTopResult() bool {
+	if x != nil {
+		return x.TopResult
+	}
+	return false
+}
+
+// UNCONFIRMED: not yet confirmed on a live vehicle.
+type SearchResults struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Field_1       []*SearchItem          `protobuf:"bytes,1,rep,name=field_1,json=field1,proto3" json:"field_1,omitempty"`     // name not recovered
+	Field_2       []*SearchItem          `protobuf:"bytes,2,rep,name=field_2,json=field2,proto3" json:"field_2,omitempty"`     // name not recovered
+	Field_3       []*SearchItem          `protobuf:"bytes,3,rep,name=field_3,json=field3,proto3" json:"field_3,omitempty"`     // name not recovered
+	Field_4       []*SearchItem          `protobuf:"bytes,4,rep,name=field_4,json=field4,proto3" json:"field_4,omitempty"`     // name not recovered
+	Field_5       []*SearchItem          `protobuf:"bytes,5,rep,name=field_5,json=field5,proto3" json:"field_5,omitempty"`     // name not recovered
+	Field_6       []*SearchItem          `protobuf:"bytes,6,rep,name=field_6,json=field6,proto3" json:"field_6,omitempty"`     // name not recovered
+	Field_7       []*SearchItem          `protobuf:"bytes,7,rep,name=field_7,json=field7,proto3" json:"field_7,omitempty"`     // name not recovered
+	Field_8       []*SearchItem          `protobuf:"bytes,8,rep,name=field_8,json=field8,proto3" json:"field_8,omitempty"`     // name not recovered
+	Field_9       []*SearchItem          `protobuf:"bytes,9,rep,name=field_9,json=field9,proto3" json:"field_9,omitempty"`     // name not recovered
+	Field_10      []*SearchItem          `protobuf:"bytes,10,rep,name=field_10,json=field10,proto3" json:"field_10,omitempty"` // name not recovered
+	Field_11      []*SearchItem          `protobuf:"bytes,11,rep,name=field_11,json=field11,proto3" json:"field_11,omitempty"` // name not recovered
+	Field_12      []*SearchItem          `protobuf:"bytes,12,rep,name=field_12,json=field12,proto3" json:"field_12,omitempty"` // name not recovered
+	Field_13      []*SearchItem          `protobuf:"bytes,13,rep,name=field_13,json=field13,proto3" json:"field_13,omitempty"` // name not recovered
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SearchResults) Reset() {
+	*x = SearchResults{}
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[221]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SearchResults) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SearchResults) ProtoMessage() {}
+
+func (x *SearchResults) ProtoReflect() protoreflect.Message {
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[221]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SearchResults.ProtoReflect.Descriptor instead.
+func (*SearchResults) Descriptor() ([]byte, []int) {
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{221}
+}
+
+func (x *SearchResults) GetField_1() []*SearchItem {
+	if x != nil {
+		return x.Field_1
+	}
+	return nil
+}
+
+func (x *SearchResults) GetField_2() []*SearchItem {
+	if x != nil {
+		return x.Field_2
+	}
+	return nil
+}
+
+func (x *SearchResults) GetField_3() []*SearchItem {
+	if x != nil {
+		return x.Field_3
+	}
+	return nil
+}
+
+func (x *SearchResults) GetField_4() []*SearchItem {
+	if x != nil {
+		return x.Field_4
+	}
+	return nil
+}
+
+func (x *SearchResults) GetField_5() []*SearchItem {
+	if x != nil {
+		return x.Field_5
+	}
+	return nil
+}
+
+func (x *SearchResults) GetField_6() []*SearchItem {
+	if x != nil {
+		return x.Field_6
+	}
+	return nil
+}
+
+func (x *SearchResults) GetField_7() []*SearchItem {
+	if x != nil {
+		return x.Field_7
+	}
+	return nil
+}
+
+func (x *SearchResults) GetField_8() []*SearchItem {
+	if x != nil {
+		return x.Field_8
+	}
+	return nil
+}
+
+func (x *SearchResults) GetField_9() []*SearchItem {
+	if x != nil {
+		return x.Field_9
+	}
+	return nil
+}
+
+func (x *SearchResults) GetField_10() []*SearchItem {
+	if x != nil {
+		return x.Field_10
+	}
+	return nil
+}
+
+func (x *SearchResults) GetField_11() []*SearchItem {
+	if x != nil {
+		return x.Field_11
+	}
+	return nil
+}
+
+func (x *SearchResults) GetField_12() []*SearchItem {
+	if x != nil {
+		return x.Field_12
+	}
+	return nil
+}
+
+func (x *SearchResults) GetField_13() []*SearchItem {
+	if x != nil {
+		return x.Field_13
+	}
+	return nil
+}
+
+// UNCONFIRMED: not yet confirmed on a live vehicle.
+type MediaSearchResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Results       *SearchResults         `protobuf:"bytes,1,opt,name=results,proto3" json:"results,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MediaSearchResponse) Reset() {
+	*x = MediaSearchResponse{}
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[222]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MediaSearchResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MediaSearchResponse) ProtoMessage() {}
+
+func (x *MediaSearchResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[222]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MediaSearchResponse.ProtoReflect.Descriptor instead.
+func (*MediaSearchResponse) Descriptor() ([]byte, []int) {
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{222}
+}
+
+func (x *MediaSearchResponse) GetResults() *SearchResults {
+	if x != nil {
+		return x.Results
+	}
+	return nil
+}
+
+// UNCONFIRMED: not yet confirmed on a live vehicle.
+type PlayMediaAction struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Field_1       string                 `protobuf:"bytes,1,opt,name=field_1,json=field1,proto3" json:"field_1,omitempty"` // name not recovered
+	MediaType     MediaType              `protobuf:"varint,2,opt,name=mediaType,proto3,enum=tesla_protocol.CarServer.MediaType" json:"mediaType,omitempty"`
+	Source        MediaSourceType        `protobuf:"varint,3,opt,name=source,proto3,enum=tesla_protocol.CarServer.MediaSourceType" json:"source,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *PlayMediaAction) Reset() {
+	*x = PlayMediaAction{}
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[223]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PlayMediaAction) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PlayMediaAction) ProtoMessage() {}
+
+func (x *PlayMediaAction) ProtoReflect() protoreflect.Message {
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[223]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PlayMediaAction.ProtoReflect.Descriptor instead.
+func (*PlayMediaAction) Descriptor() ([]byte, []int) {
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{223}
+}
+
+func (x *PlayMediaAction) GetField_1() string {
+	if x != nil {
+		return x.Field_1
+	}
+	return ""
+}
+
+func (x *PlayMediaAction) GetMediaType() MediaType {
+	if x != nil {
+		return x.MediaType
+	}
+	return MediaType_MEDIA_TYPE_UNKNOWN
+}
+
+func (x *PlayMediaAction) GetSource() MediaSourceType {
+	if x != nil {
+		return x.Source
+	}
+	return MediaSourceType_MediaSourceType_None
+}
+
+// UNCONFIRMED: not yet confirmed on a live vehicle.
+type GetUpNextQueueAction struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	MaxItems      uint32                 `protobuf:"varint,1,opt,name=maxItems,proto3" json:"maxItems,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetUpNextQueueAction) Reset() {
+	*x = GetUpNextQueueAction{}
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[224]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetUpNextQueueAction) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetUpNextQueueAction) ProtoMessage() {}
+
+func (x *GetUpNextQueueAction) ProtoReflect() protoreflect.Message {
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[224]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetUpNextQueueAction.ProtoReflect.Descriptor instead.
+func (*GetUpNextQueueAction) Descriptor() ([]byte, []int) {
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{224}
+}
+
+func (x *GetUpNextQueueAction) GetMaxItems() uint32 {
+	if x != nil {
+		return x.MaxItems
+	}
+	return 0
+}
+
+// UNCONFIRMED: not yet confirmed on a live vehicle.
+type GetUpNextQueueResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Items         []*NowPlayingItem      `protobuf:"bytes,1,rep,name=items,proto3" json:"items,omitempty"`
+	CurrentIndex  uint32                 `protobuf:"varint,2,opt,name=currentIndex,proto3" json:"currentIndex,omitempty"`
+	TotalCount    uint32                 `protobuf:"varint,3,opt,name=totalCount,proto3" json:"totalCount,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetUpNextQueueResponse) Reset() {
+	*x = GetUpNextQueueResponse{}
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[225]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetUpNextQueueResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetUpNextQueueResponse) ProtoMessage() {}
+
+func (x *GetUpNextQueueResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[225]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetUpNextQueueResponse.ProtoReflect.Descriptor instead.
+func (*GetUpNextQueueResponse) Descriptor() ([]byte, []int) {
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{225}
+}
+
+func (x *GetUpNextQueueResponse) GetItems() []*NowPlayingItem {
+	if x != nil {
+		return x.Items
+	}
+	return nil
+}
+
+func (x *GetUpNextQueueResponse) GetCurrentIndex() uint32 {
+	if x != nil {
+		return x.CurrentIndex
+	}
+	return 0
+}
+
+func (x *GetUpNextQueueResponse) GetTotalCount() uint32 {
+	if x != nil {
+		return x.TotalCount
+	}
+	return 0
+}
+
+// UNCONFIRMED: not yet confirmed on a live vehicle.
+type MediaSeek struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Field_2       uint32                 `protobuf:"varint,2,opt,name=field_2,json=field2,proto3" json:"field_2,omitempty"` // name not recovered
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MediaSeek) Reset() {
+	*x = MediaSeek{}
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[226]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MediaSeek) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MediaSeek) ProtoMessage() {}
+
+func (x *MediaSeek) ProtoReflect() protoreflect.Message {
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[226]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MediaSeek.ProtoReflect.Descriptor instead.
+func (*MediaSeek) Descriptor() ([]byte, []int) {
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{226}
+}
+
+func (x *MediaSeek) GetField_2() uint32 {
+	if x != nil {
+		return x.Field_2
+	}
+	return 0
+}
+
+// UNCONFIRMED: not yet confirmed on a live vehicle.
+type MediaPlaybackControl struct {
+	state         protoimpl.MessageState      `protogen:"open.v1"`
+	Action        MediaPlaybackControl_Action `protobuf:"varint,1,opt,name=action,proto3,enum=tesla_protocol.CarServer.MediaPlaybackControl_Action" json:"action,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MediaPlaybackControl) Reset() {
+	*x = MediaPlaybackControl{}
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[227]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MediaPlaybackControl) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MediaPlaybackControl) ProtoMessage() {}
+
+func (x *MediaPlaybackControl) ProtoReflect() protoreflect.Message {
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[227]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MediaPlaybackControl.ProtoReflect.Descriptor instead.
+func (*MediaPlaybackControl) Descriptor() ([]byte, []int) {
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{227}
+}
+
+func (x *MediaPlaybackControl) GetAction() MediaPlaybackControl_Action {
+	if x != nil {
+		return x.Action
+	}
+	return MediaPlaybackControl_ACTION_UNKNOWN
+}
+
+// UNCONFIRMED: not yet confirmed on a live vehicle.
+type PlayFromQueueAction struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Field_1       string                 `protobuf:"bytes,1,opt,name=field_1,json=field1,proto3" json:"field_1,omitempty"` // name not recovered
+	Source        MediaSourceType        `protobuf:"varint,2,opt,name=source,proto3,enum=tesla_protocol.CarServer.MediaSourceType" json:"source,omitempty"`
+	ContainerId   string                 `protobuf:"bytes,3,opt,name=containerId,proto3" json:"containerId,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *PlayFromQueueAction) Reset() {
+	*x = PlayFromQueueAction{}
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[228]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PlayFromQueueAction) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PlayFromQueueAction) ProtoMessage() {}
+
+func (x *PlayFromQueueAction) ProtoReflect() protoreflect.Message {
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[228]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PlayFromQueueAction.ProtoReflect.Descriptor instead.
+func (*PlayFromQueueAction) Descriptor() ([]byte, []int) {
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{228}
+}
+
+func (x *PlayFromQueueAction) GetField_1() string {
+	if x != nil {
+		return x.Field_1
+	}
+	return ""
+}
+
+func (x *PlayFromQueueAction) GetSource() MediaSourceType {
+	if x != nil {
+		return x.Source
+	}
+	return MediaSourceType_MediaSourceType_None
+}
+
+func (x *PlayFromQueueAction) GetContainerId() string {
+	if x != nil {
+		return x.ContainerId
+	}
+	return ""
+}
+
+// UNCONFIRMED: not yet confirmed on a live vehicle.
+type MediaRequestLoginUrlAction struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Source        MediaSourceType        `protobuf:"varint,1,opt,name=source,proto3,enum=tesla_protocol.CarServer.MediaSourceType" json:"source,omitempty"`
+	ProfileUuid   string                 `protobuf:"bytes,2,opt,name=profileUuid,proto3" json:"profileUuid,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MediaRequestLoginUrlAction) Reset() {
+	*x = MediaRequestLoginUrlAction{}
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[229]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MediaRequestLoginUrlAction) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MediaRequestLoginUrlAction) ProtoMessage() {}
+
+func (x *MediaRequestLoginUrlAction) ProtoReflect() protoreflect.Message {
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[229]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MediaRequestLoginUrlAction.ProtoReflect.Descriptor instead.
+func (*MediaRequestLoginUrlAction) Descriptor() ([]byte, []int) {
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{229}
+}
+
+func (x *MediaRequestLoginUrlAction) GetSource() MediaSourceType {
+	if x != nil {
+		return x.Source
+	}
+	return MediaSourceType_MediaSourceType_None
+}
+
+func (x *MediaRequestLoginUrlAction) GetProfileUuid() string {
+	if x != nil {
+		return x.ProfileUuid
+	}
+	return ""
+}
+
+// UNCONFIRMED: not yet confirmed on a live vehicle.
+type MediaLoginUrlResponse struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	Source         MediaSourceType        `protobuf:"varint,1,opt,name=source,proto3,enum=tesla_protocol.CarServer.MediaSourceType" json:"source,omitempty"`
+	LoginUrl       string                 `protobuf:"bytes,2,opt,name=loginUrl,proto3" json:"loginUrl,omitempty"`
+	ErrorMessage   string                 `protobuf:"bytes,3,opt,name=errorMessage,proto3" json:"errorMessage,omitempty"`
+	ExpiresAtMs    int64                  `protobuf:"varint,4,opt,name=expiresAtMs,proto3" json:"expiresAtMs,omitempty"`
+	LoginSessionId string                 `protobuf:"bytes,5,opt,name=loginSessionId,proto3" json:"loginSessionId,omitempty"`
+	UserCode       string                 `protobuf:"bytes,6,opt,name=userCode,proto3" json:"userCode,omitempty"`
+	ProfileUuid    string                 `protobuf:"bytes,7,opt,name=profileUuid,proto3" json:"profileUuid,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *MediaLoginUrlResponse) Reset() {
+	*x = MediaLoginUrlResponse{}
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[230]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MediaLoginUrlResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MediaLoginUrlResponse) ProtoMessage() {}
+
+func (x *MediaLoginUrlResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[230]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MediaLoginUrlResponse.ProtoReflect.Descriptor instead.
+func (*MediaLoginUrlResponse) Descriptor() ([]byte, []int) {
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{230}
+}
+
+func (x *MediaLoginUrlResponse) GetSource() MediaSourceType {
+	if x != nil {
+		return x.Source
+	}
+	return MediaSourceType_MediaSourceType_None
+}
+
+func (x *MediaLoginUrlResponse) GetLoginUrl() string {
+	if x != nil {
+		return x.LoginUrl
+	}
+	return ""
+}
+
+func (x *MediaLoginUrlResponse) GetErrorMessage() string {
+	if x != nil {
+		return x.ErrorMessage
+	}
+	return ""
+}
+
+func (x *MediaLoginUrlResponse) GetExpiresAtMs() int64 {
+	if x != nil {
+		return x.ExpiresAtMs
+	}
+	return 0
+}
+
+func (x *MediaLoginUrlResponse) GetLoginSessionId() string {
+	if x != nil {
+		return x.LoginSessionId
+	}
+	return ""
+}
+
+func (x *MediaLoginUrlResponse) GetUserCode() string {
+	if x != nil {
+		return x.UserCode
+	}
+	return ""
+}
+
+func (x *MediaLoginUrlResponse) GetProfileUuid() string {
+	if x != nil {
+		return x.ProfileUuid
+	}
+	return ""
+}
+
+// UNCONFIRMED: not yet confirmed on a live vehicle.
+type MediaSignOutAction struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Source        MediaSourceType        `protobuf:"varint,1,opt,name=source,proto3,enum=tesla_protocol.CarServer.MediaSourceType" json:"source,omitempty"`
+	ProfileUuid   string                 `protobuf:"bytes,2,opt,name=profileUuid,proto3" json:"profileUuid,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MediaSignOutAction) Reset() {
+	*x = MediaSignOutAction{}
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[231]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MediaSignOutAction) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MediaSignOutAction) ProtoMessage() {}
+
+func (x *MediaSignOutAction) ProtoReflect() protoreflect.Message {
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[231]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MediaSignOutAction.ProtoReflect.Descriptor instead.
+func (*MediaSignOutAction) Descriptor() ([]byte, []int) {
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{231}
+}
+
+func (x *MediaSignOutAction) GetSource() MediaSourceType {
+	if x != nil {
+		return x.Source
+	}
+	return MediaSourceType_MediaSourceType_None
+}
+
+func (x *MediaSignOutAction) GetProfileUuid() string {
+	if x != nil {
+		return x.ProfileUuid
+	}
+	return ""
+}
+
+// UNCONFIRMED: not yet confirmed on a live vehicle.
+type AcknowledgeMediaLoginAction struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	LoginSessionId string                 `protobuf:"bytes,1,opt,name=loginSessionId,proto3" json:"loginSessionId,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *AcknowledgeMediaLoginAction) Reset() {
+	*x = AcknowledgeMediaLoginAction{}
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[232]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AcknowledgeMediaLoginAction) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AcknowledgeMediaLoginAction) ProtoMessage() {}
+
+func (x *AcknowledgeMediaLoginAction) ProtoReflect() protoreflect.Message {
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[232]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AcknowledgeMediaLoginAction.ProtoReflect.Descriptor instead.
+func (*AcknowledgeMediaLoginAction) Descriptor() ([]byte, []int) {
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{232}
+}
+
+func (x *AcknowledgeMediaLoginAction) GetLoginSessionId() string {
+	if x != nil {
+		return x.LoginSessionId
+	}
+	return ""
+}
+
+// UNCONFIRMED: not yet confirmed on a live vehicle.
+type SetMobileAppCapabilitiesAction struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Field_1       []byte                 `protobuf:"bytes,1,opt,name=field_1,json=field1,proto3" json:"field_1,omitempty"` // name not recovered
+	AppVersion    string                 `protobuf:"bytes,2,opt,name=appVersion,proto3" json:"appVersion,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SetMobileAppCapabilitiesAction) Reset() {
+	*x = SetMobileAppCapabilitiesAction{}
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[233]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SetMobileAppCapabilitiesAction) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SetMobileAppCapabilitiesAction) ProtoMessage() {}
+
+func (x *SetMobileAppCapabilitiesAction) ProtoReflect() protoreflect.Message {
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[233]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SetMobileAppCapabilitiesAction.ProtoReflect.Descriptor instead.
+func (*SetMobileAppCapabilitiesAction) Descriptor() ([]byte, []int) {
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{233}
+}
+
+func (x *SetMobileAppCapabilitiesAction) GetField_1() []byte {
+	if x != nil {
+		return x.Field_1
+	}
+	return nil
+}
+
+func (x *SetMobileAppCapabilitiesAction) GetAppVersion() string {
+	if x != nil {
+		return x.AppVersion
+	}
+	return ""
+}
+
 // UNCONFIRMED: not yet confirmed on a live vehicle. Both fields carry an
 // encrypted envelope whose message type this repo does not publish.
 type DogModeLiveActivityData_DogModeImageData struct {
@@ -14519,7 +17346,7 @@ type DogModeLiveActivityData_DogModeImageData struct {
 
 func (x *DogModeLiveActivityData_DogModeImageData) Reset() {
 	*x = DogModeLiveActivityData_DogModeImageData{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[200]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[234]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14531,7 +17358,7 @@ func (x *DogModeLiveActivityData_DogModeImageData) String() string {
 func (*DogModeLiveActivityData_DogModeImageData) ProtoMessage() {}
 
 func (x *DogModeLiveActivityData_DogModeImageData) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[200]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[234]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14544,7 +17371,7 @@ func (x *DogModeLiveActivityData_DogModeImageData) ProtoReflect() protoreflect.M
 
 // Deprecated: Use DogModeLiveActivityData_DogModeImageData.ProtoReflect.Descriptor instead.
 func (*DogModeLiveActivityData_DogModeImageData) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{25, 0}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{32, 0}
 }
 
 func (x *DogModeLiveActivityData_DogModeImageData) GetWrappedKey() []byte {
@@ -14571,7 +17398,7 @@ type NavigationRouteResponse_TrafficDetail struct {
 
 func (x *NavigationRouteResponse_TrafficDetail) Reset() {
 	*x = NavigationRouteResponse_TrafficDetail{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[201]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[235]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14583,7 +17410,7 @@ func (x *NavigationRouteResponse_TrafficDetail) String() string {
 func (*NavigationRouteResponse_TrafficDetail) ProtoMessage() {}
 
 func (x *NavigationRouteResponse_TrafficDetail) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[201]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[235]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14596,7 +17423,7 @@ func (x *NavigationRouteResponse_TrafficDetail) ProtoReflect() protoreflect.Mess
 
 // Deprecated: Use NavigationRouteResponse_TrafficDetail.ProtoReflect.Descriptor instead.
 func (*NavigationRouteResponse_TrafficDetail) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{44, 0}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{51, 0}
 }
 
 func (x *NavigationRouteResponse_TrafficDetail) GetOffsetToDest() float32 {
@@ -14642,7 +17469,7 @@ type HvacSeatHeaterActions_HvacSeatHeaterAction struct {
 
 func (x *HvacSeatHeaterActions_HvacSeatHeaterAction) Reset() {
 	*x = HvacSeatHeaterActions_HvacSeatHeaterAction{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[202]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[236]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14654,7 +17481,7 @@ func (x *HvacSeatHeaterActions_HvacSeatHeaterAction) String() string {
 func (*HvacSeatHeaterActions_HvacSeatHeaterAction) ProtoMessage() {}
 
 func (x *HvacSeatHeaterActions_HvacSeatHeaterAction) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[202]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[236]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14667,7 +17494,7 @@ func (x *HvacSeatHeaterActions_HvacSeatHeaterAction) ProtoReflect() protoreflect
 
 // Deprecated: Use HvacSeatHeaterActions_HvacSeatHeaterAction.ProtoReflect.Descriptor instead.
 func (*HvacSeatHeaterActions_HvacSeatHeaterAction) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{67, 0}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{74, 0}
 }
 
 func (x *HvacSeatHeaterActions_HvacSeatHeaterAction) GetSeatHeaterLevel() isHvacSeatHeaterActions_HvacSeatHeaterAction_SeatHeaterLevel {
@@ -14942,7 +17769,7 @@ type HvacSeatCoolerActions_HvacSeatCoolerAction struct {
 
 func (x *HvacSeatCoolerActions_HvacSeatCoolerAction) Reset() {
 	*x = HvacSeatCoolerActions_HvacSeatCoolerAction{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[203]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[237]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14954,7 +17781,7 @@ func (x *HvacSeatCoolerActions_HvacSeatCoolerAction) String() string {
 func (*HvacSeatCoolerActions_HvacSeatCoolerAction) ProtoMessage() {}
 
 func (x *HvacSeatCoolerActions_HvacSeatCoolerAction) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[203]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[237]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14967,7 +17794,7 @@ func (x *HvacSeatCoolerActions_HvacSeatCoolerAction) ProtoReflect() protoreflect
 
 // Deprecated: Use HvacSeatCoolerActions_HvacSeatCoolerAction.ProtoReflect.Descriptor instead.
 func (*HvacSeatCoolerActions_HvacSeatCoolerAction) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{68, 0}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{75, 0}
 }
 
 func (x *HvacSeatCoolerActions_HvacSeatCoolerAction) GetSeatCoolerLevel() HvacSeatCoolerActions_HvacSeatCoolerLevel_E {
@@ -14998,7 +17825,7 @@ type HvacTemperatureAdjustmentAction_Temperature struct {
 
 func (x *HvacTemperatureAdjustmentAction_Temperature) Reset() {
 	*x = HvacTemperatureAdjustmentAction_Temperature{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[204]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[238]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15010,7 +17837,7 @@ func (x *HvacTemperatureAdjustmentAction_Temperature) String() string {
 func (*HvacTemperatureAdjustmentAction_Temperature) ProtoMessage() {}
 
 func (x *HvacTemperatureAdjustmentAction_Temperature) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[204]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[238]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15023,7 +17850,7 @@ func (x *HvacTemperatureAdjustmentAction_Temperature) ProtoReflect() protoreflec
 
 // Deprecated: Use HvacTemperatureAdjustmentAction_Temperature.ProtoReflect.Descriptor instead.
 func (*HvacTemperatureAdjustmentAction_Temperature) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{71, 0}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{78, 0}
 }
 
 func (x *HvacTemperatureAdjustmentAction_Temperature) GetType() isHvacTemperatureAdjustmentAction_Temperature_Type {
@@ -15100,7 +17927,7 @@ type HvacTemperatureAdjustmentAction_HvacTemperatureZone struct {
 
 func (x *HvacTemperatureAdjustmentAction_HvacTemperatureZone) Reset() {
 	*x = HvacTemperatureAdjustmentAction_HvacTemperatureZone{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[205]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[239]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15112,7 +17939,7 @@ func (x *HvacTemperatureAdjustmentAction_HvacTemperatureZone) String() string {
 func (*HvacTemperatureAdjustmentAction_HvacTemperatureZone) ProtoMessage() {}
 
 func (x *HvacTemperatureAdjustmentAction_HvacTemperatureZone) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[205]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[239]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15125,7 +17952,7 @@ func (x *HvacTemperatureAdjustmentAction_HvacTemperatureZone) ProtoReflect() pro
 
 // Deprecated: Use HvacTemperatureAdjustmentAction_HvacTemperatureZone.ProtoReflect.Descriptor instead.
 func (*HvacTemperatureAdjustmentAction_HvacTemperatureZone) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{71, 1}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{78, 1}
 }
 
 func (x *HvacTemperatureAdjustmentAction_HvacTemperatureZone) GetType() isHvacTemperatureAdjustmentAction_HvacTemperatureZone_Type {
@@ -15213,7 +18040,7 @@ type AutoSeatClimateAction_CarSeat struct {
 
 func (x *AutoSeatClimateAction_CarSeat) Reset() {
 	*x = AutoSeatClimateAction_CarSeat{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[206]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[240]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15225,7 +18052,7 @@ func (x *AutoSeatClimateAction_CarSeat) String() string {
 func (*AutoSeatClimateAction_CarSeat) ProtoMessage() {}
 
 func (x *AutoSeatClimateAction_CarSeat) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[206]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[240]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15238,7 +18065,7 @@ func (x *AutoSeatClimateAction_CarSeat) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AutoSeatClimateAction_CarSeat.ProtoReflect.Descriptor instead.
 func (*AutoSeatClimateAction_CarSeat) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{93, 0}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{100, 0}
 }
 
 func (x *AutoSeatClimateAction_CarSeat) GetOn() bool {
@@ -15265,7 +18092,7 @@ type VehicleDataSubscription_PiiKeyRequest struct {
 
 func (x *VehicleDataSubscription_PiiKeyRequest) Reset() {
 	*x = VehicleDataSubscription_PiiKeyRequest{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[207]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[241]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15277,7 +18104,7 @@ func (x *VehicleDataSubscription_PiiKeyRequest) String() string {
 func (*VehicleDataSubscription_PiiKeyRequest) ProtoMessage() {}
 
 func (x *VehicleDataSubscription_PiiKeyRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[207]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[241]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15290,7 +18117,7 @@ func (x *VehicleDataSubscription_PiiKeyRequest) ProtoReflect() protoreflect.Mess
 
 // Deprecated: Use VehicleDataSubscription_PiiKeyRequest.ProtoReflect.Descriptor instead.
 func (*VehicleDataSubscription_PiiKeyRequest) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{118, 0}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{125, 0}
 }
 
 func (x *VehicleDataSubscription_PiiKeyRequest) GetSubscriberPublicKey() string {
@@ -15314,7 +18141,7 @@ type SetRateTariffRequest_TOUPeriod struct {
 
 func (x *SetRateTariffRequest_TOUPeriod) Reset() {
 	*x = SetRateTariffRequest_TOUPeriod{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[208]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[242]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15326,7 +18153,7 @@ func (x *SetRateTariffRequest_TOUPeriod) String() string {
 func (*SetRateTariffRequest_TOUPeriod) ProtoMessage() {}
 
 func (x *SetRateTariffRequest_TOUPeriod) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[208]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[242]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15339,7 +18166,7 @@ func (x *SetRateTariffRequest_TOUPeriod) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetRateTariffRequest_TOUPeriod.ProtoReflect.Descriptor instead.
 func (*SetRateTariffRequest_TOUPeriod) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{126, 0}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{133, 0}
 }
 
 func (x *SetRateTariffRequest_TOUPeriod) GetFromDayOfWeek() int32 {
@@ -15396,7 +18223,7 @@ type SetRateTariffRequest_TOUPeriods struct {
 
 func (x *SetRateTariffRequest_TOUPeriods) Reset() {
 	*x = SetRateTariffRequest_TOUPeriods{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[209]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[243]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15408,7 +18235,7 @@ func (x *SetRateTariffRequest_TOUPeriods) String() string {
 func (*SetRateTariffRequest_TOUPeriods) ProtoMessage() {}
 
 func (x *SetRateTariffRequest_TOUPeriods) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[209]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[243]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15421,7 +18248,7 @@ func (x *SetRateTariffRequest_TOUPeriods) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetRateTariffRequest_TOUPeriods.ProtoReflect.Descriptor instead.
 func (*SetRateTariffRequest_TOUPeriods) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{126, 1}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{133, 1}
 }
 
 func (x *SetRateTariffRequest_TOUPeriods) GetON_PEAK() []*SetRateTariffRequest_TOUPeriod {
@@ -15465,7 +18292,7 @@ type SetRateTariffRequest_Season struct {
 
 func (x *SetRateTariffRequest_Season) Reset() {
 	*x = SetRateTariffRequest_Season{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[210]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[244]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15477,7 +18304,7 @@ func (x *SetRateTariffRequest_Season) String() string {
 func (*SetRateTariffRequest_Season) ProtoMessage() {}
 
 func (x *SetRateTariffRequest_Season) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[210]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[244]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15490,7 +18317,7 @@ func (x *SetRateTariffRequest_Season) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetRateTariffRequest_Season.ProtoReflect.Descriptor instead.
 func (*SetRateTariffRequest_Season) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{126, 2}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{133, 2}
 }
 
 func (x *SetRateTariffRequest_Season) GetFromDay() int32 {
@@ -15541,7 +18368,7 @@ type SetRateTariffRequest_Seasons struct {
 
 func (x *SetRateTariffRequest_Seasons) Reset() {
 	*x = SetRateTariffRequest_Seasons{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[211]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[245]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15553,7 +18380,7 @@ func (x *SetRateTariffRequest_Seasons) String() string {
 func (*SetRateTariffRequest_Seasons) ProtoMessage() {}
 
 func (x *SetRateTariffRequest_Seasons) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[211]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[245]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15566,7 +18393,7 @@ func (x *SetRateTariffRequest_Seasons) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetRateTariffRequest_Seasons.ProtoReflect.Descriptor instead.
 func (*SetRateTariffRequest_Seasons) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{126, 3}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{133, 3}
 }
 
 func (x *SetRateTariffRequest_Seasons) GetSummer() *SetRateTariffRequest_Season {
@@ -15613,7 +18440,7 @@ type SetRateTariffRequest_FixedCharge struct {
 
 func (x *SetRateTariffRequest_FixedCharge) Reset() {
 	*x = SetRateTariffRequest_FixedCharge{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[212]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[246]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15625,7 +18452,7 @@ func (x *SetRateTariffRequest_FixedCharge) String() string {
 func (*SetRateTariffRequest_FixedCharge) ProtoMessage() {}
 
 func (x *SetRateTariffRequest_FixedCharge) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[212]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[246]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15638,7 +18465,7 @@ func (x *SetRateTariffRequest_FixedCharge) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetRateTariffRequest_FixedCharge.ProtoReflect.Descriptor instead.
 func (*SetRateTariffRequest_FixedCharge) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{126, 4}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{133, 4}
 }
 
 func (x *SetRateTariffRequest_FixedCharge) GetALL() float64 {
@@ -15661,7 +18488,7 @@ type SetRateTariffRequest_RateBand struct {
 
 func (x *SetRateTariffRequest_RateBand) Reset() {
 	*x = SetRateTariffRequest_RateBand{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[213]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[247]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15673,7 +18500,7 @@ func (x *SetRateTariffRequest_RateBand) String() string {
 func (*SetRateTariffRequest_RateBand) ProtoMessage() {}
 
 func (x *SetRateTariffRequest_RateBand) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[213]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[247]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15686,7 +18513,7 @@ func (x *SetRateTariffRequest_RateBand) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetRateTariffRequest_RateBand.ProtoReflect.Descriptor instead.
 func (*SetRateTariffRequest_RateBand) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{126, 5}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{133, 5}
 }
 
 func (x *SetRateTariffRequest_RateBand) GetALL() float64 {
@@ -15734,7 +18561,7 @@ type SetRateTariffRequest_DailyCharge struct {
 
 func (x *SetRateTariffRequest_DailyCharge) Reset() {
 	*x = SetRateTariffRequest_DailyCharge{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[214]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[248]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15746,7 +18573,7 @@ func (x *SetRateTariffRequest_DailyCharge) String() string {
 func (*SetRateTariffRequest_DailyCharge) ProtoMessage() {}
 
 func (x *SetRateTariffRequest_DailyCharge) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[214]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[248]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15759,7 +18586,7 @@ func (x *SetRateTariffRequest_DailyCharge) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetRateTariffRequest_DailyCharge.ProtoReflect.Descriptor instead.
 func (*SetRateTariffRequest_DailyCharge) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{126, 6}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{133, 6}
 }
 
 func (x *SetRateTariffRequest_DailyCharge) GetAmount() float64 {
@@ -15790,7 +18617,7 @@ type SetRateTariffRequest_Charges struct {
 
 func (x *SetRateTariffRequest_Charges) Reset() {
 	*x = SetRateTariffRequest_Charges{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[215]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[249]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15802,7 +18629,7 @@ func (x *SetRateTariffRequest_Charges) String() string {
 func (*SetRateTariffRequest_Charges) ProtoMessage() {}
 
 func (x *SetRateTariffRequest_Charges) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[215]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[249]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15815,7 +18642,7 @@ func (x *SetRateTariffRequest_Charges) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetRateTariffRequest_Charges.ProtoReflect.Descriptor instead.
 func (*SetRateTariffRequest_Charges) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{126, 7}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{133, 7}
 }
 
 func (x *SetRateTariffRequest_Charges) GetALL() *SetRateTariffRequest_FixedCharge {
@@ -15882,7 +18709,7 @@ type SetRateTariffRequest_Tariff struct {
 
 func (x *SetRateTariffRequest_Tariff) Reset() {
 	*x = SetRateTariffRequest_Tariff{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[216]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[250]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15894,7 +18721,7 @@ func (x *SetRateTariffRequest_Tariff) String() string {
 func (*SetRateTariffRequest_Tariff) ProtoMessage() {}
 
 func (x *SetRateTariffRequest_Tariff) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[216]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[250]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15907,7 +18734,7 @@ func (x *SetRateTariffRequest_Tariff) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetRateTariffRequest_Tariff.ProtoReflect.Descriptor instead.
 func (*SetRateTariffRequest_Tariff) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{126, 8}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{133, 8}
 }
 
 func (x *SetRateTariffRequest_Tariff) GetCode() string {
@@ -16011,7 +18838,7 @@ type NavigationWaypointsRequest_TripPlanOptions struct {
 
 func (x *NavigationWaypointsRequest_TripPlanOptions) Reset() {
 	*x = NavigationWaypointsRequest_TripPlanOptions{}
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[217]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[251]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -16023,7 +18850,7 @@ func (x *NavigationWaypointsRequest_TripPlanOptions) String() string {
 func (*NavigationWaypointsRequest_TripPlanOptions) ProtoMessage() {}
 
 func (x *NavigationWaypointsRequest_TripPlanOptions) ProtoReflect() protoreflect.Message {
-	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[217]
+	mi := &file_tesla_protocol_command_car_server_proto_msgTypes[251]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -16036,7 +18863,7 @@ func (x *NavigationWaypointsRequest_TripPlanOptions) ProtoReflect() protoreflect
 
 // Deprecated: Use NavigationWaypointsRequest_TripPlanOptions.ProtoReflect.Descriptor instead.
 func (*NavigationWaypointsRequest_TripPlanOptions) Descriptor() ([]byte, []int) {
-	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{155, 0}
+	return file_tesla_protocol_command_car_server_proto_rawDescGZIP(), []int{162, 0}
 }
 
 func (x *NavigationWaypointsRequest_TripPlanOptions) GetDestinationStartSoe() int32 {
@@ -16061,7 +18888,7 @@ const file_tesla_protocol_command_car_server_proto_rawDesc = "" +
 	"\x06Action\x12O\n" +
 	"\rvehicleAction\x18\x02 \x01(\v2'.tesla_protocol.CarServer.VehicleActionH\x00R\rvehicleActionB\f\n" +
 	"\n" +
-	"action_msgJ\x04\b\x03\x10\x06J\x04\b\x06\x10\t\"\xad~\n" +
+	"action_msgJ\x04\b\x03\x10\x06J\x04\b\x06\x10\t\"\xea\x8a\x01\n" +
 	"\rVehicleAction\x12R\n" +
 	"\x0egetVehicleData\x18\x01 \x01(\v2(.tesla_protocol.CarServer.GetVehicleDataH\x00R\x0egetVehicleData\x12X\n" +
 	"\x10remoteStartDrive\x18\x02 \x01(\v2*.tesla_protocol.CarServer.RemoteStartDriveH\x00R\x10remoteStartDrive\x12a\n" +
@@ -16192,18 +19019,34 @@ const file_tesla_protocol_command_car_server_proto_rawDesc = "" +
 	"\x0fformatUsbAction\x18\x92\x01 \x01(\v2).tesla_protocol.CarServer.FormatUSBActionH\x00R\x0fformatUsbAction\x12n\n" +
 	"\x17setUpkeepUsernameAction\x18\x93\x01 \x01(\v21.tesla_protocol.CarServer.SetUpkeepUsernameActionH\x00R\x17setUpkeepUsernameAction\x12P\n" +
 	"\rbandwidthTest\x18\x95\x01 \x01(\v2'.tesla_protocol.CarServer.BandwidthTestH\x00R\rbandwidthTest\x12\x89\x01\n" +
-	" setPhoneSettingPreferencesAction\x18\x97\x01 \x01(\v2:.tesla_protocol.CarServer.SetPhoneSettingPreferencesActionH\x00R setPhoneSettingPreferencesAction\x12\x80\x01\n" +
-	"\x1dcancelVehicleDataSubscription\x18\xab\x01 \x01(\v27.tesla_protocol.CarServer.CancelVehicleDataSubscriptionH\x00R\x1dcancelVehicleDataSubscription\x12t\n" +
+	" setPhoneSettingPreferencesAction\x18\x97\x01 \x01(\v2:.tesla_protocol.CarServer.SetPhoneSettingPreferencesActionH\x00R setPhoneSettingPreferencesAction\x12_\n" +
+	"\x12gamepadInputAction\x18\x98\x01 \x01(\v2,.tesla_protocol.CarServer.GamepadInputActionH\x00R\x12gamepadInputAction\x12e\n" +
+	"\x14gamepadConnectAction\x18\x9c\x01 \x01(\v2..tesla_protocol.CarServer.GamepadConnectActionH\x00R\x14gamepadConnectAction\x12V\n" +
+	"\x0flaunchAppAction\x18\x9e\x01 \x01(\v2).tesla_protocol.CarServer.LaunchAppActionH\x00R\x0flaunchAppAction\x12b\n" +
+	"\x13getAppCatalogAction\x18\x9f\x01 \x01(\v2-.tesla_protocol.CarServer.GetAppCatalogActionH\x00R\x13getAppCatalogAction\x12\\\n" +
+	"\x11mediaSearchAction\x18\xa0\x01 \x01(\v2+.tesla_protocol.CarServer.MediaSearchActionH\x00R\x11mediaSearchAction\x12V\n" +
+	"\x0fplayMediaAction\x18\xa1\x01 \x01(\v2).tesla_protocol.CarServer.PlayMediaActionH\x00R\x0fplayMediaAction\x12e\n" +
+	"\x14getAppStatusesAction\x18\xa2\x01 \x01(\v2..tesla_protocol.CarServer.GetAppStatusesActionH\x00R\x14getAppStatusesAction\x12e\n" +
+	"\x14getUpNextQueueAction\x18\xa3\x01 \x01(\v2..tesla_protocol.CarServer.GetUpNextQueueActionH\x00R\x14getUpNextQueueAction\x12D\n" +
+	"\tmediaSeek\x18\xa8\x01 \x01(\v2#.tesla_protocol.CarServer.MediaSeekH\x00R\tmediaSeek\x12e\n" +
+	"\x14mediaPlaybackControl\x18\xa9\x01 \x01(\v2..tesla_protocol.CarServer.MediaPlaybackControlH\x00R\x14mediaPlaybackControl\x12b\n" +
+	"\x13playFromQueueAction\x18\xaa\x01 \x01(\v2-.tesla_protocol.CarServer.PlayFromQueueActionH\x00R\x13playFromQueueAction\x12\x80\x01\n" +
+	"\x1dcancelVehicleDataSubscription\x18\xab\x01 \x01(\v27.tesla_protocol.CarServer.CancelVehicleDataSubscriptionH\x00R\x1dcancelVehicleDataSubscription\x12w\n" +
+	"\x1amediaRequestLoginUrlAction\x18\xac\x01 \x01(\v24.tesla_protocol.CarServer.MediaRequestLoginUrlActionH\x00R\x1amediaRequestLoginUrlAction\x12_\n" +
+	"\x12mediaSignOutAction\x18\xad\x01 \x01(\v2,.tesla_protocol.CarServer.MediaSignOutActionH\x00R\x12mediaSignOutAction\x12t\n" +
 	"\x19prepareMobileUploadAction\x18\xb1\x01 \x01(\v23.tesla_protocol.CarServer.PrepareMobileUploadActionH\x00R\x19prepareMobileUploadAction\x12w\n" +
 	"\x1aputMobileUploadChunkAction\x18\xb2\x01 \x01(\v24.tesla_protocol.CarServer.PutMobileUploadChunkActionH\x00R\x1aputMobileUploadChunkAction\x12_\n" +
-	"\x12displayStateAction\x18\xb4\x01 \x01(\v2,.tesla_protocol.CarServer.DisplayStateActionH\x00R\x12displayStateAction\x12\x8a\x01\n" +
+	"\x12displayStateAction\x18\xb4\x01 \x01(\v2,.tesla_protocol.CarServer.DisplayStateActionH\x00R\x12displayStateAction\x12z\n" +
+	"\x1backnowledgeMediaLoginAction\x18\xb6\x01 \x01(\v25.tesla_protocol.CarServer.AcknowledgeMediaLoginActionH\x00R\x1backnowledgeMediaLoginAction\x12\x8a\x01\n" +
 	" drivingSetCruiseSpeedLimitAction\x18\xa1\xaf* \x01(\v2:.tesla_protocol.CarServer.DrivingSetCruiseSpeedLimitActionH\x00R drivingSetCruiseSpeedLimitAction\x12`\n" +
 	"\x12setDeckLightAction\x18\xb6\xcd* \x01(\v2,.tesla_protocol.CarServer.SetDeckLightActionH\x00R\x12setDeckLightAction\x12{\n" +
 	"\x1bsetKeepOnCabin12vPortAction\x18\xee\x82, \x01(\v25.tesla_protocol.CarServer.SetKeepOnCabin12vPortActionH\x00R\x1bsetKeepOnCabin12vPortAction\x12{\n" +
 	"\x1bsetKeepOnCabin48vPortAction\x18\xef\x82, \x01(\v25.tesla_protocol.CarServer.SetKeepOnCabin48vPortActionH\x00R\x1bsetKeepOnCabin48vPortAction\x12{\n" +
-	"\x1bmanualPreconditioningAction\x18\xa5\xd2, \x01(\v25.tesla_protocol.CarServer.ManualPreconditioningActionH\x00R\x1bmanualPreconditioningAction\x12A\n" +
-	"\x1bdropNominalSuccessResponses\x18\xb9\x01 \x01(\bR\x1bdropNominalSuccessResponsesB\x14\n" +
-	"\x12vehicle_action_msgJ\x04\b\v\x10\fJ\x04\b<\x10=J\x04\bL\x10M\"\xd7\x13\n" +
+	"\x1bmanualPreconditioningAction\x18\xa5\xd2, \x01(\v25.tesla_protocol.CarServer.ManualPreconditioningActionH\x00R\x1bmanualPreconditioningAction\x12\x84\x01\n" +
+	"\x1esetMobileAppCapabilitiesAction\x18\x9b\x9e- \x01(\v28.tesla_protocol.CarServer.SetMobileAppCapabilitiesActionH\x00R\x1esetMobileAppCapabilitiesAction\x12A\n" +
+	"\x1bdropNominalSuccessResponses\x18\xb9\x01 \x01(\bR\x1bdropNominalSuccessResponses\x12E\n" +
+	"\x0fclientTimestamp\x18\xba\x01 \x01(\v2\x1a.google.protobuf.TimestampR\x0fclientTimestampB\x14\n" +
+	"\x12vehicle_action_msgJ\x04\b\v\x10\fJ\x04\b<\x10=J\x04\bL\x10M\"\xa8\x19\n" +
 	"\x0eGetVehicleData\x12P\n" +
 	"\x0egetGuiSettings\x18\x01 \x01(\v2(.tesla_protocol.CarServer.GetGuiSettingsR\x0egetGuiSettings\x12P\n" +
 	"\x0egetChargeState\x18\x02 \x01(\v2(.tesla_protocol.CarServer.GetChargeStateR\x0egetChargeState\x12S\n" +
@@ -16229,9 +19072,16 @@ const file_tesla_protocol_command_car_server_proto_rawDesc = "" +
 	"\x11getLightShowState\x18\x15 \x01(\v2+.tesla_protocol.CarServer.GetLightShowStateR\x11getLightShowState\x12b\n" +
 	"\x14getVehicleImageState\x18\x16 \x01(\v2..tesla_protocol.CarServer.GetVehicleImageStateR\x14getVehicleImageState\x12\\\n" +
 	"\x12getSuspensionState\x18\x17 \x01(\v2,.tesla_protocol.CarServer.GetSuspensionStateR\x12getSuspensionState\x12\x80\x01\n" +
-	"\x1egetChildPresenceDetectionState\x18\x19 \x01(\v28.tesla_protocol.CarServer.GetChildPresenceDetectionStateR\x1egetChildPresenceDetectionState\x12S\n" +
-	"\x0fgetDisplayState\x18\x1f \x01(\v2).tesla_protocol.CarServer.GetDisplayStateR\x0fgetDisplayState\x12z\n" +
-	"\x1cgetKeepOnAccessoryPortsState\x18\" \x01(\v26.tesla_protocol.CarServer.GetKeepOnAccessoryPortsStateR\x1cgetKeepOnAccessoryPortsState\"\x10\n" +
+	"\x1egetChildPresenceDetectionState\x18\x19 \x01(\v28.tesla_protocol.CarServer.GetChildPresenceDetectionStateR\x1egetChildPresenceDetectionState\x12k\n" +
+	"\x17getMediaNowPlayingState\x18\x1a \x01(\v21.tesla_protocol.CarServer.GetMediaNowPlayingStateR\x17getMediaNowPlayingState\x12n\n" +
+	"\x18getMediaPlaybackProgress\x18\x1b \x01(\v22.tesla_protocol.CarServer.GetMediaPlaybackProgressR\x18getMediaPlaybackProgress\x12_\n" +
+	"\x13getMediaVolumeState\x18\x1c \x01(\v2-.tesla_protocol.CarServer.GetMediaVolumeStateR\x13getMediaVolumeState\x12t\n" +
+	"\x1agetMediaAuthorizationState\x18\x1d \x01(\v24.tesla_protocol.CarServer.GetMediaAuthorizationStateR\x1agetMediaAuthorizationState\x12S\n" +
+	"\x0fgetDisplayState\x18\x1f \x01(\v2).tesla_protocol.CarServer.GetDisplayStateR\x0fgetDisplayState\x12\\\n" +
+	"\x12getMediaLoginState\x18! \x01(\v2,.tesla_protocol.CarServer.GetMediaLoginStateR\x12getMediaLoginState\x12z\n" +
+	"\x1cgetKeepOnAccessoryPortsState\x18\" \x01(\v26.tesla_protocol.CarServer.GetKeepOnAccessoryPortsStateR\x1cgetKeepOnAccessoryPortsState\x12P\n" +
+	"\x0egetArcadeState\x18$ \x01(\v2(.tesla_protocol.CarServer.GetArcadeStateR\x0egetArcadeState\x12k\n" +
+	"\x17getMobileAppNotifyState\x18% \x01(\v21.tesla_protocol.CarServer.GetMobileAppNotifyStateR\x17getMobileAppNotifyState\"\x10\n" +
 	"\x0eGetGuiSettings\"\x1e\n" +
 	"\x1cGetKeepOnAccessoryPortsState\"\x17\n" +
 	"\x15GetLegacyVehicleState\"\x12\n" +
@@ -16246,7 +19096,14 @@ const file_tesla_protocol_command_car_server_proto_rawDesc = "" +
 	"\rimageRequests\x18\x01 \x03(\v2-.tesla_protocol.CarServer.VehicleImageRequestR\rimageRequests\"\x14\n" +
 	"\x12GetSuspensionState\" \n" +
 	"\x1eGetChildPresenceDetectionState\"\x11\n" +
-	"\x0fGetDisplayState\"`\n" +
+	"\x0fGetDisplayState\"\x19\n" +
+	"\x17GetMediaNowPlayingState\"\x1a\n" +
+	"\x18GetMediaPlaybackProgress\"\x15\n" +
+	"\x13GetMediaVolumeState\"\x1c\n" +
+	"\x1aGetMediaAuthorizationState\"\x14\n" +
+	"\x12GetMediaLoginState\"\x10\n" +
+	"\x0eGetArcadeState\"\x19\n" +
+	"\x17GetMobileAppNotifyState\"`\n" +
 	"\x1cVehicleImageDataChunkRequest\x12!\n" +
 	"\fchunk_offset\x18\x01 \x01(\rR\vchunkOffset\x12\x1d\n" +
 	"\n" +
@@ -16342,7 +19199,7 @@ const file_tesla_protocol_command_car_server_proto_rawDesc = "" +
 	"\x18GetParentalControlsState\"U\n" +
 	"\x13EraseUserDataAction\x12\x16\n" +
 	"\x06reason\x18\x01 \x01(\tR\x06reason\x12&\n" +
-	"\x0ftrigger_on_park\x18\x02 \x01(\bR\rtriggerOnPark\"\xca\x11\n" +
+	"\x0ftrigger_on_park\x18\x02 \x01(\bR\rtriggerOnPark\"\xdc\x17\n" +
 	"\bResponse\x12J\n" +
 	"\factionStatus\x18\x01 \x01(\v2&.tesla_protocol.CarServer.ActionStatusR\factionStatus\x12I\n" +
 	"\vvehicleData\x18\x02 \x01(\v2%.tesla_protocol.CarServer.VehicleDataH\x00R\vvehicleData\x12`\n" +
@@ -16363,9 +19220,17 @@ const file_tesla_protocol_command_car_server_proto_rawDesc = "" +
 	"\x13getMessagesResponse\x18\x12 \x01(\v2-.tesla_protocol.CarServer.GetMessagesResponseH\x00R\x13getMessagesResponse\x12p\n" +
 	"\x18getLocalProfilesResponse\x18\x14 \x01(\v22.tesla_protocol.CarServer.GetLocalProfilesResponseH\x00R\x18getLocalProfilesResponse\x12X\n" +
 	"\x10keysInfoResponse\x18\x18 \x01(\v2*.tesla_protocol.CarServer.KeysInfoResponseH\x00R\x10keysInfoResponse\x12g\n" +
-	"\x15bandwidthTestResponse\x18\x19 \x01(\v2/.tesla_protocol.CarServer.BandwidthTestResponseH\x00R\x15bandwidthTestResponse\x12y\n" +
+	"\x15bandwidthTestResponse\x18\x19 \x01(\v2/.tesla_protocol.CarServer.BandwidthTestResponseH\x00R\x15bandwidthTestResponse\x12a\n" +
+	"\x13mediaSearchResponse\x18\x1a \x01(\v2-.tesla_protocol.CarServer.MediaSearchResponseH\x00R\x13mediaSearchResponse\x12j\n" +
+	"\x16getUpNextQueueResponse\x18\x1d \x01(\v20.tesla_protocol.CarServer.GetUpNextQueueResponseH\x00R\x16getUpNextQueueResponse\x12g\n" +
+	"\x15mediaLoginUrlResponse\x18\x1e \x01(\v2/.tesla_protocol.CarServer.MediaLoginUrlResponseH\x00R\x15mediaLoginUrlResponse\x12y\n" +
 	"\x1bprepareMobileUploadResponse\x18\x1f \x01(\v25.tesla_protocol.CarServer.PrepareMobileUploadResponseH\x00R\x1bprepareMobileUploadResponse\x12|\n" +
-	"\x1cputMobileUploadChunkResponse\x18  \x01(\v26.tesla_protocol.CarServer.PutMobileUploadChunkResponseH\x00R\x1cputMobileUploadChunkResponseB\x0e\n" +
+	"\x1cputMobileUploadChunkResponse\x18  \x01(\v26.tesla_protocol.CarServer.PutMobileUploadChunkResponseH\x00R\x1cputMobileUploadChunkResponse\x12j\n" +
+	"\x16gamepadConnectResponse\x18\" \x01(\v20.tesla_protocol.CarServer.GamepadConnectResponseH\x00R\x16gamepadConnectResponse\x12X\n" +
+	"\x10gamepadHeartbeat\x18# \x01(\v2*.tesla_protocol.CarServer.GamepadHeartbeatH\x00R\x10gamepadHeartbeat\x12O\n" +
+	"\rgamepadRumble\x18$ \x01(\v2'.tesla_protocol.CarServer.GamepadRumbleH\x00R\rgamepadRumble\x12^\n" +
+	"\x12appCatalogResponse\x18% \x01(\v2,.tesla_protocol.CarServer.AppCatalogResponseH\x00R\x12appCatalogResponse\x12a\n" +
+	"\x13appStatusesResponse\x18& \x01(\v2-.tesla_protocol.CarServer.AppStatusesResponseH\x00R\x13appStatusesResponseB\x0e\n" +
 	"\fresponse_msgJ\x04\b\x11\x10\x12J\x04\b\x13\x10\x14\"\x8b\x01\n" +
 	"\x1fVehicleDataSubscriptionResponse\x12\x14\n" +
 	"\x05error\x18\x03 \x01(\tR\x05error\x12R\n" +
@@ -16702,7 +19567,7 @@ const file_tesla_protocol_command_car_server_proto_rawDesc = "" +
 	"\x02id\x18\x01 \x01(\x03R\x02id\x12a\n" +
 	"\x15remote_nav_trip_order\x18\x02 \x01(\x0e2..tesla_protocol.CarServer.RemoteNavTripOrder_ER\x12remoteNavTripOrderR\x05order\"C\n" +
 	"\x1cUiSetUpcomingCalendarEntries\x12#\n" +
-	"\rcalendar_data\x18\x01 \x01(\tR\fcalendarData\"\x9d\f\n" +
+	"\rcalendar_data\x18\x01 \x01(\tR\fcalendarData\"\xea\x10\n" +
 	"\x17VehicleDataSubscription\x12g\n" +
 	"\x0fpii_key_request\x18\r \x01(\v2?.tesla_protocol.CarServer.VehicleDataSubscription.PiiKeyRequestR\rpiiKeyRequest\x126\n" +
 	"\x17subscription_duration_s\x18\x03 \x01(\x05R\x15subscriptionDurationS\x12.\n" +
@@ -16721,12 +19586,18 @@ const file_tesla_protocol_command_car_server_proto_rawDesc = "" +
 	"1preconditioning_schedule_state_max_update_rate_ms\x18\x10 \x01(\x05R+preconditioningScheduleStateMaxUpdateRateMs\x12A\n" +
 	"\x1ealert_state_max_update_rate_ms\x18\x11 \x01(\x05R\x19alertStateMaxUpdateRateMs\x12K\n" +
 	"#suspension_state_max_update_rate_ms\x18\x12 \x01(\x05R\x1esuspensionStateMaxUpdateRateMs\x12e\n" +
-	"1child_presence_detection_state_max_update_rate_ms\x18\x13 \x01(\x05R*childPresenceDetectionStateMaxUpdateRateMs\x12E\n" +
-	" display_state_max_update_rate_ms\x18\x1c \x01(\x05R\x1bdisplayStateMaxUpdateRateMs\x12b\n" +
-	"0keep_on_accessory_ports_state_max_update_rate_ms\x18\x1f \x01(\x05R(keepOnAccessoryPortsStateMaxUpdateRateMs\x1aC\n" +
+	"1child_presence_detection_state_max_update_rate_ms\x18\x13 \x01(\x05R*childPresenceDetectionStateMaxUpdateRateMs\x12W\n" +
+	"*media_now_playing_state_max_update_rate_ms\x18\x17 \x01(\x05R#mediaNowPlayingStateMaxUpdateRateMs\x12X\n" +
+	"*media_playback_progress_max_update_rate_ms\x18\x18 \x01(\x05R$mediaPlaybackProgressMaxUpdateRateMs\x12N\n" +
+	"%media_volume_state_max_update_rate_ms\x18\x19 \x01(\x05R\x1fmediaVolumeStateMaxUpdateRateMs\x12\\\n" +
+	",media_authorization_state_max_update_rate_ms\x18\x1a \x01(\x05R&mediaAuthorizationStateMaxUpdateRateMs\x12E\n" +
+	" display_state_max_update_rate_ms\x18\x1c \x01(\x05R\x1bdisplayStateMaxUpdateRateMs\x12L\n" +
+	"$media_login_state_max_update_rate_ms\x18\x1e \x01(\x05R\x1emediaLoginStateMaxUpdateRateMs\x12b\n" +
+	"0keep_on_accessory_ports_state_max_update_rate_ms\x18\x1f \x01(\x05R(keepOnAccessoryPortsStateMaxUpdateRateMs\x12C\n" +
+	"\x1farcade_state_max_update_rate_ms\x18  \x01(\x05R\x1aarcadeStateMaxUpdateRateMs\x12W\n" +
+	"*mobile_app_notify_state_max_update_rate_ms\x18! \x01(\x05R#mobileAppNotifyStateMaxUpdateRateMs\x1aC\n" +
 	"\rPiiKeyRequest\x122\n" +
-	"\x15subscriber_public_key\x18\x01 \x01(\tR\x13subscriberPublicKey\"\xa3\n" +
-	"\n" +
+	"\x15subscriber_public_key\x18\x01 \x01(\tR\x13subscriberPublicKey\"\xcb\x0f\n" +
 	"\x0eVehicleDataAck\x12P\n" +
 	"\x16charge_state_timestamp\x18\x02 \x01(\v2\x1a.google.protobuf.TimestampR\x14chargeStateTimestamp\x12R\n" +
 	"\x17climate_state_timestamp\x18\x03 \x01(\v2\x1a.google.protobuf.TimestampR\x15climateStateTimestamp\x12T\n" +
@@ -16740,8 +19611,15 @@ const file_tesla_protocol_command_car_server_proto_rawDesc = "" +
 	"\x1fcharge_schedule_state_timestamp\x18\f \x01(\v2\x1a.google.protobuf.TimestampR\x1cchargeScheduleStateTimestamp\x12s\n" +
 	"(preconditioning_schedule_state_timestamp\x18\r \x01(\v2\x1a.google.protobuf.TimestampR%preconditioningScheduleStateTimestamp\x12N\n" +
 	"\x15alert_state_timestamp\x18\x0e \x01(\v2\x1a.google.protobuf.TimestampR\x13alertStateTimestamp\x12X\n" +
-	"\x1asuspension_state_timestamp\x18\x0f \x01(\v2\x1a.google.protobuf.TimestampR\x18suspensionStateTimestamp\x12R\n" +
-	"\x17display_state_timestamp\x18\x18 \x01(\v2\x1a.google.protobuf.TimestampR\x15displayStateTimestamp\x128\n" +
+	"\x1asuspension_state_timestamp\x18\x0f \x01(\v2\x1a.google.protobuf.TimestampR\x18suspensionStateTimestamp\x12d\n" +
+	"!media_now_playing_state_timestamp\x18\x13 \x01(\v2\x1a.google.protobuf.TimestampR\x1dmediaNowPlayingStateTimestamp\x12e\n" +
+	"!media_playback_progress_timestamp\x18\x14 \x01(\v2\x1a.google.protobuf.TimestampR\x1emediaPlaybackProgressTimestamp\x12[\n" +
+	"\x1cmedia_volume_state_timestamp\x18\x15 \x01(\v2\x1a.google.protobuf.TimestampR\x19mediaVolumeStateTimestamp\x12i\n" +
+	"#media_authorization_state_timestamp\x18\x16 \x01(\v2\x1a.google.protobuf.TimestampR mediaAuthorizationStateTimestamp\x12R\n" +
+	"\x17display_state_timestamp\x18\x18 \x01(\v2\x1a.google.protobuf.TimestampR\x15displayStateTimestamp\x12Y\n" +
+	"\x1bmedia_login_state_timestamp\x18\x1a \x01(\v2\x1a.google.protobuf.TimestampR\x18mediaLoginStateTimestamp\x12P\n" +
+	"\x16arcade_state_timestamp\x18\x1b \x01(\v2\x1a.google.protobuf.TimestampR\x14arcadeStateTimestamp\x12d\n" +
+	"!mobile_app_notify_state_timestamp\x18\x1c \x01(\v2\x1a.google.protobuf.TimestampR\x1dmobileAppNotifyStateTimestamp\x128\n" +
 	"\x16decryption_error_field\x18\n" +
 	" \x03(\x05B\x02\x10\x01R\x14decryptionErrorField\"3\n" +
 	"\x12VitalsSubscription\x12\x1d\n" +
@@ -17074,10 +19952,147 @@ const file_tesla_protocol_command_car_server_proto_rawDesc = "" +
 	"\x1bManualPreconditioningAction\x126\n" +
 	"\x05start\x18\x01 \x01(\v2\x1e.tesla_protocol.CarServer.VoidH\x00R\x05start\x124\n" +
 	"\x04stop\x18\x02 \x01(\v2\x1e.tesla_protocol.CarServer.VoidH\x00R\x04stopB\x1f\n" +
-	"\x1dmanual_preconditioning_action*F\n" +
+	"\x1dmanual_preconditioning_action\"c\n" +
+	"\x12GamepadInputAction\x12\x17\n" +
+	"\afield_1\x18\x01 \x01(\fR\x06field1\x124\n" +
+	"\x15timestampMsDeprecated\x18\x02 \x01(\x04R\x15timestampMsDeprecated\"/\n" +
+	"\x14GamepadConnectAction\x12\x17\n" +
+	"\afield_1\x18\x01 \x01(\bR\x06field1\"\xa2\x01\n" +
+	"\x16GamepadConnectResponse\x12F\n" +
+	"\x06status\x18\x01 \x01(\x0e2..tesla_protocol.CarServer.GamepadConnectStatusR\x06status\x12 \n" +
+	"\vplayerIndex\x18\x02 \x01(\rR\vplayerIndex\x12\x1e\n" +
+	"\n" +
+	"maxPlayers\x18\x03 \x01(\rR\n" +
+	"maxPlayers\"\x8c\x02\n" +
+	"\x10GamepadHeartbeat\x12 \n" +
+	"\vplayerIndex\x18\x01 \x01(\rR\vplayerIndex\x12$\n" +
+	"\ractivePlayers\x18\x02 \x01(\rR\ractivePlayers\x12\x1e\n" +
+	"\n" +
+	"maxPlayers\x18\x03 \x01(\rR\n" +
+	"maxPlayers\x12\"\n" +
+	"\flastSequence\x18\x04 \x01(\rR\flastSequence\x12&\n" +
+	"\x0eframesReceived\x18\x05 \x01(\rR\x0eframesReceived\x12$\n" +
+	"\rframesDropped\x18\x06 \x01(\rR\rframesDropped\x12\x1e\n" +
+	"\n" +
+	"activeGame\x18\a \x01(\tR\n" +
+	"activeGame\"\x7f\n" +
+	"\rGamepadRumble\x12(\n" +
+	"\x0fstrongMagnitude\x18\x01 \x01(\rR\x0fstrongMagnitude\x12$\n" +
+	"\rweakMagnitude\x18\x02 \x01(\rR\rweakMagnitude\x12\x1e\n" +
+	"\n" +
+	"durationMs\x18\x03 \x01(\rR\n" +
+	"durationMs\"+\n" +
+	"\x0fLaunchAppAction\x12\x18\n" +
+	"\aappName\x18\x01 \x01(\tR\aappName\"\x15\n" +
+	"\x13GetAppCatalogAction\"\x16\n" +
+	"\x14GetAppStatusesAction\"\x9d\x02\n" +
+	"\x0fAppCatalogEntry\x12\x17\n" +
+	"\afield_1\x18\x01 \x01(\tR\x06field1\x12\x17\n" +
+	"\afield_2\x18\x02 \x01(\tR\x06field2\x125\n" +
+	"\x04kind\x18\x03 \x01(\x0e2!.tesla_protocol.CarServer.AppKindR\x04kind\x12&\n" +
+	"\x0eshowInLauncher\x18\x04 \x01(\bR\x0eshowInLauncher\x12\x17\n" +
+	"\afield_5\x18\x05 \x01(\tR\x06field5\x12\x1e\n" +
+	"\n" +
+	"numPlayers\x18\x06 \x01(\tR\n" +
+	"numPlayers\x12@\n" +
+	"\bcontrols\x18\a \x03(\x0e2$.tesla_protocol.CarServer.AppControlR\bcontrols\"w\n" +
+	"\x12AppCatalogResponse\x12\x1c\n" +
+	"\tcatalogId\x18\x01 \x01(\rR\tcatalogId\x12C\n" +
+	"\aentries\x18\x02 \x03(\v2).tesla_protocol.CarServer.AppCatalogEntryR\aentries\"s\n" +
+	"\tAppStatus\x12\x17\n" +
+	"\afield_1\x18\x01 \x01(\tR\x06field1\x12M\n" +
+	"\finstallState\x18\x02 \x01(\x0e2).tesla_protocol.CarServer.AppInstallStateR\finstallState\"|\n" +
+	"\x13AppStatusesResponse\x12$\n" +
+	"\rstatusVersion\x18\x01 \x01(\tR\rstatusVersion\x12?\n" +
+	"\bstatuses\x18\x02 \x03(\v2#.tesla_protocol.CarServer.AppStatusR\bstatuses\"\xb2\x01\n" +
+	"\x11MediaSearchAction\x12A\n" +
+	"\x06source\x18\x01 \x01(\x0e2).tesla_protocol.CarServer.MediaSourceTypeR\x06source\x12\x17\n" +
+	"\afield_2\x18\x02 \x01(\tR\x06field2\x12A\n" +
+	"\tmediaType\x18\x03 \x01(\x0e2#.tesla_protocol.CarServer.MediaTypeR\tmediaType\"\x88\x02\n" +
+	"\n" +
+	"SearchItem\x12\x17\n" +
+	"\afield_1\x18\x01 \x01(\tR\x06field1\x12\x17\n" +
+	"\afield_2\x18\x02 \x01(\tR\x06field2\x12\x17\n" +
+	"\afield_3\x18\x03 \x01(\tR\x06field3\x12\x17\n" +
+	"\afield_4\x18\x04 \x01(\tR\x06field4\x125\n" +
+	"\x05image\x18\x05 \x01(\v2\x1f.tesla_protocol.CarServer.ImageR\x05image\x12A\n" +
+	"\x06source\x18\x06 \x01(\x0e2).tesla_protocol.CarServer.MediaSourceTypeR\x06source\x12\x1c\n" +
+	"\ttopResult\x18\a \x01(\bR\ttopResult\"\xca\x06\n" +
+	"\rSearchResults\x12=\n" +
+	"\afield_1\x18\x01 \x03(\v2$.tesla_protocol.CarServer.SearchItemR\x06field1\x12=\n" +
+	"\afield_2\x18\x02 \x03(\v2$.tesla_protocol.CarServer.SearchItemR\x06field2\x12=\n" +
+	"\afield_3\x18\x03 \x03(\v2$.tesla_protocol.CarServer.SearchItemR\x06field3\x12=\n" +
+	"\afield_4\x18\x04 \x03(\v2$.tesla_protocol.CarServer.SearchItemR\x06field4\x12=\n" +
+	"\afield_5\x18\x05 \x03(\v2$.tesla_protocol.CarServer.SearchItemR\x06field5\x12=\n" +
+	"\afield_6\x18\x06 \x03(\v2$.tesla_protocol.CarServer.SearchItemR\x06field6\x12=\n" +
+	"\afield_7\x18\a \x03(\v2$.tesla_protocol.CarServer.SearchItemR\x06field7\x12=\n" +
+	"\afield_8\x18\b \x03(\v2$.tesla_protocol.CarServer.SearchItemR\x06field8\x12=\n" +
+	"\afield_9\x18\t \x03(\v2$.tesla_protocol.CarServer.SearchItemR\x06field9\x12?\n" +
+	"\bfield_10\x18\n" +
+	" \x03(\v2$.tesla_protocol.CarServer.SearchItemR\afield10\x12?\n" +
+	"\bfield_11\x18\v \x03(\v2$.tesla_protocol.CarServer.SearchItemR\afield11\x12?\n" +
+	"\bfield_12\x18\f \x03(\v2$.tesla_protocol.CarServer.SearchItemR\afield12\x12?\n" +
+	"\bfield_13\x18\r \x03(\v2$.tesla_protocol.CarServer.SearchItemR\afield13\"X\n" +
+	"\x13MediaSearchResponse\x12A\n" +
+	"\aresults\x18\x01 \x01(\v2'.tesla_protocol.CarServer.SearchResultsR\aresults\"\xb0\x01\n" +
+	"\x0fPlayMediaAction\x12\x17\n" +
+	"\afield_1\x18\x01 \x01(\tR\x06field1\x12A\n" +
+	"\tmediaType\x18\x02 \x01(\x0e2#.tesla_protocol.CarServer.MediaTypeR\tmediaType\x12A\n" +
+	"\x06source\x18\x03 \x01(\x0e2).tesla_protocol.CarServer.MediaSourceTypeR\x06source\"2\n" +
+	"\x14GetUpNextQueueAction\x12\x1a\n" +
+	"\bmaxItems\x18\x01 \x01(\rR\bmaxItems\"\x9c\x01\n" +
+	"\x16GetUpNextQueueResponse\x12>\n" +
+	"\x05items\x18\x01 \x03(\v2(.tesla_protocol.CarServer.NowPlayingItemR\x05items\x12\"\n" +
+	"\fcurrentIndex\x18\x02 \x01(\rR\fcurrentIndex\x12\x1e\n" +
+	"\n" +
+	"totalCount\x18\x03 \x01(\rR\n" +
+	"totalCount\"$\n" +
+	"\tMediaSeek\x12\x17\n" +
+	"\afield_2\x18\x02 \x01(\rR\x06field2\"\xfa\x01\n" +
+	"\x14MediaPlaybackControl\x12M\n" +
+	"\x06action\x18\x01 \x01(\x0e25.tesla_protocol.CarServer.MediaPlaybackControl.ActionR\x06action\"\x92\x01\n" +
+	"\x06Action\x12\x12\n" +
+	"\x0eACTION_UNKNOWN\x10\x00\x12\b\n" +
+	"\x04LIKE\x10\x01\x12\n" +
+	"\n" +
+	"\x06UNLIKE\x10\x02\x12\v\n" +
+	"\aDISLIKE\x10\x03\x12\x0e\n" +
+	"\n" +
+	"SHUFFLE_ON\x10\x04\x12\x0f\n" +
+	"\vSHUFFLE_OFF\x10\x05\x12\x0e\n" +
+	"\n" +
+	"REPEAT_OFF\x10\x06\x12\x10\n" +
+	"\fREPEAT_TRACK\x10\a\x12\x0e\n" +
+	"\n" +
+	"REPEAT_ALL\x10\b\"\x93\x01\n" +
+	"\x13PlayFromQueueAction\x12\x17\n" +
+	"\afield_1\x18\x01 \x01(\tR\x06field1\x12A\n" +
+	"\x06source\x18\x02 \x01(\x0e2).tesla_protocol.CarServer.MediaSourceTypeR\x06source\x12 \n" +
+	"\vcontainerId\x18\x03 \x01(\tR\vcontainerId\"\x81\x01\n" +
+	"\x1aMediaRequestLoginUrlAction\x12A\n" +
+	"\x06source\x18\x01 \x01(\x0e2).tesla_protocol.CarServer.MediaSourceTypeR\x06source\x12 \n" +
+	"\vprofileUuid\x18\x02 \x01(\tR\vprofileUuid\"\xa2\x02\n" +
+	"\x15MediaLoginUrlResponse\x12A\n" +
+	"\x06source\x18\x01 \x01(\x0e2).tesla_protocol.CarServer.MediaSourceTypeR\x06source\x12\x1a\n" +
+	"\bloginUrl\x18\x02 \x01(\tR\bloginUrl\x12\"\n" +
+	"\ferrorMessage\x18\x03 \x01(\tR\ferrorMessage\x12 \n" +
+	"\vexpiresAtMs\x18\x04 \x01(\x03R\vexpiresAtMs\x12&\n" +
+	"\x0eloginSessionId\x18\x05 \x01(\tR\x0eloginSessionId\x12\x1a\n" +
+	"\buserCode\x18\x06 \x01(\tR\buserCode\x12 \n" +
+	"\vprofileUuid\x18\a \x01(\tR\vprofileUuid\"y\n" +
+	"\x12MediaSignOutAction\x12A\n" +
+	"\x06source\x18\x01 \x01(\x0e2).tesla_protocol.CarServer.MediaSourceTypeR\x06source\x12 \n" +
+	"\vprofileUuid\x18\x02 \x01(\tR\vprofileUuid\"E\n" +
+	"\x1bAcknowledgeMediaLoginAction\x12&\n" +
+	"\x0eloginSessionId\x18\x01 \x01(\tR\x0eloginSessionId\"Y\n" +
+	"\x1eSetMobileAppCapabilitiesAction\x12\x17\n" +
+	"\afield_1\x18\x01 \x01(\fR\x06field1\x12\x1e\n" +
+	"\n" +
+	"appVersion\x18\x02 \x01(\tR\n" +
+	"appVersion*F\n" +
 	"\x11OperationStatus_E\x12\x16\n" +
 	"\x12OPERATIONSTATUS_OK\x10\x00\x12\x19\n" +
-	"\x15OPERATIONSTATUS_ERROR\x10\x01*\x8b\x05\n" +
+	"\x15OPERATIONSTATUS_ERROR\x10\x01*\xc2\x06\n" +
 	"\x11VehicleDataFields\x12\v\n" +
 	"\aNOTHING\x10\x00\x12\x10\n" +
 	"\fgui_settings\x10\x02\x12\x10\n" +
@@ -17103,14 +20118,61 @@ const file_tesla_protocol_command_car_server_proto_rawDesc = "" +
 	"\x13vehicle_image_state\x10\x15\x12\r\n" +
 	"\tsoh_state\x10\x16\x12\x14\n" +
 	"\x10suspension_state\x10\x17\x12\"\n" +
-	"\x1echild_presence_detection_state\x10\x18\x12\x11\n" +
-	"\rdisplay_state\x10\x1e\x12!\n" +
-	"\x1dkeep_on_accessory_ports_state\x10!\x12$\n" +
+	"\x1echild_presence_detection_state\x10\x18\x12\x1b\n" +
+	"\x17media_now_playing_state\x10\x19\x12\x1b\n" +
+	"\x17media_playback_progress\x10\x1a\x12\x16\n" +
+	"\x12media_volume_state\x10\x1b\x12\x1d\n" +
+	"\x19media_authorization_state\x10\x1c\x12\x11\n" +
+	"\rdisplay_state\x10\x1e\x12\x15\n" +
+	"\x11media_login_state\x10 \x12!\n" +
+	"\x1dkeep_on_accessory_ports_state\x10!\x12\x10\n" +
+	"\farcade_state\x10#\x12\x1b\n" +
+	"\x17mobile_app_notify_state\x10$\x12$\n" +
 	"\x1flegacy_vehicle_state_media_info\x10\xb8/*r\n" +
 	"\x14RemoteNavTripOrder_E\x12\x1d\n" +
 	"\x19RemoteNavTripOrderReplace\x10\x00\x12\x1d\n" +
 	"\x19RemoteNavTripOrderPrepend\x10\x01\x12\x1c\n" +
-	"\x18RemoteNavTripOrderAppend\x10\x02Bn\n" +
+	"\x18RemoteNavTripOrderAppend\x10\x02*\xba\x01\n" +
+	"\x14GamepadConnectStatus\x12\x1f\n" +
+	"\x1bGAMEPAD_CONNECT_UNSPECIFIED\x10\x00\x12\x1d\n" +
+	"\x19GAMEPAD_CONNECT_CONNECTED\x10\x01\x12$\n" +
+	" GAMEPAD_CONNECT_TOO_MANY_PLAYERS\x10\x02\x12 \n" +
+	"\x1cGAMEPAD_CONNECT_DISCONNECTED\x10\x03\x12\x1a\n" +
+	"\x16GAMEPAD_CONNECT_FAILED\x10\x04*L\n" +
+	"\aAppKind\x12\x18\n" +
+	"\x14APP_KIND_UNSPECIFIED\x10\x00\x12\x11\n" +
+	"\rAPP_KIND_GAME\x10\x01\x12\x14\n" +
+	"\x10APP_KIND_THEATER\x10\x02*v\n" +
+	"\n" +
+	"AppControl\x12\x1b\n" +
+	"\x17APP_CONTROL_UNSPECIFIED\x10\x00\x12\x15\n" +
+	"\x11APP_CONTROL_TOUCH\x10\x01\x12\x1a\n" +
+	"\x16APP_CONTROL_CONTROLLER\x10\x02\x12\x18\n" +
+	"\x14APP_CONTROL_STEERING\x10\x03*\x83\x02\n" +
+	"\x0fAppInstallState\x12!\n" +
+	"\x1dAPP_INSTALL_STATE_UNSPECIFIED\x10\x00\x12\x1d\n" +
+	"\x19APP_INSTALL_STATE_BUILTIN\x10\x01\x12\x1f\n" +
+	"\x1bAPP_INSTALL_STATE_INSTALLED\x10\x02\x12#\n" +
+	"\x1fAPP_INSTALL_STATE_NOT_INSTALLED\x10\x03\x12\x1c\n" +
+	"\x18APP_INSTALL_STATE_FAILED\x10\x04\x12!\n" +
+	"\x1dAPP_INSTALL_STATE_DOWNLOADING\x10\x05\x12'\n" +
+	"#APP_INSTALL_STATE_INSTALL_REQUESTED\x10\x06*\xd7\x02\n" +
+	"\tMediaType\x12\x16\n" +
+	"\x12MEDIA_TYPE_UNKNOWN\x10\x00\x12\x13\n" +
+	"\x0fMEDIA_TYPE_SONG\x10\x01\x12\x14\n" +
+	"\x10MEDIA_TYPE_ALBUM\x10\x02\x12\x17\n" +
+	"\x13MEDIA_TYPE_PLAYLIST\x10\x03\x12\x15\n" +
+	"\x11MEDIA_TYPE_ARTIST\x10\x04\x12\x16\n" +
+	"\x12MEDIA_TYPE_PODCAST\x10\x05\x12\x16\n" +
+	"\x12MEDIA_TYPE_EPISODE\x10\x06\x12\x16\n" +
+	"\x12MEDIA_TYPE_STATION\x10\a\x12\x16\n" +
+	"\x12MEDIA_TYPE_KARAOKE\x10\b\x12\x16\n" +
+	"\x12MEDIA_TYPE_CHANNEL\x10\t\x12\x14\n" +
+	"\x10MEDIA_TYPE_RADIO\x10\n" +
+	"\x12\x18\n" +
+	"\x14MEDIA_TYPE_AUDIOBOOK\x10\v\x12\x14\n" +
+	"\x10MEDIA_TYPE_SPORT\x10\f\x12\x19\n" +
+	"\x15MEDIA_TYPE_COLLECTION\x10\rBn\n" +
 	"$com.tesla.generated.carserver.serverZFgithub.com/teslamotors/vehicle-command/pkg/protocol/protobuf/carserverb\x06proto3"
 
 var (
@@ -17125,630 +20187,743 @@ func file_tesla_protocol_command_car_server_proto_rawDescGZIP() []byte {
 	return file_tesla_protocol_command_car_server_proto_rawDescData
 }
 
-var file_tesla_protocol_command_car_server_proto_enumTypes = make([]protoimpl.EnumInfo, 27)
-var file_tesla_protocol_command_car_server_proto_msgTypes = make([]protoimpl.MessageInfo, 218)
+var file_tesla_protocol_command_car_server_proto_enumTypes = make([]protoimpl.EnumInfo, 33)
+var file_tesla_protocol_command_car_server_proto_msgTypes = make([]protoimpl.MessageInfo, 252)
 var file_tesla_protocol_command_car_server_proto_goTypes = []any{
 	(OperationStatus_E)(0),                                              // 0: tesla_protocol.CarServer.OperationStatus_E
 	(VehicleDataFields)(0),                                              // 1: tesla_protocol.CarServer.VehicleDataFields
 	(RemoteNavTripOrder_E)(0),                                           // 2: tesla_protocol.CarServer.RemoteNavTripOrder_E
-	(VehicleImageRequest_Type)(0),                                       // 3: tesla_protocol.CarServer.VehicleImageRequest.Type
-	(PrepareMobileUploadResponse_Status)(0),                             // 4: tesla_protocol.CarServer.PrepareMobileUploadResponse.Status
-	(PutMobileUploadChunkResponse_Status)(0),                            // 5: tesla_protocol.CarServer.PutMobileUploadChunkResponse.Status
-	(DogModeLiveActivityData_DisabledReason)(0),                         // 6: tesla_protocol.CarServer.DogModeLiveActivityData.DisabledReason
-	(NavigationRouteResponse_TrafficStatus)(0),                          // 7: tesla_protocol.CarServer.NavigationRouteResponse.TrafficStatus
-	(HvacSeatCoolerActions_HvacSeatCoolerLevel_E)(0),                    // 8: tesla_protocol.CarServer.HvacSeatCoolerActions.HvacSeatCoolerLevel_E
-	(HvacSeatCoolerActions_HvacSeatCoolerPosition_E)(0),                 // 9: tesla_protocol.CarServer.HvacSeatCoolerActions.HvacSeatCoolerPosition_E
-	(HvacSetPreconditioningMaxAction_ManualOverrideMode_E)(0),           // 10: tesla_protocol.CarServer.HvacSetPreconditioningMaxAction.ManualOverrideMode_E
-	(AutoSeatClimateAction_AutoSeatPosition_E)(0),                       // 11: tesla_protocol.CarServer.AutoSeatClimateAction.AutoSeatPosition_E
-	(HvacClimateKeeperAction_ClimateKeeperAction_E)(0),                  // 12: tesla_protocol.CarServer.HvacClimateKeeperAction.ClimateKeeperAction_E
-	(HvacClimateKeeperAction_ManualOverrideMode_E)(0),                   // 13: tesla_protocol.CarServer.HvacClimateKeeperAction.ManualOverrideMode_E
-	(SetOutletsOnOffAction_OutletRequest)(0),                            // 14: tesla_protocol.CarServer.SetOutletsOnOffAction.OutletRequest
-	(SetPowerFeedOnOffAction_PowerFeedRequest)(0),                       // 15: tesla_protocol.CarServer.SetPowerFeedOnOffAction.PowerFeedRequest
-	(SetPowershareFeatureAction_PowershareFeatureRequest)(0),            // 16: tesla_protocol.CarServer.SetPowershareFeatureAction.PowershareFeatureRequest
-	(SetPowershareRequestAction_PowershareRequest)(0),                   // 17: tesla_protocol.CarServer.SetPowershareRequestAction.PowershareRequest
-	(SetZoneLightRequestAction_ZoneLightRequest)(0),                     // 18: tesla_protocol.CarServer.SetZoneLightRequestAction.ZoneLightRequest
-	(ParentalControlsEnableSettingsAction_ParentalControlsSetting_E)(0), // 19: tesla_protocol.CarServer.ParentalControlsEnableSettingsAction.ParentalControlsSetting_E
-	(SetSuspensionLevelAction_SuspensionLevel)(0),                       // 20: tesla_protocol.CarServer.SetSuspensionLevelAction.SuspensionLevel
-	(SetTemperatureUnitAction_Unit)(0),                                  // 21: tesla_protocol.CarServer.SetTemperatureUnitAction.Unit
-	(SetDistanceUnitAction_Unit)(0),                                     // 22: tesla_protocol.CarServer.SetDistanceUnitAction.Unit
-	(SetTimeDisplayFormatAction_Format)(0),                              // 23: tesla_protocol.CarServer.SetTimeDisplayFormatAction.Format
-	(SetTirePressureUnitAction_Unit)(0),                                 // 24: tesla_protocol.CarServer.SetTirePressureUnitAction.Unit
-	(SetEnergyDisplayFormatAction_Format)(0),                            // 25: tesla_protocol.CarServer.SetEnergyDisplayFormatAction.Format
-	(SetPhoneSettingPreferencesAction_FontSize)(0),                      // 26: tesla_protocol.CarServer.SetPhoneSettingPreferencesAction.FontSize
-	(*Action)(nil),                                              // 27: tesla_protocol.CarServer.Action
-	(*VehicleAction)(nil),                                       // 28: tesla_protocol.CarServer.VehicleAction
-	(*GetVehicleData)(nil),                                      // 29: tesla_protocol.CarServer.GetVehicleData
-	(*GetGuiSettings)(nil),                                      // 30: tesla_protocol.CarServer.GetGuiSettings
-	(*GetKeepOnAccessoryPortsState)(nil),                        // 31: tesla_protocol.CarServer.GetKeepOnAccessoryPortsState
-	(*GetLegacyVehicleState)(nil),                               // 32: tesla_protocol.CarServer.GetLegacyVehicleState
-	(*GetVehicleConfig)(nil),                                    // 33: tesla_protocol.CarServer.GetVehicleConfig
-	(*GetSohState)(nil),                                         // 34: tesla_protocol.CarServer.GetSohState
-	(*GetVehicleDetailState)(nil),                               // 35: tesla_protocol.CarServer.GetVehicleDetailState
-	(*GetParkedAccessoryState)(nil),                             // 36: tesla_protocol.CarServer.GetParkedAccessoryState
-	(*GetVehicleState)(nil),                                     // 37: tesla_protocol.CarServer.GetVehicleState
-	(*GetAlertState)(nil),                                       // 38: tesla_protocol.CarServer.GetAlertState
-	(*GetLightShowState)(nil),                                   // 39: tesla_protocol.CarServer.GetLightShowState
-	(*GetVehicleImageState)(nil),                                // 40: tesla_protocol.CarServer.GetVehicleImageState
-	(*GetSuspensionState)(nil),                                  // 41: tesla_protocol.CarServer.GetSuspensionState
-	(*GetChildPresenceDetectionState)(nil),                      // 42: tesla_protocol.CarServer.GetChildPresenceDetectionState
-	(*GetDisplayState)(nil),                                     // 43: tesla_protocol.CarServer.GetDisplayState
-	(*VehicleImageDataChunkRequest)(nil),                        // 44: tesla_protocol.CarServer.VehicleImageDataChunkRequest
-	(*VehicleImageRequest)(nil),                                 // 45: tesla_protocol.CarServer.VehicleImageRequest
-	(*MobileImageUploadParams)(nil),                             // 46: tesla_protocol.CarServer.MobileImageUploadParams
-	(*MobileUploadParams)(nil),                                  // 47: tesla_protocol.CarServer.MobileUploadParams
-	(*PrepareMobileUploadAction)(nil),                           // 48: tesla_protocol.CarServer.PrepareMobileUploadAction
-	(*PrepareMobileUploadResponse)(nil),                         // 49: tesla_protocol.CarServer.PrepareMobileUploadResponse
-	(*PutMobileUploadChunkAction)(nil),                          // 50: tesla_protocol.CarServer.PutMobileUploadChunkAction
-	(*PutMobileUploadChunkResponse)(nil),                        // 51: tesla_protocol.CarServer.PutMobileUploadChunkResponse
-	(*DogModeLiveActivityData)(nil),                             // 52: tesla_protocol.CarServer.DogModeLiveActivityData
-	(*GetTirePressureState)(nil),                                // 53: tesla_protocol.CarServer.GetTirePressureState
-	(*GetMediaState)(nil),                                       // 54: tesla_protocol.CarServer.GetMediaState
-	(*GetMediaDetailState)(nil),                                 // 55: tesla_protocol.CarServer.GetMediaDetailState
-	(*GetSoftwareUpdateState)(nil),                              // 56: tesla_protocol.CarServer.GetSoftwareUpdateState
-	(*GetChargeState)(nil),                                      // 57: tesla_protocol.CarServer.GetChargeState
-	(*GetClimateState)(nil),                                     // 58: tesla_protocol.CarServer.GetClimateState
-	(*GetDriveState)(nil),                                       // 59: tesla_protocol.CarServer.GetDriveState
-	(*GetLocationState)(nil),                                    // 60: tesla_protocol.CarServer.GetLocationState
-	(*GetClosuresState)(nil),                                    // 61: tesla_protocol.CarServer.GetClosuresState
-	(*GetChargeScheduleState)(nil),                              // 62: tesla_protocol.CarServer.GetChargeScheduleState
-	(*GetPreconditioningScheduleState)(nil),                     // 63: tesla_protocol.CarServer.GetPreconditioningScheduleState
-	(*GetParentalControlsState)(nil),                            // 64: tesla_protocol.CarServer.GetParentalControlsState
-	(*EraseUserDataAction)(nil),                                 // 65: tesla_protocol.CarServer.EraseUserDataAction
-	(*Response)(nil),                                            // 66: tesla_protocol.CarServer.Response
-	(*VehicleDataSubscriptionResponse)(nil),                     // 67: tesla_protocol.CarServer.VehicleDataSubscriptionResponse
-	(*VitalsSubscriptionResponse)(nil),                          // 68: tesla_protocol.CarServer.VitalsSubscriptionResponse
-	(*PiiKeyResponse)(nil),                                      // 69: tesla_protocol.CarServer.PiiKeyResponse
-	(*PseudonymSyncResponse)(nil),                               // 70: tesla_protocol.CarServer.PseudonymSyncResponse
-	(*NavigationRouteResponse)(nil),                             // 71: tesla_protocol.CarServer.NavigationRouteResponse
-	(*GetManagedChargingSitesResponse)(nil),                     // 72: tesla_protocol.CarServer.GetManagedChargingSitesResponse
-	(*ManagedChargingSiteAddedOrUpdated)(nil),                   // 73: tesla_protocol.CarServer.ManagedChargingSiteAddedOrUpdated
-	(*ExistingManagedChargingSiteNearby)(nil),                   // 74: tesla_protocol.CarServer.ExistingManagedChargingSiteNearby
-	(*AddManagedChargingSiteResponse)(nil),                      // 75: tesla_protocol.CarServer.AddManagedChargingSiteResponse
-	(*RequestTeslaAuthCommand)(nil),                             // 76: tesla_protocol.CarServer.RequestTeslaAuthCommand
-	(*MobileAppMessage)(nil),                                    // 77: tesla_protocol.CarServer.MobileAppMessage
-	(*GetMessagesResponse)(nil),                                 // 78: tesla_protocol.CarServer.GetMessagesResponse
-	(*Profile)(nil),                                             // 79: tesla_protocol.CarServer.Profile
-	(*GetLocalProfilesResponse)(nil),                            // 80: tesla_protocol.CarServer.GetLocalProfilesResponse
-	(*KeyInfo)(nil),                                             // 81: tesla_protocol.CarServer.KeyInfo
-	(*KeysInfoResponse)(nil),                                    // 82: tesla_protocol.CarServer.KeysInfoResponse
-	(*BandwidthTestResponse)(nil),                               // 83: tesla_protocol.CarServer.BandwidthTestResponse
-	(*GetRateTariffResponse)(nil),                               // 84: tesla_protocol.CarServer.GetRateTariffResponse
-	(*ActionStatus)(nil),                                        // 85: tesla_protocol.CarServer.ActionStatus
-	(*ResultReason)(nil),                                        // 86: tesla_protocol.CarServer.ResultReason
-	(*EncryptedData)(nil),                                       // 87: tesla_protocol.CarServer.EncryptedData
-	(*ChargingSetLimitAction)(nil),                              // 88: tesla_protocol.CarServer.ChargingSetLimitAction
-	(*ChargingStartStopAction)(nil),                             // 89: tesla_protocol.CarServer.ChargingStartStopAction
-	(*DrivingClearSpeedLimitPinAction)(nil),                     // 90: tesla_protocol.CarServer.DrivingClearSpeedLimitPinAction
-	(*DrivingSetSpeedLimitAction)(nil),                          // 91: tesla_protocol.CarServer.DrivingSetSpeedLimitAction
-	(*DrivingSpeedLimitAction)(nil),                             // 92: tesla_protocol.CarServer.DrivingSpeedLimitAction
-	(*HvacAutoAction)(nil),                                      // 93: tesla_protocol.CarServer.HvacAutoAction
-	(*HvacSeatHeaterActions)(nil),                               // 94: tesla_protocol.CarServer.HvacSeatHeaterActions
-	(*HvacSeatCoolerActions)(nil),                               // 95: tesla_protocol.CarServer.HvacSeatCoolerActions
-	(*HvacSetPreconditioningMaxAction)(nil),                     // 96: tesla_protocol.CarServer.HvacSetPreconditioningMaxAction
-	(*HvacSteeringWheelHeaterAction)(nil),                       // 97: tesla_protocol.CarServer.HvacSteeringWheelHeaterAction
-	(*HvacTemperatureAdjustmentAction)(nil),                     // 98: tesla_protocol.CarServer.HvacTemperatureAdjustmentAction
-	(*GetNearbyChargingSites)(nil),                              // 99: tesla_protocol.CarServer.GetNearbyChargingSites
-	(*NearbyChargingSites)(nil),                                 // 100: tesla_protocol.CarServer.NearbyChargingSites
-	(*DestinationCharging)(nil),                                 // 101: tesla_protocol.CarServer.DestinationCharging
-	(*Superchargers)(nil),                                       // 102: tesla_protocol.CarServer.Superchargers
-	(*MediaPlayAction)(nil),                                     // 103: tesla_protocol.CarServer.MediaPlayAction
-	(*MediaUpdateVolume)(nil),                                   // 104: tesla_protocol.CarServer.MediaUpdateVolume
-	(*MediaNextFavorite)(nil),                                   // 105: tesla_protocol.CarServer.MediaNextFavorite
-	(*MediaPreviousFavorite)(nil),                               // 106: tesla_protocol.CarServer.MediaPreviousFavorite
-	(*MediaNextTrack)(nil),                                      // 107: tesla_protocol.CarServer.MediaNextTrack
-	(*MediaPreviousTrack)(nil),                                  // 108: tesla_protocol.CarServer.MediaPreviousTrack
-	(*VehicleControlCancelSoftwareUpdateAction)(nil),            // 109: tesla_protocol.CarServer.VehicleControlCancelSoftwareUpdateAction
-	(*VehicleControlFlashLightsAction)(nil),                     // 110: tesla_protocol.CarServer.VehicleControlFlashLightsAction
-	(*VehicleControlHonkHornAction)(nil),                        // 111: tesla_protocol.CarServer.VehicleControlHonkHornAction
-	(*VehicleControlResetValetPinAction)(nil),                   // 112: tesla_protocol.CarServer.VehicleControlResetValetPinAction
-	(*VehicleControlScheduleSoftwareUpdateAction)(nil),          // 113: tesla_protocol.CarServer.VehicleControlScheduleSoftwareUpdateAction
-	(*VehicleControlSetSentryModeAction)(nil),                   // 114: tesla_protocol.CarServer.VehicleControlSetSentryModeAction
-	(*VehicleControlSetValetModeAction)(nil),                    // 115: tesla_protocol.CarServer.VehicleControlSetValetModeAction
-	(*VehicleControlSunroofOpenCloseAction)(nil),                // 116: tesla_protocol.CarServer.VehicleControlSunroofOpenCloseAction
-	(*VehicleControlTriggerHomelinkAction)(nil),                 // 117: tesla_protocol.CarServer.VehicleControlTriggerHomelinkAction
-	(*VehicleControlWindowAction)(nil),                          // 118: tesla_protocol.CarServer.VehicleControlWindowAction
-	(*HvacBioweaponModeAction)(nil),                             // 119: tesla_protocol.CarServer.HvacBioweaponModeAction
-	(*AutoSeatClimateAction)(nil),                               // 120: tesla_protocol.CarServer.AutoSeatClimateAction
-	(*Ping)(nil),                                                // 121: tesla_protocol.CarServer.Ping
-	(*ScheduledChargingAction)(nil),                             // 122: tesla_protocol.CarServer.ScheduledChargingAction
-	(*ScheduledDepartureAction)(nil),                            // 123: tesla_protocol.CarServer.ScheduledDepartureAction
-	(*HvacClimateKeeperAction)(nil),                             // 124: tesla_protocol.CarServer.HvacClimateKeeperAction
-	(*HvacRecirculationAction)(nil),                             // 125: tesla_protocol.CarServer.HvacRecirculationAction
-	(*SetChargingAmpsAction)(nil),                               // 126: tesla_protocol.CarServer.SetChargingAmpsAction
-	(*RemoveChargeScheduleAction)(nil),                          // 127: tesla_protocol.CarServer.RemoveChargeScheduleAction
-	(*BatchRemoveChargeSchedulesAction)(nil),                    // 128: tesla_protocol.CarServer.BatchRemoveChargeSchedulesAction
-	(*BatchRemovePreconditionSchedulesAction)(nil),              // 129: tesla_protocol.CarServer.BatchRemovePreconditionSchedulesAction
-	(*RemovePreconditionScheduleAction)(nil),                    // 130: tesla_protocol.CarServer.RemovePreconditionScheduleAction
-	(*SetCabinOverheatProtectionAction)(nil),                    // 131: tesla_protocol.CarServer.SetCabinOverheatProtectionAction
-	(*SetVehicleNameAction)(nil),                                // 132: tesla_protocol.CarServer.SetVehicleNameAction
-	(*ChargePortDoorClose)(nil),                                 // 133: tesla_protocol.CarServer.ChargePortDoorClose
-	(*ChargePortDoorOpen)(nil),                                  // 134: tesla_protocol.CarServer.ChargePortDoorOpen
-	(*BoomboxAction)(nil),                                       // 135: tesla_protocol.CarServer.BoomboxAction
-	(*SetCopTempAction)(nil),                                    // 136: tesla_protocol.CarServer.SetCopTempAction
-	(*VehicleControlSetPinToDriveAction)(nil),                   // 137: tesla_protocol.CarServer.VehicleControlSetPinToDriveAction
-	(*VehicleControlResetPinToDriveAction)(nil),                 // 138: tesla_protocol.CarServer.VehicleControlResetPinToDriveAction
-	(*RemoteStartDrive)(nil),                                    // 139: tesla_protocol.CarServer.RemoteStartDrive
-	(*CreateStreamSession)(nil),                                 // 140: tesla_protocol.CarServer.CreateStreamSession
-	(*StreamMessage)(nil),                                       // 141: tesla_protocol.CarServer.StreamMessage
-	(*NavigationRequest)(nil),                                   // 142: tesla_protocol.CarServer.NavigationRequest
-	(*NavigationSuperchargerRequest)(nil),                       // 143: tesla_protocol.CarServer.NavigationSuperchargerRequest
-	(*UiSetUpcomingCalendarEntries)(nil),                        // 144: tesla_protocol.CarServer.UiSetUpcomingCalendarEntries
-	(*VehicleDataSubscription)(nil),                             // 145: tesla_protocol.CarServer.VehicleDataSubscription
-	(*VehicleDataAck)(nil),                                      // 146: tesla_protocol.CarServer.VehicleDataAck
-	(*VitalsSubscription)(nil),                                  // 147: tesla_protocol.CarServer.VitalsSubscription
-	(*VitalsAck)(nil),                                           // 148: tesla_protocol.CarServer.VitalsAck
-	(*DashcamSaveClipAction)(nil),                               // 149: tesla_protocol.CarServer.DashcamSaveClipAction
-	(*PiiKeyRequest)(nil),                                       // 150: tesla_protocol.CarServer.PiiKeyRequest
-	(*PseudonymSyncRequest)(nil),                                // 151: tesla_protocol.CarServer.PseudonymSyncRequest
-	(*NavigationGpsRequest)(nil),                                // 152: tesla_protocol.CarServer.NavigationGpsRequest
-	(*SetRateTariffRequest)(nil),                                // 153: tesla_protocol.CarServer.SetRateTariffRequest
-	(*GetRateTariffRequest)(nil),                                // 154: tesla_protocol.CarServer.GetRateTariffRequest
-	(*VideoRequestAction)(nil),                                  // 155: tesla_protocol.CarServer.VideoRequestAction
-	(*TakeDrivenoteAction)(nil),                                 // 156: tesla_protocol.CarServer.TakeDrivenoteAction
-	(*BluetoothClassicPairingRequest)(nil),                      // 157: tesla_protocol.CarServer.BluetoothClassicPairingRequest
-	(*AddManagedChargingSiteRequest)(nil),                       // 158: tesla_protocol.CarServer.AddManagedChargingSiteRequest
-	(*ManagedChargingSite)(nil),                                 // 159: tesla_protocol.CarServer.ManagedChargingSite
-	(*ManagerType)(nil),                                         // 160: tesla_protocol.CarServer.ManagerType
-	(*SiteController)(nil),                                      // 161: tesla_protocol.CarServer.SiteController
-	(*RemoveManagedChargingSiteRequest)(nil),                    // 162: tesla_protocol.CarServer.RemoveManagedChargingSiteRequest
-	(*NavigationRouteAction)(nil),                               // 163: tesla_protocol.CarServer.NavigationRouteAction
-	(*AutoStwHeatAction)(nil),                                   // 164: tesla_protocol.CarServer.AutoStwHeatAction
-	(*StwHeatLevelAction)(nil),                                  // 165: tesla_protocol.CarServer.StwHeatLevelAction
-	(*GetManagedChargingSitesRequest)(nil),                      // 166: tesla_protocol.CarServer.GetManagedChargingSitesRequest
-	(*UpdateChargeOnSolarFeatureRequest)(nil),                   // 167: tesla_protocol.CarServer.UpdateChargeOnSolarFeatureRequest
-	(*GetChargeOnSolarFeatureRequest)(nil),                      // 168: tesla_protocol.CarServer.GetChargeOnSolarFeatureRequest
-	(*GetChargeOnSolarFeatureResponse)(nil),                     // 169: tesla_protocol.CarServer.GetChargeOnSolarFeatureResponse
-	(*ChargeOnSolarFeature)(nil),                                // 170: tesla_protocol.CarServer.ChargeOnSolarFeature
-	(*DrivingClearSpeedLimitPinAdminAction)(nil),                // 171: tesla_protocol.CarServer.DrivingClearSpeedLimitPinAdminAction
-	(*SetOutletsOnOffAction)(nil),                               // 172: tesla_protocol.CarServer.SetOutletsOnOffAction
-	(*SetOutletTimerAction)(nil),                                // 173: tesla_protocol.CarServer.SetOutletTimerAction
-	(*SetOutletSocLimitAction)(nil),                             // 174: tesla_protocol.CarServer.SetOutletSocLimitAction
-	(*SetPowerFeedOnOffAction)(nil),                             // 175: tesla_protocol.CarServer.SetPowerFeedOnOffAction
-	(*SetPowerFeedTimerAction)(nil),                             // 176: tesla_protocol.CarServer.SetPowerFeedTimerAction
-	(*SetPowerFeedSocLimitAction)(nil),                          // 177: tesla_protocol.CarServer.SetPowerFeedSocLimitAction
-	(*SetTrailerLightTestStartStopAction)(nil),                  // 178: tesla_protocol.CarServer.SetTrailerLightTestStartStopAction
-	(*SetTruckBedLightAutoStateAction)(nil),                     // 179: tesla_protocol.CarServer.SetTruckBedLightAutoStateAction
-	(*SetTruckBedLightBrightnessAction)(nil),                    // 180: tesla_protocol.CarServer.SetTruckBedLightBrightnessAction
-	(*VehicleControlResetPinToDriveAdminAction)(nil),            // 181: tesla_protocol.CarServer.VehicleControlResetPinToDriveAdminAction
-	(*NavigationWaypointsRequest)(nil),                          // 182: tesla_protocol.CarServer.NavigationWaypointsRequest
-	(*SetPowershareFeatureAction)(nil),                          // 183: tesla_protocol.CarServer.SetPowershareFeatureAction
-	(*SetPowershareDischargeLimitAction)(nil),                   // 184: tesla_protocol.CarServer.SetPowershareDischargeLimitAction
-	(*SetPowershareRequestAction)(nil),                          // 185: tesla_protocol.CarServer.SetPowershareRequestAction
-	(*SetTentModeRequestAction)(nil),                            // 186: tesla_protocol.CarServer.SetTentModeRequestAction
-	(*SetZoneLightRequestAction)(nil),                           // 187: tesla_protocol.CarServer.SetZoneLightRequestAction
-	(*SetLightbarBrightnessAction)(nil),                         // 188: tesla_protocol.CarServer.SetLightbarBrightnessAction
-	(*SetLightbarMiddleAction)(nil),                             // 189: tesla_protocol.CarServer.SetLightbarMiddleAction
-	(*SetLightbarDitchAction)(nil),                              // 190: tesla_protocol.CarServer.SetLightbarDitchAction
-	(*GetMessagesAction)(nil),                                   // 191: tesla_protocol.CarServer.GetMessagesAction
-	(*TeslaAuthResponseAction)(nil),                             // 192: tesla_protocol.CarServer.TeslaAuthResponseAction
-	(*NavigationGpsDestinationRequest)(nil),                     // 193: tesla_protocol.CarServer.NavigationGpsDestinationRequest
-	(*ParentalControlsClearPinAction)(nil),                      // 194: tesla_protocol.CarServer.ParentalControlsClearPinAction
-	(*ParentalControlsClearPinAdminAction)(nil),                 // 195: tesla_protocol.CarServer.ParentalControlsClearPinAdminAction
-	(*ParentalControlsAction)(nil),                              // 196: tesla_protocol.CarServer.ParentalControlsAction
-	(*ParentalControlsEnableSettingsAction)(nil),                // 197: tesla_protocol.CarServer.ParentalControlsEnableSettingsAction
-	(*ParentalControlsSetSpeedLimitAction)(nil),                 // 198: tesla_protocol.CarServer.ParentalControlsSetSpeedLimitAction
-	(*CancelSohTestAction)(nil),                                 // 199: tesla_protocol.CarServer.CancelSohTestAction
-	(*StopLightShowAction)(nil),                                 // 200: tesla_protocol.CarServer.StopLightShowAction
-	(*StartLightShowAction)(nil),                                // 201: tesla_protocol.CarServer.StartLightShowAction
-	(*SetSuspensionLevelAction)(nil),                            // 202: tesla_protocol.CarServer.SetSuspensionLevelAction
-	(*SetDischargeLimitAction)(nil),                             // 203: tesla_protocol.CarServer.SetDischargeLimitAction
-	(*SetLowPowerModeAction)(nil),                               // 204: tesla_protocol.CarServer.SetLowPowerModeAction
-	(*SetTemperatureUnitAction)(nil),                            // 205: tesla_protocol.CarServer.SetTemperatureUnitAction
-	(*SetDistanceUnitAction)(nil),                               // 206: tesla_protocol.CarServer.SetDistanceUnitAction
-	(*SetTimeDisplayFormatAction)(nil),                          // 207: tesla_protocol.CarServer.SetTimeDisplayFormatAction
-	(*SetTirePressureUnitAction)(nil),                           // 208: tesla_protocol.CarServer.SetTirePressureUnitAction
-	(*SetEnergyDisplayFormatAction)(nil),                        // 209: tesla_protocol.CarServer.SetEnergyDisplayFormatAction
-	(*DisplayStateAction)(nil),                                  // 210: tesla_protocol.CarServer.DisplayStateAction
-	(*SetKeepAccessoryPowerModeAction)(nil),                     // 211: tesla_protocol.CarServer.SetKeepAccessoryPowerModeAction
-	(*SetupCloudProfileWithLocalProfileUuidAction)(nil),         // 212: tesla_protocol.CarServer.SetupCloudProfileWithLocalProfileUuidAction
-	(*GetLocalProfilesForVaultUuidAction)(nil),                  // 213: tesla_protocol.CarServer.GetLocalProfilesForVaultUuidAction
-	(*FetchKeysInfoAction)(nil),                                 // 214: tesla_protocol.CarServer.FetchKeysInfoAction
-	(*DeleteDashcamClipsAction)(nil),                            // 215: tesla_protocol.CarServer.DeleteDashcamClipsAction
-	(*FormatUSBAction)(nil),                                     // 216: tesla_protocol.CarServer.FormatUSBAction
-	(*BandwidthTest)(nil),                                       // 217: tesla_protocol.CarServer.BandwidthTest
-	(*PhoneUnitPreferences)(nil),                                // 218: tesla_protocol.CarServer.PhoneUnitPreferences
-	(*SetPhoneSettingPreferencesAction)(nil),                    // 219: tesla_protocol.CarServer.SetPhoneSettingPreferencesAction
-	(*CancelVehicleDataSubscription)(nil),                       // 220: tesla_protocol.CarServer.CancelVehicleDataSubscription
-	(*SetUpkeepUsernameAction)(nil),                             // 221: tesla_protocol.CarServer.SetUpkeepUsernameAction
-	(*DrivingSetCruiseSpeedLimitAction)(nil),                    // 222: tesla_protocol.CarServer.DrivingSetCruiseSpeedLimitAction
-	(*SetDeckLightAction)(nil),                                  // 223: tesla_protocol.CarServer.SetDeckLightAction
-	(*SetKeepOnCabin12VPortAction)(nil),                         // 224: tesla_protocol.CarServer.SetKeepOnCabin12vPortAction
-	(*SetKeepOnCabin48VPortAction)(nil),                         // 225: tesla_protocol.CarServer.SetKeepOnCabin48vPortAction
-	(*ManualPreconditioningAction)(nil),                         // 226: tesla_protocol.CarServer.ManualPreconditioningAction
-	(*DogModeLiveActivityData_DogModeImageData)(nil),            // 227: tesla_protocol.CarServer.DogModeLiveActivityData.DogModeImageData
-	(*NavigationRouteResponse_TrafficDetail)(nil),               // 228: tesla_protocol.CarServer.NavigationRouteResponse.TrafficDetail
-	(*HvacSeatHeaterActions_HvacSeatHeaterAction)(nil),          // 229: tesla_protocol.CarServer.HvacSeatHeaterActions.HvacSeatHeaterAction
-	(*HvacSeatCoolerActions_HvacSeatCoolerAction)(nil),          // 230: tesla_protocol.CarServer.HvacSeatCoolerActions.HvacSeatCoolerAction
-	(*HvacTemperatureAdjustmentAction_Temperature)(nil),         // 231: tesla_protocol.CarServer.HvacTemperatureAdjustmentAction.Temperature
-	(*HvacTemperatureAdjustmentAction_HvacTemperatureZone)(nil), // 232: tesla_protocol.CarServer.HvacTemperatureAdjustmentAction.HvacTemperatureZone
-	(*AutoSeatClimateAction_CarSeat)(nil),                       // 233: tesla_protocol.CarServer.AutoSeatClimateAction.CarSeat
-	(*VehicleDataSubscription_PiiKeyRequest)(nil),               // 234: tesla_protocol.CarServer.VehicleDataSubscription.PiiKeyRequest
-	(*SetRateTariffRequest_TOUPeriod)(nil),                      // 235: tesla_protocol.CarServer.SetRateTariffRequest.TOUPeriod
-	(*SetRateTariffRequest_TOUPeriods)(nil),                     // 236: tesla_protocol.CarServer.SetRateTariffRequest.TOUPeriods
-	(*SetRateTariffRequest_Season)(nil),                         // 237: tesla_protocol.CarServer.SetRateTariffRequest.Season
-	(*SetRateTariffRequest_Seasons)(nil),                        // 238: tesla_protocol.CarServer.SetRateTariffRequest.Seasons
-	(*SetRateTariffRequest_FixedCharge)(nil),                    // 239: tesla_protocol.CarServer.SetRateTariffRequest.FixedCharge
-	(*SetRateTariffRequest_RateBand)(nil),                       // 240: tesla_protocol.CarServer.SetRateTariffRequest.RateBand
-	(*SetRateTariffRequest_DailyCharge)(nil),                    // 241: tesla_protocol.CarServer.SetRateTariffRequest.DailyCharge
-	(*SetRateTariffRequest_Charges)(nil),                        // 242: tesla_protocol.CarServer.SetRateTariffRequest.Charges
-	(*SetRateTariffRequest_Tariff)(nil),                         // 243: tesla_protocol.CarServer.SetRateTariffRequest.Tariff
-	(*NavigationWaypointsRequest_TripPlanOptions)(nil),          // 244: tesla_protocol.CarServer.NavigationWaypointsRequest.TripPlanOptions
-	(*VehicleState_GuestMode)(nil),                              // 245: tesla_protocol.CarServer.VehicleState.GuestMode
-	(*ChargeSchedule)(nil),                                      // 246: tesla_protocol.CarServer.ChargeSchedule
-	(*PreconditionSchedule)(nil),                                // 247: tesla_protocol.CarServer.PreconditionSchedule
-	(VehicleImageStateType)(0),                                  // 248: tesla_protocol.CarServer.VehicleImageStateType
-	(*timestamppb.Timestamp)(nil),                               // 249: google.protobuf.Timestamp
-	(ClimateState_DogModeState)(0),                              // 250: tesla_protocol.CarServer.ClimateState.DogModeState
-	(*VehicleData)(nil),                                         // 251: tesla_protocol.CarServer.VehicleData
-	(*signatures.SessionInfo)(nil),                              // 252: tesla_protocol.Signatures.SessionInfo
-	(keys.Role)(0),                                              // 253: tesla_protocol.Keys.Role
-	(vcsec.KeyFormFactor)(0),                                    // 254: tesla_protocol.VCSEC.KeyFormFactor
-	(*Void)(nil),                                                // 255: tesla_protocol.CarServer.Void
-	(*LatLong)(nil),                                             // 256: tesla_protocol.CarServer.LatLong
-	(MediaPlaybackStatus)(0),                                    // 257: tesla_protocol.CarServer.MediaPlaybackStatus
-	(*PreconditioningTimes)(nil),                                // 258: tesla_protocol.CarServer.PreconditioningTimes
-	(*OffPeakChargingTimes)(nil),                                // 259: tesla_protocol.CarServer.OffPeakChargingTimes
-	(ClimateState_CopActivationTemp)(0),                         // 260: tesla_protocol.CarServer.ClimateState.CopActivationTemp
-	(StwHeatLevel)(0),                                           // 261: tesla_protocol.CarServer.StwHeatLevel
-	(KeepOnAccessoryPortRequest)(0),                             // 262: tesla_protocol.CarServer.KeepOnAccessoryPortRequest
+	(GamepadConnectStatus)(0),                                           // 3: tesla_protocol.CarServer.GamepadConnectStatus
+	(AppKind)(0),                                                        // 4: tesla_protocol.CarServer.AppKind
+	(AppControl)(0),                                                     // 5: tesla_protocol.CarServer.AppControl
+	(AppInstallState)(0),                                                // 6: tesla_protocol.CarServer.AppInstallState
+	(MediaType)(0),                                                      // 7: tesla_protocol.CarServer.MediaType
+	(VehicleImageRequest_Type)(0),                                       // 8: tesla_protocol.CarServer.VehicleImageRequest.Type
+	(PrepareMobileUploadResponse_Status)(0),                             // 9: tesla_protocol.CarServer.PrepareMobileUploadResponse.Status
+	(PutMobileUploadChunkResponse_Status)(0),                            // 10: tesla_protocol.CarServer.PutMobileUploadChunkResponse.Status
+	(DogModeLiveActivityData_DisabledReason)(0),                         // 11: tesla_protocol.CarServer.DogModeLiveActivityData.DisabledReason
+	(NavigationRouteResponse_TrafficStatus)(0),                          // 12: tesla_protocol.CarServer.NavigationRouteResponse.TrafficStatus
+	(HvacSeatCoolerActions_HvacSeatCoolerLevel_E)(0),                    // 13: tesla_protocol.CarServer.HvacSeatCoolerActions.HvacSeatCoolerLevel_E
+	(HvacSeatCoolerActions_HvacSeatCoolerPosition_E)(0),                 // 14: tesla_protocol.CarServer.HvacSeatCoolerActions.HvacSeatCoolerPosition_E
+	(HvacSetPreconditioningMaxAction_ManualOverrideMode_E)(0),           // 15: tesla_protocol.CarServer.HvacSetPreconditioningMaxAction.ManualOverrideMode_E
+	(AutoSeatClimateAction_AutoSeatPosition_E)(0),                       // 16: tesla_protocol.CarServer.AutoSeatClimateAction.AutoSeatPosition_E
+	(HvacClimateKeeperAction_ClimateKeeperAction_E)(0),                  // 17: tesla_protocol.CarServer.HvacClimateKeeperAction.ClimateKeeperAction_E
+	(HvacClimateKeeperAction_ManualOverrideMode_E)(0),                   // 18: tesla_protocol.CarServer.HvacClimateKeeperAction.ManualOverrideMode_E
+	(SetOutletsOnOffAction_OutletRequest)(0),                            // 19: tesla_protocol.CarServer.SetOutletsOnOffAction.OutletRequest
+	(SetPowerFeedOnOffAction_PowerFeedRequest)(0),                       // 20: tesla_protocol.CarServer.SetPowerFeedOnOffAction.PowerFeedRequest
+	(SetPowershareFeatureAction_PowershareFeatureRequest)(0),            // 21: tesla_protocol.CarServer.SetPowershareFeatureAction.PowershareFeatureRequest
+	(SetPowershareRequestAction_PowershareRequest)(0),                   // 22: tesla_protocol.CarServer.SetPowershareRequestAction.PowershareRequest
+	(SetZoneLightRequestAction_ZoneLightRequest)(0),                     // 23: tesla_protocol.CarServer.SetZoneLightRequestAction.ZoneLightRequest
+	(ParentalControlsEnableSettingsAction_ParentalControlsSetting_E)(0), // 24: tesla_protocol.CarServer.ParentalControlsEnableSettingsAction.ParentalControlsSetting_E
+	(SetSuspensionLevelAction_SuspensionLevel)(0),                       // 25: tesla_protocol.CarServer.SetSuspensionLevelAction.SuspensionLevel
+	(SetTemperatureUnitAction_Unit)(0),                                  // 26: tesla_protocol.CarServer.SetTemperatureUnitAction.Unit
+	(SetDistanceUnitAction_Unit)(0),                                     // 27: tesla_protocol.CarServer.SetDistanceUnitAction.Unit
+	(SetTimeDisplayFormatAction_Format)(0),                              // 28: tesla_protocol.CarServer.SetTimeDisplayFormatAction.Format
+	(SetTirePressureUnitAction_Unit)(0),                                 // 29: tesla_protocol.CarServer.SetTirePressureUnitAction.Unit
+	(SetEnergyDisplayFormatAction_Format)(0),                            // 30: tesla_protocol.CarServer.SetEnergyDisplayFormatAction.Format
+	(SetPhoneSettingPreferencesAction_FontSize)(0),                      // 31: tesla_protocol.CarServer.SetPhoneSettingPreferencesAction.FontSize
+	(MediaPlaybackControl_Action)(0),                                    // 32: tesla_protocol.CarServer.MediaPlaybackControl.Action
+	(*Action)(nil),                                                      // 33: tesla_protocol.CarServer.Action
+	(*VehicleAction)(nil),                                               // 34: tesla_protocol.CarServer.VehicleAction
+	(*GetVehicleData)(nil),                                              // 35: tesla_protocol.CarServer.GetVehicleData
+	(*GetGuiSettings)(nil),                                              // 36: tesla_protocol.CarServer.GetGuiSettings
+	(*GetKeepOnAccessoryPortsState)(nil),                                // 37: tesla_protocol.CarServer.GetKeepOnAccessoryPortsState
+	(*GetLegacyVehicleState)(nil),                                       // 38: tesla_protocol.CarServer.GetLegacyVehicleState
+	(*GetVehicleConfig)(nil),                                            // 39: tesla_protocol.CarServer.GetVehicleConfig
+	(*GetSohState)(nil),                                                 // 40: tesla_protocol.CarServer.GetSohState
+	(*GetVehicleDetailState)(nil),                                       // 41: tesla_protocol.CarServer.GetVehicleDetailState
+	(*GetParkedAccessoryState)(nil),                                     // 42: tesla_protocol.CarServer.GetParkedAccessoryState
+	(*GetVehicleState)(nil),                                             // 43: tesla_protocol.CarServer.GetVehicleState
+	(*GetAlertState)(nil),                                               // 44: tesla_protocol.CarServer.GetAlertState
+	(*GetLightShowState)(nil),                                           // 45: tesla_protocol.CarServer.GetLightShowState
+	(*GetVehicleImageState)(nil),                                        // 46: tesla_protocol.CarServer.GetVehicleImageState
+	(*GetSuspensionState)(nil),                                          // 47: tesla_protocol.CarServer.GetSuspensionState
+	(*GetChildPresenceDetectionState)(nil),                              // 48: tesla_protocol.CarServer.GetChildPresenceDetectionState
+	(*GetDisplayState)(nil),                                             // 49: tesla_protocol.CarServer.GetDisplayState
+	(*GetMediaNowPlayingState)(nil),                                     // 50: tesla_protocol.CarServer.GetMediaNowPlayingState
+	(*GetMediaPlaybackProgress)(nil),                                    // 51: tesla_protocol.CarServer.GetMediaPlaybackProgress
+	(*GetMediaVolumeState)(nil),                                         // 52: tesla_protocol.CarServer.GetMediaVolumeState
+	(*GetMediaAuthorizationState)(nil),                                  // 53: tesla_protocol.CarServer.GetMediaAuthorizationState
+	(*GetMediaLoginState)(nil),                                          // 54: tesla_protocol.CarServer.GetMediaLoginState
+	(*GetArcadeState)(nil),                                              // 55: tesla_protocol.CarServer.GetArcadeState
+	(*GetMobileAppNotifyState)(nil),                                     // 56: tesla_protocol.CarServer.GetMobileAppNotifyState
+	(*VehicleImageDataChunkRequest)(nil),                                // 57: tesla_protocol.CarServer.VehicleImageDataChunkRequest
+	(*VehicleImageRequest)(nil),                                         // 58: tesla_protocol.CarServer.VehicleImageRequest
+	(*MobileImageUploadParams)(nil),                                     // 59: tesla_protocol.CarServer.MobileImageUploadParams
+	(*MobileUploadParams)(nil),                                          // 60: tesla_protocol.CarServer.MobileUploadParams
+	(*PrepareMobileUploadAction)(nil),                                   // 61: tesla_protocol.CarServer.PrepareMobileUploadAction
+	(*PrepareMobileUploadResponse)(nil),                                 // 62: tesla_protocol.CarServer.PrepareMobileUploadResponse
+	(*PutMobileUploadChunkAction)(nil),                                  // 63: tesla_protocol.CarServer.PutMobileUploadChunkAction
+	(*PutMobileUploadChunkResponse)(nil),                                // 64: tesla_protocol.CarServer.PutMobileUploadChunkResponse
+	(*DogModeLiveActivityData)(nil),                                     // 65: tesla_protocol.CarServer.DogModeLiveActivityData
+	(*GetTirePressureState)(nil),                                        // 66: tesla_protocol.CarServer.GetTirePressureState
+	(*GetMediaState)(nil),                                               // 67: tesla_protocol.CarServer.GetMediaState
+	(*GetMediaDetailState)(nil),                                         // 68: tesla_protocol.CarServer.GetMediaDetailState
+	(*GetSoftwareUpdateState)(nil),                                      // 69: tesla_protocol.CarServer.GetSoftwareUpdateState
+	(*GetChargeState)(nil),                                              // 70: tesla_protocol.CarServer.GetChargeState
+	(*GetClimateState)(nil),                                             // 71: tesla_protocol.CarServer.GetClimateState
+	(*GetDriveState)(nil),                                               // 72: tesla_protocol.CarServer.GetDriveState
+	(*GetLocationState)(nil),                                            // 73: tesla_protocol.CarServer.GetLocationState
+	(*GetClosuresState)(nil),                                            // 74: tesla_protocol.CarServer.GetClosuresState
+	(*GetChargeScheduleState)(nil),                                      // 75: tesla_protocol.CarServer.GetChargeScheduleState
+	(*GetPreconditioningScheduleState)(nil),                             // 76: tesla_protocol.CarServer.GetPreconditioningScheduleState
+	(*GetParentalControlsState)(nil),                                    // 77: tesla_protocol.CarServer.GetParentalControlsState
+	(*EraseUserDataAction)(nil),                                         // 78: tesla_protocol.CarServer.EraseUserDataAction
+	(*Response)(nil),                                                    // 79: tesla_protocol.CarServer.Response
+	(*VehicleDataSubscriptionResponse)(nil),                             // 80: tesla_protocol.CarServer.VehicleDataSubscriptionResponse
+	(*VitalsSubscriptionResponse)(nil),                                  // 81: tesla_protocol.CarServer.VitalsSubscriptionResponse
+	(*PiiKeyResponse)(nil),                                              // 82: tesla_protocol.CarServer.PiiKeyResponse
+	(*PseudonymSyncResponse)(nil),                                       // 83: tesla_protocol.CarServer.PseudonymSyncResponse
+	(*NavigationRouteResponse)(nil),                                     // 84: tesla_protocol.CarServer.NavigationRouteResponse
+	(*GetManagedChargingSitesResponse)(nil),                             // 85: tesla_protocol.CarServer.GetManagedChargingSitesResponse
+	(*ManagedChargingSiteAddedOrUpdated)(nil),                           // 86: tesla_protocol.CarServer.ManagedChargingSiteAddedOrUpdated
+	(*ExistingManagedChargingSiteNearby)(nil),                           // 87: tesla_protocol.CarServer.ExistingManagedChargingSiteNearby
+	(*AddManagedChargingSiteResponse)(nil),                              // 88: tesla_protocol.CarServer.AddManagedChargingSiteResponse
+	(*RequestTeslaAuthCommand)(nil),                                     // 89: tesla_protocol.CarServer.RequestTeslaAuthCommand
+	(*MobileAppMessage)(nil),                                            // 90: tesla_protocol.CarServer.MobileAppMessage
+	(*GetMessagesResponse)(nil),                                         // 91: tesla_protocol.CarServer.GetMessagesResponse
+	(*Profile)(nil),                                                     // 92: tesla_protocol.CarServer.Profile
+	(*GetLocalProfilesResponse)(nil),                                    // 93: tesla_protocol.CarServer.GetLocalProfilesResponse
+	(*KeyInfo)(nil),                                                     // 94: tesla_protocol.CarServer.KeyInfo
+	(*KeysInfoResponse)(nil),                                            // 95: tesla_protocol.CarServer.KeysInfoResponse
+	(*BandwidthTestResponse)(nil),                                       // 96: tesla_protocol.CarServer.BandwidthTestResponse
+	(*GetRateTariffResponse)(nil),                                       // 97: tesla_protocol.CarServer.GetRateTariffResponse
+	(*ActionStatus)(nil),                                                // 98: tesla_protocol.CarServer.ActionStatus
+	(*ResultReason)(nil),                                                // 99: tesla_protocol.CarServer.ResultReason
+	(*EncryptedData)(nil),                                               // 100: tesla_protocol.CarServer.EncryptedData
+	(*ChargingSetLimitAction)(nil),                                      // 101: tesla_protocol.CarServer.ChargingSetLimitAction
+	(*ChargingStartStopAction)(nil),                                     // 102: tesla_protocol.CarServer.ChargingStartStopAction
+	(*DrivingClearSpeedLimitPinAction)(nil),                             // 103: tesla_protocol.CarServer.DrivingClearSpeedLimitPinAction
+	(*DrivingSetSpeedLimitAction)(nil),                                  // 104: tesla_protocol.CarServer.DrivingSetSpeedLimitAction
+	(*DrivingSpeedLimitAction)(nil),                                     // 105: tesla_protocol.CarServer.DrivingSpeedLimitAction
+	(*HvacAutoAction)(nil),                                              // 106: tesla_protocol.CarServer.HvacAutoAction
+	(*HvacSeatHeaterActions)(nil),                                       // 107: tesla_protocol.CarServer.HvacSeatHeaterActions
+	(*HvacSeatCoolerActions)(nil),                                       // 108: tesla_protocol.CarServer.HvacSeatCoolerActions
+	(*HvacSetPreconditioningMaxAction)(nil),                             // 109: tesla_protocol.CarServer.HvacSetPreconditioningMaxAction
+	(*HvacSteeringWheelHeaterAction)(nil),                               // 110: tesla_protocol.CarServer.HvacSteeringWheelHeaterAction
+	(*HvacTemperatureAdjustmentAction)(nil),                             // 111: tesla_protocol.CarServer.HvacTemperatureAdjustmentAction
+	(*GetNearbyChargingSites)(nil),                                      // 112: tesla_protocol.CarServer.GetNearbyChargingSites
+	(*NearbyChargingSites)(nil),                                         // 113: tesla_protocol.CarServer.NearbyChargingSites
+	(*DestinationCharging)(nil),                                         // 114: tesla_protocol.CarServer.DestinationCharging
+	(*Superchargers)(nil),                                               // 115: tesla_protocol.CarServer.Superchargers
+	(*MediaPlayAction)(nil),                                             // 116: tesla_protocol.CarServer.MediaPlayAction
+	(*MediaUpdateVolume)(nil),                                           // 117: tesla_protocol.CarServer.MediaUpdateVolume
+	(*MediaNextFavorite)(nil),                                           // 118: tesla_protocol.CarServer.MediaNextFavorite
+	(*MediaPreviousFavorite)(nil),                                       // 119: tesla_protocol.CarServer.MediaPreviousFavorite
+	(*MediaNextTrack)(nil),                                              // 120: tesla_protocol.CarServer.MediaNextTrack
+	(*MediaPreviousTrack)(nil),                                          // 121: tesla_protocol.CarServer.MediaPreviousTrack
+	(*VehicleControlCancelSoftwareUpdateAction)(nil),                    // 122: tesla_protocol.CarServer.VehicleControlCancelSoftwareUpdateAction
+	(*VehicleControlFlashLightsAction)(nil),                             // 123: tesla_protocol.CarServer.VehicleControlFlashLightsAction
+	(*VehicleControlHonkHornAction)(nil),                                // 124: tesla_protocol.CarServer.VehicleControlHonkHornAction
+	(*VehicleControlResetValetPinAction)(nil),                           // 125: tesla_protocol.CarServer.VehicleControlResetValetPinAction
+	(*VehicleControlScheduleSoftwareUpdateAction)(nil),                  // 126: tesla_protocol.CarServer.VehicleControlScheduleSoftwareUpdateAction
+	(*VehicleControlSetSentryModeAction)(nil),                           // 127: tesla_protocol.CarServer.VehicleControlSetSentryModeAction
+	(*VehicleControlSetValetModeAction)(nil),                            // 128: tesla_protocol.CarServer.VehicleControlSetValetModeAction
+	(*VehicleControlSunroofOpenCloseAction)(nil),                        // 129: tesla_protocol.CarServer.VehicleControlSunroofOpenCloseAction
+	(*VehicleControlTriggerHomelinkAction)(nil),                         // 130: tesla_protocol.CarServer.VehicleControlTriggerHomelinkAction
+	(*VehicleControlWindowAction)(nil),                                  // 131: tesla_protocol.CarServer.VehicleControlWindowAction
+	(*HvacBioweaponModeAction)(nil),                                     // 132: tesla_protocol.CarServer.HvacBioweaponModeAction
+	(*AutoSeatClimateAction)(nil),                                       // 133: tesla_protocol.CarServer.AutoSeatClimateAction
+	(*Ping)(nil),                                                        // 134: tesla_protocol.CarServer.Ping
+	(*ScheduledChargingAction)(nil),                                     // 135: tesla_protocol.CarServer.ScheduledChargingAction
+	(*ScheduledDepartureAction)(nil),                                    // 136: tesla_protocol.CarServer.ScheduledDepartureAction
+	(*HvacClimateKeeperAction)(nil),                                     // 137: tesla_protocol.CarServer.HvacClimateKeeperAction
+	(*HvacRecirculationAction)(nil),                                     // 138: tesla_protocol.CarServer.HvacRecirculationAction
+	(*SetChargingAmpsAction)(nil),                                       // 139: tesla_protocol.CarServer.SetChargingAmpsAction
+	(*RemoveChargeScheduleAction)(nil),                                  // 140: tesla_protocol.CarServer.RemoveChargeScheduleAction
+	(*BatchRemoveChargeSchedulesAction)(nil),                            // 141: tesla_protocol.CarServer.BatchRemoveChargeSchedulesAction
+	(*BatchRemovePreconditionSchedulesAction)(nil),                      // 142: tesla_protocol.CarServer.BatchRemovePreconditionSchedulesAction
+	(*RemovePreconditionScheduleAction)(nil),                            // 143: tesla_protocol.CarServer.RemovePreconditionScheduleAction
+	(*SetCabinOverheatProtectionAction)(nil),                            // 144: tesla_protocol.CarServer.SetCabinOverheatProtectionAction
+	(*SetVehicleNameAction)(nil),                                        // 145: tesla_protocol.CarServer.SetVehicleNameAction
+	(*ChargePortDoorClose)(nil),                                         // 146: tesla_protocol.CarServer.ChargePortDoorClose
+	(*ChargePortDoorOpen)(nil),                                          // 147: tesla_protocol.CarServer.ChargePortDoorOpen
+	(*BoomboxAction)(nil),                                               // 148: tesla_protocol.CarServer.BoomboxAction
+	(*SetCopTempAction)(nil),                                            // 149: tesla_protocol.CarServer.SetCopTempAction
+	(*VehicleControlSetPinToDriveAction)(nil),                           // 150: tesla_protocol.CarServer.VehicleControlSetPinToDriveAction
+	(*VehicleControlResetPinToDriveAction)(nil),                         // 151: tesla_protocol.CarServer.VehicleControlResetPinToDriveAction
+	(*RemoteStartDrive)(nil),                                            // 152: tesla_protocol.CarServer.RemoteStartDrive
+	(*CreateStreamSession)(nil),                                         // 153: tesla_protocol.CarServer.CreateStreamSession
+	(*StreamMessage)(nil),                                               // 154: tesla_protocol.CarServer.StreamMessage
+	(*NavigationRequest)(nil),                                           // 155: tesla_protocol.CarServer.NavigationRequest
+	(*NavigationSuperchargerRequest)(nil),                               // 156: tesla_protocol.CarServer.NavigationSuperchargerRequest
+	(*UiSetUpcomingCalendarEntries)(nil),                                // 157: tesla_protocol.CarServer.UiSetUpcomingCalendarEntries
+	(*VehicleDataSubscription)(nil),                                     // 158: tesla_protocol.CarServer.VehicleDataSubscription
+	(*VehicleDataAck)(nil),                                              // 159: tesla_protocol.CarServer.VehicleDataAck
+	(*VitalsSubscription)(nil),                                          // 160: tesla_protocol.CarServer.VitalsSubscription
+	(*VitalsAck)(nil),                                                   // 161: tesla_protocol.CarServer.VitalsAck
+	(*DashcamSaveClipAction)(nil),                                       // 162: tesla_protocol.CarServer.DashcamSaveClipAction
+	(*PiiKeyRequest)(nil),                                               // 163: tesla_protocol.CarServer.PiiKeyRequest
+	(*PseudonymSyncRequest)(nil),                                        // 164: tesla_protocol.CarServer.PseudonymSyncRequest
+	(*NavigationGpsRequest)(nil),                                        // 165: tesla_protocol.CarServer.NavigationGpsRequest
+	(*SetRateTariffRequest)(nil),                                        // 166: tesla_protocol.CarServer.SetRateTariffRequest
+	(*GetRateTariffRequest)(nil),                                        // 167: tesla_protocol.CarServer.GetRateTariffRequest
+	(*VideoRequestAction)(nil),                                          // 168: tesla_protocol.CarServer.VideoRequestAction
+	(*TakeDrivenoteAction)(nil),                                         // 169: tesla_protocol.CarServer.TakeDrivenoteAction
+	(*BluetoothClassicPairingRequest)(nil),                              // 170: tesla_protocol.CarServer.BluetoothClassicPairingRequest
+	(*AddManagedChargingSiteRequest)(nil),                               // 171: tesla_protocol.CarServer.AddManagedChargingSiteRequest
+	(*ManagedChargingSite)(nil),                                         // 172: tesla_protocol.CarServer.ManagedChargingSite
+	(*ManagerType)(nil),                                                 // 173: tesla_protocol.CarServer.ManagerType
+	(*SiteController)(nil),                                              // 174: tesla_protocol.CarServer.SiteController
+	(*RemoveManagedChargingSiteRequest)(nil),                            // 175: tesla_protocol.CarServer.RemoveManagedChargingSiteRequest
+	(*NavigationRouteAction)(nil),                                       // 176: tesla_protocol.CarServer.NavigationRouteAction
+	(*AutoStwHeatAction)(nil),                                           // 177: tesla_protocol.CarServer.AutoStwHeatAction
+	(*StwHeatLevelAction)(nil),                                          // 178: tesla_protocol.CarServer.StwHeatLevelAction
+	(*GetManagedChargingSitesRequest)(nil),                              // 179: tesla_protocol.CarServer.GetManagedChargingSitesRequest
+	(*UpdateChargeOnSolarFeatureRequest)(nil),                           // 180: tesla_protocol.CarServer.UpdateChargeOnSolarFeatureRequest
+	(*GetChargeOnSolarFeatureRequest)(nil),                              // 181: tesla_protocol.CarServer.GetChargeOnSolarFeatureRequest
+	(*GetChargeOnSolarFeatureResponse)(nil),                             // 182: tesla_protocol.CarServer.GetChargeOnSolarFeatureResponse
+	(*ChargeOnSolarFeature)(nil),                                        // 183: tesla_protocol.CarServer.ChargeOnSolarFeature
+	(*DrivingClearSpeedLimitPinAdminAction)(nil),                        // 184: tesla_protocol.CarServer.DrivingClearSpeedLimitPinAdminAction
+	(*SetOutletsOnOffAction)(nil),                                       // 185: tesla_protocol.CarServer.SetOutletsOnOffAction
+	(*SetOutletTimerAction)(nil),                                        // 186: tesla_protocol.CarServer.SetOutletTimerAction
+	(*SetOutletSocLimitAction)(nil),                                     // 187: tesla_protocol.CarServer.SetOutletSocLimitAction
+	(*SetPowerFeedOnOffAction)(nil),                                     // 188: tesla_protocol.CarServer.SetPowerFeedOnOffAction
+	(*SetPowerFeedTimerAction)(nil),                                     // 189: tesla_protocol.CarServer.SetPowerFeedTimerAction
+	(*SetPowerFeedSocLimitAction)(nil),                                  // 190: tesla_protocol.CarServer.SetPowerFeedSocLimitAction
+	(*SetTrailerLightTestStartStopAction)(nil),                          // 191: tesla_protocol.CarServer.SetTrailerLightTestStartStopAction
+	(*SetTruckBedLightAutoStateAction)(nil),                             // 192: tesla_protocol.CarServer.SetTruckBedLightAutoStateAction
+	(*SetTruckBedLightBrightnessAction)(nil),                            // 193: tesla_protocol.CarServer.SetTruckBedLightBrightnessAction
+	(*VehicleControlResetPinToDriveAdminAction)(nil),                    // 194: tesla_protocol.CarServer.VehicleControlResetPinToDriveAdminAction
+	(*NavigationWaypointsRequest)(nil),                                  // 195: tesla_protocol.CarServer.NavigationWaypointsRequest
+	(*SetPowershareFeatureAction)(nil),                                  // 196: tesla_protocol.CarServer.SetPowershareFeatureAction
+	(*SetPowershareDischargeLimitAction)(nil),                           // 197: tesla_protocol.CarServer.SetPowershareDischargeLimitAction
+	(*SetPowershareRequestAction)(nil),                                  // 198: tesla_protocol.CarServer.SetPowershareRequestAction
+	(*SetTentModeRequestAction)(nil),                                    // 199: tesla_protocol.CarServer.SetTentModeRequestAction
+	(*SetZoneLightRequestAction)(nil),                                   // 200: tesla_protocol.CarServer.SetZoneLightRequestAction
+	(*SetLightbarBrightnessAction)(nil),                                 // 201: tesla_protocol.CarServer.SetLightbarBrightnessAction
+	(*SetLightbarMiddleAction)(nil),                                     // 202: tesla_protocol.CarServer.SetLightbarMiddleAction
+	(*SetLightbarDitchAction)(nil),                                      // 203: tesla_protocol.CarServer.SetLightbarDitchAction
+	(*GetMessagesAction)(nil),                                           // 204: tesla_protocol.CarServer.GetMessagesAction
+	(*TeslaAuthResponseAction)(nil),                                     // 205: tesla_protocol.CarServer.TeslaAuthResponseAction
+	(*NavigationGpsDestinationRequest)(nil),                             // 206: tesla_protocol.CarServer.NavigationGpsDestinationRequest
+	(*ParentalControlsClearPinAction)(nil),                              // 207: tesla_protocol.CarServer.ParentalControlsClearPinAction
+	(*ParentalControlsClearPinAdminAction)(nil),                         // 208: tesla_protocol.CarServer.ParentalControlsClearPinAdminAction
+	(*ParentalControlsAction)(nil),                                      // 209: tesla_protocol.CarServer.ParentalControlsAction
+	(*ParentalControlsEnableSettingsAction)(nil),                        // 210: tesla_protocol.CarServer.ParentalControlsEnableSettingsAction
+	(*ParentalControlsSetSpeedLimitAction)(nil),                         // 211: tesla_protocol.CarServer.ParentalControlsSetSpeedLimitAction
+	(*CancelSohTestAction)(nil),                                         // 212: tesla_protocol.CarServer.CancelSohTestAction
+	(*StopLightShowAction)(nil),                                         // 213: tesla_protocol.CarServer.StopLightShowAction
+	(*StartLightShowAction)(nil),                                        // 214: tesla_protocol.CarServer.StartLightShowAction
+	(*SetSuspensionLevelAction)(nil),                                    // 215: tesla_protocol.CarServer.SetSuspensionLevelAction
+	(*SetDischargeLimitAction)(nil),                                     // 216: tesla_protocol.CarServer.SetDischargeLimitAction
+	(*SetLowPowerModeAction)(nil),                                       // 217: tesla_protocol.CarServer.SetLowPowerModeAction
+	(*SetTemperatureUnitAction)(nil),                                    // 218: tesla_protocol.CarServer.SetTemperatureUnitAction
+	(*SetDistanceUnitAction)(nil),                                       // 219: tesla_protocol.CarServer.SetDistanceUnitAction
+	(*SetTimeDisplayFormatAction)(nil),                                  // 220: tesla_protocol.CarServer.SetTimeDisplayFormatAction
+	(*SetTirePressureUnitAction)(nil),                                   // 221: tesla_protocol.CarServer.SetTirePressureUnitAction
+	(*SetEnergyDisplayFormatAction)(nil),                                // 222: tesla_protocol.CarServer.SetEnergyDisplayFormatAction
+	(*DisplayStateAction)(nil),                                          // 223: tesla_protocol.CarServer.DisplayStateAction
+	(*SetKeepAccessoryPowerModeAction)(nil),                             // 224: tesla_protocol.CarServer.SetKeepAccessoryPowerModeAction
+	(*SetupCloudProfileWithLocalProfileUuidAction)(nil),                 // 225: tesla_protocol.CarServer.SetupCloudProfileWithLocalProfileUuidAction
+	(*GetLocalProfilesForVaultUuidAction)(nil),                          // 226: tesla_protocol.CarServer.GetLocalProfilesForVaultUuidAction
+	(*FetchKeysInfoAction)(nil),                                         // 227: tesla_protocol.CarServer.FetchKeysInfoAction
+	(*DeleteDashcamClipsAction)(nil),                                    // 228: tesla_protocol.CarServer.DeleteDashcamClipsAction
+	(*FormatUSBAction)(nil),                                             // 229: tesla_protocol.CarServer.FormatUSBAction
+	(*BandwidthTest)(nil),                                               // 230: tesla_protocol.CarServer.BandwidthTest
+	(*PhoneUnitPreferences)(nil),                                        // 231: tesla_protocol.CarServer.PhoneUnitPreferences
+	(*SetPhoneSettingPreferencesAction)(nil),                            // 232: tesla_protocol.CarServer.SetPhoneSettingPreferencesAction
+	(*CancelVehicleDataSubscription)(nil),                               // 233: tesla_protocol.CarServer.CancelVehicleDataSubscription
+	(*SetUpkeepUsernameAction)(nil),                                     // 234: tesla_protocol.CarServer.SetUpkeepUsernameAction
+	(*DrivingSetCruiseSpeedLimitAction)(nil),                            // 235: tesla_protocol.CarServer.DrivingSetCruiseSpeedLimitAction
+	(*SetDeckLightAction)(nil),                                          // 236: tesla_protocol.CarServer.SetDeckLightAction
+	(*SetKeepOnCabin12VPortAction)(nil),                                 // 237: tesla_protocol.CarServer.SetKeepOnCabin12vPortAction
+	(*SetKeepOnCabin48VPortAction)(nil),                                 // 238: tesla_protocol.CarServer.SetKeepOnCabin48vPortAction
+	(*ManualPreconditioningAction)(nil),                                 // 239: tesla_protocol.CarServer.ManualPreconditioningAction
+	(*GamepadInputAction)(nil),                                          // 240: tesla_protocol.CarServer.GamepadInputAction
+	(*GamepadConnectAction)(nil),                                        // 241: tesla_protocol.CarServer.GamepadConnectAction
+	(*GamepadConnectResponse)(nil),                                      // 242: tesla_protocol.CarServer.GamepadConnectResponse
+	(*GamepadHeartbeat)(nil),                                            // 243: tesla_protocol.CarServer.GamepadHeartbeat
+	(*GamepadRumble)(nil),                                               // 244: tesla_protocol.CarServer.GamepadRumble
+	(*LaunchAppAction)(nil),                                             // 245: tesla_protocol.CarServer.LaunchAppAction
+	(*GetAppCatalogAction)(nil),                                         // 246: tesla_protocol.CarServer.GetAppCatalogAction
+	(*GetAppStatusesAction)(nil),                                        // 247: tesla_protocol.CarServer.GetAppStatusesAction
+	(*AppCatalogEntry)(nil),                                             // 248: tesla_protocol.CarServer.AppCatalogEntry
+	(*AppCatalogResponse)(nil),                                          // 249: tesla_protocol.CarServer.AppCatalogResponse
+	(*AppStatus)(nil),                                                   // 250: tesla_protocol.CarServer.AppStatus
+	(*AppStatusesResponse)(nil),                                         // 251: tesla_protocol.CarServer.AppStatusesResponse
+	(*MediaSearchAction)(nil),                                           // 252: tesla_protocol.CarServer.MediaSearchAction
+	(*SearchItem)(nil),                                                  // 253: tesla_protocol.CarServer.SearchItem
+	(*SearchResults)(nil),                                               // 254: tesla_protocol.CarServer.SearchResults
+	(*MediaSearchResponse)(nil),                                         // 255: tesla_protocol.CarServer.MediaSearchResponse
+	(*PlayMediaAction)(nil),                                             // 256: tesla_protocol.CarServer.PlayMediaAction
+	(*GetUpNextQueueAction)(nil),                                        // 257: tesla_protocol.CarServer.GetUpNextQueueAction
+	(*GetUpNextQueueResponse)(nil),                                      // 258: tesla_protocol.CarServer.GetUpNextQueueResponse
+	(*MediaSeek)(nil),                                                   // 259: tesla_protocol.CarServer.MediaSeek
+	(*MediaPlaybackControl)(nil),                                        // 260: tesla_protocol.CarServer.MediaPlaybackControl
+	(*PlayFromQueueAction)(nil),                                         // 261: tesla_protocol.CarServer.PlayFromQueueAction
+	(*MediaRequestLoginUrlAction)(nil),                                  // 262: tesla_protocol.CarServer.MediaRequestLoginUrlAction
+	(*MediaLoginUrlResponse)(nil),                                       // 263: tesla_protocol.CarServer.MediaLoginUrlResponse
+	(*MediaSignOutAction)(nil),                                          // 264: tesla_protocol.CarServer.MediaSignOutAction
+	(*AcknowledgeMediaLoginAction)(nil),                                 // 265: tesla_protocol.CarServer.AcknowledgeMediaLoginAction
+	(*SetMobileAppCapabilitiesAction)(nil),                              // 266: tesla_protocol.CarServer.SetMobileAppCapabilitiesAction
+	(*DogModeLiveActivityData_DogModeImageData)(nil),                    // 267: tesla_protocol.CarServer.DogModeLiveActivityData.DogModeImageData
+	(*NavigationRouteResponse_TrafficDetail)(nil),                       // 268: tesla_protocol.CarServer.NavigationRouteResponse.TrafficDetail
+	(*HvacSeatHeaterActions_HvacSeatHeaterAction)(nil),                  // 269: tesla_protocol.CarServer.HvacSeatHeaterActions.HvacSeatHeaterAction
+	(*HvacSeatCoolerActions_HvacSeatCoolerAction)(nil),                  // 270: tesla_protocol.CarServer.HvacSeatCoolerActions.HvacSeatCoolerAction
+	(*HvacTemperatureAdjustmentAction_Temperature)(nil),                 // 271: tesla_protocol.CarServer.HvacTemperatureAdjustmentAction.Temperature
+	(*HvacTemperatureAdjustmentAction_HvacTemperatureZone)(nil),         // 272: tesla_protocol.CarServer.HvacTemperatureAdjustmentAction.HvacTemperatureZone
+	(*AutoSeatClimateAction_CarSeat)(nil),                               // 273: tesla_protocol.CarServer.AutoSeatClimateAction.CarSeat
+	(*VehicleDataSubscription_PiiKeyRequest)(nil),                       // 274: tesla_protocol.CarServer.VehicleDataSubscription.PiiKeyRequest
+	(*SetRateTariffRequest_TOUPeriod)(nil),                              // 275: tesla_protocol.CarServer.SetRateTariffRequest.TOUPeriod
+	(*SetRateTariffRequest_TOUPeriods)(nil),                             // 276: tesla_protocol.CarServer.SetRateTariffRequest.TOUPeriods
+	(*SetRateTariffRequest_Season)(nil),                                 // 277: tesla_protocol.CarServer.SetRateTariffRequest.Season
+	(*SetRateTariffRequest_Seasons)(nil),                                // 278: tesla_protocol.CarServer.SetRateTariffRequest.Seasons
+	(*SetRateTariffRequest_FixedCharge)(nil),                            // 279: tesla_protocol.CarServer.SetRateTariffRequest.FixedCharge
+	(*SetRateTariffRequest_RateBand)(nil),                               // 280: tesla_protocol.CarServer.SetRateTariffRequest.RateBand
+	(*SetRateTariffRequest_DailyCharge)(nil),                            // 281: tesla_protocol.CarServer.SetRateTariffRequest.DailyCharge
+	(*SetRateTariffRequest_Charges)(nil),                                // 282: tesla_protocol.CarServer.SetRateTariffRequest.Charges
+	(*SetRateTariffRequest_Tariff)(nil),                                 // 283: tesla_protocol.CarServer.SetRateTariffRequest.Tariff
+	(*NavigationWaypointsRequest_TripPlanOptions)(nil),                  // 284: tesla_protocol.CarServer.NavigationWaypointsRequest.TripPlanOptions
+	(*VehicleState_GuestMode)(nil),                                      // 285: tesla_protocol.CarServer.VehicleState.GuestMode
+	(*ChargeSchedule)(nil),                                              // 286: tesla_protocol.CarServer.ChargeSchedule
+	(*PreconditionSchedule)(nil),                                        // 287: tesla_protocol.CarServer.PreconditionSchedule
+	(*timestamppb.Timestamp)(nil),                                       // 288: google.protobuf.Timestamp
+	(VehicleImageStateType)(0),                                          // 289: tesla_protocol.CarServer.VehicleImageStateType
+	(ClimateState_DogModeState)(0),                                      // 290: tesla_protocol.CarServer.ClimateState.DogModeState
+	(*VehicleData)(nil),                                                 // 291: tesla_protocol.CarServer.VehicleData
+	(*signatures.SessionInfo)(nil),                                      // 292: tesla_protocol.Signatures.SessionInfo
+	(keys.Role)(0),                                                      // 293: tesla_protocol.Keys.Role
+	(vcsec.KeyFormFactor)(0),                                            // 294: tesla_protocol.VCSEC.KeyFormFactor
+	(*Void)(nil),                                                        // 295: tesla_protocol.CarServer.Void
+	(*LatLong)(nil),                                                     // 296: tesla_protocol.CarServer.LatLong
+	(MediaPlaybackStatus)(0),                                            // 297: tesla_protocol.CarServer.MediaPlaybackStatus
+	(*PreconditioningTimes)(nil),                                        // 298: tesla_protocol.CarServer.PreconditioningTimes
+	(*OffPeakChargingTimes)(nil),                                        // 299: tesla_protocol.CarServer.OffPeakChargingTimes
+	(ClimateState_CopActivationTemp)(0),                                 // 300: tesla_protocol.CarServer.ClimateState.CopActivationTemp
+	(StwHeatLevel)(0),                                                   // 301: tesla_protocol.CarServer.StwHeatLevel
+	(KeepOnAccessoryPortRequest)(0),                                     // 302: tesla_protocol.CarServer.KeepOnAccessoryPortRequest
+	(MediaSourceType)(0),                                                // 303: tesla_protocol.CarServer.MediaSourceType
+	(*Image)(nil),                                                       // 304: tesla_protocol.CarServer.Image
+	(*NowPlayingItem)(nil),                                              // 305: tesla_protocol.CarServer.NowPlayingItem
 }
 var file_tesla_protocol_command_car_server_proto_depIdxs = []int32{
-	28,  // 0: tesla_protocol.CarServer.Action.vehicleAction:type_name -> tesla_protocol.CarServer.VehicleAction
-	29,  // 1: tesla_protocol.CarServer.VehicleAction.getVehicleData:type_name -> tesla_protocol.CarServer.GetVehicleData
-	139, // 2: tesla_protocol.CarServer.VehicleAction.remoteStartDrive:type_name -> tesla_protocol.CarServer.RemoteStartDrive
-	140, // 3: tesla_protocol.CarServer.VehicleAction.createStreamSession:type_name -> tesla_protocol.CarServer.CreateStreamSession
-	141, // 4: tesla_protocol.CarServer.VehicleAction.streamMessage:type_name -> tesla_protocol.CarServer.StreamMessage
-	88,  // 5: tesla_protocol.CarServer.VehicleAction.chargingSetLimitAction:type_name -> tesla_protocol.CarServer.ChargingSetLimitAction
-	89,  // 6: tesla_protocol.CarServer.VehicleAction.chargingStartStopAction:type_name -> tesla_protocol.CarServer.ChargingStartStopAction
-	90,  // 7: tesla_protocol.CarServer.VehicleAction.drivingClearSpeedLimitPinAction:type_name -> tesla_protocol.CarServer.DrivingClearSpeedLimitPinAction
-	91,  // 8: tesla_protocol.CarServer.VehicleAction.drivingSetSpeedLimitAction:type_name -> tesla_protocol.CarServer.DrivingSetSpeedLimitAction
-	92,  // 9: tesla_protocol.CarServer.VehicleAction.drivingSpeedLimitAction:type_name -> tesla_protocol.CarServer.DrivingSpeedLimitAction
-	93,  // 10: tesla_protocol.CarServer.VehicleAction.hvacAutoAction:type_name -> tesla_protocol.CarServer.HvacAutoAction
-	96,  // 11: tesla_protocol.CarServer.VehicleAction.hvacSetPreconditioningMaxAction:type_name -> tesla_protocol.CarServer.HvacSetPreconditioningMaxAction
-	97,  // 12: tesla_protocol.CarServer.VehicleAction.hvacSteeringWheelHeaterAction:type_name -> tesla_protocol.CarServer.HvacSteeringWheelHeaterAction
-	98,  // 13: tesla_protocol.CarServer.VehicleAction.hvacTemperatureAdjustmentAction:type_name -> tesla_protocol.CarServer.HvacTemperatureAdjustmentAction
-	103, // 14: tesla_protocol.CarServer.VehicleAction.mediaPlayAction:type_name -> tesla_protocol.CarServer.MediaPlayAction
-	104, // 15: tesla_protocol.CarServer.VehicleAction.mediaUpdateVolume:type_name -> tesla_protocol.CarServer.MediaUpdateVolume
-	105, // 16: tesla_protocol.CarServer.VehicleAction.mediaNextFavorite:type_name -> tesla_protocol.CarServer.MediaNextFavorite
-	106, // 17: tesla_protocol.CarServer.VehicleAction.mediaPreviousFavorite:type_name -> tesla_protocol.CarServer.MediaPreviousFavorite
-	107, // 18: tesla_protocol.CarServer.VehicleAction.mediaNextTrack:type_name -> tesla_protocol.CarServer.MediaNextTrack
-	108, // 19: tesla_protocol.CarServer.VehicleAction.mediaPreviousTrack:type_name -> tesla_protocol.CarServer.MediaPreviousTrack
-	142, // 20: tesla_protocol.CarServer.VehicleAction.navigationRequest:type_name -> tesla_protocol.CarServer.NavigationRequest
-	143, // 21: tesla_protocol.CarServer.VehicleAction.navigationSuperchargerRequest:type_name -> tesla_protocol.CarServer.NavigationSuperchargerRequest
-	99,  // 22: tesla_protocol.CarServer.VehicleAction.getNearbyChargingSites:type_name -> tesla_protocol.CarServer.GetNearbyChargingSites
-	144, // 23: tesla_protocol.CarServer.VehicleAction.uiSetUpcomingCalendarEntries:type_name -> tesla_protocol.CarServer.UiSetUpcomingCalendarEntries
-	109, // 24: tesla_protocol.CarServer.VehicleAction.vehicleControlCancelSoftwareUpdateAction:type_name -> tesla_protocol.CarServer.VehicleControlCancelSoftwareUpdateAction
-	110, // 25: tesla_protocol.CarServer.VehicleAction.vehicleControlFlashLightsAction:type_name -> tesla_protocol.CarServer.VehicleControlFlashLightsAction
-	111, // 26: tesla_protocol.CarServer.VehicleAction.vehicleControlHonkHornAction:type_name -> tesla_protocol.CarServer.VehicleControlHonkHornAction
-	112, // 27: tesla_protocol.CarServer.VehicleAction.vehicleControlResetValetPinAction:type_name -> tesla_protocol.CarServer.VehicleControlResetValetPinAction
-	113, // 28: tesla_protocol.CarServer.VehicleAction.vehicleControlScheduleSoftwareUpdateAction:type_name -> tesla_protocol.CarServer.VehicleControlScheduleSoftwareUpdateAction
-	114, // 29: tesla_protocol.CarServer.VehicleAction.vehicleControlSetSentryModeAction:type_name -> tesla_protocol.CarServer.VehicleControlSetSentryModeAction
-	115, // 30: tesla_protocol.CarServer.VehicleAction.vehicleControlSetValetModeAction:type_name -> tesla_protocol.CarServer.VehicleControlSetValetModeAction
-	116, // 31: tesla_protocol.CarServer.VehicleAction.vehicleControlSunroofOpenCloseAction:type_name -> tesla_protocol.CarServer.VehicleControlSunroofOpenCloseAction
-	117, // 32: tesla_protocol.CarServer.VehicleAction.vehicleControlTriggerHomelinkAction:type_name -> tesla_protocol.CarServer.VehicleControlTriggerHomelinkAction
-	118, // 33: tesla_protocol.CarServer.VehicleAction.vehicleControlWindowAction:type_name -> tesla_protocol.CarServer.VehicleControlWindowAction
-	119, // 34: tesla_protocol.CarServer.VehicleAction.hvacBioweaponModeAction:type_name -> tesla_protocol.CarServer.HvacBioweaponModeAction
-	94,  // 35: tesla_protocol.CarServer.VehicleAction.hvacSeatHeaterActions:type_name -> tesla_protocol.CarServer.HvacSeatHeaterActions
-	145, // 36: tesla_protocol.CarServer.VehicleAction.vehicleDataSubscription:type_name -> tesla_protocol.CarServer.VehicleDataSubscription
-	146, // 37: tesla_protocol.CarServer.VehicleAction.vehicleDataAck:type_name -> tesla_protocol.CarServer.VehicleDataAck
-	147, // 38: tesla_protocol.CarServer.VehicleAction.vitalsSubscription:type_name -> tesla_protocol.CarServer.VitalsSubscription
-	148, // 39: tesla_protocol.CarServer.VehicleAction.vitalsAck:type_name -> tesla_protocol.CarServer.VitalsAck
-	122, // 40: tesla_protocol.CarServer.VehicleAction.scheduledChargingAction:type_name -> tesla_protocol.CarServer.ScheduledChargingAction
-	123, // 41: tesla_protocol.CarServer.VehicleAction.scheduledDepartureAction:type_name -> tesla_protocol.CarServer.ScheduledDepartureAction
-	126, // 42: tesla_protocol.CarServer.VehicleAction.setChargingAmpsAction:type_name -> tesla_protocol.CarServer.SetChargingAmpsAction
-	124, // 43: tesla_protocol.CarServer.VehicleAction.hvacClimateKeeperAction:type_name -> tesla_protocol.CarServer.HvacClimateKeeperAction
-	125, // 44: tesla_protocol.CarServer.VehicleAction.hvacRecirculationAction:type_name -> tesla_protocol.CarServer.HvacRecirculationAction
-	121, // 45: tesla_protocol.CarServer.VehicleAction.ping:type_name -> tesla_protocol.CarServer.Ping
-	149, // 46: tesla_protocol.CarServer.VehicleAction.dashcamSaveClipAction:type_name -> tesla_protocol.CarServer.DashcamSaveClipAction
-	120, // 47: tesla_protocol.CarServer.VehicleAction.autoSeatClimateAction:type_name -> tesla_protocol.CarServer.AutoSeatClimateAction
-	95,  // 48: tesla_protocol.CarServer.VehicleAction.hvacSeatCoolerActions:type_name -> tesla_protocol.CarServer.HvacSeatCoolerActions
-	131, // 49: tesla_protocol.CarServer.VehicleAction.setCabinOverheatProtectionAction:type_name -> tesla_protocol.CarServer.SetCabinOverheatProtectionAction
-	150, // 50: tesla_protocol.CarServer.VehicleAction.piiKeyRequest:type_name -> tesla_protocol.CarServer.PiiKeyRequest
-	151, // 51: tesla_protocol.CarServer.VehicleAction.pseudonymSyncRequest:type_name -> tesla_protocol.CarServer.PseudonymSyncRequest
-	152, // 52: tesla_protocol.CarServer.VehicleAction.navigationGpsRequest:type_name -> tesla_protocol.CarServer.NavigationGpsRequest
-	132, // 53: tesla_protocol.CarServer.VehicleAction.setVehicleNameAction:type_name -> tesla_protocol.CarServer.SetVehicleNameAction
-	153, // 54: tesla_protocol.CarServer.VehicleAction.setRateTariffRequest:type_name -> tesla_protocol.CarServer.SetRateTariffRequest
-	154, // 55: tesla_protocol.CarServer.VehicleAction.getRateTariffRequest:type_name -> tesla_protocol.CarServer.GetRateTariffRequest
-	155, // 56: tesla_protocol.CarServer.VehicleAction.videoRequestAction:type_name -> tesla_protocol.CarServer.VideoRequestAction
-	156, // 57: tesla_protocol.CarServer.VehicleAction.takeDrivenoteAction:type_name -> tesla_protocol.CarServer.TakeDrivenoteAction
-	133, // 58: tesla_protocol.CarServer.VehicleAction.chargePortDoorClose:type_name -> tesla_protocol.CarServer.ChargePortDoorClose
-	134, // 59: tesla_protocol.CarServer.VehicleAction.chargePortDoorOpen:type_name -> tesla_protocol.CarServer.ChargePortDoorOpen
-	157, // 60: tesla_protocol.CarServer.VehicleAction.bluetoothClassicPairingRequest:type_name -> tesla_protocol.CarServer.BluetoothClassicPairingRequest
-	135, // 61: tesla_protocol.CarServer.VehicleAction.boomboxAction:type_name -> tesla_protocol.CarServer.BoomboxAction
-	245, // 62: tesla_protocol.CarServer.VehicleAction.guestModeAction:type_name -> tesla_protocol.CarServer.VehicleState.GuestMode
-	136, // 63: tesla_protocol.CarServer.VehicleAction.setCopTempAction:type_name -> tesla_protocol.CarServer.SetCopTempAction
-	158, // 64: tesla_protocol.CarServer.VehicleAction.addManagedChargingSiteRequest:type_name -> tesla_protocol.CarServer.AddManagedChargingSiteRequest
-	162, // 65: tesla_protocol.CarServer.VehicleAction.removeManagedChargingSiteRequest:type_name -> tesla_protocol.CarServer.RemoveManagedChargingSiteRequest
-	163, // 66: tesla_protocol.CarServer.VehicleAction.navigationRouteAction:type_name -> tesla_protocol.CarServer.NavigationRouteAction
-	164, // 67: tesla_protocol.CarServer.VehicleAction.autoStwHeatAction:type_name -> tesla_protocol.CarServer.AutoStwHeatAction
-	165, // 68: tesla_protocol.CarServer.VehicleAction.stwHeatLevelAction:type_name -> tesla_protocol.CarServer.StwHeatLevelAction
-	65,  // 69: tesla_protocol.CarServer.VehicleAction.eraseUserDataAction:type_name -> tesla_protocol.CarServer.EraseUserDataAction
-	166, // 70: tesla_protocol.CarServer.VehicleAction.getManagedChargingSitesRequest:type_name -> tesla_protocol.CarServer.GetManagedChargingSitesRequest
-	167, // 71: tesla_protocol.CarServer.VehicleAction.updateChargeOnSolarFeatureRequest:type_name -> tesla_protocol.CarServer.UpdateChargeOnSolarFeatureRequest
-	168, // 72: tesla_protocol.CarServer.VehicleAction.getChargeOnSolarFeatureRequest:type_name -> tesla_protocol.CarServer.GetChargeOnSolarFeatureRequest
-	137, // 73: tesla_protocol.CarServer.VehicleAction.vehicleControlSetPinToDriveAction:type_name -> tesla_protocol.CarServer.VehicleControlSetPinToDriveAction
-	138, // 74: tesla_protocol.CarServer.VehicleAction.vehicleControlResetPinToDriveAction:type_name -> tesla_protocol.CarServer.VehicleControlResetPinToDriveAction
-	171, // 75: tesla_protocol.CarServer.VehicleAction.drivingClearSpeedLimitPinAdminAction:type_name -> tesla_protocol.CarServer.DrivingClearSpeedLimitPinAdminAction
-	172, // 76: tesla_protocol.CarServer.VehicleAction.setOutletsOnOffAction:type_name -> tesla_protocol.CarServer.SetOutletsOnOffAction
-	173, // 77: tesla_protocol.CarServer.VehicleAction.setOutletTimerAction:type_name -> tesla_protocol.CarServer.SetOutletTimerAction
-	174, // 78: tesla_protocol.CarServer.VehicleAction.setOutletSocLimitAction:type_name -> tesla_protocol.CarServer.SetOutletSocLimitAction
-	175, // 79: tesla_protocol.CarServer.VehicleAction.setPowerFeedOnOffAction:type_name -> tesla_protocol.CarServer.SetPowerFeedOnOffAction
-	176, // 80: tesla_protocol.CarServer.VehicleAction.setPowerFeedTimerAction:type_name -> tesla_protocol.CarServer.SetPowerFeedTimerAction
-	177, // 81: tesla_protocol.CarServer.VehicleAction.setPowerFeedSocLimitAction:type_name -> tesla_protocol.CarServer.SetPowerFeedSocLimitAction
-	178, // 82: tesla_protocol.CarServer.VehicleAction.setTrailerLightTestStartStopAction:type_name -> tesla_protocol.CarServer.SetTrailerLightTestStartStopAction
-	179, // 83: tesla_protocol.CarServer.VehicleAction.setTruckBedLightAutoStateAction:type_name -> tesla_protocol.CarServer.SetTruckBedLightAutoStateAction
-	180, // 84: tesla_protocol.CarServer.VehicleAction.setTruckBedLightBrightnessAction:type_name -> tesla_protocol.CarServer.SetTruckBedLightBrightnessAction
-	181, // 85: tesla_protocol.CarServer.VehicleAction.vehicleControlResetPinToDriveAdminAction:type_name -> tesla_protocol.CarServer.VehicleControlResetPinToDriveAdminAction
-	182, // 86: tesla_protocol.CarServer.VehicleAction.navigationWaypointsRequest:type_name -> tesla_protocol.CarServer.NavigationWaypointsRequest
-	183, // 87: tesla_protocol.CarServer.VehicleAction.setPowershareFeatureAction:type_name -> tesla_protocol.CarServer.SetPowershareFeatureAction
-	184, // 88: tesla_protocol.CarServer.VehicleAction.setPowershareDischargeLimitAction:type_name -> tesla_protocol.CarServer.SetPowershareDischargeLimitAction
-	185, // 89: tesla_protocol.CarServer.VehicleAction.setPowershareRequestAction:type_name -> tesla_protocol.CarServer.SetPowershareRequestAction
-	186, // 90: tesla_protocol.CarServer.VehicleAction.setTentModeRequestAction:type_name -> tesla_protocol.CarServer.SetTentModeRequestAction
-	187, // 91: tesla_protocol.CarServer.VehicleAction.setFrontZoneLightRequestAction:type_name -> tesla_protocol.CarServer.SetZoneLightRequestAction
-	187, // 92: tesla_protocol.CarServer.VehicleAction.setRearZoneLightRequestAction:type_name -> tesla_protocol.CarServer.SetZoneLightRequestAction
-	246, // 93: tesla_protocol.CarServer.VehicleAction.addChargeScheduleAction:type_name -> tesla_protocol.CarServer.ChargeSchedule
-	127, // 94: tesla_protocol.CarServer.VehicleAction.removeChargeScheduleAction:type_name -> tesla_protocol.CarServer.RemoveChargeScheduleAction
-	247, // 95: tesla_protocol.CarServer.VehicleAction.addPreconditionScheduleAction:type_name -> tesla_protocol.CarServer.PreconditionSchedule
-	130, // 96: tesla_protocol.CarServer.VehicleAction.removePreconditionScheduleAction:type_name -> tesla_protocol.CarServer.RemovePreconditionScheduleAction
-	188, // 97: tesla_protocol.CarServer.VehicleAction.setLightbarBrightnessAction:type_name -> tesla_protocol.CarServer.SetLightbarBrightnessAction
-	189, // 98: tesla_protocol.CarServer.VehicleAction.setLightbarMiddleAction:type_name -> tesla_protocol.CarServer.SetLightbarMiddleAction
-	190, // 99: tesla_protocol.CarServer.VehicleAction.setLightbarDitchAction:type_name -> tesla_protocol.CarServer.SetLightbarDitchAction
-	191, // 100: tesla_protocol.CarServer.VehicleAction.getMessagesAction:type_name -> tesla_protocol.CarServer.GetMessagesAction
-	192, // 101: tesla_protocol.CarServer.VehicleAction.teslaAuthResponseAction:type_name -> tesla_protocol.CarServer.TeslaAuthResponseAction
-	193, // 102: tesla_protocol.CarServer.VehicleAction.navigationGpsDestinationRequest:type_name -> tesla_protocol.CarServer.NavigationGpsDestinationRequest
-	129, // 103: tesla_protocol.CarServer.VehicleAction.batchRemovePreconditionSchedulesAction:type_name -> tesla_protocol.CarServer.BatchRemovePreconditionSchedulesAction
-	128, // 104: tesla_protocol.CarServer.VehicleAction.batchRemoveChargeSchedulesAction:type_name -> tesla_protocol.CarServer.BatchRemoveChargeSchedulesAction
-	194, // 105: tesla_protocol.CarServer.VehicleAction.parentalControlsClearPinAction:type_name -> tesla_protocol.CarServer.ParentalControlsClearPinAction
-	195, // 106: tesla_protocol.CarServer.VehicleAction.parentalControlsClearPinAdminAction:type_name -> tesla_protocol.CarServer.ParentalControlsClearPinAdminAction
-	196, // 107: tesla_protocol.CarServer.VehicleAction.parentalControlsAction:type_name -> tesla_protocol.CarServer.ParentalControlsAction
-	197, // 108: tesla_protocol.CarServer.VehicleAction.parentalControlsEnableSettingsAction:type_name -> tesla_protocol.CarServer.ParentalControlsEnableSettingsAction
-	198, // 109: tesla_protocol.CarServer.VehicleAction.parentalControlsSetSpeedLimitAction:type_name -> tesla_protocol.CarServer.ParentalControlsSetSpeedLimitAction
-	199, // 110: tesla_protocol.CarServer.VehicleAction.cancelSohTestAction:type_name -> tesla_protocol.CarServer.CancelSohTestAction
-	200, // 111: tesla_protocol.CarServer.VehicleAction.stopLightShowAction:type_name -> tesla_protocol.CarServer.StopLightShowAction
-	201, // 112: tesla_protocol.CarServer.VehicleAction.startLightShowAction:type_name -> tesla_protocol.CarServer.StartLightShowAction
-	202, // 113: tesla_protocol.CarServer.VehicleAction.setSuspensionLevelAction:type_name -> tesla_protocol.CarServer.SetSuspensionLevelAction
-	203, // 114: tesla_protocol.CarServer.VehicleAction.setDischargeLimitAction:type_name -> tesla_protocol.CarServer.SetDischargeLimitAction
-	204, // 115: tesla_protocol.CarServer.VehicleAction.setLowPowerModeAction:type_name -> tesla_protocol.CarServer.SetLowPowerModeAction
-	205, // 116: tesla_protocol.CarServer.VehicleAction.setTemperatureUnitAction:type_name -> tesla_protocol.CarServer.SetTemperatureUnitAction
-	206, // 117: tesla_protocol.CarServer.VehicleAction.setDistanceUnitAction:type_name -> tesla_protocol.CarServer.SetDistanceUnitAction
-	207, // 118: tesla_protocol.CarServer.VehicleAction.setTimeDisplayFormatAction:type_name -> tesla_protocol.CarServer.SetTimeDisplayFormatAction
-	208, // 119: tesla_protocol.CarServer.VehicleAction.setTirePressureUnitAction:type_name -> tesla_protocol.CarServer.SetTirePressureUnitAction
-	209, // 120: tesla_protocol.CarServer.VehicleAction.setEnergyDisplayFormatAction:type_name -> tesla_protocol.CarServer.SetEnergyDisplayFormatAction
-	211, // 121: tesla_protocol.CarServer.VehicleAction.setKeepAccessoryPowerModeAction:type_name -> tesla_protocol.CarServer.SetKeepAccessoryPowerModeAction
-	212, // 122: tesla_protocol.CarServer.VehicleAction.setupCloudProfileWithLocalProfileUuidAction:type_name -> tesla_protocol.CarServer.SetupCloudProfileWithLocalProfileUuidAction
-	213, // 123: tesla_protocol.CarServer.VehicleAction.getLocalProfilesForVaultUuidAction:type_name -> tesla_protocol.CarServer.GetLocalProfilesForVaultUuidAction
-	214, // 124: tesla_protocol.CarServer.VehicleAction.fetchKeysInfoAction:type_name -> tesla_protocol.CarServer.FetchKeysInfoAction
-	215, // 125: tesla_protocol.CarServer.VehicleAction.deleteDashcamClipsAction:type_name -> tesla_protocol.CarServer.DeleteDashcamClipsAction
-	216, // 126: tesla_protocol.CarServer.VehicleAction.formatUsbAction:type_name -> tesla_protocol.CarServer.FormatUSBAction
-	221, // 127: tesla_protocol.CarServer.VehicleAction.setUpkeepUsernameAction:type_name -> tesla_protocol.CarServer.SetUpkeepUsernameAction
-	217, // 128: tesla_protocol.CarServer.VehicleAction.bandwidthTest:type_name -> tesla_protocol.CarServer.BandwidthTest
-	219, // 129: tesla_protocol.CarServer.VehicleAction.setPhoneSettingPreferencesAction:type_name -> tesla_protocol.CarServer.SetPhoneSettingPreferencesAction
-	220, // 130: tesla_protocol.CarServer.VehicleAction.cancelVehicleDataSubscription:type_name -> tesla_protocol.CarServer.CancelVehicleDataSubscription
-	48,  // 131: tesla_protocol.CarServer.VehicleAction.prepareMobileUploadAction:type_name -> tesla_protocol.CarServer.PrepareMobileUploadAction
-	50,  // 132: tesla_protocol.CarServer.VehicleAction.putMobileUploadChunkAction:type_name -> tesla_protocol.CarServer.PutMobileUploadChunkAction
-	210, // 133: tesla_protocol.CarServer.VehicleAction.displayStateAction:type_name -> tesla_protocol.CarServer.DisplayStateAction
-	222, // 134: tesla_protocol.CarServer.VehicleAction.drivingSetCruiseSpeedLimitAction:type_name -> tesla_protocol.CarServer.DrivingSetCruiseSpeedLimitAction
-	223, // 135: tesla_protocol.CarServer.VehicleAction.setDeckLightAction:type_name -> tesla_protocol.CarServer.SetDeckLightAction
-	224, // 136: tesla_protocol.CarServer.VehicleAction.setKeepOnCabin12vPortAction:type_name -> tesla_protocol.CarServer.SetKeepOnCabin12vPortAction
-	225, // 137: tesla_protocol.CarServer.VehicleAction.setKeepOnCabin48vPortAction:type_name -> tesla_protocol.CarServer.SetKeepOnCabin48vPortAction
-	226, // 138: tesla_protocol.CarServer.VehicleAction.manualPreconditioningAction:type_name -> tesla_protocol.CarServer.ManualPreconditioningAction
-	30,  // 139: tesla_protocol.CarServer.GetVehicleData.getGuiSettings:type_name -> tesla_protocol.CarServer.GetGuiSettings
-	57,  // 140: tesla_protocol.CarServer.GetVehicleData.getChargeState:type_name -> tesla_protocol.CarServer.GetChargeState
-	58,  // 141: tesla_protocol.CarServer.GetVehicleData.getClimateState:type_name -> tesla_protocol.CarServer.GetClimateState
-	59,  // 142: tesla_protocol.CarServer.GetVehicleData.getDriveState:type_name -> tesla_protocol.CarServer.GetDriveState
-	32,  // 143: tesla_protocol.CarServer.GetVehicleData.getLegacyVehicleState:type_name -> tesla_protocol.CarServer.GetLegacyVehicleState
-	33,  // 144: tesla_protocol.CarServer.GetVehicleData.getVehicleConfig:type_name -> tesla_protocol.CarServer.GetVehicleConfig
-	60,  // 145: tesla_protocol.CarServer.GetVehicleData.getLocationState:type_name -> tesla_protocol.CarServer.GetLocationState
-	61,  // 146: tesla_protocol.CarServer.GetVehicleData.getClosuresState:type_name -> tesla_protocol.CarServer.GetClosuresState
-	36,  // 147: tesla_protocol.CarServer.GetVehicleData.getParkedAccessoryState:type_name -> tesla_protocol.CarServer.GetParkedAccessoryState
-	62,  // 148: tesla_protocol.CarServer.GetVehicleData.getChargeScheduleState:type_name -> tesla_protocol.CarServer.GetChargeScheduleState
-	63,  // 149: tesla_protocol.CarServer.GetVehicleData.getPreconditioningScheduleState:type_name -> tesla_protocol.CarServer.GetPreconditioningScheduleState
-	34,  // 150: tesla_protocol.CarServer.GetVehicleData.getSohState:type_name -> tesla_protocol.CarServer.GetSohState
-	35,  // 151: tesla_protocol.CarServer.GetVehicleData.getVehicleDetailState:type_name -> tesla_protocol.CarServer.GetVehicleDetailState
-	53,  // 152: tesla_protocol.CarServer.GetVehicleData.getTirePressureState:type_name -> tesla_protocol.CarServer.GetTirePressureState
-	54,  // 153: tesla_protocol.CarServer.GetVehicleData.getMediaState:type_name -> tesla_protocol.CarServer.GetMediaState
-	55,  // 154: tesla_protocol.CarServer.GetVehicleData.getMediaDetailState:type_name -> tesla_protocol.CarServer.GetMediaDetailState
-	56,  // 155: tesla_protocol.CarServer.GetVehicleData.getSoftwareUpdateState:type_name -> tesla_protocol.CarServer.GetSoftwareUpdateState
-	37,  // 156: tesla_protocol.CarServer.GetVehicleData.getVehicleState:type_name -> tesla_protocol.CarServer.GetVehicleState
-	64,  // 157: tesla_protocol.CarServer.GetVehicleData.getParentalControlsState:type_name -> tesla_protocol.CarServer.GetParentalControlsState
-	38,  // 158: tesla_protocol.CarServer.GetVehicleData.getAlertState:type_name -> tesla_protocol.CarServer.GetAlertState
-	39,  // 159: tesla_protocol.CarServer.GetVehicleData.getLightShowState:type_name -> tesla_protocol.CarServer.GetLightShowState
-	40,  // 160: tesla_protocol.CarServer.GetVehicleData.getVehicleImageState:type_name -> tesla_protocol.CarServer.GetVehicleImageState
-	41,  // 161: tesla_protocol.CarServer.GetVehicleData.getSuspensionState:type_name -> tesla_protocol.CarServer.GetSuspensionState
-	42,  // 162: tesla_protocol.CarServer.GetVehicleData.getChildPresenceDetectionState:type_name -> tesla_protocol.CarServer.GetChildPresenceDetectionState
-	43,  // 163: tesla_protocol.CarServer.GetVehicleData.getDisplayState:type_name -> tesla_protocol.CarServer.GetDisplayState
-	31,  // 164: tesla_protocol.CarServer.GetVehicleData.getKeepOnAccessoryPortsState:type_name -> tesla_protocol.CarServer.GetKeepOnAccessoryPortsState
-	45,  // 165: tesla_protocol.CarServer.GetVehicleImageState.imageRequests:type_name -> tesla_protocol.CarServer.VehicleImageRequest
-	3,   // 166: tesla_protocol.CarServer.VehicleImageRequest.dataType:type_name -> tesla_protocol.CarServer.VehicleImageRequest.Type
-	248, // 167: tesla_protocol.CarServer.VehicleImageRequest.imageType:type_name -> tesla_protocol.CarServer.VehicleImageStateType
-	44,  // 168: tesla_protocol.CarServer.VehicleImageRequest.chunkRequest:type_name -> tesla_protocol.CarServer.VehicleImageDataChunkRequest
-	248, // 169: tesla_protocol.CarServer.MobileImageUploadParams.imageType:type_name -> tesla_protocol.CarServer.VehicleImageStateType
-	47,  // 170: tesla_protocol.CarServer.PrepareMobileUploadAction.uploadParams:type_name -> tesla_protocol.CarServer.MobileUploadParams
-	46,  // 171: tesla_protocol.CarServer.PrepareMobileUploadAction.imageParams:type_name -> tesla_protocol.CarServer.MobileImageUploadParams
-	4,   // 172: tesla_protocol.CarServer.PrepareMobileUploadResponse.status:type_name -> tesla_protocol.CarServer.PrepareMobileUploadResponse.Status
-	5,   // 173: tesla_protocol.CarServer.PutMobileUploadChunkResponse.status:type_name -> tesla_protocol.CarServer.PutMobileUploadChunkResponse.Status
-	6,   // 174: tesla_protocol.CarServer.DogModeLiveActivityData.disabledReason:type_name -> tesla_protocol.CarServer.DogModeLiveActivityData.DisabledReason
-	227, // 175: tesla_protocol.CarServer.DogModeLiveActivityData.interiorImage:type_name -> tesla_protocol.CarServer.DogModeLiveActivityData.DogModeImageData
-	249, // 176: tesla_protocol.CarServer.DogModeLiveActivityData.timestamp:type_name -> google.protobuf.Timestamp
-	250, // 177: tesla_protocol.CarServer.DogModeLiveActivityData.faultState:type_name -> tesla_protocol.CarServer.ClimateState.DogModeState
-	21,  // 178: tesla_protocol.CarServer.DogModeLiveActivityData.temperatureUnit:type_name -> tesla_protocol.CarServer.SetTemperatureUnitAction.Unit
-	85,  // 179: tesla_protocol.CarServer.Response.actionStatus:type_name -> tesla_protocol.CarServer.ActionStatus
-	251, // 180: tesla_protocol.CarServer.Response.vehicleData:type_name -> tesla_protocol.CarServer.VehicleData
-	252, // 181: tesla_protocol.CarServer.Response.getSessionInfoResponse:type_name -> tesla_protocol.Signatures.SessionInfo
-	141, // 182: tesla_protocol.CarServer.Response.streamMessage:type_name -> tesla_protocol.CarServer.StreamMessage
-	100, // 183: tesla_protocol.CarServer.Response.getNearbyChargingSites:type_name -> tesla_protocol.CarServer.NearbyChargingSites
-	67,  // 184: tesla_protocol.CarServer.Response.vehicleDataSubscriptionResponse:type_name -> tesla_protocol.CarServer.VehicleDataSubscriptionResponse
-	68,  // 185: tesla_protocol.CarServer.Response.vitalsSubscriptionResponse:type_name -> tesla_protocol.CarServer.VitalsSubscriptionResponse
-	121, // 186: tesla_protocol.CarServer.Response.ping:type_name -> tesla_protocol.CarServer.Ping
-	69,  // 187: tesla_protocol.CarServer.Response.piiKeyResponse:type_name -> tesla_protocol.CarServer.PiiKeyResponse
-	70,  // 188: tesla_protocol.CarServer.Response.pseudonymSyncResponse:type_name -> tesla_protocol.CarServer.PseudonymSyncResponse
-	84,  // 189: tesla_protocol.CarServer.Response.getRateTariffResponse:type_name -> tesla_protocol.CarServer.GetRateTariffResponse
-	71,  // 190: tesla_protocol.CarServer.Response.navigationRouteResponse:type_name -> tesla_protocol.CarServer.NavigationRouteResponse
-	72,  // 191: tesla_protocol.CarServer.Response.getManagedChargingSitesResponse:type_name -> tesla_protocol.CarServer.GetManagedChargingSitesResponse
-	169, // 192: tesla_protocol.CarServer.Response.getChargeOnSolarFeatureResponse:type_name -> tesla_protocol.CarServer.GetChargeOnSolarFeatureResponse
-	75,  // 193: tesla_protocol.CarServer.Response.addManagedChargingSiteResponse:type_name -> tesla_protocol.CarServer.AddManagedChargingSiteResponse
-	78,  // 194: tesla_protocol.CarServer.Response.getMessagesResponse:type_name -> tesla_protocol.CarServer.GetMessagesResponse
-	80,  // 195: tesla_protocol.CarServer.Response.getLocalProfilesResponse:type_name -> tesla_protocol.CarServer.GetLocalProfilesResponse
-	82,  // 196: tesla_protocol.CarServer.Response.keysInfoResponse:type_name -> tesla_protocol.CarServer.KeysInfoResponse
-	83,  // 197: tesla_protocol.CarServer.Response.bandwidthTestResponse:type_name -> tesla_protocol.CarServer.BandwidthTestResponse
-	49,  // 198: tesla_protocol.CarServer.Response.prepareMobileUploadResponse:type_name -> tesla_protocol.CarServer.PrepareMobileUploadResponse
-	51,  // 199: tesla_protocol.CarServer.Response.putMobileUploadChunkResponse:type_name -> tesla_protocol.CarServer.PutMobileUploadChunkResponse
-	69,  // 200: tesla_protocol.CarServer.VehicleDataSubscriptionResponse.pii_key_response:type_name -> tesla_protocol.CarServer.PiiKeyResponse
-	249, // 201: tesla_protocol.CarServer.PiiKeyResponse.pii_key_expiration:type_name -> google.protobuf.Timestamp
-	249, // 202: tesla_protocol.CarServer.PiiKeyResponse.subscriber_public_key_expiration:type_name -> google.protobuf.Timestamp
-	228, // 203: tesla_protocol.CarServer.NavigationRouteResponse.traffic_detail:type_name -> tesla_protocol.CarServer.NavigationRouteResponse.TrafficDetail
-	159, // 204: tesla_protocol.CarServer.GetManagedChargingSitesResponse.sites:type_name -> tesla_protocol.CarServer.ManagedChargingSite
-	73,  // 205: tesla_protocol.CarServer.AddManagedChargingSiteResponse.added_or_updated:type_name -> tesla_protocol.CarServer.ManagedChargingSiteAddedOrUpdated
-	74,  // 206: tesla_protocol.CarServer.AddManagedChargingSiteResponse.existing_site_nearby:type_name -> tesla_protocol.CarServer.ExistingManagedChargingSiteNearby
-	76,  // 207: tesla_protocol.CarServer.MobileAppMessage.request_tesla_auth_command:type_name -> tesla_protocol.CarServer.RequestTeslaAuthCommand
-	77,  // 208: tesla_protocol.CarServer.GetMessagesResponse.mobile_app_messages:type_name -> tesla_protocol.CarServer.MobileAppMessage
-	79,  // 209: tesla_protocol.CarServer.GetLocalProfilesResponse.profiles:type_name -> tesla_protocol.CarServer.Profile
-	249, // 210: tesla_protocol.CarServer.KeyInfo.last_seen:type_name -> google.protobuf.Timestamp
-	253, // 211: tesla_protocol.CarServer.KeyInfo.role:type_name -> tesla_protocol.Keys.Role
-	254, // 212: tesla_protocol.CarServer.KeyInfo.form_factor:type_name -> tesla_protocol.VCSEC.KeyFormFactor
-	81,  // 213: tesla_protocol.CarServer.KeysInfoResponse.keys_info:type_name -> tesla_protocol.CarServer.KeyInfo
-	153, // 214: tesla_protocol.CarServer.GetRateTariffResponse.tariff_document:type_name -> tesla_protocol.CarServer.SetRateTariffRequest
-	238, // 215: tesla_protocol.CarServer.GetRateTariffResponse.seasons:type_name -> tesla_protocol.CarServer.SetRateTariffRequest.Seasons
-	243, // 216: tesla_protocol.CarServer.GetRateTariffResponse.tariff:type_name -> tesla_protocol.CarServer.SetRateTariffRequest.Tariff
-	0,   // 217: tesla_protocol.CarServer.ActionStatus.result:type_name -> tesla_protocol.CarServer.OperationStatus_E
-	86,  // 218: tesla_protocol.CarServer.ActionStatus.result_reason:type_name -> tesla_protocol.CarServer.ResultReason
-	255, // 219: tesla_protocol.CarServer.ChargingStartStopAction.unknown:type_name -> tesla_protocol.CarServer.Void
-	255, // 220: tesla_protocol.CarServer.ChargingStartStopAction.start:type_name -> tesla_protocol.CarServer.Void
-	255, // 221: tesla_protocol.CarServer.ChargingStartStopAction.start_standard:type_name -> tesla_protocol.CarServer.Void
-	255, // 222: tesla_protocol.CarServer.ChargingStartStopAction.start_max_range:type_name -> tesla_protocol.CarServer.Void
-	255, // 223: tesla_protocol.CarServer.ChargingStartStopAction.stop:type_name -> tesla_protocol.CarServer.Void
-	229, // 224: tesla_protocol.CarServer.HvacSeatHeaterActions.hvacSeatHeaterAction:type_name -> tesla_protocol.CarServer.HvacSeatHeaterActions.HvacSeatHeaterAction
-	230, // 225: tesla_protocol.CarServer.HvacSeatCoolerActions.hvacSeatCoolerAction:type_name -> tesla_protocol.CarServer.HvacSeatCoolerActions.HvacSeatCoolerAction
-	10,  // 226: tesla_protocol.CarServer.HvacSetPreconditioningMaxAction.manual_override_mode:type_name -> tesla_protocol.CarServer.HvacSetPreconditioningMaxAction.ManualOverrideMode_E
-	231, // 227: tesla_protocol.CarServer.HvacTemperatureAdjustmentAction.level:type_name -> tesla_protocol.CarServer.HvacTemperatureAdjustmentAction.Temperature
-	232, // 228: tesla_protocol.CarServer.HvacTemperatureAdjustmentAction.hvac_temperature_zone:type_name -> tesla_protocol.CarServer.HvacTemperatureAdjustmentAction.HvacTemperatureZone
-	249, // 229: tesla_protocol.CarServer.NearbyChargingSites.timestamp:type_name -> google.protobuf.Timestamp
-	101, // 230: tesla_protocol.CarServer.NearbyChargingSites.destination_charging:type_name -> tesla_protocol.CarServer.DestinationCharging
-	102, // 231: tesla_protocol.CarServer.NearbyChargingSites.superchargers:type_name -> tesla_protocol.CarServer.Superchargers
-	256, // 232: tesla_protocol.CarServer.DestinationCharging.location:type_name -> tesla_protocol.CarServer.LatLong
-	256, // 233: tesla_protocol.CarServer.Superchargers.location:type_name -> tesla_protocol.CarServer.LatLong
-	257, // 234: tesla_protocol.CarServer.MediaPlayAction.media_playback_status:type_name -> tesla_protocol.CarServer.MediaPlaybackStatus
-	255, // 235: tesla_protocol.CarServer.VehicleControlSunroofOpenCloseAction.vent:type_name -> tesla_protocol.CarServer.Void
-	255, // 236: tesla_protocol.CarServer.VehicleControlSunroofOpenCloseAction.close:type_name -> tesla_protocol.CarServer.Void
-	255, // 237: tesla_protocol.CarServer.VehicleControlSunroofOpenCloseAction.open:type_name -> tesla_protocol.CarServer.Void
-	256, // 238: tesla_protocol.CarServer.VehicleControlTriggerHomelinkAction.location:type_name -> tesla_protocol.CarServer.LatLong
-	255, // 239: tesla_protocol.CarServer.VehicleControlWindowAction.unknown:type_name -> tesla_protocol.CarServer.Void
-	255, // 240: tesla_protocol.CarServer.VehicleControlWindowAction.vent:type_name -> tesla_protocol.CarServer.Void
-	255, // 241: tesla_protocol.CarServer.VehicleControlWindowAction.close:type_name -> tesla_protocol.CarServer.Void
-	233, // 242: tesla_protocol.CarServer.AutoSeatClimateAction.carseat:type_name -> tesla_protocol.CarServer.AutoSeatClimateAction.CarSeat
-	249, // 243: tesla_protocol.CarServer.Ping.local_timestamp:type_name -> google.protobuf.Timestamp
-	249, // 244: tesla_protocol.CarServer.Ping.last_remote_timestamp:type_name -> google.protobuf.Timestamp
-	258, // 245: tesla_protocol.CarServer.ScheduledDepartureAction.preconditioning_times:type_name -> tesla_protocol.CarServer.PreconditioningTimes
-	259, // 246: tesla_protocol.CarServer.ScheduledDepartureAction.off_peak_charging_times:type_name -> tesla_protocol.CarServer.OffPeakChargingTimes
-	12,  // 247: tesla_protocol.CarServer.HvacClimateKeeperAction.ClimateKeeperAction:type_name -> tesla_protocol.CarServer.HvacClimateKeeperAction.ClimateKeeperAction_E
-	13,  // 248: tesla_protocol.CarServer.HvacClimateKeeperAction.manual_override_mode:type_name -> tesla_protocol.CarServer.HvacClimateKeeperAction.ManualOverrideMode_E
-	260, // 249: tesla_protocol.CarServer.SetCopTempAction.copActivationTemp:type_name -> tesla_protocol.CarServer.ClimateState.CopActivationTemp
-	2,   // 250: tesla_protocol.CarServer.NavigationRequest.order:type_name -> tesla_protocol.CarServer.RemoteNavTripOrder_E
-	2,   // 251: tesla_protocol.CarServer.NavigationSuperchargerRequest.remote_nav_trip_order:type_name -> tesla_protocol.CarServer.RemoteNavTripOrder_E
-	234, // 252: tesla_protocol.CarServer.VehicleDataSubscription.pii_key_request:type_name -> tesla_protocol.CarServer.VehicleDataSubscription.PiiKeyRequest
-	249, // 253: tesla_protocol.CarServer.VehicleDataAck.charge_state_timestamp:type_name -> google.protobuf.Timestamp
-	249, // 254: tesla_protocol.CarServer.VehicleDataAck.climate_state_timestamp:type_name -> google.protobuf.Timestamp
-	249, // 255: tesla_protocol.CarServer.VehicleDataAck.closures_state_timestamp:type_name -> google.protobuf.Timestamp
-	249, // 256: tesla_protocol.CarServer.VehicleDataAck.drive_state_timestamp:type_name -> google.protobuf.Timestamp
-	249, // 257: tesla_protocol.CarServer.VehicleDataAck.gui_settings_timestamp:type_name -> google.protobuf.Timestamp
-	249, // 258: tesla_protocol.CarServer.VehicleDataAck.location_state_timestamp:type_name -> google.protobuf.Timestamp
-	249, // 259: tesla_protocol.CarServer.VehicleDataAck.vehicle_config_timestamp:type_name -> google.protobuf.Timestamp
-	249, // 260: tesla_protocol.CarServer.VehicleDataAck.vehicle_state_timestamp:type_name -> google.protobuf.Timestamp
-	249, // 261: tesla_protocol.CarServer.VehicleDataAck.parked_accessory_state_timestamp:type_name -> google.protobuf.Timestamp
-	249, // 262: tesla_protocol.CarServer.VehicleDataAck.charge_schedule_state_timestamp:type_name -> google.protobuf.Timestamp
-	249, // 263: tesla_protocol.CarServer.VehicleDataAck.preconditioning_schedule_state_timestamp:type_name -> google.protobuf.Timestamp
-	249, // 264: tesla_protocol.CarServer.VehicleDataAck.alert_state_timestamp:type_name -> google.protobuf.Timestamp
-	249, // 265: tesla_protocol.CarServer.VehicleDataAck.suspension_state_timestamp:type_name -> google.protobuf.Timestamp
-	249, // 266: tesla_protocol.CarServer.VehicleDataAck.display_state_timestamp:type_name -> google.protobuf.Timestamp
-	249, // 267: tesla_protocol.CarServer.PiiKeyRequest.pii_key_expiration:type_name -> google.protobuf.Timestamp
-	2,   // 268: tesla_protocol.CarServer.NavigationGpsRequest.order:type_name -> tesla_protocol.CarServer.RemoteNavTripOrder_E
-	241, // 269: tesla_protocol.CarServer.SetRateTariffRequest.daily_charges:type_name -> tesla_protocol.CarServer.SetRateTariffRequest.DailyCharge
-	242, // 270: tesla_protocol.CarServer.SetRateTariffRequest.demand_charges:type_name -> tesla_protocol.CarServer.SetRateTariffRequest.Charges
-	242, // 271: tesla_protocol.CarServer.SetRateTariffRequest.daily_demand_charges:type_name -> tesla_protocol.CarServer.SetRateTariffRequest.Charges
-	242, // 272: tesla_protocol.CarServer.SetRateTariffRequest.energy_charges:type_name -> tesla_protocol.CarServer.SetRateTariffRequest.Charges
-	238, // 273: tesla_protocol.CarServer.SetRateTariffRequest.seasons:type_name -> tesla_protocol.CarServer.SetRateTariffRequest.Seasons
-	243, // 274: tesla_protocol.CarServer.SetRateTariffRequest.tariff:type_name -> tesla_protocol.CarServer.SetRateTariffRequest.Tariff
-	159, // 275: tesla_protocol.CarServer.AddManagedChargingSiteRequest.site:type_name -> tesla_protocol.CarServer.ManagedChargingSite
-	160, // 276: tesla_protocol.CarServer.ManagedChargingSite.manager_type:type_name -> tesla_protocol.CarServer.ManagerType
-	256, // 277: tesla_protocol.CarServer.ManagedChargingSite.lat_lon:type_name -> tesla_protocol.CarServer.LatLong
-	161, // 278: tesla_protocol.CarServer.ManagerType.site_controller:type_name -> tesla_protocol.CarServer.SiteController
-	261, // 279: tesla_protocol.CarServer.StwHeatLevelAction.stw_heat_level:type_name -> tesla_protocol.CarServer.StwHeatLevel
-	170, // 280: tesla_protocol.CarServer.UpdateChargeOnSolarFeatureRequest.charge_on_solar:type_name -> tesla_protocol.CarServer.ChargeOnSolarFeature
-	170, // 281: tesla_protocol.CarServer.GetChargeOnSolarFeatureResponse.charge_on_solar:type_name -> tesla_protocol.CarServer.ChargeOnSolarFeature
-	14,  // 282: tesla_protocol.CarServer.SetOutletsOnOffAction.outlet_request:type_name -> tesla_protocol.CarServer.SetOutletsOnOffAction.OutletRequest
-	15,  // 283: tesla_protocol.CarServer.SetPowerFeedOnOffAction.power_feed_request:type_name -> tesla_protocol.CarServer.SetPowerFeedOnOffAction.PowerFeedRequest
-	244, // 284: tesla_protocol.CarServer.NavigationWaypointsRequest.trip_plan_options:type_name -> tesla_protocol.CarServer.NavigationWaypointsRequest.TripPlanOptions
-	16,  // 285: tesla_protocol.CarServer.SetPowershareFeatureAction.powershare_feature_request:type_name -> tesla_protocol.CarServer.SetPowershareFeatureAction.PowershareFeatureRequest
-	17,  // 286: tesla_protocol.CarServer.SetPowershareRequestAction.powershare_request:type_name -> tesla_protocol.CarServer.SetPowershareRequestAction.PowershareRequest
-	18,  // 287: tesla_protocol.CarServer.SetZoneLightRequestAction.zone_light_request:type_name -> tesla_protocol.CarServer.SetZoneLightRequestAction.ZoneLightRequest
-	2,   // 288: tesla_protocol.CarServer.NavigationGpsDestinationRequest.order:type_name -> tesla_protocol.CarServer.RemoteNavTripOrder_E
-	19,  // 289: tesla_protocol.CarServer.ParentalControlsEnableSettingsAction.setting:type_name -> tesla_protocol.CarServer.ParentalControlsEnableSettingsAction.ParentalControlsSetting_E
-	20,  // 290: tesla_protocol.CarServer.SetSuspensionLevelAction.suspension_level:type_name -> tesla_protocol.CarServer.SetSuspensionLevelAction.SuspensionLevel
-	21,  // 291: tesla_protocol.CarServer.SetTemperatureUnitAction.unit:type_name -> tesla_protocol.CarServer.SetTemperatureUnitAction.Unit
-	22,  // 292: tesla_protocol.CarServer.SetDistanceUnitAction.unit:type_name -> tesla_protocol.CarServer.SetDistanceUnitAction.Unit
-	23,  // 293: tesla_protocol.CarServer.SetTimeDisplayFormatAction.format:type_name -> tesla_protocol.CarServer.SetTimeDisplayFormatAction.Format
-	24,  // 294: tesla_protocol.CarServer.SetTirePressureUnitAction.unit:type_name -> tesla_protocol.CarServer.SetTirePressureUnitAction.Unit
-	25,  // 295: tesla_protocol.CarServer.SetEnergyDisplayFormatAction.format:type_name -> tesla_protocol.CarServer.SetEnergyDisplayFormatAction.Format
-	22,  // 296: tesla_protocol.CarServer.PhoneUnitPreferences.distance_unit:type_name -> tesla_protocol.CarServer.SetDistanceUnitAction.Unit
-	21,  // 297: tesla_protocol.CarServer.PhoneUnitPreferences.temperature_unit:type_name -> tesla_protocol.CarServer.SetTemperatureUnitAction.Unit
-	26,  // 298: tesla_protocol.CarServer.SetPhoneSettingPreferencesAction.font_size:type_name -> tesla_protocol.CarServer.SetPhoneSettingPreferencesAction.FontSize
-	218, // 299: tesla_protocol.CarServer.SetPhoneSettingPreferencesAction.unit_preferences:type_name -> tesla_protocol.CarServer.PhoneUnitPreferences
-	262, // 300: tesla_protocol.CarServer.SetKeepOnCabin12vPortAction.keepOnMode:type_name -> tesla_protocol.CarServer.KeepOnAccessoryPortRequest
-	262, // 301: tesla_protocol.CarServer.SetKeepOnCabin48vPortAction.keepOnMode:type_name -> tesla_protocol.CarServer.KeepOnAccessoryPortRequest
-	255, // 302: tesla_protocol.CarServer.ManualPreconditioningAction.start:type_name -> tesla_protocol.CarServer.Void
-	255, // 303: tesla_protocol.CarServer.ManualPreconditioningAction.stop:type_name -> tesla_protocol.CarServer.Void
-	7,   // 304: tesla_protocol.CarServer.NavigationRouteResponse.TrafficDetail.traffic_status:type_name -> tesla_protocol.CarServer.NavigationRouteResponse.TrafficStatus
-	255, // 305: tesla_protocol.CarServer.HvacSeatHeaterActions.HvacSeatHeaterAction.SEAT_HEATER_UNKNOWN:type_name -> tesla_protocol.CarServer.Void
-	255, // 306: tesla_protocol.CarServer.HvacSeatHeaterActions.HvacSeatHeaterAction.SEAT_HEATER_OFF:type_name -> tesla_protocol.CarServer.Void
-	255, // 307: tesla_protocol.CarServer.HvacSeatHeaterActions.HvacSeatHeaterAction.SEAT_HEATER_LOW:type_name -> tesla_protocol.CarServer.Void
-	255, // 308: tesla_protocol.CarServer.HvacSeatHeaterActions.HvacSeatHeaterAction.SEAT_HEATER_MED:type_name -> tesla_protocol.CarServer.Void
-	255, // 309: tesla_protocol.CarServer.HvacSeatHeaterActions.HvacSeatHeaterAction.SEAT_HEATER_HIGH:type_name -> tesla_protocol.CarServer.Void
-	255, // 310: tesla_protocol.CarServer.HvacSeatHeaterActions.HvacSeatHeaterAction.CAR_SEAT_UNKNOWN:type_name -> tesla_protocol.CarServer.Void
-	255, // 311: tesla_protocol.CarServer.HvacSeatHeaterActions.HvacSeatHeaterAction.CAR_SEAT_FRONT_LEFT:type_name -> tesla_protocol.CarServer.Void
-	255, // 312: tesla_protocol.CarServer.HvacSeatHeaterActions.HvacSeatHeaterAction.CAR_SEAT_FRONT_RIGHT:type_name -> tesla_protocol.CarServer.Void
-	255, // 313: tesla_protocol.CarServer.HvacSeatHeaterActions.HvacSeatHeaterAction.CAR_SEAT_REAR_LEFT:type_name -> tesla_protocol.CarServer.Void
-	255, // 314: tesla_protocol.CarServer.HvacSeatHeaterActions.HvacSeatHeaterAction.CAR_SEAT_REAR_LEFT_BACK:type_name -> tesla_protocol.CarServer.Void
-	255, // 315: tesla_protocol.CarServer.HvacSeatHeaterActions.HvacSeatHeaterAction.CAR_SEAT_REAR_CENTER:type_name -> tesla_protocol.CarServer.Void
-	255, // 316: tesla_protocol.CarServer.HvacSeatHeaterActions.HvacSeatHeaterAction.CAR_SEAT_REAR_RIGHT:type_name -> tesla_protocol.CarServer.Void
-	255, // 317: tesla_protocol.CarServer.HvacSeatHeaterActions.HvacSeatHeaterAction.CAR_SEAT_REAR_RIGHT_BACK:type_name -> tesla_protocol.CarServer.Void
-	255, // 318: tesla_protocol.CarServer.HvacSeatHeaterActions.HvacSeatHeaterAction.CAR_SEAT_THIRD_ROW_LEFT:type_name -> tesla_protocol.CarServer.Void
-	255, // 319: tesla_protocol.CarServer.HvacSeatHeaterActions.HvacSeatHeaterAction.CAR_SEAT_THIRD_ROW_RIGHT:type_name -> tesla_protocol.CarServer.Void
-	8,   // 320: tesla_protocol.CarServer.HvacSeatCoolerActions.HvacSeatCoolerAction.seat_cooler_level:type_name -> tesla_protocol.CarServer.HvacSeatCoolerActions.HvacSeatCoolerLevel_E
-	9,   // 321: tesla_protocol.CarServer.HvacSeatCoolerActions.HvacSeatCoolerAction.seat_position:type_name -> tesla_protocol.CarServer.HvacSeatCoolerActions.HvacSeatCoolerPosition_E
-	255, // 322: tesla_protocol.CarServer.HvacTemperatureAdjustmentAction.Temperature.TEMP_UNKNOWN:type_name -> tesla_protocol.CarServer.Void
-	255, // 323: tesla_protocol.CarServer.HvacTemperatureAdjustmentAction.Temperature.TEMP_MIN:type_name -> tesla_protocol.CarServer.Void
-	255, // 324: tesla_protocol.CarServer.HvacTemperatureAdjustmentAction.Temperature.TEMP_MAX:type_name -> tesla_protocol.CarServer.Void
-	255, // 325: tesla_protocol.CarServer.HvacTemperatureAdjustmentAction.HvacTemperatureZone.TEMP_ZONE_UNKNOWN:type_name -> tesla_protocol.CarServer.Void
-	255, // 326: tesla_protocol.CarServer.HvacTemperatureAdjustmentAction.HvacTemperatureZone.TEMP_ZONE_FRONT_LEFT:type_name -> tesla_protocol.CarServer.Void
-	255, // 327: tesla_protocol.CarServer.HvacTemperatureAdjustmentAction.HvacTemperatureZone.TEMP_ZONE_FRONT_RIGHT:type_name -> tesla_protocol.CarServer.Void
-	255, // 328: tesla_protocol.CarServer.HvacTemperatureAdjustmentAction.HvacTemperatureZone.TEMP_ZONE_REAR:type_name -> tesla_protocol.CarServer.Void
-	11,  // 329: tesla_protocol.CarServer.AutoSeatClimateAction.CarSeat.seat_position:type_name -> tesla_protocol.CarServer.AutoSeatClimateAction.AutoSeatPosition_E
-	235, // 330: tesla_protocol.CarServer.SetRateTariffRequest.TOUPeriods.ON_PEAK:type_name -> tesla_protocol.CarServer.SetRateTariffRequest.TOUPeriod
-	235, // 331: tesla_protocol.CarServer.SetRateTariffRequest.TOUPeriods.PARTIAL_PEAK:type_name -> tesla_protocol.CarServer.SetRateTariffRequest.TOUPeriod
-	235, // 332: tesla_protocol.CarServer.SetRateTariffRequest.TOUPeriods.OFF_PEAK:type_name -> tesla_protocol.CarServer.SetRateTariffRequest.TOUPeriod
-	235, // 333: tesla_protocol.CarServer.SetRateTariffRequest.TOUPeriods.SUPER_OFF_PEAK:type_name -> tesla_protocol.CarServer.SetRateTariffRequest.TOUPeriod
-	236, // 334: tesla_protocol.CarServer.SetRateTariffRequest.Season.tou_periods:type_name -> tesla_protocol.CarServer.SetRateTariffRequest.TOUPeriods
-	237, // 335: tesla_protocol.CarServer.SetRateTariffRequest.Seasons.Summer:type_name -> tesla_protocol.CarServer.SetRateTariffRequest.Season
-	237, // 336: tesla_protocol.CarServer.SetRateTariffRequest.Seasons.Winter:type_name -> tesla_protocol.CarServer.SetRateTariffRequest.Season
-	237, // 337: tesla_protocol.CarServer.SetRateTariffRequest.Seasons.Season3:type_name -> tesla_protocol.CarServer.SetRateTariffRequest.Season
-	237, // 338: tesla_protocol.CarServer.SetRateTariffRequest.Seasons.Season4:type_name -> tesla_protocol.CarServer.SetRateTariffRequest.Season
-	237, // 339: tesla_protocol.CarServer.SetRateTariffRequest.Seasons.Season5:type_name -> tesla_protocol.CarServer.SetRateTariffRequest.Season
-	239, // 340: tesla_protocol.CarServer.SetRateTariffRequest.Charges.ALL:type_name -> tesla_protocol.CarServer.SetRateTariffRequest.FixedCharge
-	240, // 341: tesla_protocol.CarServer.SetRateTariffRequest.Charges.Summer:type_name -> tesla_protocol.CarServer.SetRateTariffRequest.RateBand
-	240, // 342: tesla_protocol.CarServer.SetRateTariffRequest.Charges.Winter:type_name -> tesla_protocol.CarServer.SetRateTariffRequest.RateBand
-	240, // 343: tesla_protocol.CarServer.SetRateTariffRequest.Charges.Season3:type_name -> tesla_protocol.CarServer.SetRateTariffRequest.RateBand
-	240, // 344: tesla_protocol.CarServer.SetRateTariffRequest.Charges.Season4:type_name -> tesla_protocol.CarServer.SetRateTariffRequest.RateBand
-	240, // 345: tesla_protocol.CarServer.SetRateTariffRequest.Charges.Season5:type_name -> tesla_protocol.CarServer.SetRateTariffRequest.RateBand
-	241, // 346: tesla_protocol.CarServer.SetRateTariffRequest.Tariff.daily_charges:type_name -> tesla_protocol.CarServer.SetRateTariffRequest.DailyCharge
-	242, // 347: tesla_protocol.CarServer.SetRateTariffRequest.Tariff.demand_charges:type_name -> tesla_protocol.CarServer.SetRateTariffRequest.Charges
-	242, // 348: tesla_protocol.CarServer.SetRateTariffRequest.Tariff.daily_demand_charges:type_name -> tesla_protocol.CarServer.SetRateTariffRequest.Charges
-	242, // 349: tesla_protocol.CarServer.SetRateTariffRequest.Tariff.energy_charges:type_name -> tesla_protocol.CarServer.SetRateTariffRequest.Charges
-	238, // 350: tesla_protocol.CarServer.SetRateTariffRequest.Tariff.seasons:type_name -> tesla_protocol.CarServer.SetRateTariffRequest.Seasons
-	351, // [351:351] is the sub-list for method output_type
-	351, // [351:351] is the sub-list for method input_type
-	351, // [351:351] is the sub-list for extension type_name
-	351, // [351:351] is the sub-list for extension extendee
-	0,   // [0:351] is the sub-list for field type_name
+	34,  // 0: tesla_protocol.CarServer.Action.vehicleAction:type_name -> tesla_protocol.CarServer.VehicleAction
+	35,  // 1: tesla_protocol.CarServer.VehicleAction.getVehicleData:type_name -> tesla_protocol.CarServer.GetVehicleData
+	152, // 2: tesla_protocol.CarServer.VehicleAction.remoteStartDrive:type_name -> tesla_protocol.CarServer.RemoteStartDrive
+	153, // 3: tesla_protocol.CarServer.VehicleAction.createStreamSession:type_name -> tesla_protocol.CarServer.CreateStreamSession
+	154, // 4: tesla_protocol.CarServer.VehicleAction.streamMessage:type_name -> tesla_protocol.CarServer.StreamMessage
+	101, // 5: tesla_protocol.CarServer.VehicleAction.chargingSetLimitAction:type_name -> tesla_protocol.CarServer.ChargingSetLimitAction
+	102, // 6: tesla_protocol.CarServer.VehicleAction.chargingStartStopAction:type_name -> tesla_protocol.CarServer.ChargingStartStopAction
+	103, // 7: tesla_protocol.CarServer.VehicleAction.drivingClearSpeedLimitPinAction:type_name -> tesla_protocol.CarServer.DrivingClearSpeedLimitPinAction
+	104, // 8: tesla_protocol.CarServer.VehicleAction.drivingSetSpeedLimitAction:type_name -> tesla_protocol.CarServer.DrivingSetSpeedLimitAction
+	105, // 9: tesla_protocol.CarServer.VehicleAction.drivingSpeedLimitAction:type_name -> tesla_protocol.CarServer.DrivingSpeedLimitAction
+	106, // 10: tesla_protocol.CarServer.VehicleAction.hvacAutoAction:type_name -> tesla_protocol.CarServer.HvacAutoAction
+	109, // 11: tesla_protocol.CarServer.VehicleAction.hvacSetPreconditioningMaxAction:type_name -> tesla_protocol.CarServer.HvacSetPreconditioningMaxAction
+	110, // 12: tesla_protocol.CarServer.VehicleAction.hvacSteeringWheelHeaterAction:type_name -> tesla_protocol.CarServer.HvacSteeringWheelHeaterAction
+	111, // 13: tesla_protocol.CarServer.VehicleAction.hvacTemperatureAdjustmentAction:type_name -> tesla_protocol.CarServer.HvacTemperatureAdjustmentAction
+	116, // 14: tesla_protocol.CarServer.VehicleAction.mediaPlayAction:type_name -> tesla_protocol.CarServer.MediaPlayAction
+	117, // 15: tesla_protocol.CarServer.VehicleAction.mediaUpdateVolume:type_name -> tesla_protocol.CarServer.MediaUpdateVolume
+	118, // 16: tesla_protocol.CarServer.VehicleAction.mediaNextFavorite:type_name -> tesla_protocol.CarServer.MediaNextFavorite
+	119, // 17: tesla_protocol.CarServer.VehicleAction.mediaPreviousFavorite:type_name -> tesla_protocol.CarServer.MediaPreviousFavorite
+	120, // 18: tesla_protocol.CarServer.VehicleAction.mediaNextTrack:type_name -> tesla_protocol.CarServer.MediaNextTrack
+	121, // 19: tesla_protocol.CarServer.VehicleAction.mediaPreviousTrack:type_name -> tesla_protocol.CarServer.MediaPreviousTrack
+	155, // 20: tesla_protocol.CarServer.VehicleAction.navigationRequest:type_name -> tesla_protocol.CarServer.NavigationRequest
+	156, // 21: tesla_protocol.CarServer.VehicleAction.navigationSuperchargerRequest:type_name -> tesla_protocol.CarServer.NavigationSuperchargerRequest
+	112, // 22: tesla_protocol.CarServer.VehicleAction.getNearbyChargingSites:type_name -> tesla_protocol.CarServer.GetNearbyChargingSites
+	157, // 23: tesla_protocol.CarServer.VehicleAction.uiSetUpcomingCalendarEntries:type_name -> tesla_protocol.CarServer.UiSetUpcomingCalendarEntries
+	122, // 24: tesla_protocol.CarServer.VehicleAction.vehicleControlCancelSoftwareUpdateAction:type_name -> tesla_protocol.CarServer.VehicleControlCancelSoftwareUpdateAction
+	123, // 25: tesla_protocol.CarServer.VehicleAction.vehicleControlFlashLightsAction:type_name -> tesla_protocol.CarServer.VehicleControlFlashLightsAction
+	124, // 26: tesla_protocol.CarServer.VehicleAction.vehicleControlHonkHornAction:type_name -> tesla_protocol.CarServer.VehicleControlHonkHornAction
+	125, // 27: tesla_protocol.CarServer.VehicleAction.vehicleControlResetValetPinAction:type_name -> tesla_protocol.CarServer.VehicleControlResetValetPinAction
+	126, // 28: tesla_protocol.CarServer.VehicleAction.vehicleControlScheduleSoftwareUpdateAction:type_name -> tesla_protocol.CarServer.VehicleControlScheduleSoftwareUpdateAction
+	127, // 29: tesla_protocol.CarServer.VehicleAction.vehicleControlSetSentryModeAction:type_name -> tesla_protocol.CarServer.VehicleControlSetSentryModeAction
+	128, // 30: tesla_protocol.CarServer.VehicleAction.vehicleControlSetValetModeAction:type_name -> tesla_protocol.CarServer.VehicleControlSetValetModeAction
+	129, // 31: tesla_protocol.CarServer.VehicleAction.vehicleControlSunroofOpenCloseAction:type_name -> tesla_protocol.CarServer.VehicleControlSunroofOpenCloseAction
+	130, // 32: tesla_protocol.CarServer.VehicleAction.vehicleControlTriggerHomelinkAction:type_name -> tesla_protocol.CarServer.VehicleControlTriggerHomelinkAction
+	131, // 33: tesla_protocol.CarServer.VehicleAction.vehicleControlWindowAction:type_name -> tesla_protocol.CarServer.VehicleControlWindowAction
+	132, // 34: tesla_protocol.CarServer.VehicleAction.hvacBioweaponModeAction:type_name -> tesla_protocol.CarServer.HvacBioweaponModeAction
+	107, // 35: tesla_protocol.CarServer.VehicleAction.hvacSeatHeaterActions:type_name -> tesla_protocol.CarServer.HvacSeatHeaterActions
+	158, // 36: tesla_protocol.CarServer.VehicleAction.vehicleDataSubscription:type_name -> tesla_protocol.CarServer.VehicleDataSubscription
+	159, // 37: tesla_protocol.CarServer.VehicleAction.vehicleDataAck:type_name -> tesla_protocol.CarServer.VehicleDataAck
+	160, // 38: tesla_protocol.CarServer.VehicleAction.vitalsSubscription:type_name -> tesla_protocol.CarServer.VitalsSubscription
+	161, // 39: tesla_protocol.CarServer.VehicleAction.vitalsAck:type_name -> tesla_protocol.CarServer.VitalsAck
+	135, // 40: tesla_protocol.CarServer.VehicleAction.scheduledChargingAction:type_name -> tesla_protocol.CarServer.ScheduledChargingAction
+	136, // 41: tesla_protocol.CarServer.VehicleAction.scheduledDepartureAction:type_name -> tesla_protocol.CarServer.ScheduledDepartureAction
+	139, // 42: tesla_protocol.CarServer.VehicleAction.setChargingAmpsAction:type_name -> tesla_protocol.CarServer.SetChargingAmpsAction
+	137, // 43: tesla_protocol.CarServer.VehicleAction.hvacClimateKeeperAction:type_name -> tesla_protocol.CarServer.HvacClimateKeeperAction
+	138, // 44: tesla_protocol.CarServer.VehicleAction.hvacRecirculationAction:type_name -> tesla_protocol.CarServer.HvacRecirculationAction
+	134, // 45: tesla_protocol.CarServer.VehicleAction.ping:type_name -> tesla_protocol.CarServer.Ping
+	162, // 46: tesla_protocol.CarServer.VehicleAction.dashcamSaveClipAction:type_name -> tesla_protocol.CarServer.DashcamSaveClipAction
+	133, // 47: tesla_protocol.CarServer.VehicleAction.autoSeatClimateAction:type_name -> tesla_protocol.CarServer.AutoSeatClimateAction
+	108, // 48: tesla_protocol.CarServer.VehicleAction.hvacSeatCoolerActions:type_name -> tesla_protocol.CarServer.HvacSeatCoolerActions
+	144, // 49: tesla_protocol.CarServer.VehicleAction.setCabinOverheatProtectionAction:type_name -> tesla_protocol.CarServer.SetCabinOverheatProtectionAction
+	163, // 50: tesla_protocol.CarServer.VehicleAction.piiKeyRequest:type_name -> tesla_protocol.CarServer.PiiKeyRequest
+	164, // 51: tesla_protocol.CarServer.VehicleAction.pseudonymSyncRequest:type_name -> tesla_protocol.CarServer.PseudonymSyncRequest
+	165, // 52: tesla_protocol.CarServer.VehicleAction.navigationGpsRequest:type_name -> tesla_protocol.CarServer.NavigationGpsRequest
+	145, // 53: tesla_protocol.CarServer.VehicleAction.setVehicleNameAction:type_name -> tesla_protocol.CarServer.SetVehicleNameAction
+	166, // 54: tesla_protocol.CarServer.VehicleAction.setRateTariffRequest:type_name -> tesla_protocol.CarServer.SetRateTariffRequest
+	167, // 55: tesla_protocol.CarServer.VehicleAction.getRateTariffRequest:type_name -> tesla_protocol.CarServer.GetRateTariffRequest
+	168, // 56: tesla_protocol.CarServer.VehicleAction.videoRequestAction:type_name -> tesla_protocol.CarServer.VideoRequestAction
+	169, // 57: tesla_protocol.CarServer.VehicleAction.takeDrivenoteAction:type_name -> tesla_protocol.CarServer.TakeDrivenoteAction
+	146, // 58: tesla_protocol.CarServer.VehicleAction.chargePortDoorClose:type_name -> tesla_protocol.CarServer.ChargePortDoorClose
+	147, // 59: tesla_protocol.CarServer.VehicleAction.chargePortDoorOpen:type_name -> tesla_protocol.CarServer.ChargePortDoorOpen
+	170, // 60: tesla_protocol.CarServer.VehicleAction.bluetoothClassicPairingRequest:type_name -> tesla_protocol.CarServer.BluetoothClassicPairingRequest
+	148, // 61: tesla_protocol.CarServer.VehicleAction.boomboxAction:type_name -> tesla_protocol.CarServer.BoomboxAction
+	285, // 62: tesla_protocol.CarServer.VehicleAction.guestModeAction:type_name -> tesla_protocol.CarServer.VehicleState.GuestMode
+	149, // 63: tesla_protocol.CarServer.VehicleAction.setCopTempAction:type_name -> tesla_protocol.CarServer.SetCopTempAction
+	171, // 64: tesla_protocol.CarServer.VehicleAction.addManagedChargingSiteRequest:type_name -> tesla_protocol.CarServer.AddManagedChargingSiteRequest
+	175, // 65: tesla_protocol.CarServer.VehicleAction.removeManagedChargingSiteRequest:type_name -> tesla_protocol.CarServer.RemoveManagedChargingSiteRequest
+	176, // 66: tesla_protocol.CarServer.VehicleAction.navigationRouteAction:type_name -> tesla_protocol.CarServer.NavigationRouteAction
+	177, // 67: tesla_protocol.CarServer.VehicleAction.autoStwHeatAction:type_name -> tesla_protocol.CarServer.AutoStwHeatAction
+	178, // 68: tesla_protocol.CarServer.VehicleAction.stwHeatLevelAction:type_name -> tesla_protocol.CarServer.StwHeatLevelAction
+	78,  // 69: tesla_protocol.CarServer.VehicleAction.eraseUserDataAction:type_name -> tesla_protocol.CarServer.EraseUserDataAction
+	179, // 70: tesla_protocol.CarServer.VehicleAction.getManagedChargingSitesRequest:type_name -> tesla_protocol.CarServer.GetManagedChargingSitesRequest
+	180, // 71: tesla_protocol.CarServer.VehicleAction.updateChargeOnSolarFeatureRequest:type_name -> tesla_protocol.CarServer.UpdateChargeOnSolarFeatureRequest
+	181, // 72: tesla_protocol.CarServer.VehicleAction.getChargeOnSolarFeatureRequest:type_name -> tesla_protocol.CarServer.GetChargeOnSolarFeatureRequest
+	150, // 73: tesla_protocol.CarServer.VehicleAction.vehicleControlSetPinToDriveAction:type_name -> tesla_protocol.CarServer.VehicleControlSetPinToDriveAction
+	151, // 74: tesla_protocol.CarServer.VehicleAction.vehicleControlResetPinToDriveAction:type_name -> tesla_protocol.CarServer.VehicleControlResetPinToDriveAction
+	184, // 75: tesla_protocol.CarServer.VehicleAction.drivingClearSpeedLimitPinAdminAction:type_name -> tesla_protocol.CarServer.DrivingClearSpeedLimitPinAdminAction
+	185, // 76: tesla_protocol.CarServer.VehicleAction.setOutletsOnOffAction:type_name -> tesla_protocol.CarServer.SetOutletsOnOffAction
+	186, // 77: tesla_protocol.CarServer.VehicleAction.setOutletTimerAction:type_name -> tesla_protocol.CarServer.SetOutletTimerAction
+	187, // 78: tesla_protocol.CarServer.VehicleAction.setOutletSocLimitAction:type_name -> tesla_protocol.CarServer.SetOutletSocLimitAction
+	188, // 79: tesla_protocol.CarServer.VehicleAction.setPowerFeedOnOffAction:type_name -> tesla_protocol.CarServer.SetPowerFeedOnOffAction
+	189, // 80: tesla_protocol.CarServer.VehicleAction.setPowerFeedTimerAction:type_name -> tesla_protocol.CarServer.SetPowerFeedTimerAction
+	190, // 81: tesla_protocol.CarServer.VehicleAction.setPowerFeedSocLimitAction:type_name -> tesla_protocol.CarServer.SetPowerFeedSocLimitAction
+	191, // 82: tesla_protocol.CarServer.VehicleAction.setTrailerLightTestStartStopAction:type_name -> tesla_protocol.CarServer.SetTrailerLightTestStartStopAction
+	192, // 83: tesla_protocol.CarServer.VehicleAction.setTruckBedLightAutoStateAction:type_name -> tesla_protocol.CarServer.SetTruckBedLightAutoStateAction
+	193, // 84: tesla_protocol.CarServer.VehicleAction.setTruckBedLightBrightnessAction:type_name -> tesla_protocol.CarServer.SetTruckBedLightBrightnessAction
+	194, // 85: tesla_protocol.CarServer.VehicleAction.vehicleControlResetPinToDriveAdminAction:type_name -> tesla_protocol.CarServer.VehicleControlResetPinToDriveAdminAction
+	195, // 86: tesla_protocol.CarServer.VehicleAction.navigationWaypointsRequest:type_name -> tesla_protocol.CarServer.NavigationWaypointsRequest
+	196, // 87: tesla_protocol.CarServer.VehicleAction.setPowershareFeatureAction:type_name -> tesla_protocol.CarServer.SetPowershareFeatureAction
+	197, // 88: tesla_protocol.CarServer.VehicleAction.setPowershareDischargeLimitAction:type_name -> tesla_protocol.CarServer.SetPowershareDischargeLimitAction
+	198, // 89: tesla_protocol.CarServer.VehicleAction.setPowershareRequestAction:type_name -> tesla_protocol.CarServer.SetPowershareRequestAction
+	199, // 90: tesla_protocol.CarServer.VehicleAction.setTentModeRequestAction:type_name -> tesla_protocol.CarServer.SetTentModeRequestAction
+	200, // 91: tesla_protocol.CarServer.VehicleAction.setFrontZoneLightRequestAction:type_name -> tesla_protocol.CarServer.SetZoneLightRequestAction
+	200, // 92: tesla_protocol.CarServer.VehicleAction.setRearZoneLightRequestAction:type_name -> tesla_protocol.CarServer.SetZoneLightRequestAction
+	286, // 93: tesla_protocol.CarServer.VehicleAction.addChargeScheduleAction:type_name -> tesla_protocol.CarServer.ChargeSchedule
+	140, // 94: tesla_protocol.CarServer.VehicleAction.removeChargeScheduleAction:type_name -> tesla_protocol.CarServer.RemoveChargeScheduleAction
+	287, // 95: tesla_protocol.CarServer.VehicleAction.addPreconditionScheduleAction:type_name -> tesla_protocol.CarServer.PreconditionSchedule
+	143, // 96: tesla_protocol.CarServer.VehicleAction.removePreconditionScheduleAction:type_name -> tesla_protocol.CarServer.RemovePreconditionScheduleAction
+	201, // 97: tesla_protocol.CarServer.VehicleAction.setLightbarBrightnessAction:type_name -> tesla_protocol.CarServer.SetLightbarBrightnessAction
+	202, // 98: tesla_protocol.CarServer.VehicleAction.setLightbarMiddleAction:type_name -> tesla_protocol.CarServer.SetLightbarMiddleAction
+	203, // 99: tesla_protocol.CarServer.VehicleAction.setLightbarDitchAction:type_name -> tesla_protocol.CarServer.SetLightbarDitchAction
+	204, // 100: tesla_protocol.CarServer.VehicleAction.getMessagesAction:type_name -> tesla_protocol.CarServer.GetMessagesAction
+	205, // 101: tesla_protocol.CarServer.VehicleAction.teslaAuthResponseAction:type_name -> tesla_protocol.CarServer.TeslaAuthResponseAction
+	206, // 102: tesla_protocol.CarServer.VehicleAction.navigationGpsDestinationRequest:type_name -> tesla_protocol.CarServer.NavigationGpsDestinationRequest
+	142, // 103: tesla_protocol.CarServer.VehicleAction.batchRemovePreconditionSchedulesAction:type_name -> tesla_protocol.CarServer.BatchRemovePreconditionSchedulesAction
+	141, // 104: tesla_protocol.CarServer.VehicleAction.batchRemoveChargeSchedulesAction:type_name -> tesla_protocol.CarServer.BatchRemoveChargeSchedulesAction
+	207, // 105: tesla_protocol.CarServer.VehicleAction.parentalControlsClearPinAction:type_name -> tesla_protocol.CarServer.ParentalControlsClearPinAction
+	208, // 106: tesla_protocol.CarServer.VehicleAction.parentalControlsClearPinAdminAction:type_name -> tesla_protocol.CarServer.ParentalControlsClearPinAdminAction
+	209, // 107: tesla_protocol.CarServer.VehicleAction.parentalControlsAction:type_name -> tesla_protocol.CarServer.ParentalControlsAction
+	210, // 108: tesla_protocol.CarServer.VehicleAction.parentalControlsEnableSettingsAction:type_name -> tesla_protocol.CarServer.ParentalControlsEnableSettingsAction
+	211, // 109: tesla_protocol.CarServer.VehicleAction.parentalControlsSetSpeedLimitAction:type_name -> tesla_protocol.CarServer.ParentalControlsSetSpeedLimitAction
+	212, // 110: tesla_protocol.CarServer.VehicleAction.cancelSohTestAction:type_name -> tesla_protocol.CarServer.CancelSohTestAction
+	213, // 111: tesla_protocol.CarServer.VehicleAction.stopLightShowAction:type_name -> tesla_protocol.CarServer.StopLightShowAction
+	214, // 112: tesla_protocol.CarServer.VehicleAction.startLightShowAction:type_name -> tesla_protocol.CarServer.StartLightShowAction
+	215, // 113: tesla_protocol.CarServer.VehicleAction.setSuspensionLevelAction:type_name -> tesla_protocol.CarServer.SetSuspensionLevelAction
+	216, // 114: tesla_protocol.CarServer.VehicleAction.setDischargeLimitAction:type_name -> tesla_protocol.CarServer.SetDischargeLimitAction
+	217, // 115: tesla_protocol.CarServer.VehicleAction.setLowPowerModeAction:type_name -> tesla_protocol.CarServer.SetLowPowerModeAction
+	218, // 116: tesla_protocol.CarServer.VehicleAction.setTemperatureUnitAction:type_name -> tesla_protocol.CarServer.SetTemperatureUnitAction
+	219, // 117: tesla_protocol.CarServer.VehicleAction.setDistanceUnitAction:type_name -> tesla_protocol.CarServer.SetDistanceUnitAction
+	220, // 118: tesla_protocol.CarServer.VehicleAction.setTimeDisplayFormatAction:type_name -> tesla_protocol.CarServer.SetTimeDisplayFormatAction
+	221, // 119: tesla_protocol.CarServer.VehicleAction.setTirePressureUnitAction:type_name -> tesla_protocol.CarServer.SetTirePressureUnitAction
+	222, // 120: tesla_protocol.CarServer.VehicleAction.setEnergyDisplayFormatAction:type_name -> tesla_protocol.CarServer.SetEnergyDisplayFormatAction
+	224, // 121: tesla_protocol.CarServer.VehicleAction.setKeepAccessoryPowerModeAction:type_name -> tesla_protocol.CarServer.SetKeepAccessoryPowerModeAction
+	225, // 122: tesla_protocol.CarServer.VehicleAction.setupCloudProfileWithLocalProfileUuidAction:type_name -> tesla_protocol.CarServer.SetupCloudProfileWithLocalProfileUuidAction
+	226, // 123: tesla_protocol.CarServer.VehicleAction.getLocalProfilesForVaultUuidAction:type_name -> tesla_protocol.CarServer.GetLocalProfilesForVaultUuidAction
+	227, // 124: tesla_protocol.CarServer.VehicleAction.fetchKeysInfoAction:type_name -> tesla_protocol.CarServer.FetchKeysInfoAction
+	228, // 125: tesla_protocol.CarServer.VehicleAction.deleteDashcamClipsAction:type_name -> tesla_protocol.CarServer.DeleteDashcamClipsAction
+	229, // 126: tesla_protocol.CarServer.VehicleAction.formatUsbAction:type_name -> tesla_protocol.CarServer.FormatUSBAction
+	234, // 127: tesla_protocol.CarServer.VehicleAction.setUpkeepUsernameAction:type_name -> tesla_protocol.CarServer.SetUpkeepUsernameAction
+	230, // 128: tesla_protocol.CarServer.VehicleAction.bandwidthTest:type_name -> tesla_protocol.CarServer.BandwidthTest
+	232, // 129: tesla_protocol.CarServer.VehicleAction.setPhoneSettingPreferencesAction:type_name -> tesla_protocol.CarServer.SetPhoneSettingPreferencesAction
+	240, // 130: tesla_protocol.CarServer.VehicleAction.gamepadInputAction:type_name -> tesla_protocol.CarServer.GamepadInputAction
+	241, // 131: tesla_protocol.CarServer.VehicleAction.gamepadConnectAction:type_name -> tesla_protocol.CarServer.GamepadConnectAction
+	245, // 132: tesla_protocol.CarServer.VehicleAction.launchAppAction:type_name -> tesla_protocol.CarServer.LaunchAppAction
+	246, // 133: tesla_protocol.CarServer.VehicleAction.getAppCatalogAction:type_name -> tesla_protocol.CarServer.GetAppCatalogAction
+	252, // 134: tesla_protocol.CarServer.VehicleAction.mediaSearchAction:type_name -> tesla_protocol.CarServer.MediaSearchAction
+	256, // 135: tesla_protocol.CarServer.VehicleAction.playMediaAction:type_name -> tesla_protocol.CarServer.PlayMediaAction
+	247, // 136: tesla_protocol.CarServer.VehicleAction.getAppStatusesAction:type_name -> tesla_protocol.CarServer.GetAppStatusesAction
+	257, // 137: tesla_protocol.CarServer.VehicleAction.getUpNextQueueAction:type_name -> tesla_protocol.CarServer.GetUpNextQueueAction
+	259, // 138: tesla_protocol.CarServer.VehicleAction.mediaSeek:type_name -> tesla_protocol.CarServer.MediaSeek
+	260, // 139: tesla_protocol.CarServer.VehicleAction.mediaPlaybackControl:type_name -> tesla_protocol.CarServer.MediaPlaybackControl
+	261, // 140: tesla_protocol.CarServer.VehicleAction.playFromQueueAction:type_name -> tesla_protocol.CarServer.PlayFromQueueAction
+	233, // 141: tesla_protocol.CarServer.VehicleAction.cancelVehicleDataSubscription:type_name -> tesla_protocol.CarServer.CancelVehicleDataSubscription
+	262, // 142: tesla_protocol.CarServer.VehicleAction.mediaRequestLoginUrlAction:type_name -> tesla_protocol.CarServer.MediaRequestLoginUrlAction
+	264, // 143: tesla_protocol.CarServer.VehicleAction.mediaSignOutAction:type_name -> tesla_protocol.CarServer.MediaSignOutAction
+	61,  // 144: tesla_protocol.CarServer.VehicleAction.prepareMobileUploadAction:type_name -> tesla_protocol.CarServer.PrepareMobileUploadAction
+	63,  // 145: tesla_protocol.CarServer.VehicleAction.putMobileUploadChunkAction:type_name -> tesla_protocol.CarServer.PutMobileUploadChunkAction
+	223, // 146: tesla_protocol.CarServer.VehicleAction.displayStateAction:type_name -> tesla_protocol.CarServer.DisplayStateAction
+	265, // 147: tesla_protocol.CarServer.VehicleAction.acknowledgeMediaLoginAction:type_name -> tesla_protocol.CarServer.AcknowledgeMediaLoginAction
+	235, // 148: tesla_protocol.CarServer.VehicleAction.drivingSetCruiseSpeedLimitAction:type_name -> tesla_protocol.CarServer.DrivingSetCruiseSpeedLimitAction
+	236, // 149: tesla_protocol.CarServer.VehicleAction.setDeckLightAction:type_name -> tesla_protocol.CarServer.SetDeckLightAction
+	237, // 150: tesla_protocol.CarServer.VehicleAction.setKeepOnCabin12vPortAction:type_name -> tesla_protocol.CarServer.SetKeepOnCabin12vPortAction
+	238, // 151: tesla_protocol.CarServer.VehicleAction.setKeepOnCabin48vPortAction:type_name -> tesla_protocol.CarServer.SetKeepOnCabin48vPortAction
+	239, // 152: tesla_protocol.CarServer.VehicleAction.manualPreconditioningAction:type_name -> tesla_protocol.CarServer.ManualPreconditioningAction
+	266, // 153: tesla_protocol.CarServer.VehicleAction.setMobileAppCapabilitiesAction:type_name -> tesla_protocol.CarServer.SetMobileAppCapabilitiesAction
+	288, // 154: tesla_protocol.CarServer.VehicleAction.clientTimestamp:type_name -> google.protobuf.Timestamp
+	36,  // 155: tesla_protocol.CarServer.GetVehicleData.getGuiSettings:type_name -> tesla_protocol.CarServer.GetGuiSettings
+	70,  // 156: tesla_protocol.CarServer.GetVehicleData.getChargeState:type_name -> tesla_protocol.CarServer.GetChargeState
+	71,  // 157: tesla_protocol.CarServer.GetVehicleData.getClimateState:type_name -> tesla_protocol.CarServer.GetClimateState
+	72,  // 158: tesla_protocol.CarServer.GetVehicleData.getDriveState:type_name -> tesla_protocol.CarServer.GetDriveState
+	38,  // 159: tesla_protocol.CarServer.GetVehicleData.getLegacyVehicleState:type_name -> tesla_protocol.CarServer.GetLegacyVehicleState
+	39,  // 160: tesla_protocol.CarServer.GetVehicleData.getVehicleConfig:type_name -> tesla_protocol.CarServer.GetVehicleConfig
+	73,  // 161: tesla_protocol.CarServer.GetVehicleData.getLocationState:type_name -> tesla_protocol.CarServer.GetLocationState
+	74,  // 162: tesla_protocol.CarServer.GetVehicleData.getClosuresState:type_name -> tesla_protocol.CarServer.GetClosuresState
+	42,  // 163: tesla_protocol.CarServer.GetVehicleData.getParkedAccessoryState:type_name -> tesla_protocol.CarServer.GetParkedAccessoryState
+	75,  // 164: tesla_protocol.CarServer.GetVehicleData.getChargeScheduleState:type_name -> tesla_protocol.CarServer.GetChargeScheduleState
+	76,  // 165: tesla_protocol.CarServer.GetVehicleData.getPreconditioningScheduleState:type_name -> tesla_protocol.CarServer.GetPreconditioningScheduleState
+	40,  // 166: tesla_protocol.CarServer.GetVehicleData.getSohState:type_name -> tesla_protocol.CarServer.GetSohState
+	41,  // 167: tesla_protocol.CarServer.GetVehicleData.getVehicleDetailState:type_name -> tesla_protocol.CarServer.GetVehicleDetailState
+	66,  // 168: tesla_protocol.CarServer.GetVehicleData.getTirePressureState:type_name -> tesla_protocol.CarServer.GetTirePressureState
+	67,  // 169: tesla_protocol.CarServer.GetVehicleData.getMediaState:type_name -> tesla_protocol.CarServer.GetMediaState
+	68,  // 170: tesla_protocol.CarServer.GetVehicleData.getMediaDetailState:type_name -> tesla_protocol.CarServer.GetMediaDetailState
+	69,  // 171: tesla_protocol.CarServer.GetVehicleData.getSoftwareUpdateState:type_name -> tesla_protocol.CarServer.GetSoftwareUpdateState
+	43,  // 172: tesla_protocol.CarServer.GetVehicleData.getVehicleState:type_name -> tesla_protocol.CarServer.GetVehicleState
+	77,  // 173: tesla_protocol.CarServer.GetVehicleData.getParentalControlsState:type_name -> tesla_protocol.CarServer.GetParentalControlsState
+	44,  // 174: tesla_protocol.CarServer.GetVehicleData.getAlertState:type_name -> tesla_protocol.CarServer.GetAlertState
+	45,  // 175: tesla_protocol.CarServer.GetVehicleData.getLightShowState:type_name -> tesla_protocol.CarServer.GetLightShowState
+	46,  // 176: tesla_protocol.CarServer.GetVehicleData.getVehicleImageState:type_name -> tesla_protocol.CarServer.GetVehicleImageState
+	47,  // 177: tesla_protocol.CarServer.GetVehicleData.getSuspensionState:type_name -> tesla_protocol.CarServer.GetSuspensionState
+	48,  // 178: tesla_protocol.CarServer.GetVehicleData.getChildPresenceDetectionState:type_name -> tesla_protocol.CarServer.GetChildPresenceDetectionState
+	50,  // 179: tesla_protocol.CarServer.GetVehicleData.getMediaNowPlayingState:type_name -> tesla_protocol.CarServer.GetMediaNowPlayingState
+	51,  // 180: tesla_protocol.CarServer.GetVehicleData.getMediaPlaybackProgress:type_name -> tesla_protocol.CarServer.GetMediaPlaybackProgress
+	52,  // 181: tesla_protocol.CarServer.GetVehicleData.getMediaVolumeState:type_name -> tesla_protocol.CarServer.GetMediaVolumeState
+	53,  // 182: tesla_protocol.CarServer.GetVehicleData.getMediaAuthorizationState:type_name -> tesla_protocol.CarServer.GetMediaAuthorizationState
+	49,  // 183: tesla_protocol.CarServer.GetVehicleData.getDisplayState:type_name -> tesla_protocol.CarServer.GetDisplayState
+	54,  // 184: tesla_protocol.CarServer.GetVehicleData.getMediaLoginState:type_name -> tesla_protocol.CarServer.GetMediaLoginState
+	37,  // 185: tesla_protocol.CarServer.GetVehicleData.getKeepOnAccessoryPortsState:type_name -> tesla_protocol.CarServer.GetKeepOnAccessoryPortsState
+	55,  // 186: tesla_protocol.CarServer.GetVehicleData.getArcadeState:type_name -> tesla_protocol.CarServer.GetArcadeState
+	56,  // 187: tesla_protocol.CarServer.GetVehicleData.getMobileAppNotifyState:type_name -> tesla_protocol.CarServer.GetMobileAppNotifyState
+	58,  // 188: tesla_protocol.CarServer.GetVehicleImageState.imageRequests:type_name -> tesla_protocol.CarServer.VehicleImageRequest
+	8,   // 189: tesla_protocol.CarServer.VehicleImageRequest.dataType:type_name -> tesla_protocol.CarServer.VehicleImageRequest.Type
+	289, // 190: tesla_protocol.CarServer.VehicleImageRequest.imageType:type_name -> tesla_protocol.CarServer.VehicleImageStateType
+	57,  // 191: tesla_protocol.CarServer.VehicleImageRequest.chunkRequest:type_name -> tesla_protocol.CarServer.VehicleImageDataChunkRequest
+	289, // 192: tesla_protocol.CarServer.MobileImageUploadParams.imageType:type_name -> tesla_protocol.CarServer.VehicleImageStateType
+	60,  // 193: tesla_protocol.CarServer.PrepareMobileUploadAction.uploadParams:type_name -> tesla_protocol.CarServer.MobileUploadParams
+	59,  // 194: tesla_protocol.CarServer.PrepareMobileUploadAction.imageParams:type_name -> tesla_protocol.CarServer.MobileImageUploadParams
+	9,   // 195: tesla_protocol.CarServer.PrepareMobileUploadResponse.status:type_name -> tesla_protocol.CarServer.PrepareMobileUploadResponse.Status
+	10,  // 196: tesla_protocol.CarServer.PutMobileUploadChunkResponse.status:type_name -> tesla_protocol.CarServer.PutMobileUploadChunkResponse.Status
+	11,  // 197: tesla_protocol.CarServer.DogModeLiveActivityData.disabledReason:type_name -> tesla_protocol.CarServer.DogModeLiveActivityData.DisabledReason
+	267, // 198: tesla_protocol.CarServer.DogModeLiveActivityData.interiorImage:type_name -> tesla_protocol.CarServer.DogModeLiveActivityData.DogModeImageData
+	288, // 199: tesla_protocol.CarServer.DogModeLiveActivityData.timestamp:type_name -> google.protobuf.Timestamp
+	290, // 200: tesla_protocol.CarServer.DogModeLiveActivityData.faultState:type_name -> tesla_protocol.CarServer.ClimateState.DogModeState
+	26,  // 201: tesla_protocol.CarServer.DogModeLiveActivityData.temperatureUnit:type_name -> tesla_protocol.CarServer.SetTemperatureUnitAction.Unit
+	98,  // 202: tesla_protocol.CarServer.Response.actionStatus:type_name -> tesla_protocol.CarServer.ActionStatus
+	291, // 203: tesla_protocol.CarServer.Response.vehicleData:type_name -> tesla_protocol.CarServer.VehicleData
+	292, // 204: tesla_protocol.CarServer.Response.getSessionInfoResponse:type_name -> tesla_protocol.Signatures.SessionInfo
+	154, // 205: tesla_protocol.CarServer.Response.streamMessage:type_name -> tesla_protocol.CarServer.StreamMessage
+	113, // 206: tesla_protocol.CarServer.Response.getNearbyChargingSites:type_name -> tesla_protocol.CarServer.NearbyChargingSites
+	80,  // 207: tesla_protocol.CarServer.Response.vehicleDataSubscriptionResponse:type_name -> tesla_protocol.CarServer.VehicleDataSubscriptionResponse
+	81,  // 208: tesla_protocol.CarServer.Response.vitalsSubscriptionResponse:type_name -> tesla_protocol.CarServer.VitalsSubscriptionResponse
+	134, // 209: tesla_protocol.CarServer.Response.ping:type_name -> tesla_protocol.CarServer.Ping
+	82,  // 210: tesla_protocol.CarServer.Response.piiKeyResponse:type_name -> tesla_protocol.CarServer.PiiKeyResponse
+	83,  // 211: tesla_protocol.CarServer.Response.pseudonymSyncResponse:type_name -> tesla_protocol.CarServer.PseudonymSyncResponse
+	97,  // 212: tesla_protocol.CarServer.Response.getRateTariffResponse:type_name -> tesla_protocol.CarServer.GetRateTariffResponse
+	84,  // 213: tesla_protocol.CarServer.Response.navigationRouteResponse:type_name -> tesla_protocol.CarServer.NavigationRouteResponse
+	85,  // 214: tesla_protocol.CarServer.Response.getManagedChargingSitesResponse:type_name -> tesla_protocol.CarServer.GetManagedChargingSitesResponse
+	182, // 215: tesla_protocol.CarServer.Response.getChargeOnSolarFeatureResponse:type_name -> tesla_protocol.CarServer.GetChargeOnSolarFeatureResponse
+	88,  // 216: tesla_protocol.CarServer.Response.addManagedChargingSiteResponse:type_name -> tesla_protocol.CarServer.AddManagedChargingSiteResponse
+	91,  // 217: tesla_protocol.CarServer.Response.getMessagesResponse:type_name -> tesla_protocol.CarServer.GetMessagesResponse
+	93,  // 218: tesla_protocol.CarServer.Response.getLocalProfilesResponse:type_name -> tesla_protocol.CarServer.GetLocalProfilesResponse
+	95,  // 219: tesla_protocol.CarServer.Response.keysInfoResponse:type_name -> tesla_protocol.CarServer.KeysInfoResponse
+	96,  // 220: tesla_protocol.CarServer.Response.bandwidthTestResponse:type_name -> tesla_protocol.CarServer.BandwidthTestResponse
+	255, // 221: tesla_protocol.CarServer.Response.mediaSearchResponse:type_name -> tesla_protocol.CarServer.MediaSearchResponse
+	258, // 222: tesla_protocol.CarServer.Response.getUpNextQueueResponse:type_name -> tesla_protocol.CarServer.GetUpNextQueueResponse
+	263, // 223: tesla_protocol.CarServer.Response.mediaLoginUrlResponse:type_name -> tesla_protocol.CarServer.MediaLoginUrlResponse
+	62,  // 224: tesla_protocol.CarServer.Response.prepareMobileUploadResponse:type_name -> tesla_protocol.CarServer.PrepareMobileUploadResponse
+	64,  // 225: tesla_protocol.CarServer.Response.putMobileUploadChunkResponse:type_name -> tesla_protocol.CarServer.PutMobileUploadChunkResponse
+	242, // 226: tesla_protocol.CarServer.Response.gamepadConnectResponse:type_name -> tesla_protocol.CarServer.GamepadConnectResponse
+	243, // 227: tesla_protocol.CarServer.Response.gamepadHeartbeat:type_name -> tesla_protocol.CarServer.GamepadHeartbeat
+	244, // 228: tesla_protocol.CarServer.Response.gamepadRumble:type_name -> tesla_protocol.CarServer.GamepadRumble
+	249, // 229: tesla_protocol.CarServer.Response.appCatalogResponse:type_name -> tesla_protocol.CarServer.AppCatalogResponse
+	251, // 230: tesla_protocol.CarServer.Response.appStatusesResponse:type_name -> tesla_protocol.CarServer.AppStatusesResponse
+	82,  // 231: tesla_protocol.CarServer.VehicleDataSubscriptionResponse.pii_key_response:type_name -> tesla_protocol.CarServer.PiiKeyResponse
+	288, // 232: tesla_protocol.CarServer.PiiKeyResponse.pii_key_expiration:type_name -> google.protobuf.Timestamp
+	288, // 233: tesla_protocol.CarServer.PiiKeyResponse.subscriber_public_key_expiration:type_name -> google.protobuf.Timestamp
+	268, // 234: tesla_protocol.CarServer.NavigationRouteResponse.traffic_detail:type_name -> tesla_protocol.CarServer.NavigationRouteResponse.TrafficDetail
+	172, // 235: tesla_protocol.CarServer.GetManagedChargingSitesResponse.sites:type_name -> tesla_protocol.CarServer.ManagedChargingSite
+	86,  // 236: tesla_protocol.CarServer.AddManagedChargingSiteResponse.added_or_updated:type_name -> tesla_protocol.CarServer.ManagedChargingSiteAddedOrUpdated
+	87,  // 237: tesla_protocol.CarServer.AddManagedChargingSiteResponse.existing_site_nearby:type_name -> tesla_protocol.CarServer.ExistingManagedChargingSiteNearby
+	89,  // 238: tesla_protocol.CarServer.MobileAppMessage.request_tesla_auth_command:type_name -> tesla_protocol.CarServer.RequestTeslaAuthCommand
+	90,  // 239: tesla_protocol.CarServer.GetMessagesResponse.mobile_app_messages:type_name -> tesla_protocol.CarServer.MobileAppMessage
+	92,  // 240: tesla_protocol.CarServer.GetLocalProfilesResponse.profiles:type_name -> tesla_protocol.CarServer.Profile
+	288, // 241: tesla_protocol.CarServer.KeyInfo.last_seen:type_name -> google.protobuf.Timestamp
+	293, // 242: tesla_protocol.CarServer.KeyInfo.role:type_name -> tesla_protocol.Keys.Role
+	294, // 243: tesla_protocol.CarServer.KeyInfo.form_factor:type_name -> tesla_protocol.VCSEC.KeyFormFactor
+	94,  // 244: tesla_protocol.CarServer.KeysInfoResponse.keys_info:type_name -> tesla_protocol.CarServer.KeyInfo
+	166, // 245: tesla_protocol.CarServer.GetRateTariffResponse.tariff_document:type_name -> tesla_protocol.CarServer.SetRateTariffRequest
+	278, // 246: tesla_protocol.CarServer.GetRateTariffResponse.seasons:type_name -> tesla_protocol.CarServer.SetRateTariffRequest.Seasons
+	283, // 247: tesla_protocol.CarServer.GetRateTariffResponse.tariff:type_name -> tesla_protocol.CarServer.SetRateTariffRequest.Tariff
+	0,   // 248: tesla_protocol.CarServer.ActionStatus.result:type_name -> tesla_protocol.CarServer.OperationStatus_E
+	99,  // 249: tesla_protocol.CarServer.ActionStatus.result_reason:type_name -> tesla_protocol.CarServer.ResultReason
+	295, // 250: tesla_protocol.CarServer.ChargingStartStopAction.unknown:type_name -> tesla_protocol.CarServer.Void
+	295, // 251: tesla_protocol.CarServer.ChargingStartStopAction.start:type_name -> tesla_protocol.CarServer.Void
+	295, // 252: tesla_protocol.CarServer.ChargingStartStopAction.start_standard:type_name -> tesla_protocol.CarServer.Void
+	295, // 253: tesla_protocol.CarServer.ChargingStartStopAction.start_max_range:type_name -> tesla_protocol.CarServer.Void
+	295, // 254: tesla_protocol.CarServer.ChargingStartStopAction.stop:type_name -> tesla_protocol.CarServer.Void
+	269, // 255: tesla_protocol.CarServer.HvacSeatHeaterActions.hvacSeatHeaterAction:type_name -> tesla_protocol.CarServer.HvacSeatHeaterActions.HvacSeatHeaterAction
+	270, // 256: tesla_protocol.CarServer.HvacSeatCoolerActions.hvacSeatCoolerAction:type_name -> tesla_protocol.CarServer.HvacSeatCoolerActions.HvacSeatCoolerAction
+	15,  // 257: tesla_protocol.CarServer.HvacSetPreconditioningMaxAction.manual_override_mode:type_name -> tesla_protocol.CarServer.HvacSetPreconditioningMaxAction.ManualOverrideMode_E
+	271, // 258: tesla_protocol.CarServer.HvacTemperatureAdjustmentAction.level:type_name -> tesla_protocol.CarServer.HvacTemperatureAdjustmentAction.Temperature
+	272, // 259: tesla_protocol.CarServer.HvacTemperatureAdjustmentAction.hvac_temperature_zone:type_name -> tesla_protocol.CarServer.HvacTemperatureAdjustmentAction.HvacTemperatureZone
+	288, // 260: tesla_protocol.CarServer.NearbyChargingSites.timestamp:type_name -> google.protobuf.Timestamp
+	114, // 261: tesla_protocol.CarServer.NearbyChargingSites.destination_charging:type_name -> tesla_protocol.CarServer.DestinationCharging
+	115, // 262: tesla_protocol.CarServer.NearbyChargingSites.superchargers:type_name -> tesla_protocol.CarServer.Superchargers
+	296, // 263: tesla_protocol.CarServer.DestinationCharging.location:type_name -> tesla_protocol.CarServer.LatLong
+	296, // 264: tesla_protocol.CarServer.Superchargers.location:type_name -> tesla_protocol.CarServer.LatLong
+	297, // 265: tesla_protocol.CarServer.MediaPlayAction.media_playback_status:type_name -> tesla_protocol.CarServer.MediaPlaybackStatus
+	295, // 266: tesla_protocol.CarServer.VehicleControlSunroofOpenCloseAction.vent:type_name -> tesla_protocol.CarServer.Void
+	295, // 267: tesla_protocol.CarServer.VehicleControlSunroofOpenCloseAction.close:type_name -> tesla_protocol.CarServer.Void
+	295, // 268: tesla_protocol.CarServer.VehicleControlSunroofOpenCloseAction.open:type_name -> tesla_protocol.CarServer.Void
+	296, // 269: tesla_protocol.CarServer.VehicleControlTriggerHomelinkAction.location:type_name -> tesla_protocol.CarServer.LatLong
+	295, // 270: tesla_protocol.CarServer.VehicleControlWindowAction.unknown:type_name -> tesla_protocol.CarServer.Void
+	295, // 271: tesla_protocol.CarServer.VehicleControlWindowAction.vent:type_name -> tesla_protocol.CarServer.Void
+	295, // 272: tesla_protocol.CarServer.VehicleControlWindowAction.close:type_name -> tesla_protocol.CarServer.Void
+	273, // 273: tesla_protocol.CarServer.AutoSeatClimateAction.carseat:type_name -> tesla_protocol.CarServer.AutoSeatClimateAction.CarSeat
+	288, // 274: tesla_protocol.CarServer.Ping.local_timestamp:type_name -> google.protobuf.Timestamp
+	288, // 275: tesla_protocol.CarServer.Ping.last_remote_timestamp:type_name -> google.protobuf.Timestamp
+	298, // 276: tesla_protocol.CarServer.ScheduledDepartureAction.preconditioning_times:type_name -> tesla_protocol.CarServer.PreconditioningTimes
+	299, // 277: tesla_protocol.CarServer.ScheduledDepartureAction.off_peak_charging_times:type_name -> tesla_protocol.CarServer.OffPeakChargingTimes
+	17,  // 278: tesla_protocol.CarServer.HvacClimateKeeperAction.ClimateKeeperAction:type_name -> tesla_protocol.CarServer.HvacClimateKeeperAction.ClimateKeeperAction_E
+	18,  // 279: tesla_protocol.CarServer.HvacClimateKeeperAction.manual_override_mode:type_name -> tesla_protocol.CarServer.HvacClimateKeeperAction.ManualOverrideMode_E
+	300, // 280: tesla_protocol.CarServer.SetCopTempAction.copActivationTemp:type_name -> tesla_protocol.CarServer.ClimateState.CopActivationTemp
+	2,   // 281: tesla_protocol.CarServer.NavigationRequest.order:type_name -> tesla_protocol.CarServer.RemoteNavTripOrder_E
+	2,   // 282: tesla_protocol.CarServer.NavigationSuperchargerRequest.remote_nav_trip_order:type_name -> tesla_protocol.CarServer.RemoteNavTripOrder_E
+	274, // 283: tesla_protocol.CarServer.VehicleDataSubscription.pii_key_request:type_name -> tesla_protocol.CarServer.VehicleDataSubscription.PiiKeyRequest
+	288, // 284: tesla_protocol.CarServer.VehicleDataAck.charge_state_timestamp:type_name -> google.protobuf.Timestamp
+	288, // 285: tesla_protocol.CarServer.VehicleDataAck.climate_state_timestamp:type_name -> google.protobuf.Timestamp
+	288, // 286: tesla_protocol.CarServer.VehicleDataAck.closures_state_timestamp:type_name -> google.protobuf.Timestamp
+	288, // 287: tesla_protocol.CarServer.VehicleDataAck.drive_state_timestamp:type_name -> google.protobuf.Timestamp
+	288, // 288: tesla_protocol.CarServer.VehicleDataAck.gui_settings_timestamp:type_name -> google.protobuf.Timestamp
+	288, // 289: tesla_protocol.CarServer.VehicleDataAck.location_state_timestamp:type_name -> google.protobuf.Timestamp
+	288, // 290: tesla_protocol.CarServer.VehicleDataAck.vehicle_config_timestamp:type_name -> google.protobuf.Timestamp
+	288, // 291: tesla_protocol.CarServer.VehicleDataAck.vehicle_state_timestamp:type_name -> google.protobuf.Timestamp
+	288, // 292: tesla_protocol.CarServer.VehicleDataAck.parked_accessory_state_timestamp:type_name -> google.protobuf.Timestamp
+	288, // 293: tesla_protocol.CarServer.VehicleDataAck.charge_schedule_state_timestamp:type_name -> google.protobuf.Timestamp
+	288, // 294: tesla_protocol.CarServer.VehicleDataAck.preconditioning_schedule_state_timestamp:type_name -> google.protobuf.Timestamp
+	288, // 295: tesla_protocol.CarServer.VehicleDataAck.alert_state_timestamp:type_name -> google.protobuf.Timestamp
+	288, // 296: tesla_protocol.CarServer.VehicleDataAck.suspension_state_timestamp:type_name -> google.protobuf.Timestamp
+	288, // 297: tesla_protocol.CarServer.VehicleDataAck.media_now_playing_state_timestamp:type_name -> google.protobuf.Timestamp
+	288, // 298: tesla_protocol.CarServer.VehicleDataAck.media_playback_progress_timestamp:type_name -> google.protobuf.Timestamp
+	288, // 299: tesla_protocol.CarServer.VehicleDataAck.media_volume_state_timestamp:type_name -> google.protobuf.Timestamp
+	288, // 300: tesla_protocol.CarServer.VehicleDataAck.media_authorization_state_timestamp:type_name -> google.protobuf.Timestamp
+	288, // 301: tesla_protocol.CarServer.VehicleDataAck.display_state_timestamp:type_name -> google.protobuf.Timestamp
+	288, // 302: tesla_protocol.CarServer.VehicleDataAck.media_login_state_timestamp:type_name -> google.protobuf.Timestamp
+	288, // 303: tesla_protocol.CarServer.VehicleDataAck.arcade_state_timestamp:type_name -> google.protobuf.Timestamp
+	288, // 304: tesla_protocol.CarServer.VehicleDataAck.mobile_app_notify_state_timestamp:type_name -> google.protobuf.Timestamp
+	288, // 305: tesla_protocol.CarServer.PiiKeyRequest.pii_key_expiration:type_name -> google.protobuf.Timestamp
+	2,   // 306: tesla_protocol.CarServer.NavigationGpsRequest.order:type_name -> tesla_protocol.CarServer.RemoteNavTripOrder_E
+	281, // 307: tesla_protocol.CarServer.SetRateTariffRequest.daily_charges:type_name -> tesla_protocol.CarServer.SetRateTariffRequest.DailyCharge
+	282, // 308: tesla_protocol.CarServer.SetRateTariffRequest.demand_charges:type_name -> tesla_protocol.CarServer.SetRateTariffRequest.Charges
+	282, // 309: tesla_protocol.CarServer.SetRateTariffRequest.daily_demand_charges:type_name -> tesla_protocol.CarServer.SetRateTariffRequest.Charges
+	282, // 310: tesla_protocol.CarServer.SetRateTariffRequest.energy_charges:type_name -> tesla_protocol.CarServer.SetRateTariffRequest.Charges
+	278, // 311: tesla_protocol.CarServer.SetRateTariffRequest.seasons:type_name -> tesla_protocol.CarServer.SetRateTariffRequest.Seasons
+	283, // 312: tesla_protocol.CarServer.SetRateTariffRequest.tariff:type_name -> tesla_protocol.CarServer.SetRateTariffRequest.Tariff
+	172, // 313: tesla_protocol.CarServer.AddManagedChargingSiteRequest.site:type_name -> tesla_protocol.CarServer.ManagedChargingSite
+	173, // 314: tesla_protocol.CarServer.ManagedChargingSite.manager_type:type_name -> tesla_protocol.CarServer.ManagerType
+	296, // 315: tesla_protocol.CarServer.ManagedChargingSite.lat_lon:type_name -> tesla_protocol.CarServer.LatLong
+	174, // 316: tesla_protocol.CarServer.ManagerType.site_controller:type_name -> tesla_protocol.CarServer.SiteController
+	301, // 317: tesla_protocol.CarServer.StwHeatLevelAction.stw_heat_level:type_name -> tesla_protocol.CarServer.StwHeatLevel
+	183, // 318: tesla_protocol.CarServer.UpdateChargeOnSolarFeatureRequest.charge_on_solar:type_name -> tesla_protocol.CarServer.ChargeOnSolarFeature
+	183, // 319: tesla_protocol.CarServer.GetChargeOnSolarFeatureResponse.charge_on_solar:type_name -> tesla_protocol.CarServer.ChargeOnSolarFeature
+	19,  // 320: tesla_protocol.CarServer.SetOutletsOnOffAction.outlet_request:type_name -> tesla_protocol.CarServer.SetOutletsOnOffAction.OutletRequest
+	20,  // 321: tesla_protocol.CarServer.SetPowerFeedOnOffAction.power_feed_request:type_name -> tesla_protocol.CarServer.SetPowerFeedOnOffAction.PowerFeedRequest
+	284, // 322: tesla_protocol.CarServer.NavigationWaypointsRequest.trip_plan_options:type_name -> tesla_protocol.CarServer.NavigationWaypointsRequest.TripPlanOptions
+	21,  // 323: tesla_protocol.CarServer.SetPowershareFeatureAction.powershare_feature_request:type_name -> tesla_protocol.CarServer.SetPowershareFeatureAction.PowershareFeatureRequest
+	22,  // 324: tesla_protocol.CarServer.SetPowershareRequestAction.powershare_request:type_name -> tesla_protocol.CarServer.SetPowershareRequestAction.PowershareRequest
+	23,  // 325: tesla_protocol.CarServer.SetZoneLightRequestAction.zone_light_request:type_name -> tesla_protocol.CarServer.SetZoneLightRequestAction.ZoneLightRequest
+	2,   // 326: tesla_protocol.CarServer.NavigationGpsDestinationRequest.order:type_name -> tesla_protocol.CarServer.RemoteNavTripOrder_E
+	24,  // 327: tesla_protocol.CarServer.ParentalControlsEnableSettingsAction.setting:type_name -> tesla_protocol.CarServer.ParentalControlsEnableSettingsAction.ParentalControlsSetting_E
+	25,  // 328: tesla_protocol.CarServer.SetSuspensionLevelAction.suspension_level:type_name -> tesla_protocol.CarServer.SetSuspensionLevelAction.SuspensionLevel
+	26,  // 329: tesla_protocol.CarServer.SetTemperatureUnitAction.unit:type_name -> tesla_protocol.CarServer.SetTemperatureUnitAction.Unit
+	27,  // 330: tesla_protocol.CarServer.SetDistanceUnitAction.unit:type_name -> tesla_protocol.CarServer.SetDistanceUnitAction.Unit
+	28,  // 331: tesla_protocol.CarServer.SetTimeDisplayFormatAction.format:type_name -> tesla_protocol.CarServer.SetTimeDisplayFormatAction.Format
+	29,  // 332: tesla_protocol.CarServer.SetTirePressureUnitAction.unit:type_name -> tesla_protocol.CarServer.SetTirePressureUnitAction.Unit
+	30,  // 333: tesla_protocol.CarServer.SetEnergyDisplayFormatAction.format:type_name -> tesla_protocol.CarServer.SetEnergyDisplayFormatAction.Format
+	27,  // 334: tesla_protocol.CarServer.PhoneUnitPreferences.distance_unit:type_name -> tesla_protocol.CarServer.SetDistanceUnitAction.Unit
+	26,  // 335: tesla_protocol.CarServer.PhoneUnitPreferences.temperature_unit:type_name -> tesla_protocol.CarServer.SetTemperatureUnitAction.Unit
+	31,  // 336: tesla_protocol.CarServer.SetPhoneSettingPreferencesAction.font_size:type_name -> tesla_protocol.CarServer.SetPhoneSettingPreferencesAction.FontSize
+	231, // 337: tesla_protocol.CarServer.SetPhoneSettingPreferencesAction.unit_preferences:type_name -> tesla_protocol.CarServer.PhoneUnitPreferences
+	302, // 338: tesla_protocol.CarServer.SetKeepOnCabin12vPortAction.keepOnMode:type_name -> tesla_protocol.CarServer.KeepOnAccessoryPortRequest
+	302, // 339: tesla_protocol.CarServer.SetKeepOnCabin48vPortAction.keepOnMode:type_name -> tesla_protocol.CarServer.KeepOnAccessoryPortRequest
+	295, // 340: tesla_protocol.CarServer.ManualPreconditioningAction.start:type_name -> tesla_protocol.CarServer.Void
+	295, // 341: tesla_protocol.CarServer.ManualPreconditioningAction.stop:type_name -> tesla_protocol.CarServer.Void
+	3,   // 342: tesla_protocol.CarServer.GamepadConnectResponse.status:type_name -> tesla_protocol.CarServer.GamepadConnectStatus
+	4,   // 343: tesla_protocol.CarServer.AppCatalogEntry.kind:type_name -> tesla_protocol.CarServer.AppKind
+	5,   // 344: tesla_protocol.CarServer.AppCatalogEntry.controls:type_name -> tesla_protocol.CarServer.AppControl
+	248, // 345: tesla_protocol.CarServer.AppCatalogResponse.entries:type_name -> tesla_protocol.CarServer.AppCatalogEntry
+	6,   // 346: tesla_protocol.CarServer.AppStatus.installState:type_name -> tesla_protocol.CarServer.AppInstallState
+	250, // 347: tesla_protocol.CarServer.AppStatusesResponse.statuses:type_name -> tesla_protocol.CarServer.AppStatus
+	303, // 348: tesla_protocol.CarServer.MediaSearchAction.source:type_name -> tesla_protocol.CarServer.MediaSourceType
+	7,   // 349: tesla_protocol.CarServer.MediaSearchAction.mediaType:type_name -> tesla_protocol.CarServer.MediaType
+	304, // 350: tesla_protocol.CarServer.SearchItem.image:type_name -> tesla_protocol.CarServer.Image
+	303, // 351: tesla_protocol.CarServer.SearchItem.source:type_name -> tesla_protocol.CarServer.MediaSourceType
+	253, // 352: tesla_protocol.CarServer.SearchResults.field_1:type_name -> tesla_protocol.CarServer.SearchItem
+	253, // 353: tesla_protocol.CarServer.SearchResults.field_2:type_name -> tesla_protocol.CarServer.SearchItem
+	253, // 354: tesla_protocol.CarServer.SearchResults.field_3:type_name -> tesla_protocol.CarServer.SearchItem
+	253, // 355: tesla_protocol.CarServer.SearchResults.field_4:type_name -> tesla_protocol.CarServer.SearchItem
+	253, // 356: tesla_protocol.CarServer.SearchResults.field_5:type_name -> tesla_protocol.CarServer.SearchItem
+	253, // 357: tesla_protocol.CarServer.SearchResults.field_6:type_name -> tesla_protocol.CarServer.SearchItem
+	253, // 358: tesla_protocol.CarServer.SearchResults.field_7:type_name -> tesla_protocol.CarServer.SearchItem
+	253, // 359: tesla_protocol.CarServer.SearchResults.field_8:type_name -> tesla_protocol.CarServer.SearchItem
+	253, // 360: tesla_protocol.CarServer.SearchResults.field_9:type_name -> tesla_protocol.CarServer.SearchItem
+	253, // 361: tesla_protocol.CarServer.SearchResults.field_10:type_name -> tesla_protocol.CarServer.SearchItem
+	253, // 362: tesla_protocol.CarServer.SearchResults.field_11:type_name -> tesla_protocol.CarServer.SearchItem
+	253, // 363: tesla_protocol.CarServer.SearchResults.field_12:type_name -> tesla_protocol.CarServer.SearchItem
+	253, // 364: tesla_protocol.CarServer.SearchResults.field_13:type_name -> tesla_protocol.CarServer.SearchItem
+	254, // 365: tesla_protocol.CarServer.MediaSearchResponse.results:type_name -> tesla_protocol.CarServer.SearchResults
+	7,   // 366: tesla_protocol.CarServer.PlayMediaAction.mediaType:type_name -> tesla_protocol.CarServer.MediaType
+	303, // 367: tesla_protocol.CarServer.PlayMediaAction.source:type_name -> tesla_protocol.CarServer.MediaSourceType
+	305, // 368: tesla_protocol.CarServer.GetUpNextQueueResponse.items:type_name -> tesla_protocol.CarServer.NowPlayingItem
+	32,  // 369: tesla_protocol.CarServer.MediaPlaybackControl.action:type_name -> tesla_protocol.CarServer.MediaPlaybackControl.Action
+	303, // 370: tesla_protocol.CarServer.PlayFromQueueAction.source:type_name -> tesla_protocol.CarServer.MediaSourceType
+	303, // 371: tesla_protocol.CarServer.MediaRequestLoginUrlAction.source:type_name -> tesla_protocol.CarServer.MediaSourceType
+	303, // 372: tesla_protocol.CarServer.MediaLoginUrlResponse.source:type_name -> tesla_protocol.CarServer.MediaSourceType
+	303, // 373: tesla_protocol.CarServer.MediaSignOutAction.source:type_name -> tesla_protocol.CarServer.MediaSourceType
+	12,  // 374: tesla_protocol.CarServer.NavigationRouteResponse.TrafficDetail.traffic_status:type_name -> tesla_protocol.CarServer.NavigationRouteResponse.TrafficStatus
+	295, // 375: tesla_protocol.CarServer.HvacSeatHeaterActions.HvacSeatHeaterAction.SEAT_HEATER_UNKNOWN:type_name -> tesla_protocol.CarServer.Void
+	295, // 376: tesla_protocol.CarServer.HvacSeatHeaterActions.HvacSeatHeaterAction.SEAT_HEATER_OFF:type_name -> tesla_protocol.CarServer.Void
+	295, // 377: tesla_protocol.CarServer.HvacSeatHeaterActions.HvacSeatHeaterAction.SEAT_HEATER_LOW:type_name -> tesla_protocol.CarServer.Void
+	295, // 378: tesla_protocol.CarServer.HvacSeatHeaterActions.HvacSeatHeaterAction.SEAT_HEATER_MED:type_name -> tesla_protocol.CarServer.Void
+	295, // 379: tesla_protocol.CarServer.HvacSeatHeaterActions.HvacSeatHeaterAction.SEAT_HEATER_HIGH:type_name -> tesla_protocol.CarServer.Void
+	295, // 380: tesla_protocol.CarServer.HvacSeatHeaterActions.HvacSeatHeaterAction.CAR_SEAT_UNKNOWN:type_name -> tesla_protocol.CarServer.Void
+	295, // 381: tesla_protocol.CarServer.HvacSeatHeaterActions.HvacSeatHeaterAction.CAR_SEAT_FRONT_LEFT:type_name -> tesla_protocol.CarServer.Void
+	295, // 382: tesla_protocol.CarServer.HvacSeatHeaterActions.HvacSeatHeaterAction.CAR_SEAT_FRONT_RIGHT:type_name -> tesla_protocol.CarServer.Void
+	295, // 383: tesla_protocol.CarServer.HvacSeatHeaterActions.HvacSeatHeaterAction.CAR_SEAT_REAR_LEFT:type_name -> tesla_protocol.CarServer.Void
+	295, // 384: tesla_protocol.CarServer.HvacSeatHeaterActions.HvacSeatHeaterAction.CAR_SEAT_REAR_LEFT_BACK:type_name -> tesla_protocol.CarServer.Void
+	295, // 385: tesla_protocol.CarServer.HvacSeatHeaterActions.HvacSeatHeaterAction.CAR_SEAT_REAR_CENTER:type_name -> tesla_protocol.CarServer.Void
+	295, // 386: tesla_protocol.CarServer.HvacSeatHeaterActions.HvacSeatHeaterAction.CAR_SEAT_REAR_RIGHT:type_name -> tesla_protocol.CarServer.Void
+	295, // 387: tesla_protocol.CarServer.HvacSeatHeaterActions.HvacSeatHeaterAction.CAR_SEAT_REAR_RIGHT_BACK:type_name -> tesla_protocol.CarServer.Void
+	295, // 388: tesla_protocol.CarServer.HvacSeatHeaterActions.HvacSeatHeaterAction.CAR_SEAT_THIRD_ROW_LEFT:type_name -> tesla_protocol.CarServer.Void
+	295, // 389: tesla_protocol.CarServer.HvacSeatHeaterActions.HvacSeatHeaterAction.CAR_SEAT_THIRD_ROW_RIGHT:type_name -> tesla_protocol.CarServer.Void
+	13,  // 390: tesla_protocol.CarServer.HvacSeatCoolerActions.HvacSeatCoolerAction.seat_cooler_level:type_name -> tesla_protocol.CarServer.HvacSeatCoolerActions.HvacSeatCoolerLevel_E
+	14,  // 391: tesla_protocol.CarServer.HvacSeatCoolerActions.HvacSeatCoolerAction.seat_position:type_name -> tesla_protocol.CarServer.HvacSeatCoolerActions.HvacSeatCoolerPosition_E
+	295, // 392: tesla_protocol.CarServer.HvacTemperatureAdjustmentAction.Temperature.TEMP_UNKNOWN:type_name -> tesla_protocol.CarServer.Void
+	295, // 393: tesla_protocol.CarServer.HvacTemperatureAdjustmentAction.Temperature.TEMP_MIN:type_name -> tesla_protocol.CarServer.Void
+	295, // 394: tesla_protocol.CarServer.HvacTemperatureAdjustmentAction.Temperature.TEMP_MAX:type_name -> tesla_protocol.CarServer.Void
+	295, // 395: tesla_protocol.CarServer.HvacTemperatureAdjustmentAction.HvacTemperatureZone.TEMP_ZONE_UNKNOWN:type_name -> tesla_protocol.CarServer.Void
+	295, // 396: tesla_protocol.CarServer.HvacTemperatureAdjustmentAction.HvacTemperatureZone.TEMP_ZONE_FRONT_LEFT:type_name -> tesla_protocol.CarServer.Void
+	295, // 397: tesla_protocol.CarServer.HvacTemperatureAdjustmentAction.HvacTemperatureZone.TEMP_ZONE_FRONT_RIGHT:type_name -> tesla_protocol.CarServer.Void
+	295, // 398: tesla_protocol.CarServer.HvacTemperatureAdjustmentAction.HvacTemperatureZone.TEMP_ZONE_REAR:type_name -> tesla_protocol.CarServer.Void
+	16,  // 399: tesla_protocol.CarServer.AutoSeatClimateAction.CarSeat.seat_position:type_name -> tesla_protocol.CarServer.AutoSeatClimateAction.AutoSeatPosition_E
+	275, // 400: tesla_protocol.CarServer.SetRateTariffRequest.TOUPeriods.ON_PEAK:type_name -> tesla_protocol.CarServer.SetRateTariffRequest.TOUPeriod
+	275, // 401: tesla_protocol.CarServer.SetRateTariffRequest.TOUPeriods.PARTIAL_PEAK:type_name -> tesla_protocol.CarServer.SetRateTariffRequest.TOUPeriod
+	275, // 402: tesla_protocol.CarServer.SetRateTariffRequest.TOUPeriods.OFF_PEAK:type_name -> tesla_protocol.CarServer.SetRateTariffRequest.TOUPeriod
+	275, // 403: tesla_protocol.CarServer.SetRateTariffRequest.TOUPeriods.SUPER_OFF_PEAK:type_name -> tesla_protocol.CarServer.SetRateTariffRequest.TOUPeriod
+	276, // 404: tesla_protocol.CarServer.SetRateTariffRequest.Season.tou_periods:type_name -> tesla_protocol.CarServer.SetRateTariffRequest.TOUPeriods
+	277, // 405: tesla_protocol.CarServer.SetRateTariffRequest.Seasons.Summer:type_name -> tesla_protocol.CarServer.SetRateTariffRequest.Season
+	277, // 406: tesla_protocol.CarServer.SetRateTariffRequest.Seasons.Winter:type_name -> tesla_protocol.CarServer.SetRateTariffRequest.Season
+	277, // 407: tesla_protocol.CarServer.SetRateTariffRequest.Seasons.Season3:type_name -> tesla_protocol.CarServer.SetRateTariffRequest.Season
+	277, // 408: tesla_protocol.CarServer.SetRateTariffRequest.Seasons.Season4:type_name -> tesla_protocol.CarServer.SetRateTariffRequest.Season
+	277, // 409: tesla_protocol.CarServer.SetRateTariffRequest.Seasons.Season5:type_name -> tesla_protocol.CarServer.SetRateTariffRequest.Season
+	279, // 410: tesla_protocol.CarServer.SetRateTariffRequest.Charges.ALL:type_name -> tesla_protocol.CarServer.SetRateTariffRequest.FixedCharge
+	280, // 411: tesla_protocol.CarServer.SetRateTariffRequest.Charges.Summer:type_name -> tesla_protocol.CarServer.SetRateTariffRequest.RateBand
+	280, // 412: tesla_protocol.CarServer.SetRateTariffRequest.Charges.Winter:type_name -> tesla_protocol.CarServer.SetRateTariffRequest.RateBand
+	280, // 413: tesla_protocol.CarServer.SetRateTariffRequest.Charges.Season3:type_name -> tesla_protocol.CarServer.SetRateTariffRequest.RateBand
+	280, // 414: tesla_protocol.CarServer.SetRateTariffRequest.Charges.Season4:type_name -> tesla_protocol.CarServer.SetRateTariffRequest.RateBand
+	280, // 415: tesla_protocol.CarServer.SetRateTariffRequest.Charges.Season5:type_name -> tesla_protocol.CarServer.SetRateTariffRequest.RateBand
+	281, // 416: tesla_protocol.CarServer.SetRateTariffRequest.Tariff.daily_charges:type_name -> tesla_protocol.CarServer.SetRateTariffRequest.DailyCharge
+	282, // 417: tesla_protocol.CarServer.SetRateTariffRequest.Tariff.demand_charges:type_name -> tesla_protocol.CarServer.SetRateTariffRequest.Charges
+	282, // 418: tesla_protocol.CarServer.SetRateTariffRequest.Tariff.daily_demand_charges:type_name -> tesla_protocol.CarServer.SetRateTariffRequest.Charges
+	282, // 419: tesla_protocol.CarServer.SetRateTariffRequest.Tariff.energy_charges:type_name -> tesla_protocol.CarServer.SetRateTariffRequest.Charges
+	278, // 420: tesla_protocol.CarServer.SetRateTariffRequest.Tariff.seasons:type_name -> tesla_protocol.CarServer.SetRateTariffRequest.Seasons
+	421, // [421:421] is the sub-list for method output_type
+	421, // [421:421] is the sub-list for method input_type
+	421, // [421:421] is the sub-list for extension type_name
+	421, // [421:421] is the sub-list for extension extendee
+	0,   // [0:421] is the sub-list for field type_name
 }
 
 func init() { file_tesla_protocol_command_car_server_proto_init() }
@@ -17891,17 +21066,32 @@ func file_tesla_protocol_command_car_server_proto_init() {
 		(*VehicleAction_SetUpkeepUsernameAction)(nil),
 		(*VehicleAction_BandwidthTest)(nil),
 		(*VehicleAction_SetPhoneSettingPreferencesAction)(nil),
+		(*VehicleAction_GamepadInputAction)(nil),
+		(*VehicleAction_GamepadConnectAction)(nil),
+		(*VehicleAction_LaunchAppAction)(nil),
+		(*VehicleAction_GetAppCatalogAction)(nil),
+		(*VehicleAction_MediaSearchAction)(nil),
+		(*VehicleAction_PlayMediaAction)(nil),
+		(*VehicleAction_GetAppStatusesAction)(nil),
+		(*VehicleAction_GetUpNextQueueAction)(nil),
+		(*VehicleAction_MediaSeek)(nil),
+		(*VehicleAction_MediaPlaybackControl)(nil),
+		(*VehicleAction_PlayFromQueueAction)(nil),
 		(*VehicleAction_CancelVehicleDataSubscription)(nil),
+		(*VehicleAction_MediaRequestLoginUrlAction)(nil),
+		(*VehicleAction_MediaSignOutAction)(nil),
 		(*VehicleAction_PrepareMobileUploadAction)(nil),
 		(*VehicleAction_PutMobileUploadChunkAction)(nil),
 		(*VehicleAction_DisplayStateAction)(nil),
+		(*VehicleAction_AcknowledgeMediaLoginAction)(nil),
 		(*VehicleAction_DrivingSetCruiseSpeedLimitAction)(nil),
 		(*VehicleAction_SetDeckLightAction)(nil),
 		(*VehicleAction_SetKeepOnCabin12VPortAction)(nil),
 		(*VehicleAction_SetKeepOnCabin48VPortAction)(nil),
 		(*VehicleAction_ManualPreconditioningAction)(nil),
+		(*VehicleAction_SetMobileAppCapabilitiesAction)(nil),
 	}
-	file_tesla_protocol_command_car_server_proto_msgTypes[39].OneofWrappers = []any{
+	file_tesla_protocol_command_car_server_proto_msgTypes[46].OneofWrappers = []any{
 		(*Response_VehicleData)(nil),
 		(*Response_GetSessionInfoResponse)(nil),
 		(*Response_StreamMessage)(nil),
@@ -17920,40 +21110,48 @@ func file_tesla_protocol_command_car_server_proto_init() {
 		(*Response_GetLocalProfilesResponse)(nil),
 		(*Response_KeysInfoResponse)(nil),
 		(*Response_BandwidthTestResponse)(nil),
+		(*Response_MediaSearchResponse)(nil),
+		(*Response_GetUpNextQueueResponse)(nil),
+		(*Response_MediaLoginUrlResponse)(nil),
 		(*Response_PrepareMobileUploadResponse)(nil),
 		(*Response_PutMobileUploadChunkResponse)(nil),
+		(*Response_GamepadConnectResponse)(nil),
+		(*Response_GamepadHeartbeat)(nil),
+		(*Response_GamepadRumble)(nil),
+		(*Response_AppCatalogResponse)(nil),
+		(*Response_AppStatusesResponse)(nil),
 	}
-	file_tesla_protocol_command_car_server_proto_msgTypes[59].OneofWrappers = []any{
+	file_tesla_protocol_command_car_server_proto_msgTypes[66].OneofWrappers = []any{
 		(*ResultReason_PlainText)(nil),
 	}
-	file_tesla_protocol_command_car_server_proto_msgTypes[62].OneofWrappers = []any{
+	file_tesla_protocol_command_car_server_proto_msgTypes[69].OneofWrappers = []any{
 		(*ChargingStartStopAction_Unknown)(nil),
 		(*ChargingStartStopAction_Start)(nil),
 		(*ChargingStartStopAction_StartStandard)(nil),
 		(*ChargingStartStopAction_StartMaxRange)(nil),
 		(*ChargingStartStopAction_Stop)(nil),
 	}
-	file_tesla_protocol_command_car_server_proto_msgTypes[77].OneofWrappers = []any{
+	file_tesla_protocol_command_car_server_proto_msgTypes[84].OneofWrappers = []any{
 		(*MediaUpdateVolume_VolumeDelta)(nil),
 		(*MediaUpdateVolume_VolumeAbsoluteFloat)(nil),
 	}
-	file_tesla_protocol_command_car_server_proto_msgTypes[89].OneofWrappers = []any{
+	file_tesla_protocol_command_car_server_proto_msgTypes[96].OneofWrappers = []any{
 		(*VehicleControlSunroofOpenCloseAction_AbsoluteLevel)(nil),
 		(*VehicleControlSunroofOpenCloseAction_DeltaLevel)(nil),
 		(*VehicleControlSunroofOpenCloseAction_Vent)(nil),
 		(*VehicleControlSunroofOpenCloseAction_Close)(nil),
 		(*VehicleControlSunroofOpenCloseAction_Open)(nil),
 	}
-	file_tesla_protocol_command_car_server_proto_msgTypes[91].OneofWrappers = []any{
+	file_tesla_protocol_command_car_server_proto_msgTypes[98].OneofWrappers = []any{
 		(*VehicleControlWindowAction_Unknown)(nil),
 		(*VehicleControlWindowAction_Vent)(nil),
 		(*VehicleControlWindowAction_Close)(nil),
 	}
-	file_tesla_protocol_command_car_server_proto_msgTypes[199].OneofWrappers = []any{
+	file_tesla_protocol_command_car_server_proto_msgTypes[206].OneofWrappers = []any{
 		(*ManualPreconditioningAction_Start)(nil),
 		(*ManualPreconditioningAction_Stop)(nil),
 	}
-	file_tesla_protocol_command_car_server_proto_msgTypes[202].OneofWrappers = []any{
+	file_tesla_protocol_command_car_server_proto_msgTypes[236].OneofWrappers = []any{
 		(*HvacSeatHeaterActions_HvacSeatHeaterAction_SEAT_HEATER_UNKNOWN)(nil),
 		(*HvacSeatHeaterActions_HvacSeatHeaterAction_SEAT_HEATER_OFF)(nil),
 		(*HvacSeatHeaterActions_HvacSeatHeaterAction_SEAT_HEATER_LOW)(nil),
@@ -17970,12 +21168,12 @@ func file_tesla_protocol_command_car_server_proto_init() {
 		(*HvacSeatHeaterActions_HvacSeatHeaterAction_CAR_SEAT_THIRD_ROW_LEFT)(nil),
 		(*HvacSeatHeaterActions_HvacSeatHeaterAction_CAR_SEAT_THIRD_ROW_RIGHT)(nil),
 	}
-	file_tesla_protocol_command_car_server_proto_msgTypes[204].OneofWrappers = []any{
+	file_tesla_protocol_command_car_server_proto_msgTypes[238].OneofWrappers = []any{
 		(*HvacTemperatureAdjustmentAction_Temperature_TEMP_UNKNOWN)(nil),
 		(*HvacTemperatureAdjustmentAction_Temperature_TEMP_MIN)(nil),
 		(*HvacTemperatureAdjustmentAction_Temperature_TEMP_MAX)(nil),
 	}
-	file_tesla_protocol_command_car_server_proto_msgTypes[205].OneofWrappers = []any{
+	file_tesla_protocol_command_car_server_proto_msgTypes[239].OneofWrappers = []any{
 		(*HvacTemperatureAdjustmentAction_HvacTemperatureZone_TEMP_ZONE_UNKNOWN)(nil),
 		(*HvacTemperatureAdjustmentAction_HvacTemperatureZone_TEMP_ZONE_FRONT_LEFT)(nil),
 		(*HvacTemperatureAdjustmentAction_HvacTemperatureZone_TEMP_ZONE_FRONT_RIGHT)(nil),
@@ -17986,8 +21184,8 @@ func file_tesla_protocol_command_car_server_proto_init() {
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_tesla_protocol_command_car_server_proto_rawDesc), len(file_tesla_protocol_command_car_server_proto_rawDesc)),
-			NumEnums:      27,
-			NumMessages:   218,
+			NumEnums:      33,
+			NumMessages:   252,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

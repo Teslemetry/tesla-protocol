@@ -126,6 +126,10 @@ export enum AutopilotOverrideState {
   AutopilotOverrideState_OPTION_OVERRIDE = 6,
   AutopilotOverrideState_VEHICLE_MANAGED = 7,
   AutopilotOverrideState_UNKNOWN = 8,
+  /** AutopilotOverrideState_VEHICLE_MANAGED_MILEAGEBOUND_TRIAL - UNCONFIRMED: not yet confirmed on a live vehicle */
+  AutopilotOverrideState_VEHICLE_MANAGED_MILEAGEBOUND_TRIAL = 9,
+  /** AutopilotOverrideState_VEHICLE_MANAGED_INSTANT_TRIAL - UNCONFIRMED: not yet confirmed on a live vehicle */
+  AutopilotOverrideState_VEHICLE_MANAGED_INSTANT_TRIAL = 10,
   UNRECOGNIZED = -1,
 }
 
@@ -158,6 +162,12 @@ export function autopilotOverrideStateFromJSON(object: any): AutopilotOverrideSt
     case 8:
     case "AutopilotOverrideState_UNKNOWN":
       return AutopilotOverrideState.AutopilotOverrideState_UNKNOWN;
+    case 9:
+    case "AutopilotOverrideState_VEHICLE_MANAGED_MILEAGEBOUND_TRIAL":
+      return AutopilotOverrideState.AutopilotOverrideState_VEHICLE_MANAGED_MILEAGEBOUND_TRIAL;
+    case 10:
+    case "AutopilotOverrideState_VEHICLE_MANAGED_INSTANT_TRIAL":
+      return AutopilotOverrideState.AutopilotOverrideState_VEHICLE_MANAGED_INSTANT_TRIAL;
     case -1:
     case "UNRECOGNIZED":
     default:
@@ -185,7 +195,102 @@ export function autopilotOverrideStateToJSON(object: AutopilotOverrideState): st
       return "AutopilotOverrideState_VEHICLE_MANAGED";
     case AutopilotOverrideState.AutopilotOverrideState_UNKNOWN:
       return "AutopilotOverrideState_UNKNOWN";
+    case AutopilotOverrideState.AutopilotOverrideState_VEHICLE_MANAGED_MILEAGEBOUND_TRIAL:
+      return "AutopilotOverrideState_VEHICLE_MANAGED_MILEAGEBOUND_TRIAL";
+    case AutopilotOverrideState.AutopilotOverrideState_VEHICLE_MANAGED_INSTANT_TRIAL:
+      return "AutopilotOverrideState_VEHICLE_MANAGED_INSTANT_TRIAL";
     case AutopilotOverrideState.UNRECOGNIZED:
+    default:
+      return "UNRECOGNIZED";
+  }
+}
+
+/**
+ * Where the vehicle's active driver-assistance entitlement comes from.
+ * UNCONFIRMED: not yet confirmed on a live vehicle.
+ */
+export enum AutopilotEntitlementSource {
+  AutopilotEntitlementSource_BASE = 0,
+  AutopilotEntitlementSource_SUBSCRIPTION = 1,
+  AutopilotEntitlementSource_TRIAL = 2,
+  AutopilotEntitlementSource_TIMEBOUND_SUBSCRIPTION = 3,
+  AutopilotEntitlementSource_TIMEBOUND_TRIAL = 4,
+  AutopilotEntitlementSource_OPTION_CODE = 5,
+  AutopilotEntitlementSource_OPTION_OVERRIDE = 6,
+  AutopilotEntitlementSource_VEHICLE_MANAGED_MONTHLY_TRIAL = 7,
+  AutopilotEntitlementSource_VEHICLE_MANAGED_MILEAGEBOUND_TRIAL = 8,
+  AutopilotEntitlementSource_VEHICLE_MANAGED_INSTANT_TRIAL = 9,
+  AutopilotEntitlementSource_UNKNOWN = 10,
+  UNRECOGNIZED = -1,
+}
+
+export function autopilotEntitlementSourceFromJSON(object: any): AutopilotEntitlementSource {
+  switch (object) {
+    case 0:
+    case "AutopilotEntitlementSource_BASE":
+      return AutopilotEntitlementSource.AutopilotEntitlementSource_BASE;
+    case 1:
+    case "AutopilotEntitlementSource_SUBSCRIPTION":
+      return AutopilotEntitlementSource.AutopilotEntitlementSource_SUBSCRIPTION;
+    case 2:
+    case "AutopilotEntitlementSource_TRIAL":
+      return AutopilotEntitlementSource.AutopilotEntitlementSource_TRIAL;
+    case 3:
+    case "AutopilotEntitlementSource_TIMEBOUND_SUBSCRIPTION":
+      return AutopilotEntitlementSource.AutopilotEntitlementSource_TIMEBOUND_SUBSCRIPTION;
+    case 4:
+    case "AutopilotEntitlementSource_TIMEBOUND_TRIAL":
+      return AutopilotEntitlementSource.AutopilotEntitlementSource_TIMEBOUND_TRIAL;
+    case 5:
+    case "AutopilotEntitlementSource_OPTION_CODE":
+      return AutopilotEntitlementSource.AutopilotEntitlementSource_OPTION_CODE;
+    case 6:
+    case "AutopilotEntitlementSource_OPTION_OVERRIDE":
+      return AutopilotEntitlementSource.AutopilotEntitlementSource_OPTION_OVERRIDE;
+    case 7:
+    case "AutopilotEntitlementSource_VEHICLE_MANAGED_MONTHLY_TRIAL":
+      return AutopilotEntitlementSource.AutopilotEntitlementSource_VEHICLE_MANAGED_MONTHLY_TRIAL;
+    case 8:
+    case "AutopilotEntitlementSource_VEHICLE_MANAGED_MILEAGEBOUND_TRIAL":
+      return AutopilotEntitlementSource.AutopilotEntitlementSource_VEHICLE_MANAGED_MILEAGEBOUND_TRIAL;
+    case 9:
+    case "AutopilotEntitlementSource_VEHICLE_MANAGED_INSTANT_TRIAL":
+      return AutopilotEntitlementSource.AutopilotEntitlementSource_VEHICLE_MANAGED_INSTANT_TRIAL;
+    case 10:
+    case "AutopilotEntitlementSource_UNKNOWN":
+      return AutopilotEntitlementSource.AutopilotEntitlementSource_UNKNOWN;
+    case -1:
+    case "UNRECOGNIZED":
+    default:
+      return AutopilotEntitlementSource.UNRECOGNIZED;
+  }
+}
+
+export function autopilotEntitlementSourceToJSON(object: AutopilotEntitlementSource): string {
+  switch (object) {
+    case AutopilotEntitlementSource.AutopilotEntitlementSource_BASE:
+      return "AutopilotEntitlementSource_BASE";
+    case AutopilotEntitlementSource.AutopilotEntitlementSource_SUBSCRIPTION:
+      return "AutopilotEntitlementSource_SUBSCRIPTION";
+    case AutopilotEntitlementSource.AutopilotEntitlementSource_TRIAL:
+      return "AutopilotEntitlementSource_TRIAL";
+    case AutopilotEntitlementSource.AutopilotEntitlementSource_TIMEBOUND_SUBSCRIPTION:
+      return "AutopilotEntitlementSource_TIMEBOUND_SUBSCRIPTION";
+    case AutopilotEntitlementSource.AutopilotEntitlementSource_TIMEBOUND_TRIAL:
+      return "AutopilotEntitlementSource_TIMEBOUND_TRIAL";
+    case AutopilotEntitlementSource.AutopilotEntitlementSource_OPTION_CODE:
+      return "AutopilotEntitlementSource_OPTION_CODE";
+    case AutopilotEntitlementSource.AutopilotEntitlementSource_OPTION_OVERRIDE:
+      return "AutopilotEntitlementSource_OPTION_OVERRIDE";
+    case AutopilotEntitlementSource.AutopilotEntitlementSource_VEHICLE_MANAGED_MONTHLY_TRIAL:
+      return "AutopilotEntitlementSource_VEHICLE_MANAGED_MONTHLY_TRIAL";
+    case AutopilotEntitlementSource.AutopilotEntitlementSource_VEHICLE_MANAGED_MILEAGEBOUND_TRIAL:
+      return "AutopilotEntitlementSource_VEHICLE_MANAGED_MILEAGEBOUND_TRIAL";
+    case AutopilotEntitlementSource.AutopilotEntitlementSource_VEHICLE_MANAGED_INSTANT_TRIAL:
+      return "AutopilotEntitlementSource_VEHICLE_MANAGED_INSTANT_TRIAL";
+    case AutopilotEntitlementSource.AutopilotEntitlementSource_UNKNOWN:
+      return "AutopilotEntitlementSource_UNKNOWN";
+    case AutopilotEntitlementSource.UNRECOGNIZED:
     default:
       return "UNRECOGNIZED";
   }
@@ -680,6 +785,8 @@ export enum VehicleImageStateType {
   APVIZ_INVALID = 0,
   APVIZ_WRAP = 1,
   APVIZ_LICENSE_PLATE = 2,
+  /** APVIZ_DECAL - UNCONFIRMED: not yet confirmed on a live vehicle */
+  APVIZ_DECAL = 3,
   UNRECOGNIZED = -1,
 }
 
@@ -694,6 +801,9 @@ export function vehicleImageStateTypeFromJSON(object: any): VehicleImageStateTyp
     case 2:
     case "APVIZ_LICENSE_PLATE":
       return VehicleImageStateType.APVIZ_LICENSE_PLATE;
+    case 3:
+    case "APVIZ_DECAL":
+      return VehicleImageStateType.APVIZ_DECAL;
     case -1:
     case "UNRECOGNIZED":
     default:
@@ -709,6 +819,8 @@ export function vehicleImageStateTypeToJSON(object: VehicleImageStateType): stri
       return "APVIZ_WRAP";
     case VehicleImageStateType.APVIZ_LICENSE_PLATE:
       return "APVIZ_LICENSE_PLATE";
+    case VehicleImageStateType.APVIZ_DECAL:
+      return "APVIZ_DECAL";
     case VehicleImageStateType.UNRECOGNIZED:
     default:
       return "UNRECOGNIZED";
@@ -747,6 +859,52 @@ export function keepOnAccessoryPortRequestToJSON(object: KeepOnAccessoryPortRequ
     case KeepOnAccessoryPortRequest.KeepOnAccessoryPortRequest_On:
       return "KeepOnAccessoryPortRequest_On";
     case KeepOnAccessoryPortRequest.UNRECOGNIZED:
+    default:
+      return "UNRECOGNIZED";
+  }
+}
+
+/** UNCONFIRMED: not yet confirmed on a live vehicle. */
+export enum RepeatMode {
+  REPEAT_MODE_UNDETERMINED = 0,
+  REPEAT_MODE_OFF = 1,
+  REPEAT_MODE_TRACK = 2,
+  REPEAT_MODE_ALL = 3,
+  UNRECOGNIZED = -1,
+}
+
+export function repeatModeFromJSON(object: any): RepeatMode {
+  switch (object) {
+    case 0:
+    case "REPEAT_MODE_UNDETERMINED":
+      return RepeatMode.REPEAT_MODE_UNDETERMINED;
+    case 1:
+    case "REPEAT_MODE_OFF":
+      return RepeatMode.REPEAT_MODE_OFF;
+    case 2:
+    case "REPEAT_MODE_TRACK":
+      return RepeatMode.REPEAT_MODE_TRACK;
+    case 3:
+    case "REPEAT_MODE_ALL":
+      return RepeatMode.REPEAT_MODE_ALL;
+    case -1:
+    case "UNRECOGNIZED":
+    default:
+      return RepeatMode.UNRECOGNIZED;
+  }
+}
+
+export function repeatModeToJSON(object: RepeatMode): string {
+  switch (object) {
+    case RepeatMode.REPEAT_MODE_UNDETERMINED:
+      return "REPEAT_MODE_UNDETERMINED";
+    case RepeatMode.REPEAT_MODE_OFF:
+      return "REPEAT_MODE_OFF";
+    case RepeatMode.REPEAT_MODE_TRACK:
+      return "REPEAT_MODE_TRACK";
+    case RepeatMode.REPEAT_MODE_ALL:
+      return "REPEAT_MODE_ALL";
+    case RepeatMode.UNRECOGNIZED:
     default:
       return "UNRECOGNIZED";
   }
@@ -836,11 +994,23 @@ export enum MobileAppFeature {
   MOBILE_APP_FEATURE_BLE_MESSAGE_FRAMING = 83,
   MOBILE_APP_FEATURE_WAYPOINTS_REQUEST_ACCEPTS_COORDINATES = 84,
   MOBILE_APP_FEATURE_PHONE_SETTING_PREFERENCES_SYNC = 85,
+  /** MOBILE_APP_FEATURE_GAME_CONTROLLER - UNCONFIRMED: not yet confirmed on a live vehicle */
+  MOBILE_APP_FEATURE_GAME_CONTROLLER = 86,
+  /** MOBILE_APP_FEATURE_ROBOTAXI_APP_MEDIA - UNCONFIRMED: not yet confirmed on a live vehicle */
+  MOBILE_APP_FEATURE_ROBOTAXI_APP_MEDIA = 88,
   MOBILE_APP_FEATURE_UPLOAD_CAR_WRAP = 90,
   MOBILE_APP_FEATURE_SHARE_URLS_X = 91,
   MOBILE_APP_FEATURE_DISPLAY_BRIGHTNESS = 93,
+  /** MOBILE_APP_FEATURE_BLE_MESSAGE_REASSEMBLY - UNCONFIRMED: not yet confirmed on a live vehicle */
+  MOBILE_APP_FEATURE_BLE_MESSAGE_REASSEMBLY = 94,
   MOBILE_APP_FEATURE_ANDROID_BLE_BONDING = 95,
   MOBILE_APP_FEATURE_APVIZ_WHEEL_CAPS = 97,
+  /** MOBILE_APP_FEATURE_THEATER_BROWSER_SHARE - UNCONFIRMED: not yet confirmed on a live vehicle */
+  MOBILE_APP_FEATURE_THEATER_BROWSER_SHARE = 98,
+  /** MOBILE_APP_FEATURE_CANCEL_NAVIGATION - UNCONFIRMED: not yet confirmed on a live vehicle */
+  MOBILE_APP_FEATURE_CANCEL_NAVIGATION = 101,
+  /** MOBILE_APP_FEATURE_UPLOAD_DECAL - UNCONFIRMED: not yet confirmed on a live vehicle */
+  MOBILE_APP_FEATURE_UPLOAD_DECAL = 102,
   UNRECOGNIZED = -1,
 }
 
@@ -1071,6 +1241,12 @@ export function mobileAppFeatureFromJSON(object: any): MobileAppFeature {
     case 85:
     case "MOBILE_APP_FEATURE_PHONE_SETTING_PREFERENCES_SYNC":
       return MobileAppFeature.MOBILE_APP_FEATURE_PHONE_SETTING_PREFERENCES_SYNC;
+    case 86:
+    case "MOBILE_APP_FEATURE_GAME_CONTROLLER":
+      return MobileAppFeature.MOBILE_APP_FEATURE_GAME_CONTROLLER;
+    case 88:
+    case "MOBILE_APP_FEATURE_ROBOTAXI_APP_MEDIA":
+      return MobileAppFeature.MOBILE_APP_FEATURE_ROBOTAXI_APP_MEDIA;
     case 90:
     case "MOBILE_APP_FEATURE_UPLOAD_CAR_WRAP":
       return MobileAppFeature.MOBILE_APP_FEATURE_UPLOAD_CAR_WRAP;
@@ -1080,12 +1256,24 @@ export function mobileAppFeatureFromJSON(object: any): MobileAppFeature {
     case 93:
     case "MOBILE_APP_FEATURE_DISPLAY_BRIGHTNESS":
       return MobileAppFeature.MOBILE_APP_FEATURE_DISPLAY_BRIGHTNESS;
+    case 94:
+    case "MOBILE_APP_FEATURE_BLE_MESSAGE_REASSEMBLY":
+      return MobileAppFeature.MOBILE_APP_FEATURE_BLE_MESSAGE_REASSEMBLY;
     case 95:
     case "MOBILE_APP_FEATURE_ANDROID_BLE_BONDING":
       return MobileAppFeature.MOBILE_APP_FEATURE_ANDROID_BLE_BONDING;
     case 97:
     case "MOBILE_APP_FEATURE_APVIZ_WHEEL_CAPS":
       return MobileAppFeature.MOBILE_APP_FEATURE_APVIZ_WHEEL_CAPS;
+    case 98:
+    case "MOBILE_APP_FEATURE_THEATER_BROWSER_SHARE":
+      return MobileAppFeature.MOBILE_APP_FEATURE_THEATER_BROWSER_SHARE;
+    case 101:
+    case "MOBILE_APP_FEATURE_CANCEL_NAVIGATION":
+      return MobileAppFeature.MOBILE_APP_FEATURE_CANCEL_NAVIGATION;
+    case 102:
+    case "MOBILE_APP_FEATURE_UPLOAD_DECAL":
+      return MobileAppFeature.MOBILE_APP_FEATURE_UPLOAD_DECAL;
     case -1:
     case "UNRECOGNIZED":
     default:
@@ -1245,16 +1433,28 @@ export function mobileAppFeatureToJSON(object: MobileAppFeature): string {
       return "MOBILE_APP_FEATURE_WAYPOINTS_REQUEST_ACCEPTS_COORDINATES";
     case MobileAppFeature.MOBILE_APP_FEATURE_PHONE_SETTING_PREFERENCES_SYNC:
       return "MOBILE_APP_FEATURE_PHONE_SETTING_PREFERENCES_SYNC";
+    case MobileAppFeature.MOBILE_APP_FEATURE_GAME_CONTROLLER:
+      return "MOBILE_APP_FEATURE_GAME_CONTROLLER";
+    case MobileAppFeature.MOBILE_APP_FEATURE_ROBOTAXI_APP_MEDIA:
+      return "MOBILE_APP_FEATURE_ROBOTAXI_APP_MEDIA";
     case MobileAppFeature.MOBILE_APP_FEATURE_UPLOAD_CAR_WRAP:
       return "MOBILE_APP_FEATURE_UPLOAD_CAR_WRAP";
     case MobileAppFeature.MOBILE_APP_FEATURE_SHARE_URLS_X:
       return "MOBILE_APP_FEATURE_SHARE_URLS_X";
     case MobileAppFeature.MOBILE_APP_FEATURE_DISPLAY_BRIGHTNESS:
       return "MOBILE_APP_FEATURE_DISPLAY_BRIGHTNESS";
+    case MobileAppFeature.MOBILE_APP_FEATURE_BLE_MESSAGE_REASSEMBLY:
+      return "MOBILE_APP_FEATURE_BLE_MESSAGE_REASSEMBLY";
     case MobileAppFeature.MOBILE_APP_FEATURE_ANDROID_BLE_BONDING:
       return "MOBILE_APP_FEATURE_ANDROID_BLE_BONDING";
     case MobileAppFeature.MOBILE_APP_FEATURE_APVIZ_WHEEL_CAPS:
       return "MOBILE_APP_FEATURE_APVIZ_WHEEL_CAPS";
+    case MobileAppFeature.MOBILE_APP_FEATURE_THEATER_BROWSER_SHARE:
+      return "MOBILE_APP_FEATURE_THEATER_BROWSER_SHARE";
+    case MobileAppFeature.MOBILE_APP_FEATURE_CANCEL_NAVIGATION:
+      return "MOBILE_APP_FEATURE_CANCEL_NAVIGATION";
+    case MobileAppFeature.MOBILE_APP_FEATURE_UPLOAD_DECAL:
+      return "MOBILE_APP_FEATURE_UPLOAD_DECAL";
     case MobileAppFeature.UNRECOGNIZED:
     default:
       return "UNRECOGNIZED";
@@ -1331,13 +1531,41 @@ export interface VehicleData {
   childPresenceDetectionState:
     | ChildPresenceDetectionState
     | undefined;
+  /** TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle */
+  mediaNowPlayingState:
+    | MediaNowPlayingState
+    | undefined;
+  /** TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle */
+  mediaPlaybackProgress:
+    | MediaPlaybackProgress
+    | undefined;
+  /** TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle */
+  mediaVolumeState:
+    | MediaVolumeState
+    | undefined;
+  /** TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle */
+  mediaAuthorizationState:
+    | MediaAuthorizationState
+    | undefined;
   /** TESLEMETRY-EXT */
   displayState:
     | DisplayState
     | undefined;
   /** TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle */
+  mediaLoginState:
+    | MediaLoginState
+    | undefined;
+  /** TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle */
   keepOnAccessoryPortsState:
     | KeepOnAccessoryPortsState
+    | undefined;
+  /** TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle */
+  arcadeState:
+    | ArcadeState
+    | undefined;
+  /** TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle */
+  mobileAppNotifyState:
+    | MobileAppNotifyState
     | undefined;
   /**
    * Each entry is an encoded CarServer.PiiKeyResponse (car_server.proto), declared
@@ -1346,6 +1574,8 @@ export interface VehicleData {
   piiKeyResponses: Uint8Array[];
   /** An encrypted envelope whose message type this repo does not publish. */
   wrappedKey: Uint8Array;
+  /** TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle */
+  lastClientTimestamp: Date | undefined;
   supportsOptionalFields?: boolean | undefined;
 }
 
@@ -1525,6 +1755,10 @@ export interface DriveState {
   fsdLast7DaysUsage: DriveState_FsdLast7DaysUsage | undefined;
   rainbowRoadEnabled?: boolean | undefined;
   fsdActive?: boolean | undefined;
+  mileageBoundTrialFsdMilesTotal?: number | undefined;
+  mileageBoundTrialFsdMilesMax?: number | undefined;
+  mileageBoundTrialLimitReached?: boolean | undefined;
+  vehicleManagedLimitReached?: boolean | undefined;
 }
 
 /** TESLEMETRY-EXT */
@@ -1640,6 +1874,7 @@ export interface ChargeState {
   manualPreconAllowed?: boolean | undefined;
   manualPreconStatus?: ChargeState_ManualPreconStatus | undefined;
   ecosystemChargeMode?: ChargeState_EcosystemChargeMode | undefined;
+  chargerModel?: ChargeState_ChargerModel | undefined;
 }
 
 export enum ChargeState_ScheduledChargingMode {
@@ -2201,6 +2436,82 @@ export function chargeState_EcosystemChargeModeToJSON(object: ChargeState_Ecosys
   }
 }
 
+/** TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle */
+export enum ChargeState_ChargerModel {
+  ChargerModelNone = 0,
+  ChargerModelWallCharger = 1,
+  ChargerModelSupercharger = 2,
+  ChargerModelSuperchargerV4 = 3,
+  ChargerModelUMC = 4,
+  ChargerModelGenericCharger = 5,
+  ChargerModelGenericFastCharger = 6,
+  ChargerModelUMCV2L = 7,
+  ChargerModelWC3Powerwall = 8,
+  UNRECOGNIZED = -1,
+}
+
+export function chargeState_ChargerModelFromJSON(object: any): ChargeState_ChargerModel {
+  switch (object) {
+    case 0:
+    case "ChargerModelNone":
+      return ChargeState_ChargerModel.ChargerModelNone;
+    case 1:
+    case "ChargerModelWallCharger":
+      return ChargeState_ChargerModel.ChargerModelWallCharger;
+    case 2:
+    case "ChargerModelSupercharger":
+      return ChargeState_ChargerModel.ChargerModelSupercharger;
+    case 3:
+    case "ChargerModelSuperchargerV4":
+      return ChargeState_ChargerModel.ChargerModelSuperchargerV4;
+    case 4:
+    case "ChargerModelUMC":
+      return ChargeState_ChargerModel.ChargerModelUMC;
+    case 5:
+    case "ChargerModelGenericCharger":
+      return ChargeState_ChargerModel.ChargerModelGenericCharger;
+    case 6:
+    case "ChargerModelGenericFastCharger":
+      return ChargeState_ChargerModel.ChargerModelGenericFastCharger;
+    case 7:
+    case "ChargerModelUMCV2L":
+      return ChargeState_ChargerModel.ChargerModelUMCV2L;
+    case 8:
+    case "ChargerModelWC3Powerwall":
+      return ChargeState_ChargerModel.ChargerModelWC3Powerwall;
+    case -1:
+    case "UNRECOGNIZED":
+    default:
+      return ChargeState_ChargerModel.UNRECOGNIZED;
+  }
+}
+
+export function chargeState_ChargerModelToJSON(object: ChargeState_ChargerModel): string {
+  switch (object) {
+    case ChargeState_ChargerModel.ChargerModelNone:
+      return "ChargerModelNone";
+    case ChargeState_ChargerModel.ChargerModelWallCharger:
+      return "ChargerModelWallCharger";
+    case ChargeState_ChargerModel.ChargerModelSupercharger:
+      return "ChargerModelSupercharger";
+    case ChargeState_ChargerModel.ChargerModelSuperchargerV4:
+      return "ChargerModelSuperchargerV4";
+    case ChargeState_ChargerModel.ChargerModelUMC:
+      return "ChargerModelUMC";
+    case ChargeState_ChargerModel.ChargerModelGenericCharger:
+      return "ChargerModelGenericCharger";
+    case ChargeState_ChargerModel.ChargerModelGenericFastCharger:
+      return "ChargerModelGenericFastCharger";
+    case ChargeState_ChargerModel.ChargerModelUMCV2L:
+      return "ChargerModelUMCV2L";
+    case ChargeState_ChargerModel.ChargerModelWC3Powerwall:
+      return "ChargerModelWC3Powerwall";
+    case ChargeState_ChargerModel.UNRECOGNIZED:
+    default:
+      return "UNRECOGNIZED";
+  }
+}
+
 export interface ChargeState_CableType {
   SNA?: Void | undefined;
   IEC?: Void | undefined;
@@ -2587,6 +2898,7 @@ export interface CurrentVehicleState {
   mobileDashcamViewerEnabled?: boolean | undefined;
   carWrapEnabled?: boolean | undefined;
   dashcamLastSaveEpoch?: number | undefined;
+  upkeepMode?: boolean | undefined;
   wiperServiceRequest?: boolean | undefined;
   remotePhotoboothAvailable?: boolean | undefined;
   dogModeLiveActivityKey?: string | undefined;
@@ -2604,6 +2916,8 @@ export interface CurrentVehicleState {
   field70?: number | undefined;
   halloweenMode?: boolean | undefined;
   trickOrTreatMode?: boolean | undefined;
+  hitchAccessoryModeOn?: boolean | undefined;
+  santaMode?: boolean | undefined;
 }
 
 export interface DashcamUtils {
@@ -3519,7 +3833,11 @@ export interface EfficiencyPackage {
   MY2024?: Void | undefined;
   MS2024?: Void | undefined;
   MX2024?: Void | undefined;
-  MY2023SRRWD?: Void | undefined;
+  MY2023SRRWD?:
+    | Void
+    | undefined;
+  /** UNCONFIRMED: not yet confirmed on a live vehicle; name not recovered */
+  field26?: Void | undefined;
   MY2024C?: Void | undefined;
   MY2024GFSHExportSRRWD?: Void | undefined;
   M3Poppyseed2024C?: Void | undefined;
@@ -3539,7 +3857,15 @@ export interface EfficiencyPackage {
   MY2025CNPlus?: Void | undefined;
   MS2026B?: Void | undefined;
   M32026B?: Void | undefined;
-  MY2026US?: Void | undefined;
+  MY2026US?:
+    | Void
+    | undefined;
+  /** UNCONFIRMED: not yet confirmed on a live vehicle; name not recovered */
+  field47?:
+    | Void
+    | undefined;
+  /** UNCONFIRMED: not yet confirmed on a live vehicle; name not recovered */
+  field48?: Void | undefined;
 }
 
 export interface GuiSettings {
@@ -3779,6 +4105,11 @@ export interface VehicleConfig {
   autopilotOverrideExpireTime?: number | undefined;
   supportsDynamicEnvironments?: boolean | undefined;
   wheelCapsOn?: boolean | undefined;
+  autopilotReportsEntitlement?:
+    | boolean
+    | undefined;
+  /** TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle */
+  effectiveAutopilotSource: AutopilotEntitlementSource;
 }
 
 export enum VehicleConfig_AuxParkLampsE {
@@ -3935,6 +4266,8 @@ export enum VehicleConfig_FrontFasciaCameraType {
   FrontFasciaCameraTypeNone = 0,
   FrontFasciaCameraTypeIMX963 = 1,
   FrontFasciaCameraTypeIMX00N = 2,
+  /** FrontFasciaCameraTypeType3 - TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle */
+  FrontFasciaCameraTypeType3 = 3,
   UNRECOGNIZED = -1,
 }
 
@@ -3949,6 +4282,9 @@ export function vehicleConfig_FrontFasciaCameraTypeFromJSON(object: any): Vehicl
     case 2:
     case "FrontFasciaCameraTypeIMX00N":
       return VehicleConfig_FrontFasciaCameraType.FrontFasciaCameraTypeIMX00N;
+    case 3:
+    case "FrontFasciaCameraTypeType3":
+      return VehicleConfig_FrontFasciaCameraType.FrontFasciaCameraTypeType3;
     case -1:
     case "UNRECOGNIZED":
     default:
@@ -3964,6 +4300,8 @@ export function vehicleConfig_FrontFasciaCameraTypeToJSON(object: VehicleConfig_
       return "FrontFasciaCameraTypeIMX963";
     case VehicleConfig_FrontFasciaCameraType.FrontFasciaCameraTypeIMX00N:
       return "FrontFasciaCameraTypeIMX00N";
+    case VehicleConfig_FrontFasciaCameraType.FrontFasciaCameraTypeType3:
+      return "FrontFasciaCameraTypeType3";
     case VehicleConfig_FrontFasciaCameraType.UNRECOGNIZED:
     default:
       return "UNRECOGNIZED";
@@ -4491,6 +4829,312 @@ export interface KeepOnAccessoryPortsState {
   timestamp: Date | undefined;
 }
 
+/** UNCONFIRMED: not yet confirmed on a live vehicle. */
+export interface Image {
+  rawUrl: string;
+}
+
+/** UNCONFIRMED: not yet confirmed on a live vehicle. */
+export interface NowPlayingItem {
+  /** name not recovered */
+  field1: string;
+  /** name not recovered */
+  field2: string;
+  image: Image | undefined;
+  deprecatedSource: MediaSourceType;
+  /** name not recovered */
+  field5: number;
+  /** name not recovered */
+  field6: string;
+  /** name not recovered */
+  field7: string;
+  containerId: string;
+  isLive: boolean;
+  mediaSource: MediaSourceType;
+  theaterSource: TheaterSource;
+  unknownTheaterSource: string;
+}
+
+/** UNCONFIRMED: not yet confirmed on a live vehicle. */
+export interface PlaybackButton {
+  type: PlaybackButton_Type;
+  /** name not recovered */
+  field2: boolean;
+}
+
+export enum PlaybackButton_Type {
+  PLAY = 0,
+  PAUSE = 1,
+  STOP = 2,
+  UNRECOGNIZED = -1,
+}
+
+export function playbackButton_TypeFromJSON(object: any): PlaybackButton_Type {
+  switch (object) {
+    case 0:
+    case "PLAY":
+      return PlaybackButton_Type.PLAY;
+    case 1:
+    case "PAUSE":
+      return PlaybackButton_Type.PAUSE;
+    case 2:
+    case "STOP":
+      return PlaybackButton_Type.STOP;
+    case -1:
+    case "UNRECOGNIZED":
+    default:
+      return PlaybackButton_Type.UNRECOGNIZED;
+  }
+}
+
+export function playbackButton_TypeToJSON(object: PlaybackButton_Type): string {
+  switch (object) {
+    case PlaybackButton_Type.PLAY:
+      return "PLAY";
+    case PlaybackButton_Type.PAUSE:
+      return "PAUSE";
+    case PlaybackButton_Type.STOP:
+      return "STOP";
+    case PlaybackButton_Type.UNRECOGNIZED:
+    default:
+      return "UNRECOGNIZED";
+  }
+}
+
+/** UNCONFIRMED: not yet confirmed on a live vehicle. */
+export interface PlaybackSpeedButton {
+  /** name not recovered */
+  field1: boolean;
+  speed: PlaybackSpeedButton_Speed;
+}
+
+export enum PlaybackSpeedButton_Speed {
+  SPEED_UNKNOWN = 0,
+  SPEED_0_8X = 1,
+  SPEED_1_0X = 2,
+  SPEED_1_2X = 3,
+  SPEED_1_5X = 4,
+  SPEED_2_0X = 5,
+  UNRECOGNIZED = -1,
+}
+
+export function playbackSpeedButton_SpeedFromJSON(object: any): PlaybackSpeedButton_Speed {
+  switch (object) {
+    case 0:
+    case "SPEED_UNKNOWN":
+      return PlaybackSpeedButton_Speed.SPEED_UNKNOWN;
+    case 1:
+    case "SPEED_0_8X":
+      return PlaybackSpeedButton_Speed.SPEED_0_8X;
+    case 2:
+    case "SPEED_1_0X":
+      return PlaybackSpeedButton_Speed.SPEED_1_0X;
+    case 3:
+    case "SPEED_1_2X":
+      return PlaybackSpeedButton_Speed.SPEED_1_2X;
+    case 4:
+    case "SPEED_1_5X":
+      return PlaybackSpeedButton_Speed.SPEED_1_5X;
+    case 5:
+    case "SPEED_2_0X":
+      return PlaybackSpeedButton_Speed.SPEED_2_0X;
+    case -1:
+    case "UNRECOGNIZED":
+    default:
+      return PlaybackSpeedButton_Speed.UNRECOGNIZED;
+  }
+}
+
+export function playbackSpeedButton_SpeedToJSON(object: PlaybackSpeedButton_Speed): string {
+  switch (object) {
+    case PlaybackSpeedButton_Speed.SPEED_UNKNOWN:
+      return "SPEED_UNKNOWN";
+    case PlaybackSpeedButton_Speed.SPEED_0_8X:
+      return "SPEED_0_8X";
+    case PlaybackSpeedButton_Speed.SPEED_1_0X:
+      return "SPEED_1_0X";
+    case PlaybackSpeedButton_Speed.SPEED_1_2X:
+      return "SPEED_1_2X";
+    case PlaybackSpeedButton_Speed.SPEED_1_5X:
+      return "SPEED_1_5X";
+    case PlaybackSpeedButton_Speed.SPEED_2_0X:
+      return "SPEED_2_0X";
+    case PlaybackSpeedButton_Speed.UNRECOGNIZED:
+    default:
+      return "UNRECOGNIZED";
+  }
+}
+
+/** UNCONFIRMED: not yet confirmed on a live vehicle. */
+export interface ToggleButton {
+  /** name not recovered */
+  field1: boolean;
+  /** name not recovered */
+  field2: boolean;
+}
+
+/** UNCONFIRMED: not yet confirmed on a live vehicle. */
+export interface RepeatButton {
+  /** name not recovered */
+  field1: boolean;
+  mode: RepeatMode;
+}
+
+/** UNCONFIRMED: not yet confirmed on a live vehicle. */
+export interface SkipControls {
+  type: SkipControls_Type;
+  canSkipNext: boolean;
+  canSkipPrevious: boolean;
+}
+
+export enum SkipControls_Type {
+  TRACK = 0,
+  SECONDS_15 = 1,
+  SCAN = 2,
+  UNRECOGNIZED = -1,
+}
+
+export function skipControls_TypeFromJSON(object: any): SkipControls_Type {
+  switch (object) {
+    case 0:
+    case "TRACK":
+      return SkipControls_Type.TRACK;
+    case 1:
+    case "SECONDS_15":
+      return SkipControls_Type.SECONDS_15;
+    case 2:
+    case "SCAN":
+      return SkipControls_Type.SCAN;
+    case -1:
+    case "UNRECOGNIZED":
+    default:
+      return SkipControls_Type.UNRECOGNIZED;
+  }
+}
+
+export function skipControls_TypeToJSON(object: SkipControls_Type): string {
+  switch (object) {
+    case SkipControls_Type.TRACK:
+      return "TRACK";
+    case SkipControls_Type.SECONDS_15:
+      return "SECONDS_15";
+    case SkipControls_Type.SCAN:
+      return "SCAN";
+    case SkipControls_Type.UNRECOGNIZED:
+    default:
+      return "UNRECOGNIZED";
+  }
+}
+
+/** UNCONFIRMED: not yet confirmed on a live vehicle. */
+export interface NowPlayingControls {
+  canViewQueue: boolean;
+  playbackSpeed: PlaybackSpeedButton | undefined;
+  playback:
+    | PlaybackButton
+    | undefined;
+  /** name not recovered */
+  field4: ToggleButton | undefined;
+  repeat:
+    | RepeatButton
+    | undefined;
+  /** name not recovered */
+  field6: ToggleButton | undefined;
+  skip: SkipControls | undefined;
+  isLoading: boolean;
+  canSeek: boolean;
+}
+
+/** UNCONFIRMED: not yet confirmed on a live vehicle. */
+export interface MediaNowPlayingState {
+  timestamp: Date | undefined;
+  currentItem: NowPlayingItem | undefined;
+  playbackStatus: MediaPlaybackStatus;
+  isShowingError: boolean;
+  controls: NowPlayingControls | undefined;
+  videoAllowedFront: boolean;
+}
+
+/** UNCONFIRMED: not yet confirmed on a live vehicle. */
+export interface MediaPlaybackProgress {
+  timestamp:
+    | Date
+    | undefined;
+  /** name not recovered */
+  field2: number;
+  /** name not recovered */
+  field3: number;
+  isLive: boolean;
+}
+
+/** UNCONFIRMED: not yet confirmed on a live vehicle. */
+export interface VolumeState {
+  /** name not recovered */
+  field1: number;
+  /** name not recovered */
+  field2: number;
+  /** name not recovered */
+  field3: number;
+}
+
+/** UNCONFIRMED: not yet confirmed on a live vehicle. */
+export interface MediaVolumeState {
+  timestamp: Date | undefined;
+  volume: VolumeState | undefined;
+  assistantVoiceActive: boolean;
+}
+
+/** UNCONFIRMED: not yet confirmed on a live vehicle. */
+export interface ProfileAuthorizedSources {
+  profileUuid: string;
+  authorizedSources: Uint8Array;
+}
+
+/** UNCONFIRMED: not yet confirmed on a live vehicle. */
+export interface MediaAuthorizationState {
+  timestamp: Date | undefined;
+  authorizedSources: Uint8Array;
+  perProfileAuthorizedSources: ProfileAuthorizedSources[];
+  heyGrokEnabled: boolean;
+  autoplayMusic: boolean;
+  ttsVoiceover: boolean;
+  visibleSources: Uint8Array;
+}
+
+/** UNCONFIRMED: not yet confirmed on a live vehicle. */
+export interface MediaLoginState {
+  timestamp: Date | undefined;
+  loginUrl: string;
+  source: MediaSourceType;
+  loginSessionId: string;
+  expiresAt: Date | undefined;
+  notificationId: string;
+}
+
+/** UNCONFIRMED: not yet confirmed on a live vehicle. */
+export interface ArcadeState {
+  timestamp: Date | undefined;
+  frontArcadeOpen: boolean;
+  frontActiveGame: string;
+  rearArcadeOpen: boolean;
+  rearActiveGame: string;
+  catalogId: number;
+  statusVersion: string;
+}
+
+/** UNCONFIRMED: not yet confirmed on a live vehicle. */
+export interface RemoteGamepadNotification {
+  appName: string;
+}
+
+/** UNCONFIRMED: not yet confirmed on a live vehicle. */
+export interface MobileAppNotifyState {
+  timestamp: Date | undefined;
+  notifySessionId: string;
+  expiresAt: Date | undefined;
+  remoteGamepad: RemoteGamepadNotification | undefined;
+}
+
 function createBaseVehicleData(): VehicleData {
   return {
     guiSettings: undefined,
@@ -4520,10 +5164,18 @@ function createBaseVehicleData(): VehicleData {
     vehicleImageState: undefined,
     suspensionState: undefined,
     childPresenceDetectionState: undefined,
+    mediaNowPlayingState: undefined,
+    mediaPlaybackProgress: undefined,
+    mediaVolumeState: undefined,
+    mediaAuthorizationState: undefined,
     displayState: undefined,
+    mediaLoginState: undefined,
     keepOnAccessoryPortsState: undefined,
+    arcadeState: undefined,
+    mobileAppNotifyState: undefined,
     piiKeyResponses: [],
     wrappedKey: new Uint8Array(0),
+    lastClientTimestamp: undefined,
     supportsOptionalFields: undefined,
   };
 }
@@ -4611,17 +5263,41 @@ export const VehicleData: MessageFns<VehicleData> = {
     if (message.childPresenceDetectionState !== undefined) {
       ChildPresenceDetectionState.encode(message.childPresenceDetectionState, writer.uint32(242).fork()).join();
     }
+    if (message.mediaNowPlayingState !== undefined) {
+      MediaNowPlayingState.encode(message.mediaNowPlayingState, writer.uint32(250).fork()).join();
+    }
+    if (message.mediaPlaybackProgress !== undefined) {
+      MediaPlaybackProgress.encode(message.mediaPlaybackProgress, writer.uint32(258).fork()).join();
+    }
+    if (message.mediaVolumeState !== undefined) {
+      MediaVolumeState.encode(message.mediaVolumeState, writer.uint32(266).fork()).join();
+    }
+    if (message.mediaAuthorizationState !== undefined) {
+      MediaAuthorizationState.encode(message.mediaAuthorizationState, writer.uint32(274).fork()).join();
+    }
     if (message.displayState !== undefined) {
       DisplayState.encode(message.displayState, writer.uint32(290).fork()).join();
     }
+    if (message.mediaLoginState !== undefined) {
+      MediaLoginState.encode(message.mediaLoginState, writer.uint32(306).fork()).join();
+    }
     if (message.keepOnAccessoryPortsState !== undefined) {
       KeepOnAccessoryPortsState.encode(message.keepOnAccessoryPortsState, writer.uint32(314).fork()).join();
+    }
+    if (message.arcadeState !== undefined) {
+      ArcadeState.encode(message.arcadeState, writer.uint32(330).fork()).join();
+    }
+    if (message.mobileAppNotifyState !== undefined) {
+      MobileAppNotifyState.encode(message.mobileAppNotifyState, writer.uint32(338).fork()).join();
     }
     for (const v of message.piiKeyResponses) {
       writer.uint32(7202).bytes(v!);
     }
     if (message.wrappedKey.length !== 0) {
       writer.uint32(7210).bytes(message.wrappedKey);
+    }
+    if (message.lastClientTimestamp !== undefined) {
+      Timestamp.encode(toTimestamp(message.lastClientTimestamp), writer.uint32(7218).fork()).join();
     }
     if (message.supportsOptionalFields !== undefined) {
       writer.uint32(7992).bool(message.supportsOptionalFields);
@@ -4852,6 +5528,38 @@ export const VehicleData: MessageFns<VehicleData> = {
           message.childPresenceDetectionState = ChildPresenceDetectionState.decode(reader, reader.uint32());
           continue;
         }
+        case 31: {
+          if (tag !== 250) {
+            break;
+          }
+
+          message.mediaNowPlayingState = MediaNowPlayingState.decode(reader, reader.uint32());
+          continue;
+        }
+        case 32: {
+          if (tag !== 258) {
+            break;
+          }
+
+          message.mediaPlaybackProgress = MediaPlaybackProgress.decode(reader, reader.uint32());
+          continue;
+        }
+        case 33: {
+          if (tag !== 266) {
+            break;
+          }
+
+          message.mediaVolumeState = MediaVolumeState.decode(reader, reader.uint32());
+          continue;
+        }
+        case 34: {
+          if (tag !== 274) {
+            break;
+          }
+
+          message.mediaAuthorizationState = MediaAuthorizationState.decode(reader, reader.uint32());
+          continue;
+        }
         case 36: {
           if (tag !== 290) {
             break;
@@ -4860,12 +5568,36 @@ export const VehicleData: MessageFns<VehicleData> = {
           message.displayState = DisplayState.decode(reader, reader.uint32());
           continue;
         }
+        case 38: {
+          if (tag !== 306) {
+            break;
+          }
+
+          message.mediaLoginState = MediaLoginState.decode(reader, reader.uint32());
+          continue;
+        }
         case 39: {
           if (tag !== 314) {
             break;
           }
 
           message.keepOnAccessoryPortsState = KeepOnAccessoryPortsState.decode(reader, reader.uint32());
+          continue;
+        }
+        case 41: {
+          if (tag !== 330) {
+            break;
+          }
+
+          message.arcadeState = ArcadeState.decode(reader, reader.uint32());
+          continue;
+        }
+        case 42: {
+          if (tag !== 338) {
+            break;
+          }
+
+          message.mobileAppNotifyState = MobileAppNotifyState.decode(reader, reader.uint32());
           continue;
         }
         case 900: {
@@ -4882,6 +5614,14 @@ export const VehicleData: MessageFns<VehicleData> = {
           }
 
           message.wrappedKey = reader.bytes();
+          continue;
+        }
+        case 902: {
+          if (tag !== 7218) {
+            break;
+          }
+
+          message.lastClientTimestamp = fromTimestamp(Timestamp.decode(reader, reader.uint32()));
           continue;
         }
         case 999: {
@@ -4952,14 +5692,32 @@ export const VehicleData: MessageFns<VehicleData> = {
       childPresenceDetectionState: isSet(object.childPresenceDetectionState)
         ? ChildPresenceDetectionState.fromJSON(object.childPresenceDetectionState)
         : undefined,
+      mediaNowPlayingState: isSet(object.mediaNowPlayingState)
+        ? MediaNowPlayingState.fromJSON(object.mediaNowPlayingState)
+        : undefined,
+      mediaPlaybackProgress: isSet(object.mediaPlaybackProgress)
+        ? MediaPlaybackProgress.fromJSON(object.mediaPlaybackProgress)
+        : undefined,
+      mediaVolumeState: isSet(object.mediaVolumeState) ? MediaVolumeState.fromJSON(object.mediaVolumeState) : undefined,
+      mediaAuthorizationState: isSet(object.mediaAuthorizationState)
+        ? MediaAuthorizationState.fromJSON(object.mediaAuthorizationState)
+        : undefined,
       displayState: isSet(object.displayState) ? DisplayState.fromJSON(object.displayState) : undefined,
+      mediaLoginState: isSet(object.mediaLoginState) ? MediaLoginState.fromJSON(object.mediaLoginState) : undefined,
       keepOnAccessoryPortsState: isSet(object.keepOnAccessoryPortsState)
         ? KeepOnAccessoryPortsState.fromJSON(object.keepOnAccessoryPortsState)
+        : undefined,
+      arcadeState: isSet(object.arcadeState) ? ArcadeState.fromJSON(object.arcadeState) : undefined,
+      mobileAppNotifyState: isSet(object.mobileAppNotifyState)
+        ? MobileAppNotifyState.fromJSON(object.mobileAppNotifyState)
         : undefined,
       piiKeyResponses: globalThis.Array.isArray(object?.piiKeyResponses)
         ? object.piiKeyResponses.map((e: any) => bytesFromBase64(e))
         : [],
       wrappedKey: isSet(object.wrappedKey) ? bytesFromBase64(object.wrappedKey) : new Uint8Array(0),
+      lastClientTimestamp: isSet(object.lastClientTimestamp)
+        ? fromJsonTimestamp(object.lastClientTimestamp)
+        : undefined,
       supportsOptionalFields: isSet(object.supportsOptionalFields)
         ? globalThis.Boolean(object.supportsOptionalFields)
         : undefined,
@@ -5049,17 +5807,41 @@ export const VehicleData: MessageFns<VehicleData> = {
     if (message.childPresenceDetectionState !== undefined) {
       obj.childPresenceDetectionState = ChildPresenceDetectionState.toJSON(message.childPresenceDetectionState);
     }
+    if (message.mediaNowPlayingState !== undefined) {
+      obj.mediaNowPlayingState = MediaNowPlayingState.toJSON(message.mediaNowPlayingState);
+    }
+    if (message.mediaPlaybackProgress !== undefined) {
+      obj.mediaPlaybackProgress = MediaPlaybackProgress.toJSON(message.mediaPlaybackProgress);
+    }
+    if (message.mediaVolumeState !== undefined) {
+      obj.mediaVolumeState = MediaVolumeState.toJSON(message.mediaVolumeState);
+    }
+    if (message.mediaAuthorizationState !== undefined) {
+      obj.mediaAuthorizationState = MediaAuthorizationState.toJSON(message.mediaAuthorizationState);
+    }
     if (message.displayState !== undefined) {
       obj.displayState = DisplayState.toJSON(message.displayState);
     }
+    if (message.mediaLoginState !== undefined) {
+      obj.mediaLoginState = MediaLoginState.toJSON(message.mediaLoginState);
+    }
     if (message.keepOnAccessoryPortsState !== undefined) {
       obj.keepOnAccessoryPortsState = KeepOnAccessoryPortsState.toJSON(message.keepOnAccessoryPortsState);
+    }
+    if (message.arcadeState !== undefined) {
+      obj.arcadeState = ArcadeState.toJSON(message.arcadeState);
+    }
+    if (message.mobileAppNotifyState !== undefined) {
+      obj.mobileAppNotifyState = MobileAppNotifyState.toJSON(message.mobileAppNotifyState);
     }
     if (message.piiKeyResponses?.length) {
       obj.piiKeyResponses = message.piiKeyResponses.map((e) => base64FromBytes(e));
     }
     if (message.wrappedKey !== undefined) {
       obj.wrappedKey = base64FromBytes(message.wrappedKey);
+    }
+    if (message.lastClientTimestamp !== undefined) {
+      obj.lastClientTimestamp = message.lastClientTimestamp.toISOString();
     }
     if (message.supportsOptionalFields !== undefined) {
       obj.supportsOptionalFields = message.supportsOptionalFields;
@@ -5150,15 +5932,39 @@ export const VehicleData: MessageFns<VehicleData> = {
       (object.childPresenceDetectionState !== undefined && object.childPresenceDetectionState !== null)
         ? ChildPresenceDetectionState.fromPartial(object.childPresenceDetectionState)
         : undefined;
+    message.mediaNowPlayingState = (object.mediaNowPlayingState !== undefined && object.mediaNowPlayingState !== null)
+      ? MediaNowPlayingState.fromPartial(object.mediaNowPlayingState)
+      : undefined;
+    message.mediaPlaybackProgress =
+      (object.mediaPlaybackProgress !== undefined && object.mediaPlaybackProgress !== null)
+        ? MediaPlaybackProgress.fromPartial(object.mediaPlaybackProgress)
+        : undefined;
+    message.mediaVolumeState = (object.mediaVolumeState !== undefined && object.mediaVolumeState !== null)
+      ? MediaVolumeState.fromPartial(object.mediaVolumeState)
+      : undefined;
+    message.mediaAuthorizationState =
+      (object.mediaAuthorizationState !== undefined && object.mediaAuthorizationState !== null)
+        ? MediaAuthorizationState.fromPartial(object.mediaAuthorizationState)
+        : undefined;
     message.displayState = (object.displayState !== undefined && object.displayState !== null)
       ? DisplayState.fromPartial(object.displayState)
+      : undefined;
+    message.mediaLoginState = (object.mediaLoginState !== undefined && object.mediaLoginState !== null)
+      ? MediaLoginState.fromPartial(object.mediaLoginState)
       : undefined;
     message.keepOnAccessoryPortsState =
       (object.keepOnAccessoryPortsState !== undefined && object.keepOnAccessoryPortsState !== null)
         ? KeepOnAccessoryPortsState.fromPartial(object.keepOnAccessoryPortsState)
         : undefined;
+    message.arcadeState = (object.arcadeState !== undefined && object.arcadeState !== null)
+      ? ArcadeState.fromPartial(object.arcadeState)
+      : undefined;
+    message.mobileAppNotifyState = (object.mobileAppNotifyState !== undefined && object.mobileAppNotifyState !== null)
+      ? MobileAppNotifyState.fromPartial(object.mobileAppNotifyState)
+      : undefined;
     message.piiKeyResponses = object.piiKeyResponses?.map((e) => e) || [];
     message.wrappedKey = object.wrappedKey ?? new Uint8Array(0);
+    message.lastClientTimestamp = object.lastClientTimestamp ?? undefined;
     message.supportsOptionalFields = object.supportsOptionalFields ?? undefined;
     return message;
   },
@@ -7488,6 +8294,10 @@ function createBaseDriveState(): DriveState {
     fsdLast7DaysUsage: undefined,
     rainbowRoadEnabled: undefined,
     fsdActive: undefined,
+    mileageBoundTrialFsdMilesTotal: undefined,
+    mileageBoundTrialFsdMilesMax: undefined,
+    mileageBoundTrialLimitReached: undefined,
+    vehicleManagedLimitReached: undefined,
   };
 }
 
@@ -7564,6 +8374,18 @@ export const DriveState: MessageFns<DriveState> = {
     }
     if (message.fsdActive !== undefined) {
       writer.uint32(200).bool(message.fsdActive);
+    }
+    if (message.mileageBoundTrialFsdMilesTotal !== undefined) {
+      writer.uint32(213).float(message.mileageBoundTrialFsdMilesTotal);
+    }
+    if (message.mileageBoundTrialFsdMilesMax !== undefined) {
+      writer.uint32(221).float(message.mileageBoundTrialFsdMilesMax);
+    }
+    if (message.mileageBoundTrialLimitReached !== undefined) {
+      writer.uint32(224).bool(message.mileageBoundTrialLimitReached);
+    }
+    if (message.vehicleManagedLimitReached !== undefined) {
+      writer.uint32(232).bool(message.vehicleManagedLimitReached);
     }
     return writer;
   },
@@ -7767,6 +8589,38 @@ export const DriveState: MessageFns<DriveState> = {
           message.fsdActive = reader.bool();
           continue;
         }
+        case 26: {
+          if (tag !== 213) {
+            break;
+          }
+
+          message.mileageBoundTrialFsdMilesTotal = reader.float();
+          continue;
+        }
+        case 27: {
+          if (tag !== 221) {
+            break;
+          }
+
+          message.mileageBoundTrialFsdMilesMax = reader.float();
+          continue;
+        }
+        case 28: {
+          if (tag !== 224) {
+            break;
+          }
+
+          message.mileageBoundTrialLimitReached = reader.bool();
+          continue;
+        }
+        case 29: {
+          if (tag !== 232) {
+            break;
+          }
+
+          message.vehicleManagedLimitReached = reader.bool();
+          continue;
+        }
       }
       if ((tag & 7) === 4 || tag === 0) {
         break;
@@ -7828,6 +8682,18 @@ export const DriveState: MessageFns<DriveState> = {
         : undefined,
       rainbowRoadEnabled: isSet(object.rainbowRoadEnabled) ? globalThis.Boolean(object.rainbowRoadEnabled) : undefined,
       fsdActive: isSet(object.fsdActive) ? globalThis.Boolean(object.fsdActive) : undefined,
+      mileageBoundTrialFsdMilesTotal: isSet(object.mileageBoundTrialFsdMilesTotal)
+        ? globalThis.Number(object.mileageBoundTrialFsdMilesTotal)
+        : undefined,
+      mileageBoundTrialFsdMilesMax: isSet(object.mileageBoundTrialFsdMilesMax)
+        ? globalThis.Number(object.mileageBoundTrialFsdMilesMax)
+        : undefined,
+      mileageBoundTrialLimitReached: isSet(object.mileageBoundTrialLimitReached)
+        ? globalThis.Boolean(object.mileageBoundTrialLimitReached)
+        : undefined,
+      vehicleManagedLimitReached: isSet(object.vehicleManagedLimitReached)
+        ? globalThis.Boolean(object.vehicleManagedLimitReached)
+        : undefined,
     };
   },
 
@@ -7905,6 +8771,18 @@ export const DriveState: MessageFns<DriveState> = {
     if (message.fsdActive !== undefined) {
       obj.fsdActive = message.fsdActive;
     }
+    if (message.mileageBoundTrialFsdMilesTotal !== undefined) {
+      obj.mileageBoundTrialFsdMilesTotal = message.mileageBoundTrialFsdMilesTotal;
+    }
+    if (message.mileageBoundTrialFsdMilesMax !== undefined) {
+      obj.mileageBoundTrialFsdMilesMax = message.mileageBoundTrialFsdMilesMax;
+    }
+    if (message.mileageBoundTrialLimitReached !== undefined) {
+      obj.mileageBoundTrialLimitReached = message.mileageBoundTrialLimitReached;
+    }
+    if (message.vehicleManagedLimitReached !== undefined) {
+      obj.vehicleManagedLimitReached = message.vehicleManagedLimitReached;
+    }
     return obj;
   },
 
@@ -7944,6 +8822,10 @@ export const DriveState: MessageFns<DriveState> = {
       : undefined;
     message.rainbowRoadEnabled = object.rainbowRoadEnabled ?? undefined;
     message.fsdActive = object.fsdActive ?? undefined;
+    message.mileageBoundTrialFsdMilesTotal = object.mileageBoundTrialFsdMilesTotal ?? undefined;
+    message.mileageBoundTrialFsdMilesMax = object.mileageBoundTrialFsdMilesMax ?? undefined;
+    message.mileageBoundTrialLimitReached = object.mileageBoundTrialLimitReached ?? undefined;
+    message.vehicleManagedLimitReached = object.vehicleManagedLimitReached ?? undefined;
     return message;
   },
 };
@@ -8227,6 +9109,7 @@ function createBaseChargeState(): ChargeState {
     manualPreconAllowed: undefined,
     manualPreconStatus: undefined,
     ecosystemChargeMode: undefined,
+    chargerModel: undefined,
   };
 }
 
@@ -8516,6 +9399,9 @@ export const ChargeState: MessageFns<ChargeState> = {
     }
     if (message.ecosystemChargeMode !== undefined) {
       writer.uint32(5859656).int32(message.ecosystemChargeMode);
+    }
+    if (message.chargerModel !== undefined) {
+      writer.uint32(5954408).int32(message.chargerModel);
     }
     return writer;
   },
@@ -9287,6 +10173,14 @@ export const ChargeState: MessageFns<ChargeState> = {
           message.ecosystemChargeMode = reader.int32() as any;
           continue;
         }
+        case 744301: {
+          if (tag !== 5954408) {
+            break;
+          }
+
+          message.chargerModel = reader.int32() as any;
+          continue;
+        }
       }
       if ((tag & 7) === 4 || tag === 0) {
         break;
@@ -9513,6 +10407,7 @@ export const ChargeState: MessageFns<ChargeState> = {
       ecosystemChargeMode: isSet(object.ecosystemChargeMode)
         ? chargeState_EcosystemChargeModeFromJSON(object.ecosystemChargeMode)
         : undefined,
+      chargerModel: isSet(object.chargerModel) ? chargeState_ChargerModelFromJSON(object.chargerModel) : undefined,
     };
   },
 
@@ -9803,6 +10698,9 @@ export const ChargeState: MessageFns<ChargeState> = {
     if (message.ecosystemChargeMode !== undefined) {
       obj.ecosystemChargeMode = chargeState_EcosystemChargeModeToJSON(message.ecosystemChargeMode);
     }
+    if (message.chargerModel !== undefined) {
+      obj.chargerModel = chargeState_ChargerModelToJSON(message.chargerModel);
+    }
     return obj;
   },
 
@@ -9926,6 +10824,7 @@ export const ChargeState: MessageFns<ChargeState> = {
     message.manualPreconAllowed = object.manualPreconAllowed ?? undefined;
     message.manualPreconStatus = object.manualPreconStatus ?? undefined;
     message.ecosystemChargeMode = object.ecosystemChargeMode ?? undefined;
+    message.chargerModel = object.chargerModel ?? undefined;
     return message;
   },
 };
@@ -13383,6 +14282,7 @@ function createBaseCurrentVehicleState(): CurrentVehicleState {
     mobileDashcamViewerEnabled: undefined,
     carWrapEnabled: undefined,
     dashcamLastSaveEpoch: undefined,
+    upkeepMode: undefined,
     wiperServiceRequest: undefined,
     remotePhotoboothAvailable: undefined,
     dogModeLiveActivityKey: undefined,
@@ -13397,6 +14297,8 @@ function createBaseCurrentVehicleState(): CurrentVehicleState {
     field70: undefined,
     halloweenMode: undefined,
     trickOrTreatMode: undefined,
+    hitchAccessoryModeOn: undefined,
+    santaMode: undefined,
   };
 }
 
@@ -13563,6 +14465,9 @@ export const CurrentVehicleState: MessageFns<CurrentVehicleState> = {
     if (message.dashcamLastSaveEpoch !== undefined) {
       writer.uint32(448).uint64(message.dashcamLastSaveEpoch);
     }
+    if (message.upkeepMode !== undefined) {
+      writer.uint32(456).bool(message.upkeepMode);
+    }
     if (message.wiperServiceRequest !== undefined) {
       writer.uint32(464).bool(message.wiperServiceRequest);
     }
@@ -13604,6 +14509,12 @@ export const CurrentVehicleState: MessageFns<CurrentVehicleState> = {
     }
     if (message.trickOrTreatMode !== undefined) {
       writer.uint32(576).bool(message.trickOrTreatMode);
+    }
+    if (message.hitchAccessoryModeOn !== undefined) {
+      writer.uint32(584).bool(message.hitchAccessoryModeOn);
+    }
+    if (message.santaMode !== undefined) {
+      writer.uint32(608).bool(message.santaMode);
     }
     return writer;
   },
@@ -14049,6 +14960,14 @@ export const CurrentVehicleState: MessageFns<CurrentVehicleState> = {
           message.dashcamLastSaveEpoch = longToNumber(reader.uint64());
           continue;
         }
+        case 57: {
+          if (tag !== 456) {
+            break;
+          }
+
+          message.upkeepMode = reader.bool();
+          continue;
+        }
         case 58: {
           if (tag !== 464) {
             break;
@@ -14161,6 +15080,22 @@ export const CurrentVehicleState: MessageFns<CurrentVehicleState> = {
           message.trickOrTreatMode = reader.bool();
           continue;
         }
+        case 73: {
+          if (tag !== 584) {
+            break;
+          }
+
+          message.hitchAccessoryModeOn = reader.bool();
+          continue;
+        }
+        case 76: {
+          if (tag !== 608) {
+            break;
+          }
+
+          message.santaMode = reader.bool();
+          continue;
+        }
       }
       if ((tag & 7) === 4 || tag === 0) {
         break;
@@ -14271,6 +15206,7 @@ export const CurrentVehicleState: MessageFns<CurrentVehicleState> = {
       dashcamLastSaveEpoch: isSet(object.dashcamLastSaveEpoch)
         ? globalThis.Number(object.dashcamLastSaveEpoch)
         : undefined,
+      upkeepMode: isSet(object.upkeepMode) ? globalThis.Boolean(object.upkeepMode) : undefined,
       wiperServiceRequest: isSet(object.wiperServiceRequest)
         ? globalThis.Boolean(object.wiperServiceRequest)
         : undefined,
@@ -14297,6 +15233,10 @@ export const CurrentVehicleState: MessageFns<CurrentVehicleState> = {
       field70: isSet(object.field70) ? globalThis.Number(object.field70) : undefined,
       halloweenMode: isSet(object.halloweenMode) ? globalThis.Boolean(object.halloweenMode) : undefined,
       trickOrTreatMode: isSet(object.trickOrTreatMode) ? globalThis.Boolean(object.trickOrTreatMode) : undefined,
+      hitchAccessoryModeOn: isSet(object.hitchAccessoryModeOn)
+        ? globalThis.Boolean(object.hitchAccessoryModeOn)
+        : undefined,
+      santaMode: isSet(object.santaMode) ? globalThis.Boolean(object.santaMode) : undefined,
     };
   },
 
@@ -14461,6 +15401,9 @@ export const CurrentVehicleState: MessageFns<CurrentVehicleState> = {
     if (message.dashcamLastSaveEpoch !== undefined) {
       obj.dashcamLastSaveEpoch = Math.round(message.dashcamLastSaveEpoch);
     }
+    if (message.upkeepMode !== undefined) {
+      obj.upkeepMode = message.upkeepMode;
+    }
     if (message.wiperServiceRequest !== undefined) {
       obj.wiperServiceRequest = message.wiperServiceRequest;
     }
@@ -14502,6 +15445,12 @@ export const CurrentVehicleState: MessageFns<CurrentVehicleState> = {
     }
     if (message.trickOrTreatMode !== undefined) {
       obj.trickOrTreatMode = message.trickOrTreatMode;
+    }
+    if (message.hitchAccessoryModeOn !== undefined) {
+      obj.hitchAccessoryModeOn = message.hitchAccessoryModeOn;
+    }
+    if (message.santaMode !== undefined) {
+      obj.santaMode = message.santaMode;
     }
     return obj;
   },
@@ -14574,6 +15523,7 @@ export const CurrentVehicleState: MessageFns<CurrentVehicleState> = {
     message.mobileDashcamViewerEnabled = object.mobileDashcamViewerEnabled ?? undefined;
     message.carWrapEnabled = object.carWrapEnabled ?? undefined;
     message.dashcamLastSaveEpoch = object.dashcamLastSaveEpoch ?? undefined;
+    message.upkeepMode = object.upkeepMode ?? undefined;
     message.wiperServiceRequest = object.wiperServiceRequest ?? undefined;
     message.remotePhotoboothAvailable = object.remotePhotoboothAvailable ?? undefined;
     message.dogModeLiveActivityKey = object.dogModeLiveActivityKey ?? undefined;
@@ -14590,6 +15540,8 @@ export const CurrentVehicleState: MessageFns<CurrentVehicleState> = {
     message.field70 = object.field70 ?? undefined;
     message.halloweenMode = object.halloweenMode ?? undefined;
     message.trickOrTreatMode = object.trickOrTreatMode ?? undefined;
+    message.hitchAccessoryModeOn = object.hitchAccessoryModeOn ?? undefined;
+    message.santaMode = object.santaMode ?? undefined;
     return message;
   },
 };
@@ -23057,6 +24009,7 @@ function createBaseEfficiencyPackage(): EfficiencyPackage {
     MS2024: undefined,
     MX2024: undefined,
     MY2023SRRWD: undefined,
+    field26: undefined,
     MY2024C: undefined,
     MY2024GFSHExportSRRWD: undefined,
     M3Poppyseed2024C: undefined,
@@ -23077,6 +24030,8 @@ function createBaseEfficiencyPackage(): EfficiencyPackage {
     MS2026B: undefined,
     M32026B: undefined,
     MY2026US: undefined,
+    field47: undefined,
+    field48: undefined,
   };
 }
 
@@ -23151,6 +24106,9 @@ export const EfficiencyPackage: MessageFns<EfficiencyPackage> = {
     if (message.MY2023SRRWD !== undefined) {
       Void.encode(message.MY2023SRRWD, writer.uint32(194).fork()).join();
     }
+    if (message.field26 !== undefined) {
+      Void.encode(message.field26, writer.uint32(210).fork()).join();
+    }
     if (message.MY2024C !== undefined) {
       Void.encode(message.MY2024C, writer.uint32(218).fork()).join();
     }
@@ -23210,6 +24168,12 @@ export const EfficiencyPackage: MessageFns<EfficiencyPackage> = {
     }
     if (message.MY2026US !== undefined) {
       Void.encode(message.MY2026US, writer.uint32(370).fork()).join();
+    }
+    if (message.field47 !== undefined) {
+      Void.encode(message.field47, writer.uint32(378).fork()).join();
+    }
+    if (message.field48 !== undefined) {
+      Void.encode(message.field48, writer.uint32(386).fork()).join();
     }
     return writer;
   },
@@ -23405,6 +24369,14 @@ export const EfficiencyPackage: MessageFns<EfficiencyPackage> = {
           message.MY2023SRRWD = Void.decode(reader, reader.uint32());
           continue;
         }
+        case 26: {
+          if (tag !== 210) {
+            break;
+          }
+
+          message.field26 = Void.decode(reader, reader.uint32());
+          continue;
+        }
         case 27: {
           if (tag !== 218) {
             break;
@@ -23565,6 +24537,22 @@ export const EfficiencyPackage: MessageFns<EfficiencyPackage> = {
           message.MY2026US = Void.decode(reader, reader.uint32());
           continue;
         }
+        case 47: {
+          if (tag !== 378) {
+            break;
+          }
+
+          message.field47 = Void.decode(reader, reader.uint32());
+          continue;
+        }
+        case 48: {
+          if (tag !== 386) {
+            break;
+          }
+
+          message.field48 = Void.decode(reader, reader.uint32());
+          continue;
+        }
       }
       if ((tag & 7) === 4 || tag === 0) {
         break;
@@ -23601,6 +24589,7 @@ export const EfficiencyPackage: MessageFns<EfficiencyPackage> = {
       MS2024: isSet(object.MS2024) ? Void.fromJSON(object.MS2024) : undefined,
       MX2024: isSet(object.MX2024) ? Void.fromJSON(object.MX2024) : undefined,
       MY2023SRRWD: isSet(object.MY2023SRRWD) ? Void.fromJSON(object.MY2023SRRWD) : undefined,
+      field26: isSet(object.field26) ? Void.fromJSON(object.field26) : undefined,
       MY2024C: isSet(object.MY2024C) ? Void.fromJSON(object.MY2024C) : undefined,
       MY2024GFSHExportSRRWD: isSet(object.MY2024GFSHExportSRRWD)
         ? Void.fromJSON(object.MY2024GFSHExportSRRWD)
@@ -23623,6 +24612,8 @@ export const EfficiencyPackage: MessageFns<EfficiencyPackage> = {
       MS2026B: isSet(object.MS2026B) ? Void.fromJSON(object.MS2026B) : undefined,
       M32026B: isSet(object.M32026B) ? Void.fromJSON(object.M32026B) : undefined,
       MY2026US: isSet(object.MY2026US) ? Void.fromJSON(object.MY2026US) : undefined,
+      field47: isSet(object.field47) ? Void.fromJSON(object.field47) : undefined,
+      field48: isSet(object.field48) ? Void.fromJSON(object.field48) : undefined,
     };
   },
 
@@ -23697,6 +24688,9 @@ export const EfficiencyPackage: MessageFns<EfficiencyPackage> = {
     if (message.MY2023SRRWD !== undefined) {
       obj.MY2023SRRWD = Void.toJSON(message.MY2023SRRWD);
     }
+    if (message.field26 !== undefined) {
+      obj.field26 = Void.toJSON(message.field26);
+    }
     if (message.MY2024C !== undefined) {
       obj.MY2024C = Void.toJSON(message.MY2024C);
     }
@@ -23756,6 +24750,12 @@ export const EfficiencyPackage: MessageFns<EfficiencyPackage> = {
     }
     if (message.MY2026US !== undefined) {
       obj.MY2026US = Void.toJSON(message.MY2026US);
+    }
+    if (message.field47 !== undefined) {
+      obj.field47 = Void.toJSON(message.field47);
+    }
+    if (message.field48 !== undefined) {
+      obj.field48 = Void.toJSON(message.field48);
     }
     return obj;
   },
@@ -23833,6 +24833,9 @@ export const EfficiencyPackage: MessageFns<EfficiencyPackage> = {
     message.MY2023SRRWD = (object.MY2023SRRWD !== undefined && object.MY2023SRRWD !== null)
       ? Void.fromPartial(object.MY2023SRRWD)
       : undefined;
+    message.field26 = (object.field26 !== undefined && object.field26 !== null)
+      ? Void.fromPartial(object.field26)
+      : undefined;
     message.MY2024C = (object.MY2024C !== undefined && object.MY2024C !== null)
       ? Void.fromPartial(object.MY2024C)
       : undefined;
@@ -23893,6 +24896,12 @@ export const EfficiencyPackage: MessageFns<EfficiencyPackage> = {
       : undefined;
     message.MY2026US = (object.MY2026US !== undefined && object.MY2026US !== null)
       ? Void.fromPartial(object.MY2026US)
+      : undefined;
+    message.field47 = (object.field47 !== undefined && object.field47 !== null)
+      ? Void.fromPartial(object.field47)
+      : undefined;
+    message.field48 = (object.field48 !== undefined && object.field48 !== null)
+      ? Void.fromPartial(object.field48)
       : undefined;
     return message;
   },
@@ -24547,6 +25556,8 @@ function createBaseVehicleConfig(): VehicleConfig {
     autopilotOverrideExpireTime: undefined,
     supportsDynamicEnvironments: undefined,
     wheelCapsOn: undefined,
+    autopilotReportsEntitlement: undefined,
+    effectiveAutopilotSource: 0,
   };
 }
 
@@ -24845,6 +25856,12 @@ export const VehicleConfig: MessageFns<VehicleConfig> = {
     }
     if (message.wheelCapsOn !== undefined) {
       writer.uint32(1600).bool(message.wheelCapsOn);
+    }
+    if (message.autopilotReportsEntitlement !== undefined) {
+      writer.uint32(1616).bool(message.autopilotReportsEntitlement);
+    }
+    if (message.effectiveAutopilotSource !== 0) {
+      writer.uint32(1624).int32(message.effectiveAutopilotSource);
     }
     return writer;
   },
@@ -25640,6 +26657,22 @@ export const VehicleConfig: MessageFns<VehicleConfig> = {
           message.wheelCapsOn = reader.bool();
           continue;
         }
+        case 202: {
+          if (tag !== 1616) {
+            break;
+          }
+
+          message.autopilotReportsEntitlement = reader.bool();
+          continue;
+        }
+        case 203: {
+          if (tag !== 1624) {
+            break;
+          }
+
+          message.effectiveAutopilotSource = reader.int32() as any;
+          continue;
+        }
       }
       if ((tag & 7) === 4 || tag === 0) {
         break;
@@ -25827,6 +26860,12 @@ export const VehicleConfig: MessageFns<VehicleConfig> = {
         ? globalThis.Boolean(object.supportsDynamicEnvironments)
         : undefined,
       wheelCapsOn: isSet(object.wheelCapsOn) ? globalThis.Boolean(object.wheelCapsOn) : undefined,
+      autopilotReportsEntitlement: isSet(object.autopilotReportsEntitlement)
+        ? globalThis.Boolean(object.autopilotReportsEntitlement)
+        : undefined,
+      effectiveAutopilotSource: isSet(object.effectiveAutopilotSource)
+        ? autopilotEntitlementSourceFromJSON(object.effectiveAutopilotSource)
+        : 0,
     };
   },
 
@@ -26126,6 +27165,12 @@ export const VehicleConfig: MessageFns<VehicleConfig> = {
     if (message.wheelCapsOn !== undefined) {
       obj.wheelCapsOn = message.wheelCapsOn;
     }
+    if (message.autopilotReportsEntitlement !== undefined) {
+      obj.autopilotReportsEntitlement = message.autopilotReportsEntitlement;
+    }
+    if (message.effectiveAutopilotSource !== undefined) {
+      obj.effectiveAutopilotSource = autopilotEntitlementSourceToJSON(message.effectiveAutopilotSource);
+    }
     return obj;
   },
 
@@ -26274,6 +27319,8 @@ export const VehicleConfig: MessageFns<VehicleConfig> = {
     message.autopilotOverrideExpireTime = object.autopilotOverrideExpireTime ?? undefined;
     message.supportsDynamicEnvironments = object.supportsDynamicEnvironments ?? undefined;
     message.wheelCapsOn = object.wheelCapsOn ?? undefined;
+    message.autopilotReportsEntitlement = object.autopilotReportsEntitlement ?? undefined;
+    message.effectiveAutopilotSource = object.effectiveAutopilotSource ?? 0;
     return message;
   },
 };
@@ -29725,6 +30772,2094 @@ export const KeepOnAccessoryPortsState: MessageFns<KeepOnAccessoryPortsState> = 
     message.keepOnCabin12vPortRequest = object.keepOnCabin12vPortRequest ?? undefined;
     message.keepOnCabin48vPortRequest = object.keepOnCabin48vPortRequest ?? undefined;
     message.timestamp = object.timestamp ?? undefined;
+    return message;
+  },
+};
+
+function createBaseImage(): Image {
+  return { rawUrl: "" };
+}
+
+export const Image: MessageFns<Image> = {
+  encode(message: Image, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.rawUrl !== "") {
+      writer.uint32(10).string(message.rawUrl);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): Image {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseImage();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 10) {
+            break;
+          }
+
+          message.rawUrl = reader.string();
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+
+  fromJSON(object: any): Image {
+    return { rawUrl: isSet(object.rawUrl) ? globalThis.String(object.rawUrl) : "" };
+  },
+
+  toJSON(message: Image): unknown {
+    const obj: any = {};
+    if (message.rawUrl !== undefined) {
+      obj.rawUrl = message.rawUrl;
+    }
+    return obj;
+  },
+
+  create<I extends Exact<DeepPartial<Image>, I>>(base?: I): Image {
+    return Image.fromPartial(base ?? ({} as any));
+  },
+  fromPartial<I extends Exact<DeepPartial<Image>, I>>(object: I): Image {
+    const message = createBaseImage();
+    message.rawUrl = object.rawUrl ?? "";
+    return message;
+  },
+};
+
+function createBaseNowPlayingItem(): NowPlayingItem {
+  return {
+    field1: "",
+    field2: "",
+    image: undefined,
+    deprecatedSource: 0,
+    field5: 0,
+    field6: "",
+    field7: "",
+    containerId: "",
+    isLive: false,
+    mediaSource: 0,
+    theaterSource: 0,
+    unknownTheaterSource: "",
+  };
+}
+
+export const NowPlayingItem: MessageFns<NowPlayingItem> = {
+  encode(message: NowPlayingItem, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.field1 !== "") {
+      writer.uint32(10).string(message.field1);
+    }
+    if (message.field2 !== "") {
+      writer.uint32(18).string(message.field2);
+    }
+    if (message.image !== undefined) {
+      Image.encode(message.image, writer.uint32(26).fork()).join();
+    }
+    if (message.deprecatedSource !== 0) {
+      writer.uint32(32).int32(message.deprecatedSource);
+    }
+    if (message.field5 !== 0) {
+      writer.uint32(40).uint32(message.field5);
+    }
+    if (message.field6 !== "") {
+      writer.uint32(50).string(message.field6);
+    }
+    if (message.field7 !== "") {
+      writer.uint32(58).string(message.field7);
+    }
+    if (message.containerId !== "") {
+      writer.uint32(74).string(message.containerId);
+    }
+    if (message.isLive !== false) {
+      writer.uint32(80).bool(message.isLive);
+    }
+    if (message.mediaSource !== 0) {
+      writer.uint32(88).int32(message.mediaSource);
+    }
+    if (message.theaterSource !== 0) {
+      writer.uint32(96).int32(message.theaterSource);
+    }
+    if (message.unknownTheaterSource !== "") {
+      writer.uint32(106).string(message.unknownTheaterSource);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): NowPlayingItem {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseNowPlayingItem();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 10) {
+            break;
+          }
+
+          message.field1 = reader.string();
+          continue;
+        }
+        case 2: {
+          if (tag !== 18) {
+            break;
+          }
+
+          message.field2 = reader.string();
+          continue;
+        }
+        case 3: {
+          if (tag !== 26) {
+            break;
+          }
+
+          message.image = Image.decode(reader, reader.uint32());
+          continue;
+        }
+        case 4: {
+          if (tag !== 32) {
+            break;
+          }
+
+          message.deprecatedSource = reader.int32() as any;
+          continue;
+        }
+        case 5: {
+          if (tag !== 40) {
+            break;
+          }
+
+          message.field5 = reader.uint32();
+          continue;
+        }
+        case 6: {
+          if (tag !== 50) {
+            break;
+          }
+
+          message.field6 = reader.string();
+          continue;
+        }
+        case 7: {
+          if (tag !== 58) {
+            break;
+          }
+
+          message.field7 = reader.string();
+          continue;
+        }
+        case 9: {
+          if (tag !== 74) {
+            break;
+          }
+
+          message.containerId = reader.string();
+          continue;
+        }
+        case 10: {
+          if (tag !== 80) {
+            break;
+          }
+
+          message.isLive = reader.bool();
+          continue;
+        }
+        case 11: {
+          if (tag !== 88) {
+            break;
+          }
+
+          message.mediaSource = reader.int32() as any;
+          continue;
+        }
+        case 12: {
+          if (tag !== 96) {
+            break;
+          }
+
+          message.theaterSource = reader.int32() as any;
+          continue;
+        }
+        case 13: {
+          if (tag !== 106) {
+            break;
+          }
+
+          message.unknownTheaterSource = reader.string();
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+
+  fromJSON(object: any): NowPlayingItem {
+    return {
+      field1: isSet(object.field1) ? globalThis.String(object.field1) : "",
+      field2: isSet(object.field2) ? globalThis.String(object.field2) : "",
+      image: isSet(object.image) ? Image.fromJSON(object.image) : undefined,
+      deprecatedSource: isSet(object.deprecatedSource) ? mediaSourceTypeFromJSON(object.deprecatedSource) : 0,
+      field5: isSet(object.field5) ? globalThis.Number(object.field5) : 0,
+      field6: isSet(object.field6) ? globalThis.String(object.field6) : "",
+      field7: isSet(object.field7) ? globalThis.String(object.field7) : "",
+      containerId: isSet(object.containerId) ? globalThis.String(object.containerId) : "",
+      isLive: isSet(object.isLive) ? globalThis.Boolean(object.isLive) : false,
+      mediaSource: isSet(object.mediaSource) ? mediaSourceTypeFromJSON(object.mediaSource) : 0,
+      theaterSource: isSet(object.theaterSource) ? theaterSourceFromJSON(object.theaterSource) : 0,
+      unknownTheaterSource: isSet(object.unknownTheaterSource) ? globalThis.String(object.unknownTheaterSource) : "",
+    };
+  },
+
+  toJSON(message: NowPlayingItem): unknown {
+    const obj: any = {};
+    if (message.field1 !== undefined) {
+      obj.field1 = message.field1;
+    }
+    if (message.field2 !== undefined) {
+      obj.field2 = message.field2;
+    }
+    if (message.image !== undefined) {
+      obj.image = Image.toJSON(message.image);
+    }
+    if (message.deprecatedSource !== undefined) {
+      obj.deprecatedSource = mediaSourceTypeToJSON(message.deprecatedSource);
+    }
+    if (message.field5 !== undefined) {
+      obj.field5 = Math.round(message.field5);
+    }
+    if (message.field6 !== undefined) {
+      obj.field6 = message.field6;
+    }
+    if (message.field7 !== undefined) {
+      obj.field7 = message.field7;
+    }
+    if (message.containerId !== undefined) {
+      obj.containerId = message.containerId;
+    }
+    if (message.isLive !== undefined) {
+      obj.isLive = message.isLive;
+    }
+    if (message.mediaSource !== undefined) {
+      obj.mediaSource = mediaSourceTypeToJSON(message.mediaSource);
+    }
+    if (message.theaterSource !== undefined) {
+      obj.theaterSource = theaterSourceToJSON(message.theaterSource);
+    }
+    if (message.unknownTheaterSource !== undefined) {
+      obj.unknownTheaterSource = message.unknownTheaterSource;
+    }
+    return obj;
+  },
+
+  create<I extends Exact<DeepPartial<NowPlayingItem>, I>>(base?: I): NowPlayingItem {
+    return NowPlayingItem.fromPartial(base ?? ({} as any));
+  },
+  fromPartial<I extends Exact<DeepPartial<NowPlayingItem>, I>>(object: I): NowPlayingItem {
+    const message = createBaseNowPlayingItem();
+    message.field1 = object.field1 ?? "";
+    message.field2 = object.field2 ?? "";
+    message.image = (object.image !== undefined && object.image !== null) ? Image.fromPartial(object.image) : undefined;
+    message.deprecatedSource = object.deprecatedSource ?? 0;
+    message.field5 = object.field5 ?? 0;
+    message.field6 = object.field6 ?? "";
+    message.field7 = object.field7 ?? "";
+    message.containerId = object.containerId ?? "";
+    message.isLive = object.isLive ?? false;
+    message.mediaSource = object.mediaSource ?? 0;
+    message.theaterSource = object.theaterSource ?? 0;
+    message.unknownTheaterSource = object.unknownTheaterSource ?? "";
+    return message;
+  },
+};
+
+function createBasePlaybackButton(): PlaybackButton {
+  return { type: 0, field2: false };
+}
+
+export const PlaybackButton: MessageFns<PlaybackButton> = {
+  encode(message: PlaybackButton, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.type !== 0) {
+      writer.uint32(8).int32(message.type);
+    }
+    if (message.field2 !== false) {
+      writer.uint32(16).bool(message.field2);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): PlaybackButton {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBasePlaybackButton();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 8) {
+            break;
+          }
+
+          message.type = reader.int32() as any;
+          continue;
+        }
+        case 2: {
+          if (tag !== 16) {
+            break;
+          }
+
+          message.field2 = reader.bool();
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+
+  fromJSON(object: any): PlaybackButton {
+    return {
+      type: isSet(object.type) ? playbackButton_TypeFromJSON(object.type) : 0,
+      field2: isSet(object.field2) ? globalThis.Boolean(object.field2) : false,
+    };
+  },
+
+  toJSON(message: PlaybackButton): unknown {
+    const obj: any = {};
+    if (message.type !== undefined) {
+      obj.type = playbackButton_TypeToJSON(message.type);
+    }
+    if (message.field2 !== undefined) {
+      obj.field2 = message.field2;
+    }
+    return obj;
+  },
+
+  create<I extends Exact<DeepPartial<PlaybackButton>, I>>(base?: I): PlaybackButton {
+    return PlaybackButton.fromPartial(base ?? ({} as any));
+  },
+  fromPartial<I extends Exact<DeepPartial<PlaybackButton>, I>>(object: I): PlaybackButton {
+    const message = createBasePlaybackButton();
+    message.type = object.type ?? 0;
+    message.field2 = object.field2 ?? false;
+    return message;
+  },
+};
+
+function createBasePlaybackSpeedButton(): PlaybackSpeedButton {
+  return { field1: false, speed: 0 };
+}
+
+export const PlaybackSpeedButton: MessageFns<PlaybackSpeedButton> = {
+  encode(message: PlaybackSpeedButton, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.field1 !== false) {
+      writer.uint32(8).bool(message.field1);
+    }
+    if (message.speed !== 0) {
+      writer.uint32(16).int32(message.speed);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): PlaybackSpeedButton {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBasePlaybackSpeedButton();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 8) {
+            break;
+          }
+
+          message.field1 = reader.bool();
+          continue;
+        }
+        case 2: {
+          if (tag !== 16) {
+            break;
+          }
+
+          message.speed = reader.int32() as any;
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+
+  fromJSON(object: any): PlaybackSpeedButton {
+    return {
+      field1: isSet(object.field1) ? globalThis.Boolean(object.field1) : false,
+      speed: isSet(object.speed) ? playbackSpeedButton_SpeedFromJSON(object.speed) : 0,
+    };
+  },
+
+  toJSON(message: PlaybackSpeedButton): unknown {
+    const obj: any = {};
+    if (message.field1 !== undefined) {
+      obj.field1 = message.field1;
+    }
+    if (message.speed !== undefined) {
+      obj.speed = playbackSpeedButton_SpeedToJSON(message.speed);
+    }
+    return obj;
+  },
+
+  create<I extends Exact<DeepPartial<PlaybackSpeedButton>, I>>(base?: I): PlaybackSpeedButton {
+    return PlaybackSpeedButton.fromPartial(base ?? ({} as any));
+  },
+  fromPartial<I extends Exact<DeepPartial<PlaybackSpeedButton>, I>>(object: I): PlaybackSpeedButton {
+    const message = createBasePlaybackSpeedButton();
+    message.field1 = object.field1 ?? false;
+    message.speed = object.speed ?? 0;
+    return message;
+  },
+};
+
+function createBaseToggleButton(): ToggleButton {
+  return { field1: false, field2: false };
+}
+
+export const ToggleButton: MessageFns<ToggleButton> = {
+  encode(message: ToggleButton, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.field1 !== false) {
+      writer.uint32(8).bool(message.field1);
+    }
+    if (message.field2 !== false) {
+      writer.uint32(16).bool(message.field2);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): ToggleButton {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseToggleButton();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 8) {
+            break;
+          }
+
+          message.field1 = reader.bool();
+          continue;
+        }
+        case 2: {
+          if (tag !== 16) {
+            break;
+          }
+
+          message.field2 = reader.bool();
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+
+  fromJSON(object: any): ToggleButton {
+    return {
+      field1: isSet(object.field1) ? globalThis.Boolean(object.field1) : false,
+      field2: isSet(object.field2) ? globalThis.Boolean(object.field2) : false,
+    };
+  },
+
+  toJSON(message: ToggleButton): unknown {
+    const obj: any = {};
+    if (message.field1 !== undefined) {
+      obj.field1 = message.field1;
+    }
+    if (message.field2 !== undefined) {
+      obj.field2 = message.field2;
+    }
+    return obj;
+  },
+
+  create<I extends Exact<DeepPartial<ToggleButton>, I>>(base?: I): ToggleButton {
+    return ToggleButton.fromPartial(base ?? ({} as any));
+  },
+  fromPartial<I extends Exact<DeepPartial<ToggleButton>, I>>(object: I): ToggleButton {
+    const message = createBaseToggleButton();
+    message.field1 = object.field1 ?? false;
+    message.field2 = object.field2 ?? false;
+    return message;
+  },
+};
+
+function createBaseRepeatButton(): RepeatButton {
+  return { field1: false, mode: 0 };
+}
+
+export const RepeatButton: MessageFns<RepeatButton> = {
+  encode(message: RepeatButton, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.field1 !== false) {
+      writer.uint32(8).bool(message.field1);
+    }
+    if (message.mode !== 0) {
+      writer.uint32(16).int32(message.mode);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): RepeatButton {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseRepeatButton();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 8) {
+            break;
+          }
+
+          message.field1 = reader.bool();
+          continue;
+        }
+        case 2: {
+          if (tag !== 16) {
+            break;
+          }
+
+          message.mode = reader.int32() as any;
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+
+  fromJSON(object: any): RepeatButton {
+    return {
+      field1: isSet(object.field1) ? globalThis.Boolean(object.field1) : false,
+      mode: isSet(object.mode) ? repeatModeFromJSON(object.mode) : 0,
+    };
+  },
+
+  toJSON(message: RepeatButton): unknown {
+    const obj: any = {};
+    if (message.field1 !== undefined) {
+      obj.field1 = message.field1;
+    }
+    if (message.mode !== undefined) {
+      obj.mode = repeatModeToJSON(message.mode);
+    }
+    return obj;
+  },
+
+  create<I extends Exact<DeepPartial<RepeatButton>, I>>(base?: I): RepeatButton {
+    return RepeatButton.fromPartial(base ?? ({} as any));
+  },
+  fromPartial<I extends Exact<DeepPartial<RepeatButton>, I>>(object: I): RepeatButton {
+    const message = createBaseRepeatButton();
+    message.field1 = object.field1 ?? false;
+    message.mode = object.mode ?? 0;
+    return message;
+  },
+};
+
+function createBaseSkipControls(): SkipControls {
+  return { type: 0, canSkipNext: false, canSkipPrevious: false };
+}
+
+export const SkipControls: MessageFns<SkipControls> = {
+  encode(message: SkipControls, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.type !== 0) {
+      writer.uint32(8).int32(message.type);
+    }
+    if (message.canSkipNext !== false) {
+      writer.uint32(16).bool(message.canSkipNext);
+    }
+    if (message.canSkipPrevious !== false) {
+      writer.uint32(24).bool(message.canSkipPrevious);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): SkipControls {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseSkipControls();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 8) {
+            break;
+          }
+
+          message.type = reader.int32() as any;
+          continue;
+        }
+        case 2: {
+          if (tag !== 16) {
+            break;
+          }
+
+          message.canSkipNext = reader.bool();
+          continue;
+        }
+        case 3: {
+          if (tag !== 24) {
+            break;
+          }
+
+          message.canSkipPrevious = reader.bool();
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+
+  fromJSON(object: any): SkipControls {
+    return {
+      type: isSet(object.type) ? skipControls_TypeFromJSON(object.type) : 0,
+      canSkipNext: isSet(object.canSkipNext) ? globalThis.Boolean(object.canSkipNext) : false,
+      canSkipPrevious: isSet(object.canSkipPrevious) ? globalThis.Boolean(object.canSkipPrevious) : false,
+    };
+  },
+
+  toJSON(message: SkipControls): unknown {
+    const obj: any = {};
+    if (message.type !== undefined) {
+      obj.type = skipControls_TypeToJSON(message.type);
+    }
+    if (message.canSkipNext !== undefined) {
+      obj.canSkipNext = message.canSkipNext;
+    }
+    if (message.canSkipPrevious !== undefined) {
+      obj.canSkipPrevious = message.canSkipPrevious;
+    }
+    return obj;
+  },
+
+  create<I extends Exact<DeepPartial<SkipControls>, I>>(base?: I): SkipControls {
+    return SkipControls.fromPartial(base ?? ({} as any));
+  },
+  fromPartial<I extends Exact<DeepPartial<SkipControls>, I>>(object: I): SkipControls {
+    const message = createBaseSkipControls();
+    message.type = object.type ?? 0;
+    message.canSkipNext = object.canSkipNext ?? false;
+    message.canSkipPrevious = object.canSkipPrevious ?? false;
+    return message;
+  },
+};
+
+function createBaseNowPlayingControls(): NowPlayingControls {
+  return {
+    canViewQueue: false,
+    playbackSpeed: undefined,
+    playback: undefined,
+    field4: undefined,
+    repeat: undefined,
+    field6: undefined,
+    skip: undefined,
+    isLoading: false,
+    canSeek: false,
+  };
+}
+
+export const NowPlayingControls: MessageFns<NowPlayingControls> = {
+  encode(message: NowPlayingControls, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.canViewQueue !== false) {
+      writer.uint32(8).bool(message.canViewQueue);
+    }
+    if (message.playbackSpeed !== undefined) {
+      PlaybackSpeedButton.encode(message.playbackSpeed, writer.uint32(18).fork()).join();
+    }
+    if (message.playback !== undefined) {
+      PlaybackButton.encode(message.playback, writer.uint32(26).fork()).join();
+    }
+    if (message.field4 !== undefined) {
+      ToggleButton.encode(message.field4, writer.uint32(34).fork()).join();
+    }
+    if (message.repeat !== undefined) {
+      RepeatButton.encode(message.repeat, writer.uint32(42).fork()).join();
+    }
+    if (message.field6 !== undefined) {
+      ToggleButton.encode(message.field6, writer.uint32(50).fork()).join();
+    }
+    if (message.skip !== undefined) {
+      SkipControls.encode(message.skip, writer.uint32(58).fork()).join();
+    }
+    if (message.isLoading !== false) {
+      writer.uint32(64).bool(message.isLoading);
+    }
+    if (message.canSeek !== false) {
+      writer.uint32(72).bool(message.canSeek);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): NowPlayingControls {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseNowPlayingControls();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 8) {
+            break;
+          }
+
+          message.canViewQueue = reader.bool();
+          continue;
+        }
+        case 2: {
+          if (tag !== 18) {
+            break;
+          }
+
+          message.playbackSpeed = PlaybackSpeedButton.decode(reader, reader.uint32());
+          continue;
+        }
+        case 3: {
+          if (tag !== 26) {
+            break;
+          }
+
+          message.playback = PlaybackButton.decode(reader, reader.uint32());
+          continue;
+        }
+        case 4: {
+          if (tag !== 34) {
+            break;
+          }
+
+          message.field4 = ToggleButton.decode(reader, reader.uint32());
+          continue;
+        }
+        case 5: {
+          if (tag !== 42) {
+            break;
+          }
+
+          message.repeat = RepeatButton.decode(reader, reader.uint32());
+          continue;
+        }
+        case 6: {
+          if (tag !== 50) {
+            break;
+          }
+
+          message.field6 = ToggleButton.decode(reader, reader.uint32());
+          continue;
+        }
+        case 7: {
+          if (tag !== 58) {
+            break;
+          }
+
+          message.skip = SkipControls.decode(reader, reader.uint32());
+          continue;
+        }
+        case 8: {
+          if (tag !== 64) {
+            break;
+          }
+
+          message.isLoading = reader.bool();
+          continue;
+        }
+        case 9: {
+          if (tag !== 72) {
+            break;
+          }
+
+          message.canSeek = reader.bool();
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+
+  fromJSON(object: any): NowPlayingControls {
+    return {
+      canViewQueue: isSet(object.canViewQueue) ? globalThis.Boolean(object.canViewQueue) : false,
+      playbackSpeed: isSet(object.playbackSpeed) ? PlaybackSpeedButton.fromJSON(object.playbackSpeed) : undefined,
+      playback: isSet(object.playback) ? PlaybackButton.fromJSON(object.playback) : undefined,
+      field4: isSet(object.field4) ? ToggleButton.fromJSON(object.field4) : undefined,
+      repeat: isSet(object.repeat) ? RepeatButton.fromJSON(object.repeat) : undefined,
+      field6: isSet(object.field6) ? ToggleButton.fromJSON(object.field6) : undefined,
+      skip: isSet(object.skip) ? SkipControls.fromJSON(object.skip) : undefined,
+      isLoading: isSet(object.isLoading) ? globalThis.Boolean(object.isLoading) : false,
+      canSeek: isSet(object.canSeek) ? globalThis.Boolean(object.canSeek) : false,
+    };
+  },
+
+  toJSON(message: NowPlayingControls): unknown {
+    const obj: any = {};
+    if (message.canViewQueue !== undefined) {
+      obj.canViewQueue = message.canViewQueue;
+    }
+    if (message.playbackSpeed !== undefined) {
+      obj.playbackSpeed = PlaybackSpeedButton.toJSON(message.playbackSpeed);
+    }
+    if (message.playback !== undefined) {
+      obj.playback = PlaybackButton.toJSON(message.playback);
+    }
+    if (message.field4 !== undefined) {
+      obj.field4 = ToggleButton.toJSON(message.field4);
+    }
+    if (message.repeat !== undefined) {
+      obj.repeat = RepeatButton.toJSON(message.repeat);
+    }
+    if (message.field6 !== undefined) {
+      obj.field6 = ToggleButton.toJSON(message.field6);
+    }
+    if (message.skip !== undefined) {
+      obj.skip = SkipControls.toJSON(message.skip);
+    }
+    if (message.isLoading !== undefined) {
+      obj.isLoading = message.isLoading;
+    }
+    if (message.canSeek !== undefined) {
+      obj.canSeek = message.canSeek;
+    }
+    return obj;
+  },
+
+  create<I extends Exact<DeepPartial<NowPlayingControls>, I>>(base?: I): NowPlayingControls {
+    return NowPlayingControls.fromPartial(base ?? ({} as any));
+  },
+  fromPartial<I extends Exact<DeepPartial<NowPlayingControls>, I>>(object: I): NowPlayingControls {
+    const message = createBaseNowPlayingControls();
+    message.canViewQueue = object.canViewQueue ?? false;
+    message.playbackSpeed = (object.playbackSpeed !== undefined && object.playbackSpeed !== null)
+      ? PlaybackSpeedButton.fromPartial(object.playbackSpeed)
+      : undefined;
+    message.playback = (object.playback !== undefined && object.playback !== null)
+      ? PlaybackButton.fromPartial(object.playback)
+      : undefined;
+    message.field4 = (object.field4 !== undefined && object.field4 !== null)
+      ? ToggleButton.fromPartial(object.field4)
+      : undefined;
+    message.repeat = (object.repeat !== undefined && object.repeat !== null)
+      ? RepeatButton.fromPartial(object.repeat)
+      : undefined;
+    message.field6 = (object.field6 !== undefined && object.field6 !== null)
+      ? ToggleButton.fromPartial(object.field6)
+      : undefined;
+    message.skip = (object.skip !== undefined && object.skip !== null)
+      ? SkipControls.fromPartial(object.skip)
+      : undefined;
+    message.isLoading = object.isLoading ?? false;
+    message.canSeek = object.canSeek ?? false;
+    return message;
+  },
+};
+
+function createBaseMediaNowPlayingState(): MediaNowPlayingState {
+  return {
+    timestamp: undefined,
+    currentItem: undefined,
+    playbackStatus: 0,
+    isShowingError: false,
+    controls: undefined,
+    videoAllowedFront: false,
+  };
+}
+
+export const MediaNowPlayingState: MessageFns<MediaNowPlayingState> = {
+  encode(message: MediaNowPlayingState, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.timestamp !== undefined) {
+      Timestamp.encode(toTimestamp(message.timestamp), writer.uint32(10).fork()).join();
+    }
+    if (message.currentItem !== undefined) {
+      NowPlayingItem.encode(message.currentItem, writer.uint32(18).fork()).join();
+    }
+    if (message.playbackStatus !== 0) {
+      writer.uint32(24).int32(message.playbackStatus);
+    }
+    if (message.isShowingError !== false) {
+      writer.uint32(32).bool(message.isShowingError);
+    }
+    if (message.controls !== undefined) {
+      NowPlayingControls.encode(message.controls, writer.uint32(42).fork()).join();
+    }
+    if (message.videoAllowedFront !== false) {
+      writer.uint32(48).bool(message.videoAllowedFront);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): MediaNowPlayingState {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseMediaNowPlayingState();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 10) {
+            break;
+          }
+
+          message.timestamp = fromTimestamp(Timestamp.decode(reader, reader.uint32()));
+          continue;
+        }
+        case 2: {
+          if (tag !== 18) {
+            break;
+          }
+
+          message.currentItem = NowPlayingItem.decode(reader, reader.uint32());
+          continue;
+        }
+        case 3: {
+          if (tag !== 24) {
+            break;
+          }
+
+          message.playbackStatus = reader.int32() as any;
+          continue;
+        }
+        case 4: {
+          if (tag !== 32) {
+            break;
+          }
+
+          message.isShowingError = reader.bool();
+          continue;
+        }
+        case 5: {
+          if (tag !== 42) {
+            break;
+          }
+
+          message.controls = NowPlayingControls.decode(reader, reader.uint32());
+          continue;
+        }
+        case 6: {
+          if (tag !== 48) {
+            break;
+          }
+
+          message.videoAllowedFront = reader.bool();
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+
+  fromJSON(object: any): MediaNowPlayingState {
+    return {
+      timestamp: isSet(object.timestamp) ? fromJsonTimestamp(object.timestamp) : undefined,
+      currentItem: isSet(object.currentItem) ? NowPlayingItem.fromJSON(object.currentItem) : undefined,
+      playbackStatus: isSet(object.playbackStatus) ? mediaPlaybackStatusFromJSON(object.playbackStatus) : 0,
+      isShowingError: isSet(object.isShowingError) ? globalThis.Boolean(object.isShowingError) : false,
+      controls: isSet(object.controls) ? NowPlayingControls.fromJSON(object.controls) : undefined,
+      videoAllowedFront: isSet(object.videoAllowedFront) ? globalThis.Boolean(object.videoAllowedFront) : false,
+    };
+  },
+
+  toJSON(message: MediaNowPlayingState): unknown {
+    const obj: any = {};
+    if (message.timestamp !== undefined) {
+      obj.timestamp = message.timestamp.toISOString();
+    }
+    if (message.currentItem !== undefined) {
+      obj.currentItem = NowPlayingItem.toJSON(message.currentItem);
+    }
+    if (message.playbackStatus !== undefined) {
+      obj.playbackStatus = mediaPlaybackStatusToJSON(message.playbackStatus);
+    }
+    if (message.isShowingError !== undefined) {
+      obj.isShowingError = message.isShowingError;
+    }
+    if (message.controls !== undefined) {
+      obj.controls = NowPlayingControls.toJSON(message.controls);
+    }
+    if (message.videoAllowedFront !== undefined) {
+      obj.videoAllowedFront = message.videoAllowedFront;
+    }
+    return obj;
+  },
+
+  create<I extends Exact<DeepPartial<MediaNowPlayingState>, I>>(base?: I): MediaNowPlayingState {
+    return MediaNowPlayingState.fromPartial(base ?? ({} as any));
+  },
+  fromPartial<I extends Exact<DeepPartial<MediaNowPlayingState>, I>>(object: I): MediaNowPlayingState {
+    const message = createBaseMediaNowPlayingState();
+    message.timestamp = object.timestamp ?? undefined;
+    message.currentItem = (object.currentItem !== undefined && object.currentItem !== null)
+      ? NowPlayingItem.fromPartial(object.currentItem)
+      : undefined;
+    message.playbackStatus = object.playbackStatus ?? 0;
+    message.isShowingError = object.isShowingError ?? false;
+    message.controls = (object.controls !== undefined && object.controls !== null)
+      ? NowPlayingControls.fromPartial(object.controls)
+      : undefined;
+    message.videoAllowedFront = object.videoAllowedFront ?? false;
+    return message;
+  },
+};
+
+function createBaseMediaPlaybackProgress(): MediaPlaybackProgress {
+  return { timestamp: undefined, field2: 0, field3: 0, isLive: false };
+}
+
+export const MediaPlaybackProgress: MessageFns<MediaPlaybackProgress> = {
+  encode(message: MediaPlaybackProgress, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.timestamp !== undefined) {
+      Timestamp.encode(toTimestamp(message.timestamp), writer.uint32(10).fork()).join();
+    }
+    if (message.field2 !== 0) {
+      writer.uint32(16).uint32(message.field2);
+    }
+    if (message.field3 !== 0) {
+      writer.uint32(24).uint32(message.field3);
+    }
+    if (message.isLive !== false) {
+      writer.uint32(32).bool(message.isLive);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): MediaPlaybackProgress {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseMediaPlaybackProgress();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 10) {
+            break;
+          }
+
+          message.timestamp = fromTimestamp(Timestamp.decode(reader, reader.uint32()));
+          continue;
+        }
+        case 2: {
+          if (tag !== 16) {
+            break;
+          }
+
+          message.field2 = reader.uint32();
+          continue;
+        }
+        case 3: {
+          if (tag !== 24) {
+            break;
+          }
+
+          message.field3 = reader.uint32();
+          continue;
+        }
+        case 4: {
+          if (tag !== 32) {
+            break;
+          }
+
+          message.isLive = reader.bool();
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+
+  fromJSON(object: any): MediaPlaybackProgress {
+    return {
+      timestamp: isSet(object.timestamp) ? fromJsonTimestamp(object.timestamp) : undefined,
+      field2: isSet(object.field2) ? globalThis.Number(object.field2) : 0,
+      field3: isSet(object.field3) ? globalThis.Number(object.field3) : 0,
+      isLive: isSet(object.isLive) ? globalThis.Boolean(object.isLive) : false,
+    };
+  },
+
+  toJSON(message: MediaPlaybackProgress): unknown {
+    const obj: any = {};
+    if (message.timestamp !== undefined) {
+      obj.timestamp = message.timestamp.toISOString();
+    }
+    if (message.field2 !== undefined) {
+      obj.field2 = Math.round(message.field2);
+    }
+    if (message.field3 !== undefined) {
+      obj.field3 = Math.round(message.field3);
+    }
+    if (message.isLive !== undefined) {
+      obj.isLive = message.isLive;
+    }
+    return obj;
+  },
+
+  create<I extends Exact<DeepPartial<MediaPlaybackProgress>, I>>(base?: I): MediaPlaybackProgress {
+    return MediaPlaybackProgress.fromPartial(base ?? ({} as any));
+  },
+  fromPartial<I extends Exact<DeepPartial<MediaPlaybackProgress>, I>>(object: I): MediaPlaybackProgress {
+    const message = createBaseMediaPlaybackProgress();
+    message.timestamp = object.timestamp ?? undefined;
+    message.field2 = object.field2 ?? 0;
+    message.field3 = object.field3 ?? 0;
+    message.isLive = object.isLive ?? false;
+    return message;
+  },
+};
+
+function createBaseVolumeState(): VolumeState {
+  return { field1: 0, field2: 0, field3: 0 };
+}
+
+export const VolumeState: MessageFns<VolumeState> = {
+  encode(message: VolumeState, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.field1 !== 0) {
+      writer.uint32(13).float(message.field1);
+    }
+    if (message.field2 !== 0) {
+      writer.uint32(21).float(message.field2);
+    }
+    if (message.field3 !== 0) {
+      writer.uint32(29).float(message.field3);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): VolumeState {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseVolumeState();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 13) {
+            break;
+          }
+
+          message.field1 = reader.float();
+          continue;
+        }
+        case 2: {
+          if (tag !== 21) {
+            break;
+          }
+
+          message.field2 = reader.float();
+          continue;
+        }
+        case 3: {
+          if (tag !== 29) {
+            break;
+          }
+
+          message.field3 = reader.float();
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+
+  fromJSON(object: any): VolumeState {
+    return {
+      field1: isSet(object.field1) ? globalThis.Number(object.field1) : 0,
+      field2: isSet(object.field2) ? globalThis.Number(object.field2) : 0,
+      field3: isSet(object.field3) ? globalThis.Number(object.field3) : 0,
+    };
+  },
+
+  toJSON(message: VolumeState): unknown {
+    const obj: any = {};
+    if (message.field1 !== undefined) {
+      obj.field1 = message.field1;
+    }
+    if (message.field2 !== undefined) {
+      obj.field2 = message.field2;
+    }
+    if (message.field3 !== undefined) {
+      obj.field3 = message.field3;
+    }
+    return obj;
+  },
+
+  create<I extends Exact<DeepPartial<VolumeState>, I>>(base?: I): VolumeState {
+    return VolumeState.fromPartial(base ?? ({} as any));
+  },
+  fromPartial<I extends Exact<DeepPartial<VolumeState>, I>>(object: I): VolumeState {
+    const message = createBaseVolumeState();
+    message.field1 = object.field1 ?? 0;
+    message.field2 = object.field2 ?? 0;
+    message.field3 = object.field3 ?? 0;
+    return message;
+  },
+};
+
+function createBaseMediaVolumeState(): MediaVolumeState {
+  return { timestamp: undefined, volume: undefined, assistantVoiceActive: false };
+}
+
+export const MediaVolumeState: MessageFns<MediaVolumeState> = {
+  encode(message: MediaVolumeState, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.timestamp !== undefined) {
+      Timestamp.encode(toTimestamp(message.timestamp), writer.uint32(10).fork()).join();
+    }
+    if (message.volume !== undefined) {
+      VolumeState.encode(message.volume, writer.uint32(18).fork()).join();
+    }
+    if (message.assistantVoiceActive !== false) {
+      writer.uint32(24).bool(message.assistantVoiceActive);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): MediaVolumeState {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseMediaVolumeState();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 10) {
+            break;
+          }
+
+          message.timestamp = fromTimestamp(Timestamp.decode(reader, reader.uint32()));
+          continue;
+        }
+        case 2: {
+          if (tag !== 18) {
+            break;
+          }
+
+          message.volume = VolumeState.decode(reader, reader.uint32());
+          continue;
+        }
+        case 3: {
+          if (tag !== 24) {
+            break;
+          }
+
+          message.assistantVoiceActive = reader.bool();
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+
+  fromJSON(object: any): MediaVolumeState {
+    return {
+      timestamp: isSet(object.timestamp) ? fromJsonTimestamp(object.timestamp) : undefined,
+      volume: isSet(object.volume) ? VolumeState.fromJSON(object.volume) : undefined,
+      assistantVoiceActive: isSet(object.assistantVoiceActive)
+        ? globalThis.Boolean(object.assistantVoiceActive)
+        : false,
+    };
+  },
+
+  toJSON(message: MediaVolumeState): unknown {
+    const obj: any = {};
+    if (message.timestamp !== undefined) {
+      obj.timestamp = message.timestamp.toISOString();
+    }
+    if (message.volume !== undefined) {
+      obj.volume = VolumeState.toJSON(message.volume);
+    }
+    if (message.assistantVoiceActive !== undefined) {
+      obj.assistantVoiceActive = message.assistantVoiceActive;
+    }
+    return obj;
+  },
+
+  create<I extends Exact<DeepPartial<MediaVolumeState>, I>>(base?: I): MediaVolumeState {
+    return MediaVolumeState.fromPartial(base ?? ({} as any));
+  },
+  fromPartial<I extends Exact<DeepPartial<MediaVolumeState>, I>>(object: I): MediaVolumeState {
+    const message = createBaseMediaVolumeState();
+    message.timestamp = object.timestamp ?? undefined;
+    message.volume = (object.volume !== undefined && object.volume !== null)
+      ? VolumeState.fromPartial(object.volume)
+      : undefined;
+    message.assistantVoiceActive = object.assistantVoiceActive ?? false;
+    return message;
+  },
+};
+
+function createBaseProfileAuthorizedSources(): ProfileAuthorizedSources {
+  return { profileUuid: "", authorizedSources: new Uint8Array(0) };
+}
+
+export const ProfileAuthorizedSources: MessageFns<ProfileAuthorizedSources> = {
+  encode(message: ProfileAuthorizedSources, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.profileUuid !== "") {
+      writer.uint32(10).string(message.profileUuid);
+    }
+    if (message.authorizedSources.length !== 0) {
+      writer.uint32(18).bytes(message.authorizedSources);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): ProfileAuthorizedSources {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseProfileAuthorizedSources();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 10) {
+            break;
+          }
+
+          message.profileUuid = reader.string();
+          continue;
+        }
+        case 2: {
+          if (tag !== 18) {
+            break;
+          }
+
+          message.authorizedSources = reader.bytes();
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+
+  fromJSON(object: any): ProfileAuthorizedSources {
+    return {
+      profileUuid: isSet(object.profileUuid) ? globalThis.String(object.profileUuid) : "",
+      authorizedSources: isSet(object.authorizedSources)
+        ? bytesFromBase64(object.authorizedSources)
+        : new Uint8Array(0),
+    };
+  },
+
+  toJSON(message: ProfileAuthorizedSources): unknown {
+    const obj: any = {};
+    if (message.profileUuid !== undefined) {
+      obj.profileUuid = message.profileUuid;
+    }
+    if (message.authorizedSources !== undefined) {
+      obj.authorizedSources = base64FromBytes(message.authorizedSources);
+    }
+    return obj;
+  },
+
+  create<I extends Exact<DeepPartial<ProfileAuthorizedSources>, I>>(base?: I): ProfileAuthorizedSources {
+    return ProfileAuthorizedSources.fromPartial(base ?? ({} as any));
+  },
+  fromPartial<I extends Exact<DeepPartial<ProfileAuthorizedSources>, I>>(object: I): ProfileAuthorizedSources {
+    const message = createBaseProfileAuthorizedSources();
+    message.profileUuid = object.profileUuid ?? "";
+    message.authorizedSources = object.authorizedSources ?? new Uint8Array(0);
+    return message;
+  },
+};
+
+function createBaseMediaAuthorizationState(): MediaAuthorizationState {
+  return {
+    timestamp: undefined,
+    authorizedSources: new Uint8Array(0),
+    perProfileAuthorizedSources: [],
+    heyGrokEnabled: false,
+    autoplayMusic: false,
+    ttsVoiceover: false,
+    visibleSources: new Uint8Array(0),
+  };
+}
+
+export const MediaAuthorizationState: MessageFns<MediaAuthorizationState> = {
+  encode(message: MediaAuthorizationState, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.timestamp !== undefined) {
+      Timestamp.encode(toTimestamp(message.timestamp), writer.uint32(10).fork()).join();
+    }
+    if (message.authorizedSources.length !== 0) {
+      writer.uint32(18).bytes(message.authorizedSources);
+    }
+    for (const v of message.perProfileAuthorizedSources) {
+      ProfileAuthorizedSources.encode(v!, writer.uint32(26).fork()).join();
+    }
+    if (message.heyGrokEnabled !== false) {
+      writer.uint32(32).bool(message.heyGrokEnabled);
+    }
+    if (message.autoplayMusic !== false) {
+      writer.uint32(40).bool(message.autoplayMusic);
+    }
+    if (message.ttsVoiceover !== false) {
+      writer.uint32(48).bool(message.ttsVoiceover);
+    }
+    if (message.visibleSources.length !== 0) {
+      writer.uint32(58).bytes(message.visibleSources);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): MediaAuthorizationState {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseMediaAuthorizationState();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 10) {
+            break;
+          }
+
+          message.timestamp = fromTimestamp(Timestamp.decode(reader, reader.uint32()));
+          continue;
+        }
+        case 2: {
+          if (tag !== 18) {
+            break;
+          }
+
+          message.authorizedSources = reader.bytes();
+          continue;
+        }
+        case 3: {
+          if (tag !== 26) {
+            break;
+          }
+
+          message.perProfileAuthorizedSources.push(ProfileAuthorizedSources.decode(reader, reader.uint32()));
+          continue;
+        }
+        case 4: {
+          if (tag !== 32) {
+            break;
+          }
+
+          message.heyGrokEnabled = reader.bool();
+          continue;
+        }
+        case 5: {
+          if (tag !== 40) {
+            break;
+          }
+
+          message.autoplayMusic = reader.bool();
+          continue;
+        }
+        case 6: {
+          if (tag !== 48) {
+            break;
+          }
+
+          message.ttsVoiceover = reader.bool();
+          continue;
+        }
+        case 7: {
+          if (tag !== 58) {
+            break;
+          }
+
+          message.visibleSources = reader.bytes();
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+
+  fromJSON(object: any): MediaAuthorizationState {
+    return {
+      timestamp: isSet(object.timestamp) ? fromJsonTimestamp(object.timestamp) : undefined,
+      authorizedSources: isSet(object.authorizedSources)
+        ? bytesFromBase64(object.authorizedSources)
+        : new Uint8Array(0),
+      perProfileAuthorizedSources: globalThis.Array.isArray(object?.perProfileAuthorizedSources)
+        ? object.perProfileAuthorizedSources.map((e: any) => ProfileAuthorizedSources.fromJSON(e))
+        : [],
+      heyGrokEnabled: isSet(object.heyGrokEnabled) ? globalThis.Boolean(object.heyGrokEnabled) : false,
+      autoplayMusic: isSet(object.autoplayMusic) ? globalThis.Boolean(object.autoplayMusic) : false,
+      ttsVoiceover: isSet(object.ttsVoiceover) ? globalThis.Boolean(object.ttsVoiceover) : false,
+      visibleSources: isSet(object.visibleSources) ? bytesFromBase64(object.visibleSources) : new Uint8Array(0),
+    };
+  },
+
+  toJSON(message: MediaAuthorizationState): unknown {
+    const obj: any = {};
+    if (message.timestamp !== undefined) {
+      obj.timestamp = message.timestamp.toISOString();
+    }
+    if (message.authorizedSources !== undefined) {
+      obj.authorizedSources = base64FromBytes(message.authorizedSources);
+    }
+    if (message.perProfileAuthorizedSources?.length) {
+      obj.perProfileAuthorizedSources = message.perProfileAuthorizedSources.map((e) =>
+        ProfileAuthorizedSources.toJSON(e)
+      );
+    }
+    if (message.heyGrokEnabled !== undefined) {
+      obj.heyGrokEnabled = message.heyGrokEnabled;
+    }
+    if (message.autoplayMusic !== undefined) {
+      obj.autoplayMusic = message.autoplayMusic;
+    }
+    if (message.ttsVoiceover !== undefined) {
+      obj.ttsVoiceover = message.ttsVoiceover;
+    }
+    if (message.visibleSources !== undefined) {
+      obj.visibleSources = base64FromBytes(message.visibleSources);
+    }
+    return obj;
+  },
+
+  create<I extends Exact<DeepPartial<MediaAuthorizationState>, I>>(base?: I): MediaAuthorizationState {
+    return MediaAuthorizationState.fromPartial(base ?? ({} as any));
+  },
+  fromPartial<I extends Exact<DeepPartial<MediaAuthorizationState>, I>>(object: I): MediaAuthorizationState {
+    const message = createBaseMediaAuthorizationState();
+    message.timestamp = object.timestamp ?? undefined;
+    message.authorizedSources = object.authorizedSources ?? new Uint8Array(0);
+    message.perProfileAuthorizedSources =
+      object.perProfileAuthorizedSources?.map((e) => ProfileAuthorizedSources.fromPartial(e)) || [];
+    message.heyGrokEnabled = object.heyGrokEnabled ?? false;
+    message.autoplayMusic = object.autoplayMusic ?? false;
+    message.ttsVoiceover = object.ttsVoiceover ?? false;
+    message.visibleSources = object.visibleSources ?? new Uint8Array(0);
+    return message;
+  },
+};
+
+function createBaseMediaLoginState(): MediaLoginState {
+  return {
+    timestamp: undefined,
+    loginUrl: "",
+    source: 0,
+    loginSessionId: "",
+    expiresAt: undefined,
+    notificationId: "",
+  };
+}
+
+export const MediaLoginState: MessageFns<MediaLoginState> = {
+  encode(message: MediaLoginState, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.timestamp !== undefined) {
+      Timestamp.encode(toTimestamp(message.timestamp), writer.uint32(10).fork()).join();
+    }
+    if (message.loginUrl !== "") {
+      writer.uint32(18).string(message.loginUrl);
+    }
+    if (message.source !== 0) {
+      writer.uint32(24).int32(message.source);
+    }
+    if (message.loginSessionId !== "") {
+      writer.uint32(34).string(message.loginSessionId);
+    }
+    if (message.expiresAt !== undefined) {
+      Timestamp.encode(toTimestamp(message.expiresAt), writer.uint32(42).fork()).join();
+    }
+    if (message.notificationId !== "") {
+      writer.uint32(50).string(message.notificationId);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): MediaLoginState {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseMediaLoginState();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 10) {
+            break;
+          }
+
+          message.timestamp = fromTimestamp(Timestamp.decode(reader, reader.uint32()));
+          continue;
+        }
+        case 2: {
+          if (tag !== 18) {
+            break;
+          }
+
+          message.loginUrl = reader.string();
+          continue;
+        }
+        case 3: {
+          if (tag !== 24) {
+            break;
+          }
+
+          message.source = reader.int32() as any;
+          continue;
+        }
+        case 4: {
+          if (tag !== 34) {
+            break;
+          }
+
+          message.loginSessionId = reader.string();
+          continue;
+        }
+        case 5: {
+          if (tag !== 42) {
+            break;
+          }
+
+          message.expiresAt = fromTimestamp(Timestamp.decode(reader, reader.uint32()));
+          continue;
+        }
+        case 6: {
+          if (tag !== 50) {
+            break;
+          }
+
+          message.notificationId = reader.string();
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+
+  fromJSON(object: any): MediaLoginState {
+    return {
+      timestamp: isSet(object.timestamp) ? fromJsonTimestamp(object.timestamp) : undefined,
+      loginUrl: isSet(object.loginUrl) ? globalThis.String(object.loginUrl) : "",
+      source: isSet(object.source) ? mediaSourceTypeFromJSON(object.source) : 0,
+      loginSessionId: isSet(object.loginSessionId) ? globalThis.String(object.loginSessionId) : "",
+      expiresAt: isSet(object.expiresAt) ? fromJsonTimestamp(object.expiresAt) : undefined,
+      notificationId: isSet(object.notificationId) ? globalThis.String(object.notificationId) : "",
+    };
+  },
+
+  toJSON(message: MediaLoginState): unknown {
+    const obj: any = {};
+    if (message.timestamp !== undefined) {
+      obj.timestamp = message.timestamp.toISOString();
+    }
+    if (message.loginUrl !== undefined) {
+      obj.loginUrl = message.loginUrl;
+    }
+    if (message.source !== undefined) {
+      obj.source = mediaSourceTypeToJSON(message.source);
+    }
+    if (message.loginSessionId !== undefined) {
+      obj.loginSessionId = message.loginSessionId;
+    }
+    if (message.expiresAt !== undefined) {
+      obj.expiresAt = message.expiresAt.toISOString();
+    }
+    if (message.notificationId !== undefined) {
+      obj.notificationId = message.notificationId;
+    }
+    return obj;
+  },
+
+  create<I extends Exact<DeepPartial<MediaLoginState>, I>>(base?: I): MediaLoginState {
+    return MediaLoginState.fromPartial(base ?? ({} as any));
+  },
+  fromPartial<I extends Exact<DeepPartial<MediaLoginState>, I>>(object: I): MediaLoginState {
+    const message = createBaseMediaLoginState();
+    message.timestamp = object.timestamp ?? undefined;
+    message.loginUrl = object.loginUrl ?? "";
+    message.source = object.source ?? 0;
+    message.loginSessionId = object.loginSessionId ?? "";
+    message.expiresAt = object.expiresAt ?? undefined;
+    message.notificationId = object.notificationId ?? "";
+    return message;
+  },
+};
+
+function createBaseArcadeState(): ArcadeState {
+  return {
+    timestamp: undefined,
+    frontArcadeOpen: false,
+    frontActiveGame: "",
+    rearArcadeOpen: false,
+    rearActiveGame: "",
+    catalogId: 0,
+    statusVersion: "",
+  };
+}
+
+export const ArcadeState: MessageFns<ArcadeState> = {
+  encode(message: ArcadeState, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.timestamp !== undefined) {
+      Timestamp.encode(toTimestamp(message.timestamp), writer.uint32(10).fork()).join();
+    }
+    if (message.frontArcadeOpen !== false) {
+      writer.uint32(16).bool(message.frontArcadeOpen);
+    }
+    if (message.frontActiveGame !== "") {
+      writer.uint32(26).string(message.frontActiveGame);
+    }
+    if (message.rearArcadeOpen !== false) {
+      writer.uint32(32).bool(message.rearArcadeOpen);
+    }
+    if (message.rearActiveGame !== "") {
+      writer.uint32(42).string(message.rearActiveGame);
+    }
+    if (message.catalogId !== 0) {
+      writer.uint32(48).uint32(message.catalogId);
+    }
+    if (message.statusVersion !== "") {
+      writer.uint32(58).string(message.statusVersion);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): ArcadeState {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseArcadeState();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 10) {
+            break;
+          }
+
+          message.timestamp = fromTimestamp(Timestamp.decode(reader, reader.uint32()));
+          continue;
+        }
+        case 2: {
+          if (tag !== 16) {
+            break;
+          }
+
+          message.frontArcadeOpen = reader.bool();
+          continue;
+        }
+        case 3: {
+          if (tag !== 26) {
+            break;
+          }
+
+          message.frontActiveGame = reader.string();
+          continue;
+        }
+        case 4: {
+          if (tag !== 32) {
+            break;
+          }
+
+          message.rearArcadeOpen = reader.bool();
+          continue;
+        }
+        case 5: {
+          if (tag !== 42) {
+            break;
+          }
+
+          message.rearActiveGame = reader.string();
+          continue;
+        }
+        case 6: {
+          if (tag !== 48) {
+            break;
+          }
+
+          message.catalogId = reader.uint32();
+          continue;
+        }
+        case 7: {
+          if (tag !== 58) {
+            break;
+          }
+
+          message.statusVersion = reader.string();
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+
+  fromJSON(object: any): ArcadeState {
+    return {
+      timestamp: isSet(object.timestamp) ? fromJsonTimestamp(object.timestamp) : undefined,
+      frontArcadeOpen: isSet(object.frontArcadeOpen) ? globalThis.Boolean(object.frontArcadeOpen) : false,
+      frontActiveGame: isSet(object.frontActiveGame) ? globalThis.String(object.frontActiveGame) : "",
+      rearArcadeOpen: isSet(object.rearArcadeOpen) ? globalThis.Boolean(object.rearArcadeOpen) : false,
+      rearActiveGame: isSet(object.rearActiveGame) ? globalThis.String(object.rearActiveGame) : "",
+      catalogId: isSet(object.catalogId) ? globalThis.Number(object.catalogId) : 0,
+      statusVersion: isSet(object.statusVersion) ? globalThis.String(object.statusVersion) : "",
+    };
+  },
+
+  toJSON(message: ArcadeState): unknown {
+    const obj: any = {};
+    if (message.timestamp !== undefined) {
+      obj.timestamp = message.timestamp.toISOString();
+    }
+    if (message.frontArcadeOpen !== undefined) {
+      obj.frontArcadeOpen = message.frontArcadeOpen;
+    }
+    if (message.frontActiveGame !== undefined) {
+      obj.frontActiveGame = message.frontActiveGame;
+    }
+    if (message.rearArcadeOpen !== undefined) {
+      obj.rearArcadeOpen = message.rearArcadeOpen;
+    }
+    if (message.rearActiveGame !== undefined) {
+      obj.rearActiveGame = message.rearActiveGame;
+    }
+    if (message.catalogId !== undefined) {
+      obj.catalogId = Math.round(message.catalogId);
+    }
+    if (message.statusVersion !== undefined) {
+      obj.statusVersion = message.statusVersion;
+    }
+    return obj;
+  },
+
+  create<I extends Exact<DeepPartial<ArcadeState>, I>>(base?: I): ArcadeState {
+    return ArcadeState.fromPartial(base ?? ({} as any));
+  },
+  fromPartial<I extends Exact<DeepPartial<ArcadeState>, I>>(object: I): ArcadeState {
+    const message = createBaseArcadeState();
+    message.timestamp = object.timestamp ?? undefined;
+    message.frontArcadeOpen = object.frontArcadeOpen ?? false;
+    message.frontActiveGame = object.frontActiveGame ?? "";
+    message.rearArcadeOpen = object.rearArcadeOpen ?? false;
+    message.rearActiveGame = object.rearActiveGame ?? "";
+    message.catalogId = object.catalogId ?? 0;
+    message.statusVersion = object.statusVersion ?? "";
+    return message;
+  },
+};
+
+function createBaseRemoteGamepadNotification(): RemoteGamepadNotification {
+  return { appName: "" };
+}
+
+export const RemoteGamepadNotification: MessageFns<RemoteGamepadNotification> = {
+  encode(message: RemoteGamepadNotification, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.appName !== "") {
+      writer.uint32(10).string(message.appName);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): RemoteGamepadNotification {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseRemoteGamepadNotification();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 10) {
+            break;
+          }
+
+          message.appName = reader.string();
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+
+  fromJSON(object: any): RemoteGamepadNotification {
+    return { appName: isSet(object.appName) ? globalThis.String(object.appName) : "" };
+  },
+
+  toJSON(message: RemoteGamepadNotification): unknown {
+    const obj: any = {};
+    if (message.appName !== undefined) {
+      obj.appName = message.appName;
+    }
+    return obj;
+  },
+
+  create<I extends Exact<DeepPartial<RemoteGamepadNotification>, I>>(base?: I): RemoteGamepadNotification {
+    return RemoteGamepadNotification.fromPartial(base ?? ({} as any));
+  },
+  fromPartial<I extends Exact<DeepPartial<RemoteGamepadNotification>, I>>(object: I): RemoteGamepadNotification {
+    const message = createBaseRemoteGamepadNotification();
+    message.appName = object.appName ?? "";
+    return message;
+  },
+};
+
+function createBaseMobileAppNotifyState(): MobileAppNotifyState {
+  return { timestamp: undefined, notifySessionId: "", expiresAt: undefined, remoteGamepad: undefined };
+}
+
+export const MobileAppNotifyState: MessageFns<MobileAppNotifyState> = {
+  encode(message: MobileAppNotifyState, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.timestamp !== undefined) {
+      Timestamp.encode(toTimestamp(message.timestamp), writer.uint32(10).fork()).join();
+    }
+    if (message.notifySessionId !== "") {
+      writer.uint32(18).string(message.notifySessionId);
+    }
+    if (message.expiresAt !== undefined) {
+      Timestamp.encode(toTimestamp(message.expiresAt), writer.uint32(26).fork()).join();
+    }
+    if (message.remoteGamepad !== undefined) {
+      RemoteGamepadNotification.encode(message.remoteGamepad, writer.uint32(34).fork()).join();
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): MobileAppNotifyState {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseMobileAppNotifyState();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 10) {
+            break;
+          }
+
+          message.timestamp = fromTimestamp(Timestamp.decode(reader, reader.uint32()));
+          continue;
+        }
+        case 2: {
+          if (tag !== 18) {
+            break;
+          }
+
+          message.notifySessionId = reader.string();
+          continue;
+        }
+        case 3: {
+          if (tag !== 26) {
+            break;
+          }
+
+          message.expiresAt = fromTimestamp(Timestamp.decode(reader, reader.uint32()));
+          continue;
+        }
+        case 4: {
+          if (tag !== 34) {
+            break;
+          }
+
+          message.remoteGamepad = RemoteGamepadNotification.decode(reader, reader.uint32());
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+
+  fromJSON(object: any): MobileAppNotifyState {
+    return {
+      timestamp: isSet(object.timestamp) ? fromJsonTimestamp(object.timestamp) : undefined,
+      notifySessionId: isSet(object.notifySessionId) ? globalThis.String(object.notifySessionId) : "",
+      expiresAt: isSet(object.expiresAt) ? fromJsonTimestamp(object.expiresAt) : undefined,
+      remoteGamepad: isSet(object.remoteGamepad) ? RemoteGamepadNotification.fromJSON(object.remoteGamepad) : undefined,
+    };
+  },
+
+  toJSON(message: MobileAppNotifyState): unknown {
+    const obj: any = {};
+    if (message.timestamp !== undefined) {
+      obj.timestamp = message.timestamp.toISOString();
+    }
+    if (message.notifySessionId !== undefined) {
+      obj.notifySessionId = message.notifySessionId;
+    }
+    if (message.expiresAt !== undefined) {
+      obj.expiresAt = message.expiresAt.toISOString();
+    }
+    if (message.remoteGamepad !== undefined) {
+      obj.remoteGamepad = RemoteGamepadNotification.toJSON(message.remoteGamepad);
+    }
+    return obj;
+  },
+
+  create<I extends Exact<DeepPartial<MobileAppNotifyState>, I>>(base?: I): MobileAppNotifyState {
+    return MobileAppNotifyState.fromPartial(base ?? ({} as any));
+  },
+  fromPartial<I extends Exact<DeepPartial<MobileAppNotifyState>, I>>(object: I): MobileAppNotifyState {
+    const message = createBaseMobileAppNotifyState();
+    message.timestamp = object.timestamp ?? undefined;
+    message.notifySessionId = object.notifySessionId ?? "";
+    message.expiresAt = object.expiresAt ?? undefined;
+    message.remoteGamepad = (object.remoteGamepad !== undefined && object.remoteGamepad !== null)
+      ? RemoteGamepadNotification.fromPartial(object.remoteGamepad)
+      : undefined;
     return message;
   },
 };

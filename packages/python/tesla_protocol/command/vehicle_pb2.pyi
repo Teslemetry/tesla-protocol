@@ -32,6 +32,22 @@ class AutopilotOverrideState(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
     AutopilotOverrideState_OPTION_OVERRIDE: _ClassVar[AutopilotOverrideState]
     AutopilotOverrideState_VEHICLE_MANAGED: _ClassVar[AutopilotOverrideState]
     AutopilotOverrideState_UNKNOWN: _ClassVar[AutopilotOverrideState]
+    AutopilotOverrideState_VEHICLE_MANAGED_MILEAGEBOUND_TRIAL: _ClassVar[AutopilotOverrideState]
+    AutopilotOverrideState_VEHICLE_MANAGED_INSTANT_TRIAL: _ClassVar[AutopilotOverrideState]
+
+class AutopilotEntitlementSource(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
+    __slots__ = ()
+    AutopilotEntitlementSource_BASE: _ClassVar[AutopilotEntitlementSource]
+    AutopilotEntitlementSource_SUBSCRIPTION: _ClassVar[AutopilotEntitlementSource]
+    AutopilotEntitlementSource_TRIAL: _ClassVar[AutopilotEntitlementSource]
+    AutopilotEntitlementSource_TIMEBOUND_SUBSCRIPTION: _ClassVar[AutopilotEntitlementSource]
+    AutopilotEntitlementSource_TIMEBOUND_TRIAL: _ClassVar[AutopilotEntitlementSource]
+    AutopilotEntitlementSource_OPTION_CODE: _ClassVar[AutopilotEntitlementSource]
+    AutopilotEntitlementSource_OPTION_OVERRIDE: _ClassVar[AutopilotEntitlementSource]
+    AutopilotEntitlementSource_VEHICLE_MANAGED_MONTHLY_TRIAL: _ClassVar[AutopilotEntitlementSource]
+    AutopilotEntitlementSource_VEHICLE_MANAGED_MILEAGEBOUND_TRIAL: _ClassVar[AutopilotEntitlementSource]
+    AutopilotEntitlementSource_VEHICLE_MANAGED_INSTANT_TRIAL: _ClassVar[AutopilotEntitlementSource]
+    AutopilotEntitlementSource_UNKNOWN: _ClassVar[AutopilotEntitlementSource]
 
 class DashCamState(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
     __slots__ = ()
@@ -115,11 +131,19 @@ class VehicleImageStateType(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
     APVIZ_INVALID: _ClassVar[VehicleImageStateType]
     APVIZ_WRAP: _ClassVar[VehicleImageStateType]
     APVIZ_LICENSE_PLATE: _ClassVar[VehicleImageStateType]
+    APVIZ_DECAL: _ClassVar[VehicleImageStateType]
 
 class KeepOnAccessoryPortRequest(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
     __slots__ = ()
     KeepOnAccessoryPortRequest_Off: _ClassVar[KeepOnAccessoryPortRequest]
     KeepOnAccessoryPortRequest_On: _ClassVar[KeepOnAccessoryPortRequest]
+
+class RepeatMode(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
+    __slots__ = ()
+    REPEAT_MODE_UNDETERMINED: _ClassVar[RepeatMode]
+    REPEAT_MODE_OFF: _ClassVar[RepeatMode]
+    REPEAT_MODE_TRACK: _ClassVar[RepeatMode]
+    REPEAT_MODE_ALL: _ClassVar[RepeatMode]
 
 class MobileAppFeature(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
     __slots__ = ()
@@ -198,11 +222,17 @@ class MobileAppFeature(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
     MOBILE_APP_FEATURE_BLE_MESSAGE_FRAMING: _ClassVar[MobileAppFeature]
     MOBILE_APP_FEATURE_WAYPOINTS_REQUEST_ACCEPTS_COORDINATES: _ClassVar[MobileAppFeature]
     MOBILE_APP_FEATURE_PHONE_SETTING_PREFERENCES_SYNC: _ClassVar[MobileAppFeature]
+    MOBILE_APP_FEATURE_GAME_CONTROLLER: _ClassVar[MobileAppFeature]
+    MOBILE_APP_FEATURE_ROBOTAXI_APP_MEDIA: _ClassVar[MobileAppFeature]
     MOBILE_APP_FEATURE_UPLOAD_CAR_WRAP: _ClassVar[MobileAppFeature]
     MOBILE_APP_FEATURE_SHARE_URLS_X: _ClassVar[MobileAppFeature]
     MOBILE_APP_FEATURE_DISPLAY_BRIGHTNESS: _ClassVar[MobileAppFeature]
+    MOBILE_APP_FEATURE_BLE_MESSAGE_REASSEMBLY: _ClassVar[MobileAppFeature]
     MOBILE_APP_FEATURE_ANDROID_BLE_BONDING: _ClassVar[MobileAppFeature]
     MOBILE_APP_FEATURE_APVIZ_WHEEL_CAPS: _ClassVar[MobileAppFeature]
+    MOBILE_APP_FEATURE_THEATER_BROWSER_SHARE: _ClassVar[MobileAppFeature]
+    MOBILE_APP_FEATURE_CANCEL_NAVIGATION: _ClassVar[MobileAppFeature]
+    MOBILE_APP_FEATURE_UPLOAD_DECAL: _ClassVar[MobileAppFeature]
 AutopilotBase_NONE: AutopilotBase
 AutopilotBase_HIGHWAY: AutopilotBase
 AutopilotBase_ENHANCED: AutopilotBase
@@ -217,6 +247,19 @@ AutopilotOverrideState_OPTION_CODE: AutopilotOverrideState
 AutopilotOverrideState_OPTION_OVERRIDE: AutopilotOverrideState
 AutopilotOverrideState_VEHICLE_MANAGED: AutopilotOverrideState
 AutopilotOverrideState_UNKNOWN: AutopilotOverrideState
+AutopilotOverrideState_VEHICLE_MANAGED_MILEAGEBOUND_TRIAL: AutopilotOverrideState
+AutopilotOverrideState_VEHICLE_MANAGED_INSTANT_TRIAL: AutopilotOverrideState
+AutopilotEntitlementSource_BASE: AutopilotEntitlementSource
+AutopilotEntitlementSource_SUBSCRIPTION: AutopilotEntitlementSource
+AutopilotEntitlementSource_TRIAL: AutopilotEntitlementSource
+AutopilotEntitlementSource_TIMEBOUND_SUBSCRIPTION: AutopilotEntitlementSource
+AutopilotEntitlementSource_TIMEBOUND_TRIAL: AutopilotEntitlementSource
+AutopilotEntitlementSource_OPTION_CODE: AutopilotEntitlementSource
+AutopilotEntitlementSource_OPTION_OVERRIDE: AutopilotEntitlementSource
+AutopilotEntitlementSource_VEHICLE_MANAGED_MONTHLY_TRIAL: AutopilotEntitlementSource
+AutopilotEntitlementSource_VEHICLE_MANAGED_MILEAGEBOUND_TRIAL: AutopilotEntitlementSource
+AutopilotEntitlementSource_VEHICLE_MANAGED_INSTANT_TRIAL: AutopilotEntitlementSource
+AutopilotEntitlementSource_UNKNOWN: AutopilotEntitlementSource
 DashCamState_UNAVAILABLE: DashCamState
 DashCamState_AVAILABLE: DashCamState
 DashCamState_RECORDING: DashCamState
@@ -288,8 +331,13 @@ MediaSourceType_Vohico: MediaSourceType
 APVIZ_INVALID: VehicleImageStateType
 APVIZ_WRAP: VehicleImageStateType
 APVIZ_LICENSE_PLATE: VehicleImageStateType
+APVIZ_DECAL: VehicleImageStateType
 KeepOnAccessoryPortRequest_Off: KeepOnAccessoryPortRequest
 KeepOnAccessoryPortRequest_On: KeepOnAccessoryPortRequest
+REPEAT_MODE_UNDETERMINED: RepeatMode
+REPEAT_MODE_OFF: RepeatMode
+REPEAT_MODE_TRACK: RepeatMode
+REPEAT_MODE_ALL: RepeatMode
 MOBILE_APP_FEATURE_ACTIVE: MobileAppFeature
 MOBILE_APP_FEATURE_CLIMATE_KEEPER: MobileAppFeature
 MOBILE_APP_FEATURE_UNLOCK_STOP_CHARGE: MobileAppFeature
@@ -365,14 +413,20 @@ MOBILE_APP_FEATURE_SOFTWARE_UPDATE_AUTO_SCHEDULED: MobileAppFeature
 MOBILE_APP_FEATURE_BLE_MESSAGE_FRAMING: MobileAppFeature
 MOBILE_APP_FEATURE_WAYPOINTS_REQUEST_ACCEPTS_COORDINATES: MobileAppFeature
 MOBILE_APP_FEATURE_PHONE_SETTING_PREFERENCES_SYNC: MobileAppFeature
+MOBILE_APP_FEATURE_GAME_CONTROLLER: MobileAppFeature
+MOBILE_APP_FEATURE_ROBOTAXI_APP_MEDIA: MobileAppFeature
 MOBILE_APP_FEATURE_UPLOAD_CAR_WRAP: MobileAppFeature
 MOBILE_APP_FEATURE_SHARE_URLS_X: MobileAppFeature
 MOBILE_APP_FEATURE_DISPLAY_BRIGHTNESS: MobileAppFeature
+MOBILE_APP_FEATURE_BLE_MESSAGE_REASSEMBLY: MobileAppFeature
 MOBILE_APP_FEATURE_ANDROID_BLE_BONDING: MobileAppFeature
 MOBILE_APP_FEATURE_APVIZ_WHEEL_CAPS: MobileAppFeature
+MOBILE_APP_FEATURE_THEATER_BROWSER_SHARE: MobileAppFeature
+MOBILE_APP_FEATURE_CANCEL_NAVIGATION: MobileAppFeature
+MOBILE_APP_FEATURE_UPLOAD_DECAL: MobileAppFeature
 
 class VehicleData(_message.Message):
-    __slots__ = ("gui_settings", "charge_state", "climate_state", "drive_state", "legacy_vehicle_state", "vehicle_config", "location_state", "closures_state", "proto_json_version", "encrypted_data", "upload_reason", "parked_accessory_state", "charge_schedule_state", "preconditioning_schedule_state", "soh_state", "vehicle_state", "tire_pressure_state", "media_state", "media_detail_state", "vehicle_detail_state", "software_update_state", "parental_controls_state", "alert_state", "light_show_state", "vehicle_image_state", "suspension_state", "child_presence_detection_state", "display_state", "keep_on_accessory_ports_state", "pii_key_responses", "wrapped_key", "supports_optional_fields")
+    __slots__ = ("gui_settings", "charge_state", "climate_state", "drive_state", "legacy_vehicle_state", "vehicle_config", "location_state", "closures_state", "proto_json_version", "encrypted_data", "upload_reason", "parked_accessory_state", "charge_schedule_state", "preconditioning_schedule_state", "soh_state", "vehicle_state", "tire_pressure_state", "media_state", "media_detail_state", "vehicle_detail_state", "software_update_state", "parental_controls_state", "alert_state", "light_show_state", "vehicle_image_state", "suspension_state", "child_presence_detection_state", "media_now_playing_state", "media_playback_progress", "media_volume_state", "media_authorization_state", "display_state", "media_login_state", "keep_on_accessory_ports_state", "arcade_state", "mobile_app_notify_state", "pii_key_responses", "wrapped_key", "last_client_timestamp", "supports_optional_fields")
     GUI_SETTINGS_FIELD_NUMBER: _ClassVar[int]
     CHARGE_STATE_FIELD_NUMBER: _ClassVar[int]
     CLIMATE_STATE_FIELD_NUMBER: _ClassVar[int]
@@ -400,10 +454,18 @@ class VehicleData(_message.Message):
     VEHICLE_IMAGE_STATE_FIELD_NUMBER: _ClassVar[int]
     SUSPENSION_STATE_FIELD_NUMBER: _ClassVar[int]
     CHILD_PRESENCE_DETECTION_STATE_FIELD_NUMBER: _ClassVar[int]
+    MEDIA_NOW_PLAYING_STATE_FIELD_NUMBER: _ClassVar[int]
+    MEDIA_PLAYBACK_PROGRESS_FIELD_NUMBER: _ClassVar[int]
+    MEDIA_VOLUME_STATE_FIELD_NUMBER: _ClassVar[int]
+    MEDIA_AUTHORIZATION_STATE_FIELD_NUMBER: _ClassVar[int]
     DISPLAY_STATE_FIELD_NUMBER: _ClassVar[int]
+    MEDIA_LOGIN_STATE_FIELD_NUMBER: _ClassVar[int]
     KEEP_ON_ACCESSORY_PORTS_STATE_FIELD_NUMBER: _ClassVar[int]
+    ARCADE_STATE_FIELD_NUMBER: _ClassVar[int]
+    MOBILE_APP_NOTIFY_STATE_FIELD_NUMBER: _ClassVar[int]
     PII_KEY_RESPONSES_FIELD_NUMBER: _ClassVar[int]
     WRAPPED_KEY_FIELD_NUMBER: _ClassVar[int]
+    LAST_CLIENT_TIMESTAMP_FIELD_NUMBER: _ClassVar[int]
     SUPPORTS_OPTIONAL_FIELDS_FIELD_NUMBER: _ClassVar[int]
     gui_settings: GuiSettings
     charge_state: ChargeState
@@ -432,12 +494,20 @@ class VehicleData(_message.Message):
     vehicle_image_state: VehicleImageState
     suspension_state: SuspensionState
     child_presence_detection_state: ChildPresenceDetectionState
+    media_now_playing_state: MediaNowPlayingState
+    media_playback_progress: MediaPlaybackProgress
+    media_volume_state: MediaVolumeState
+    media_authorization_state: MediaAuthorizationState
     display_state: DisplayState
+    media_login_state: MediaLoginState
     keep_on_accessory_ports_state: KeepOnAccessoryPortsState
+    arcade_state: ArcadeState
+    mobile_app_notify_state: MobileAppNotifyState
     pii_key_responses: _containers.RepeatedScalarFieldContainer[bytes]
     wrapped_key: bytes
+    last_client_timestamp: _timestamp_pb2.Timestamp
     supports_optional_fields: bool
-    def __init__(self, gui_settings: _Optional[_Union[GuiSettings, _Mapping]] = ..., charge_state: _Optional[_Union[ChargeState, _Mapping]] = ..., climate_state: _Optional[_Union[ClimateState, _Mapping]] = ..., drive_state: _Optional[_Union[DriveState, _Mapping]] = ..., legacy_vehicle_state: _Optional[_Union[VehicleState, _Mapping]] = ..., vehicle_config: _Optional[_Union[VehicleConfig, _Mapping]] = ..., location_state: _Optional[_Union[LocationState, _Mapping]] = ..., closures_state: _Optional[_Union[ClosuresState, _Mapping]] = ..., proto_json_version: _Optional[int] = ..., encrypted_data: _Optional[_Iterable[bytes]] = ..., upload_reason: _Optional[str] = ..., parked_accessory_state: _Optional[_Union[ParkedAccessoryState, _Mapping]] = ..., charge_schedule_state: _Optional[_Union[ChargeScheduleState, _Mapping]] = ..., preconditioning_schedule_state: _Optional[_Union[PreconditioningScheduleState, _Mapping]] = ..., soh_state: _Optional[_Union[SohState, _Mapping]] = ..., vehicle_state: _Optional[_Union[CurrentVehicleState, _Mapping]] = ..., tire_pressure_state: _Optional[_Union[TirePressureState, _Mapping]] = ..., media_state: _Optional[_Union[MediaState, _Mapping]] = ..., media_detail_state: _Optional[_Union[MediaDetailState, _Mapping]] = ..., vehicle_detail_state: _Optional[_Union[VehicleDetailState, _Mapping]] = ..., software_update_state: _Optional[_Union[SoftwareUpdateState, _Mapping]] = ..., parental_controls_state: _Optional[_Union[ParentalControlsState, _Mapping]] = ..., alert_state: _Optional[_Union[AlertState, _Mapping]] = ..., light_show_state: _Optional[_Union[LightShowState, _Mapping]] = ..., vehicle_image_state: _Optional[_Union[VehicleImageState, _Mapping]] = ..., suspension_state: _Optional[_Union[SuspensionState, _Mapping]] = ..., child_presence_detection_state: _Optional[_Union[ChildPresenceDetectionState, _Mapping]] = ..., display_state: _Optional[_Union[DisplayState, _Mapping]] = ..., keep_on_accessory_ports_state: _Optional[_Union[KeepOnAccessoryPortsState, _Mapping]] = ..., pii_key_responses: _Optional[_Iterable[bytes]] = ..., wrapped_key: _Optional[bytes] = ..., supports_optional_fields: _Optional[bool] = ...) -> None: ...
+    def __init__(self, gui_settings: _Optional[_Union[GuiSettings, _Mapping]] = ..., charge_state: _Optional[_Union[ChargeState, _Mapping]] = ..., climate_state: _Optional[_Union[ClimateState, _Mapping]] = ..., drive_state: _Optional[_Union[DriveState, _Mapping]] = ..., legacy_vehicle_state: _Optional[_Union[VehicleState, _Mapping]] = ..., vehicle_config: _Optional[_Union[VehicleConfig, _Mapping]] = ..., location_state: _Optional[_Union[LocationState, _Mapping]] = ..., closures_state: _Optional[_Union[ClosuresState, _Mapping]] = ..., proto_json_version: _Optional[int] = ..., encrypted_data: _Optional[_Iterable[bytes]] = ..., upload_reason: _Optional[str] = ..., parked_accessory_state: _Optional[_Union[ParkedAccessoryState, _Mapping]] = ..., charge_schedule_state: _Optional[_Union[ChargeScheduleState, _Mapping]] = ..., preconditioning_schedule_state: _Optional[_Union[PreconditioningScheduleState, _Mapping]] = ..., soh_state: _Optional[_Union[SohState, _Mapping]] = ..., vehicle_state: _Optional[_Union[CurrentVehicleState, _Mapping]] = ..., tire_pressure_state: _Optional[_Union[TirePressureState, _Mapping]] = ..., media_state: _Optional[_Union[MediaState, _Mapping]] = ..., media_detail_state: _Optional[_Union[MediaDetailState, _Mapping]] = ..., vehicle_detail_state: _Optional[_Union[VehicleDetailState, _Mapping]] = ..., software_update_state: _Optional[_Union[SoftwareUpdateState, _Mapping]] = ..., parental_controls_state: _Optional[_Union[ParentalControlsState, _Mapping]] = ..., alert_state: _Optional[_Union[AlertState, _Mapping]] = ..., light_show_state: _Optional[_Union[LightShowState, _Mapping]] = ..., vehicle_image_state: _Optional[_Union[VehicleImageState, _Mapping]] = ..., suspension_state: _Optional[_Union[SuspensionState, _Mapping]] = ..., child_presence_detection_state: _Optional[_Union[ChildPresenceDetectionState, _Mapping]] = ..., media_now_playing_state: _Optional[_Union[MediaNowPlayingState, _Mapping]] = ..., media_playback_progress: _Optional[_Union[MediaPlaybackProgress, _Mapping]] = ..., media_volume_state: _Optional[_Union[MediaVolumeState, _Mapping]] = ..., media_authorization_state: _Optional[_Union[MediaAuthorizationState, _Mapping]] = ..., display_state: _Optional[_Union[DisplayState, _Mapping]] = ..., media_login_state: _Optional[_Union[MediaLoginState, _Mapping]] = ..., keep_on_accessory_ports_state: _Optional[_Union[KeepOnAccessoryPortsState, _Mapping]] = ..., arcade_state: _Optional[_Union[ArcadeState, _Mapping]] = ..., mobile_app_notify_state: _Optional[_Union[MobileAppNotifyState, _Mapping]] = ..., pii_key_responses: _Optional[_Iterable[bytes]] = ..., wrapped_key: _Optional[bytes] = ..., last_client_timestamp: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., supports_optional_fields: _Optional[bool] = ...) -> None: ...
 
 class ClosuresState(_message.Message):
     __slots__ = ("door_open_driver_front", "door_open_driver_rear", "door_open_passenger_front", "door_open_passenger_rear", "door_open_trunk_front", "door_open_trunk_rear", "window_open_driver_front", "window_open_passenger_front", "window_open_driver_rear", "window_open_passenger_rear", "sun_roof_state", "sun_roof_percent_open", "locked", "is_user_present", "center_display_state", "remote_start", "valet_mode", "valet_pin_needed", "sentry_mode_state", "sentry_mode_available", "speed_limit_mode", "tonneau_state", "tonneau_percent_open", "tonneau_in_motion", "has_automatic_tonneau", "has_side_storage_doors", "door_open_side_storage_left", "door_open_side_storage_right", "cruise_speed_limit_mph", "timestamp")
@@ -680,7 +750,7 @@ class SoftwareUpdateState(_message.Message):
     def __init__(self, status: _Optional[_Union[SoftwareUpdateState.SoftwareUpdateStatus, _Mapping]] = ..., scheduled_time_ms: _Optional[int] = ..., warning_time_remaining_ms: _Optional[int] = ..., expected_duration_sec: _Optional[int] = ..., download_perc: _Optional[int] = ..., install_perc: _Optional[int] = ..., version: _Optional[str] = ..., timestamp: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., auto_scheduled: _Optional[bool] = ...) -> None: ...
 
 class DriveState(_message.Message):
-    __slots__ = ("shift_state", "speed", "power", "timestamp", "odometer_in_hundredths_of_a_mile", "speed_float", "active_route_destination", "active_route_minutes_to_arrival", "active_route_miles_to_arrival", "active_route_traffic_minutes_delay", "active_route_energy_at_arrival", "last_route_update", "last_traffic_update", "active_route_coordinates", "fsd_user_total_miles_travelled", "fsd_user_total_miles", "fsd_user_miles_hands_free_current", "fsd_user_miles_hands_free_max", "fsd_total_miles_this_month", "fsd_monthly_history", "fsd_streak_days", "fsd_last_7_days_usage", "rainbow_road_enabled", "fsd_active")
+    __slots__ = ("shift_state", "speed", "power", "timestamp", "odometer_in_hundredths_of_a_mile", "speed_float", "active_route_destination", "active_route_minutes_to_arrival", "active_route_miles_to_arrival", "active_route_traffic_minutes_delay", "active_route_energy_at_arrival", "last_route_update", "last_traffic_update", "active_route_coordinates", "fsd_user_total_miles_travelled", "fsd_user_total_miles", "fsd_user_miles_hands_free_current", "fsd_user_miles_hands_free_max", "fsd_total_miles_this_month", "fsd_monthly_history", "fsd_streak_days", "fsd_last_7_days_usage", "rainbow_road_enabled", "fsd_active", "mileage_bound_trial_fsd_miles_total", "mileage_bound_trial_fsd_miles_max", "mileage_bound_trial_limit_reached", "vehicle_managed_limit_reached")
     class FsdMonthlyMileage(_message.Message):
         __slots__ = ("year_month", "fsd_miles", "total_miles")
         YEAR_MONTH_FIELD_NUMBER: _ClassVar[int]
@@ -721,6 +791,10 @@ class DriveState(_message.Message):
     FSD_LAST_7_DAYS_USAGE_FIELD_NUMBER: _ClassVar[int]
     RAINBOW_ROAD_ENABLED_FIELD_NUMBER: _ClassVar[int]
     FSD_ACTIVE_FIELD_NUMBER: _ClassVar[int]
+    MILEAGE_BOUND_TRIAL_FSD_MILES_TOTAL_FIELD_NUMBER: _ClassVar[int]
+    MILEAGE_BOUND_TRIAL_FSD_MILES_MAX_FIELD_NUMBER: _ClassVar[int]
+    MILEAGE_BOUND_TRIAL_LIMIT_REACHED_FIELD_NUMBER: _ClassVar[int]
+    VEHICLE_MANAGED_LIMIT_REACHED_FIELD_NUMBER: _ClassVar[int]
     shift_state: ShiftState
     speed: int
     power: int
@@ -745,10 +819,14 @@ class DriveState(_message.Message):
     fsd_last_7_days_usage: DriveState.FsdLast7DaysUsage
     rainbow_road_enabled: bool
     fsd_active: bool
-    def __init__(self, shift_state: _Optional[_Union[ShiftState, _Mapping]] = ..., speed: _Optional[int] = ..., power: _Optional[int] = ..., timestamp: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., odometer_in_hundredths_of_a_mile: _Optional[int] = ..., speed_float: _Optional[float] = ..., active_route_destination: _Optional[str] = ..., active_route_minutes_to_arrival: _Optional[float] = ..., active_route_miles_to_arrival: _Optional[float] = ..., active_route_traffic_minutes_delay: _Optional[float] = ..., active_route_energy_at_arrival: _Optional[float] = ..., last_route_update: _Optional[int] = ..., last_traffic_update: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., active_route_coordinates: _Optional[_Union[_common_pb2.LatLong, _Mapping]] = ..., fsd_user_total_miles_travelled: _Optional[float] = ..., fsd_user_total_miles: _Optional[float] = ..., fsd_user_miles_hands_free_current: _Optional[float] = ..., fsd_user_miles_hands_free_max: _Optional[float] = ..., fsd_total_miles_this_month: _Optional[float] = ..., fsd_monthly_history: _Optional[_Iterable[_Union[DriveState.FsdMonthlyMileage, _Mapping]]] = ..., fsd_streak_days: _Optional[int] = ..., fsd_last_7_days_usage: _Optional[_Union[DriveState.FsdLast7DaysUsage, _Mapping]] = ..., rainbow_road_enabled: _Optional[bool] = ..., fsd_active: _Optional[bool] = ...) -> None: ...
+    mileage_bound_trial_fsd_miles_total: float
+    mileage_bound_trial_fsd_miles_max: float
+    mileage_bound_trial_limit_reached: bool
+    vehicle_managed_limit_reached: bool
+    def __init__(self, shift_state: _Optional[_Union[ShiftState, _Mapping]] = ..., speed: _Optional[int] = ..., power: _Optional[int] = ..., timestamp: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., odometer_in_hundredths_of_a_mile: _Optional[int] = ..., speed_float: _Optional[float] = ..., active_route_destination: _Optional[str] = ..., active_route_minutes_to_arrival: _Optional[float] = ..., active_route_miles_to_arrival: _Optional[float] = ..., active_route_traffic_minutes_delay: _Optional[float] = ..., active_route_energy_at_arrival: _Optional[float] = ..., last_route_update: _Optional[int] = ..., last_traffic_update: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., active_route_coordinates: _Optional[_Union[_common_pb2.LatLong, _Mapping]] = ..., fsd_user_total_miles_travelled: _Optional[float] = ..., fsd_user_total_miles: _Optional[float] = ..., fsd_user_miles_hands_free_current: _Optional[float] = ..., fsd_user_miles_hands_free_max: _Optional[float] = ..., fsd_total_miles_this_month: _Optional[float] = ..., fsd_monthly_history: _Optional[_Iterable[_Union[DriveState.FsdMonthlyMileage, _Mapping]]] = ..., fsd_streak_days: _Optional[int] = ..., fsd_last_7_days_usage: _Optional[_Union[DriveState.FsdLast7DaysUsage, _Mapping]] = ..., rainbow_road_enabled: _Optional[bool] = ..., fsd_active: _Optional[bool] = ..., mileage_bound_trial_fsd_miles_total: _Optional[float] = ..., mileage_bound_trial_fsd_miles_max: _Optional[float] = ..., mileage_bound_trial_limit_reached: _Optional[bool] = ..., vehicle_managed_limit_reached: _Optional[bool] = ...) -> None: ...
 
 class ChargeState(_message.Message):
-    __slots__ = ("charging_state", "fast_charger_type", "fast_charger_brand", "charge_limit_soc", "charge_limit_soc_std", "charge_limit_soc_min", "charge_limit_soc_max", "max_range_charge_counter", "fast_charger_present", "battery_range", "est_battery_range", "ideal_battery_range", "battery_level", "usable_battery_level", "charge_energy_added", "charge_miles_added_rated", "charge_miles_added_ideal", "charger_voltage", "charger_pilot_current", "charger_actual_current", "charger_power", "minutes_to_full_charge", "minutes_to_charge_limit", "trip_charging", "charge_rate_mph", "charge_port_door_open", "conn_charge_cable", "scheduled_charging_start_time", "scheduled_charging_pending", "scheduled_departure_time", "user_charge_enable_request", "charge_enable_request", "charger_phases", "charge_port_latch", "charge_port_cold_weather_mode", "charge_current_request", "charge_current_request_max", "managed_charging_active", "managed_charging_user_canceled", "managed_charging_start_time", "timestamp", "preconditioning_times", "off_peak_charging_times", "off_peak_hours_end_time", "scheduled_charging_mode", "charging_amps", "scheduled_charging_start_time_minutes", "scheduled_departure_time_minutes", "preconditioning_enabled", "scheduled_charging_start_time_app", "supercharger_session_trip_planner", "charge_port_color", "charge_rate_mph_float", "charge_limit_reason", "managed_charging_state", "charge_cable_unlatched", "outlet_state", "power_feed_state", "outlet_soc_limit", "power_feed_soc_limit", "outlet_time_remaining", "power_feed_time_remaining", "powershare_feature_allowed", "powershare_feature_enabled", "powershare_request", "powershare_type", "powershare_status", "powershare_stop_reason", "powershare_instantaneous_load_kw", "powershare_vehicle_energy_left_hr", "powershare_soc_limit", "one_time_soc_limit", "home_location", "work_location", "outlet_max_timer_minutes", "batt_heat_min_to_start_charge", "batt_heat_min_to_start_charge_calculating", "has_ac_outlets", "paid_session_fee", "paid_session_fee_currency", "paid_session_kwh_rate", "discharge_limit_soe", "is_roaming", "paid_session_location_guid", "paid_session_pricebook_guid", "paid_session_start_time", "low_power_mode", "low_power_mode_forced_on", "convenience_features", "keep_accessory_power_mode", "should_hide_range_info", "manual_precon_supported", "manual_precon_allowed", "manual_precon_status", "ecosystem_charge_mode")
+    __slots__ = ("charging_state", "fast_charger_type", "fast_charger_brand", "charge_limit_soc", "charge_limit_soc_std", "charge_limit_soc_min", "charge_limit_soc_max", "max_range_charge_counter", "fast_charger_present", "battery_range", "est_battery_range", "ideal_battery_range", "battery_level", "usable_battery_level", "charge_energy_added", "charge_miles_added_rated", "charge_miles_added_ideal", "charger_voltage", "charger_pilot_current", "charger_actual_current", "charger_power", "minutes_to_full_charge", "minutes_to_charge_limit", "trip_charging", "charge_rate_mph", "charge_port_door_open", "conn_charge_cable", "scheduled_charging_start_time", "scheduled_charging_pending", "scheduled_departure_time", "user_charge_enable_request", "charge_enable_request", "charger_phases", "charge_port_latch", "charge_port_cold_weather_mode", "charge_current_request", "charge_current_request_max", "managed_charging_active", "managed_charging_user_canceled", "managed_charging_start_time", "timestamp", "preconditioning_times", "off_peak_charging_times", "off_peak_hours_end_time", "scheduled_charging_mode", "charging_amps", "scheduled_charging_start_time_minutes", "scheduled_departure_time_minutes", "preconditioning_enabled", "scheduled_charging_start_time_app", "supercharger_session_trip_planner", "charge_port_color", "charge_rate_mph_float", "charge_limit_reason", "managed_charging_state", "charge_cable_unlatched", "outlet_state", "power_feed_state", "outlet_soc_limit", "power_feed_soc_limit", "outlet_time_remaining", "power_feed_time_remaining", "powershare_feature_allowed", "powershare_feature_enabled", "powershare_request", "powershare_type", "powershare_status", "powershare_stop_reason", "powershare_instantaneous_load_kw", "powershare_vehicle_energy_left_hr", "powershare_soc_limit", "one_time_soc_limit", "home_location", "work_location", "outlet_max_timer_minutes", "batt_heat_min_to_start_charge", "batt_heat_min_to_start_charge_calculating", "has_ac_outlets", "paid_session_fee", "paid_session_fee_currency", "paid_session_kwh_rate", "discharge_limit_soe", "is_roaming", "paid_session_location_guid", "paid_session_pricebook_guid", "paid_session_start_time", "low_power_mode", "low_power_mode_forced_on", "convenience_features", "keep_accessory_power_mode", "should_hide_range_info", "manual_precon_supported", "manual_precon_allowed", "manual_precon_status", "ecosystem_charge_mode", "charger_model")
     class ScheduledChargingMode(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
         __slots__ = ()
         ScheduledChargingModeOff: _ClassVar[ChargeState.ScheduledChargingMode]
@@ -881,6 +959,26 @@ class ChargeState(_message.Message):
     EcosystemChargeModeSmartCharging: ChargeState.EcosystemChargeMode
     EcosystemChargeModeSmartChargingFaulted: ChargeState.EcosystemChargeMode
     EcosystemChargeModeSmartChargingFaultedLong: ChargeState.EcosystemChargeMode
+    class ChargerModel(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
+        __slots__ = ()
+        ChargerModelNone: _ClassVar[ChargeState.ChargerModel]
+        ChargerModelWallCharger: _ClassVar[ChargeState.ChargerModel]
+        ChargerModelSupercharger: _ClassVar[ChargeState.ChargerModel]
+        ChargerModelSuperchargerV4: _ClassVar[ChargeState.ChargerModel]
+        ChargerModelUMC: _ClassVar[ChargeState.ChargerModel]
+        ChargerModelGenericCharger: _ClassVar[ChargeState.ChargerModel]
+        ChargerModelGenericFastCharger: _ClassVar[ChargeState.ChargerModel]
+        ChargerModelUMCV2L: _ClassVar[ChargeState.ChargerModel]
+        ChargerModelWC3Powerwall: _ClassVar[ChargeState.ChargerModel]
+    ChargerModelNone: ChargeState.ChargerModel
+    ChargerModelWallCharger: ChargeState.ChargerModel
+    ChargerModelSupercharger: ChargeState.ChargerModel
+    ChargerModelSuperchargerV4: ChargeState.ChargerModel
+    ChargerModelUMC: ChargeState.ChargerModel
+    ChargerModelGenericCharger: ChargeState.ChargerModel
+    ChargerModelGenericFastCharger: ChargeState.ChargerModel
+    ChargerModelUMCV2L: ChargeState.ChargerModel
+    ChargerModelWC3Powerwall: ChargeState.ChargerModel
     class CableType(_message.Message):
         __slots__ = ("SNA", "IEC", "SAE", "GB_AC", "GB_DC")
         SNA_FIELD_NUMBER: _ClassVar[int]
@@ -1036,6 +1134,7 @@ class ChargeState(_message.Message):
     MANUAL_PRECON_ALLOWED_FIELD_NUMBER: _ClassVar[int]
     MANUAL_PRECON_STATUS_FIELD_NUMBER: _ClassVar[int]
     ECOSYSTEM_CHARGE_MODE_FIELD_NUMBER: _ClassVar[int]
+    CHARGER_MODEL_FIELD_NUMBER: _ClassVar[int]
     charging_state: ChargeState.ChargingState
     fast_charger_type: ChargeState.ChargerType
     fast_charger_brand: ChargeState.ChargerBrand
@@ -1131,7 +1230,8 @@ class ChargeState(_message.Message):
     manual_precon_allowed: bool
     manual_precon_status: ChargeState.ManualPreconStatus
     ecosystem_charge_mode: ChargeState.EcosystemChargeMode
-    def __init__(self, charging_state: _Optional[_Union[ChargeState.ChargingState, _Mapping]] = ..., fast_charger_type: _Optional[_Union[ChargeState.ChargerType, _Mapping]] = ..., fast_charger_brand: _Optional[_Union[ChargeState.ChargerBrand, _Mapping]] = ..., charge_limit_soc: _Optional[int] = ..., charge_limit_soc_std: _Optional[int] = ..., charge_limit_soc_min: _Optional[int] = ..., charge_limit_soc_max: _Optional[int] = ..., max_range_charge_counter: _Optional[int] = ..., fast_charger_present: _Optional[bool] = ..., battery_range: _Optional[float] = ..., est_battery_range: _Optional[float] = ..., ideal_battery_range: _Optional[float] = ..., battery_level: _Optional[int] = ..., usable_battery_level: _Optional[int] = ..., charge_energy_added: _Optional[float] = ..., charge_miles_added_rated: _Optional[float] = ..., charge_miles_added_ideal: _Optional[float] = ..., charger_voltage: _Optional[int] = ..., charger_pilot_current: _Optional[int] = ..., charger_actual_current: _Optional[int] = ..., charger_power: _Optional[int] = ..., minutes_to_full_charge: _Optional[int] = ..., minutes_to_charge_limit: _Optional[int] = ..., trip_charging: _Optional[bool] = ..., charge_rate_mph: _Optional[int] = ..., charge_port_door_open: _Optional[bool] = ..., conn_charge_cable: _Optional[_Union[ChargeState.CableType, _Mapping]] = ..., scheduled_charging_start_time: _Optional[int] = ..., scheduled_charging_pending: _Optional[bool] = ..., scheduled_departure_time: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., user_charge_enable_request: _Optional[bool] = ..., charge_enable_request: _Optional[bool] = ..., charger_phases: _Optional[int] = ..., charge_port_latch: _Optional[_Union[_common_pb2.ChargePortLatchState, _Mapping]] = ..., charge_port_cold_weather_mode: _Optional[bool] = ..., charge_current_request: _Optional[int] = ..., charge_current_request_max: _Optional[int] = ..., managed_charging_active: _Optional[bool] = ..., managed_charging_user_canceled: _Optional[bool] = ..., managed_charging_start_time: _Optional[int] = ..., timestamp: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., preconditioning_times: _Optional[_Union[_common_pb2.PreconditioningTimes, _Mapping]] = ..., off_peak_charging_times: _Optional[_Union[_common_pb2.OffPeakChargingTimes, _Mapping]] = ..., off_peak_hours_end_time: _Optional[int] = ..., scheduled_charging_mode: _Optional[_Union[ChargeState.ScheduledChargingMode, str]] = ..., charging_amps: _Optional[int] = ..., scheduled_charging_start_time_minutes: _Optional[int] = ..., scheduled_departure_time_minutes: _Optional[int] = ..., preconditioning_enabled: _Optional[bool] = ..., scheduled_charging_start_time_app: _Optional[int] = ..., supercharger_session_trip_planner: _Optional[bool] = ..., charge_port_color: _Optional[_Union[ChargeState.ChargePortColor_E, str]] = ..., charge_rate_mph_float: _Optional[float] = ..., charge_limit_reason: _Optional[_Union[ChargeState.ChargeLimitReason, str]] = ..., managed_charging_state: _Optional[_Union[ManagedChargingState, _Mapping]] = ..., charge_cable_unlatched: _Optional[bool] = ..., outlet_state: _Optional[_Union[ChargeState.OutletState, str]] = ..., power_feed_state: _Optional[_Union[ChargeState.PowerFeedState, str]] = ..., outlet_soc_limit: _Optional[int] = ..., power_feed_soc_limit: _Optional[int] = ..., outlet_time_remaining: _Optional[int] = ..., power_feed_time_remaining: _Optional[int] = ..., powershare_feature_allowed: _Optional[bool] = ..., powershare_feature_enabled: _Optional[bool] = ..., powershare_request: _Optional[bool] = ..., powershare_type: _Optional[_Union[ChargeState.PowershareType, str]] = ..., powershare_status: _Optional[_Union[ChargeState.PowershareStatus, str]] = ..., powershare_stop_reason: _Optional[_Union[ChargeState.PowershareStopReason, str]] = ..., powershare_instantaneous_load_kw: _Optional[float] = ..., powershare_vehicle_energy_left_hr: _Optional[int] = ..., powershare_soc_limit: _Optional[int] = ..., one_time_soc_limit: _Optional[int] = ..., home_location: _Optional[_Union[_common_pb2.LatLong, _Mapping]] = ..., work_location: _Optional[_Union[_common_pb2.LatLong, _Mapping]] = ..., outlet_max_timer_minutes: _Optional[int] = ..., batt_heat_min_to_start_charge: _Optional[int] = ..., batt_heat_min_to_start_charge_calculating: _Optional[bool] = ..., has_ac_outlets: _Optional[bool] = ..., paid_session_fee: _Optional[float] = ..., paid_session_fee_currency: _Optional[str] = ..., paid_session_kwh_rate: _Optional[float] = ..., discharge_limit_soe: _Optional[int] = ..., is_roaming: _Optional[bool] = ..., paid_session_location_guid: _Optional[str] = ..., paid_session_pricebook_guid: _Optional[str] = ..., paid_session_start_time: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., low_power_mode: _Optional[bool] = ..., low_power_mode_forced_on: _Optional[bool] = ..., convenience_features: _Optional[int] = ..., keep_accessory_power_mode: _Optional[bool] = ..., should_hide_range_info: _Optional[bool] = ..., manual_precon_supported: _Optional[bool] = ..., manual_precon_allowed: _Optional[bool] = ..., manual_precon_status: _Optional[_Union[ChargeState.ManualPreconStatus, str]] = ..., ecosystem_charge_mode: _Optional[_Union[ChargeState.EcosystemChargeMode, str]] = ...) -> None: ...
+    charger_model: ChargeState.ChargerModel
+    def __init__(self, charging_state: _Optional[_Union[ChargeState.ChargingState, _Mapping]] = ..., fast_charger_type: _Optional[_Union[ChargeState.ChargerType, _Mapping]] = ..., fast_charger_brand: _Optional[_Union[ChargeState.ChargerBrand, _Mapping]] = ..., charge_limit_soc: _Optional[int] = ..., charge_limit_soc_std: _Optional[int] = ..., charge_limit_soc_min: _Optional[int] = ..., charge_limit_soc_max: _Optional[int] = ..., max_range_charge_counter: _Optional[int] = ..., fast_charger_present: _Optional[bool] = ..., battery_range: _Optional[float] = ..., est_battery_range: _Optional[float] = ..., ideal_battery_range: _Optional[float] = ..., battery_level: _Optional[int] = ..., usable_battery_level: _Optional[int] = ..., charge_energy_added: _Optional[float] = ..., charge_miles_added_rated: _Optional[float] = ..., charge_miles_added_ideal: _Optional[float] = ..., charger_voltage: _Optional[int] = ..., charger_pilot_current: _Optional[int] = ..., charger_actual_current: _Optional[int] = ..., charger_power: _Optional[int] = ..., minutes_to_full_charge: _Optional[int] = ..., minutes_to_charge_limit: _Optional[int] = ..., trip_charging: _Optional[bool] = ..., charge_rate_mph: _Optional[int] = ..., charge_port_door_open: _Optional[bool] = ..., conn_charge_cable: _Optional[_Union[ChargeState.CableType, _Mapping]] = ..., scheduled_charging_start_time: _Optional[int] = ..., scheduled_charging_pending: _Optional[bool] = ..., scheduled_departure_time: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., user_charge_enable_request: _Optional[bool] = ..., charge_enable_request: _Optional[bool] = ..., charger_phases: _Optional[int] = ..., charge_port_latch: _Optional[_Union[_common_pb2.ChargePortLatchState, _Mapping]] = ..., charge_port_cold_weather_mode: _Optional[bool] = ..., charge_current_request: _Optional[int] = ..., charge_current_request_max: _Optional[int] = ..., managed_charging_active: _Optional[bool] = ..., managed_charging_user_canceled: _Optional[bool] = ..., managed_charging_start_time: _Optional[int] = ..., timestamp: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., preconditioning_times: _Optional[_Union[_common_pb2.PreconditioningTimes, _Mapping]] = ..., off_peak_charging_times: _Optional[_Union[_common_pb2.OffPeakChargingTimes, _Mapping]] = ..., off_peak_hours_end_time: _Optional[int] = ..., scheduled_charging_mode: _Optional[_Union[ChargeState.ScheduledChargingMode, str]] = ..., charging_amps: _Optional[int] = ..., scheduled_charging_start_time_minutes: _Optional[int] = ..., scheduled_departure_time_minutes: _Optional[int] = ..., preconditioning_enabled: _Optional[bool] = ..., scheduled_charging_start_time_app: _Optional[int] = ..., supercharger_session_trip_planner: _Optional[bool] = ..., charge_port_color: _Optional[_Union[ChargeState.ChargePortColor_E, str]] = ..., charge_rate_mph_float: _Optional[float] = ..., charge_limit_reason: _Optional[_Union[ChargeState.ChargeLimitReason, str]] = ..., managed_charging_state: _Optional[_Union[ManagedChargingState, _Mapping]] = ..., charge_cable_unlatched: _Optional[bool] = ..., outlet_state: _Optional[_Union[ChargeState.OutletState, str]] = ..., power_feed_state: _Optional[_Union[ChargeState.PowerFeedState, str]] = ..., outlet_soc_limit: _Optional[int] = ..., power_feed_soc_limit: _Optional[int] = ..., outlet_time_remaining: _Optional[int] = ..., power_feed_time_remaining: _Optional[int] = ..., powershare_feature_allowed: _Optional[bool] = ..., powershare_feature_enabled: _Optional[bool] = ..., powershare_request: _Optional[bool] = ..., powershare_type: _Optional[_Union[ChargeState.PowershareType, str]] = ..., powershare_status: _Optional[_Union[ChargeState.PowershareStatus, str]] = ..., powershare_stop_reason: _Optional[_Union[ChargeState.PowershareStopReason, str]] = ..., powershare_instantaneous_load_kw: _Optional[float] = ..., powershare_vehicle_energy_left_hr: _Optional[int] = ..., powershare_soc_limit: _Optional[int] = ..., one_time_soc_limit: _Optional[int] = ..., home_location: _Optional[_Union[_common_pb2.LatLong, _Mapping]] = ..., work_location: _Optional[_Union[_common_pb2.LatLong, _Mapping]] = ..., outlet_max_timer_minutes: _Optional[int] = ..., batt_heat_min_to_start_charge: _Optional[int] = ..., batt_heat_min_to_start_charge_calculating: _Optional[bool] = ..., has_ac_outlets: _Optional[bool] = ..., paid_session_fee: _Optional[float] = ..., paid_session_fee_currency: _Optional[str] = ..., paid_session_kwh_rate: _Optional[float] = ..., discharge_limit_soe: _Optional[int] = ..., is_roaming: _Optional[bool] = ..., paid_session_location_guid: _Optional[str] = ..., paid_session_pricebook_guid: _Optional[str] = ..., paid_session_start_time: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., low_power_mode: _Optional[bool] = ..., low_power_mode_forced_on: _Optional[bool] = ..., convenience_features: _Optional[int] = ..., keep_accessory_power_mode: _Optional[bool] = ..., should_hide_range_info: _Optional[bool] = ..., manual_precon_supported: _Optional[bool] = ..., manual_precon_allowed: _Optional[bool] = ..., manual_precon_status: _Optional[_Union[ChargeState.ManualPreconStatus, str]] = ..., ecosystem_charge_mode: _Optional[_Union[ChargeState.EcosystemChargeMode, str]] = ..., charger_model: _Optional[_Union[ChargeState.ChargerModel, str]] = ...) -> None: ...
 
 class ManagedChargingState(_message.Message):
     __slots__ = ("charge_on_solar_state", "charge_on_solar_gateway_din", "tesla_electric_asset_id", "minutes_to_lower_limit")
@@ -1428,7 +1528,7 @@ class VehicleState(_message.Message):
     def __init__(self, autopark_style: _Optional[_Union[AutoparkStyle, _Mapping]] = ..., active_spoiler_state: _Optional[_Union[SpoilerState, _Mapping]] = ..., software_update_state: _Optional[_Union[SoftwareUpdateState, _Mapping]] = ..., legacy_media_state: _Optional[_Union[LegacyMediaState, _Mapping]] = ..., timestamp: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., autopark_version: _Optional[_Union[AutoparkVersion, _Mapping]] = ..., autopark_state: _Optional[_Union[AutoparkState, _Mapping]] = ..., feature_bitmask: _Optional[_Iterable[int]] = ..., tpms_last_seen_pressure_time_fl: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., tpms_last_seen_pressure_time_fr: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., tpms_last_seen_pressure_time_rl: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., tpms_last_seen_pressure_time_rr: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., legacy_media_info: _Optional[_Union[LegacyMediaInfo, _Mapping]] = ..., allow_authorized_mobile_devices_only: _Optional[bool] = ..., guestMode: _Optional[_Union[VehicleState.GuestMode, _Mapping]] = ..., drive_rail_on: _Optional[bool] = ..., pin_to_drive_enabled: _Optional[bool] = ..., pin_to_drive_pin_set: _Optional[bool] = ..., frontfoglights_on: _Optional[bool] = ..., rearfoglights_on: _Optional[bool] = ..., headlights_on: _Optional[bool] = ..., highbeamlights_on: _Optional[bool] = ..., trailer_mode_on: _Optional[bool] = ..., trailer_light_test_available: _Optional[bool] = ..., trailer_light_test_requested: _Optional[bool] = ..., truck_bed_lights_brightness: _Optional[int] = ..., signed_cmd_service_mode: _Optional[bool] = ..., accessory_lightbar_middle_on: _Optional[bool] = ..., transport_mode: _Optional[bool] = ..., truck_bed_lights_auto_brightness: _Optional[int] = ..., truck_bed_lights_auto_state: _Optional[bool] = ..., truck_bed_lights_controls_disabled: _Optional[bool] = ..., service_mode_auth: _Optional[str] = ..., service_gtw_diag_session_active: _Optional[bool] = ..., factory_mode: _Optional[bool] = ..., training_wheels_mode: _Optional[bool] = ..., gtw_diag_level: _Optional[_Union[_common_pb2.GtwDiagLevel, str]] = ..., parental_controls_active: _Optional[bool] = ..., parental_controls_pin_set: _Optional[bool] = ..., parental_controls_settings: _Optional[_Union[ParentalControlsSettings, _Mapping]] = ..., api_version: _Optional[int] = ..., car_version: _Optional[str] = ..., detailed_version: _Optional[str] = ..., autopilot_hash: _Optional[str] = ..., vehicle_name: _Optional[str] = ..., notifications_supported: _Optional[bool] = ..., remote_start_supported: _Optional[bool] = ..., remote_start_enabled: _Optional[bool] = ..., last_autopark_error: _Optional[str] = ..., homelink_device_count: _Optional[int] = ..., smart_summon_available: _Optional[bool] = ..., summon_standby_mode_enabled: _Optional[bool] = ..., patsy_mode: _Optional[bool] = ..., webcam_available: _Optional[bool] = ..., vehicle_self_test_requested: _Optional[bool] = ..., vehicle_self_test_progress: _Optional[int] = ..., calendar_supported: _Optional[bool] = ..., dashcam_clip_save_available: _Optional[bool] = ..., dashcam_state: _Optional[_Union[DashCamState, str]] = ..., tpms_pressure_fl: _Optional[float] = ..., tpms_pressure_fr: _Optional[float] = ..., tpms_pressure_rl: _Optional[float] = ..., tpms_pressure_rr: _Optional[float] = ..., service_mode: _Optional[bool] = ..., service_mode_plus: _Optional[bool] = ..., tpms_hard_warning_fl: _Optional[bool] = ..., tpms_hard_warning_fr: _Optional[bool] = ..., tpms_hard_warning_rl: _Optional[bool] = ..., tpms_hard_warning_rr: _Optional[bool] = ..., tpms_soft_warning_fl: _Optional[bool] = ..., tpms_soft_warning_fr: _Optional[bool] = ..., tpms_soft_warning_rl: _Optional[bool] = ..., tpms_soft_warning_rr: _Optional[bool] = ..., tpms_rcp_front_value: _Optional[float] = ..., tpms_rcp_rear_value: _Optional[float] = ..., fsd_software_version: _Optional[str] = ...) -> None: ...
 
 class CurrentVehicleState(_message.Message):
-    __slots__ = ("timestamp", "api_version", "notifications_supported", "remote_start_supported", "remote_start_enabled", "last_autopark_error", "homelink_device_count", "autopark_style", "smart_summon_available", "summon_standby_mode_enabled", "active_spoiler_state", "patsy_mode", "webcam_available", "vehicle_self_test_requested", "vehicle_self_test_progress", "autopark_version", "autopark_state", "calendar_supported", "dashcam_clip_save_available", "dashcam_state", "feature_bitmask", "service_mode", "service_mode_plus", "service_mode_auth", "service_gtw_diag_session_active", "allow_authorized_mobile_devices_only", "guest_mode", "drive_rail_on", "pin_to_drive_enabled", "pin_to_drive_pin_set", "frontfoglights_on", "rearfoglights_on", "headlights_on", "highbeamlights_on", "trailer_mode_on", "signed_cmd_service_mode", "transport_mode", "factory_mode", "training_wheels_mode", "gtw_diag_level", "trailer_light_test_available", "trailer_light_test_requested", "truck_bed_lights_brightness", "truck_bed_lights_auto_brightness", "truck_bed_lights_auto_state", "truck_bed_lights_controls_disabled", "accessory_lightbar_middle_on", "inlet_heater_on", "inlet_heater_supported", "field_53", "mobile_dashcam_viewer_enabled", "car_wrap_enabled", "dashcam_last_save_epoch", "wiper_service_request", "remote_photobooth_available", "dog_mode_live_activity_key", "photobooth_last_save_epoch", "photobooth_last_update_epoch", "fsd_stats_supported", "dashcam_utils", "remote_sketchpad_available", "deck_lights_on", "hazards_on", "deck_lights_allowed", "field_70", "halloween_mode", "trick_or_treat_mode")
+    __slots__ = ("timestamp", "api_version", "notifications_supported", "remote_start_supported", "remote_start_enabled", "last_autopark_error", "homelink_device_count", "autopark_style", "smart_summon_available", "summon_standby_mode_enabled", "active_spoiler_state", "patsy_mode", "webcam_available", "vehicle_self_test_requested", "vehicle_self_test_progress", "autopark_version", "autopark_state", "calendar_supported", "dashcam_clip_save_available", "dashcam_state", "feature_bitmask", "service_mode", "service_mode_plus", "service_mode_auth", "service_gtw_diag_session_active", "allow_authorized_mobile_devices_only", "guest_mode", "drive_rail_on", "pin_to_drive_enabled", "pin_to_drive_pin_set", "frontfoglights_on", "rearfoglights_on", "headlights_on", "highbeamlights_on", "trailer_mode_on", "signed_cmd_service_mode", "transport_mode", "factory_mode", "training_wheels_mode", "gtw_diag_level", "trailer_light_test_available", "trailer_light_test_requested", "truck_bed_lights_brightness", "truck_bed_lights_auto_brightness", "truck_bed_lights_auto_state", "truck_bed_lights_controls_disabled", "accessory_lightbar_middle_on", "inlet_heater_on", "inlet_heater_supported", "field_53", "mobile_dashcam_viewer_enabled", "car_wrap_enabled", "dashcam_last_save_epoch", "upkeep_mode", "wiper_service_request", "remote_photobooth_available", "dog_mode_live_activity_key", "photobooth_last_save_epoch", "photobooth_last_update_epoch", "fsd_stats_supported", "dashcam_utils", "remote_sketchpad_available", "deck_lights_on", "hazards_on", "deck_lights_allowed", "field_70", "halloween_mode", "trick_or_treat_mode", "hitch_accessory_mode_on", "santa_mode")
     TIMESTAMP_FIELD_NUMBER: _ClassVar[int]
     API_VERSION_FIELD_NUMBER: _ClassVar[int]
     NOTIFICATIONS_SUPPORTED_FIELD_NUMBER: _ClassVar[int]
@@ -1482,6 +1582,7 @@ class CurrentVehicleState(_message.Message):
     MOBILE_DASHCAM_VIEWER_ENABLED_FIELD_NUMBER: _ClassVar[int]
     CAR_WRAP_ENABLED_FIELD_NUMBER: _ClassVar[int]
     DASHCAM_LAST_SAVE_EPOCH_FIELD_NUMBER: _ClassVar[int]
+    UPKEEP_MODE_FIELD_NUMBER: _ClassVar[int]
     WIPER_SERVICE_REQUEST_FIELD_NUMBER: _ClassVar[int]
     REMOTE_PHOTOBOOTH_AVAILABLE_FIELD_NUMBER: _ClassVar[int]
     DOG_MODE_LIVE_ACTIVITY_KEY_FIELD_NUMBER: _ClassVar[int]
@@ -1496,6 +1597,8 @@ class CurrentVehicleState(_message.Message):
     FIELD_70_FIELD_NUMBER: _ClassVar[int]
     HALLOWEEN_MODE_FIELD_NUMBER: _ClassVar[int]
     TRICK_OR_TREAT_MODE_FIELD_NUMBER: _ClassVar[int]
+    HITCH_ACCESSORY_MODE_ON_FIELD_NUMBER: _ClassVar[int]
+    SANTA_MODE_FIELD_NUMBER: _ClassVar[int]
     timestamp: _timestamp_pb2.Timestamp
     api_version: int
     notifications_supported: bool
@@ -1549,6 +1652,7 @@ class CurrentVehicleState(_message.Message):
     mobile_dashcam_viewer_enabled: bool
     car_wrap_enabled: bool
     dashcam_last_save_epoch: int
+    upkeep_mode: bool
     wiper_service_request: bool
     remote_photobooth_available: bool
     dog_mode_live_activity_key: str
@@ -1563,7 +1667,9 @@ class CurrentVehicleState(_message.Message):
     field_70: int
     halloween_mode: bool
     trick_or_treat_mode: bool
-    def __init__(self, timestamp: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., api_version: _Optional[int] = ..., notifications_supported: _Optional[bool] = ..., remote_start_supported: _Optional[bool] = ..., remote_start_enabled: _Optional[bool] = ..., last_autopark_error: _Optional[str] = ..., homelink_device_count: _Optional[int] = ..., autopark_style: _Optional[_Union[AutoparkStyle, _Mapping]] = ..., smart_summon_available: _Optional[bool] = ..., summon_standby_mode_enabled: _Optional[bool] = ..., active_spoiler_state: _Optional[_Union[SpoilerState, _Mapping]] = ..., patsy_mode: _Optional[bool] = ..., webcam_available: _Optional[bool] = ..., vehicle_self_test_requested: _Optional[bool] = ..., vehicle_self_test_progress: _Optional[int] = ..., autopark_version: _Optional[_Union[AutoparkVersion, _Mapping]] = ..., autopark_state: _Optional[_Union[AutoparkState, _Mapping]] = ..., calendar_supported: _Optional[bool] = ..., dashcam_clip_save_available: _Optional[bool] = ..., dashcam_state: _Optional[_Union[DashCamState, str]] = ..., feature_bitmask: _Optional[_Iterable[int]] = ..., service_mode: _Optional[bool] = ..., service_mode_plus: _Optional[bool] = ..., service_mode_auth: _Optional[str] = ..., service_gtw_diag_session_active: _Optional[bool] = ..., allow_authorized_mobile_devices_only: _Optional[bool] = ..., guest_mode: _Optional[_Union[VehicleState.GuestMode, _Mapping]] = ..., drive_rail_on: _Optional[bool] = ..., pin_to_drive_enabled: _Optional[bool] = ..., pin_to_drive_pin_set: _Optional[bool] = ..., frontfoglights_on: _Optional[bool] = ..., rearfoglights_on: _Optional[bool] = ..., headlights_on: _Optional[bool] = ..., highbeamlights_on: _Optional[bool] = ..., trailer_mode_on: _Optional[bool] = ..., signed_cmd_service_mode: _Optional[bool] = ..., transport_mode: _Optional[bool] = ..., factory_mode: _Optional[bool] = ..., training_wheels_mode: _Optional[bool] = ..., gtw_diag_level: _Optional[_Union[_common_pb2.GtwDiagLevel, str]] = ..., trailer_light_test_available: _Optional[bool] = ..., trailer_light_test_requested: _Optional[bool] = ..., truck_bed_lights_brightness: _Optional[int] = ..., truck_bed_lights_auto_brightness: _Optional[int] = ..., truck_bed_lights_auto_state: _Optional[bool] = ..., truck_bed_lights_controls_disabled: _Optional[bool] = ..., accessory_lightbar_middle_on: _Optional[bool] = ..., inlet_heater_on: _Optional[bool] = ..., inlet_heater_supported: _Optional[bool] = ..., field_53: _Optional[int] = ..., mobile_dashcam_viewer_enabled: _Optional[bool] = ..., car_wrap_enabled: _Optional[bool] = ..., dashcam_last_save_epoch: _Optional[int] = ..., wiper_service_request: _Optional[bool] = ..., remote_photobooth_available: _Optional[bool] = ..., dog_mode_live_activity_key: _Optional[str] = ..., photobooth_last_save_epoch: _Optional[int] = ..., photobooth_last_update_epoch: _Optional[int] = ..., fsd_stats_supported: _Optional[bool] = ..., dashcam_utils: _Optional[_Union[DashcamUtils, _Mapping]] = ..., remote_sketchpad_available: _Optional[bool] = ..., deck_lights_on: _Optional[bool] = ..., hazards_on: _Optional[bool] = ..., deck_lights_allowed: _Optional[bool] = ..., field_70: _Optional[int] = ..., halloween_mode: _Optional[bool] = ..., trick_or_treat_mode: _Optional[bool] = ...) -> None: ...
+    hitch_accessory_mode_on: bool
+    santa_mode: bool
+    def __init__(self, timestamp: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., api_version: _Optional[int] = ..., notifications_supported: _Optional[bool] = ..., remote_start_supported: _Optional[bool] = ..., remote_start_enabled: _Optional[bool] = ..., last_autopark_error: _Optional[str] = ..., homelink_device_count: _Optional[int] = ..., autopark_style: _Optional[_Union[AutoparkStyle, _Mapping]] = ..., smart_summon_available: _Optional[bool] = ..., summon_standby_mode_enabled: _Optional[bool] = ..., active_spoiler_state: _Optional[_Union[SpoilerState, _Mapping]] = ..., patsy_mode: _Optional[bool] = ..., webcam_available: _Optional[bool] = ..., vehicle_self_test_requested: _Optional[bool] = ..., vehicle_self_test_progress: _Optional[int] = ..., autopark_version: _Optional[_Union[AutoparkVersion, _Mapping]] = ..., autopark_state: _Optional[_Union[AutoparkState, _Mapping]] = ..., calendar_supported: _Optional[bool] = ..., dashcam_clip_save_available: _Optional[bool] = ..., dashcam_state: _Optional[_Union[DashCamState, str]] = ..., feature_bitmask: _Optional[_Iterable[int]] = ..., service_mode: _Optional[bool] = ..., service_mode_plus: _Optional[bool] = ..., service_mode_auth: _Optional[str] = ..., service_gtw_diag_session_active: _Optional[bool] = ..., allow_authorized_mobile_devices_only: _Optional[bool] = ..., guest_mode: _Optional[_Union[VehicleState.GuestMode, _Mapping]] = ..., drive_rail_on: _Optional[bool] = ..., pin_to_drive_enabled: _Optional[bool] = ..., pin_to_drive_pin_set: _Optional[bool] = ..., frontfoglights_on: _Optional[bool] = ..., rearfoglights_on: _Optional[bool] = ..., headlights_on: _Optional[bool] = ..., highbeamlights_on: _Optional[bool] = ..., trailer_mode_on: _Optional[bool] = ..., signed_cmd_service_mode: _Optional[bool] = ..., transport_mode: _Optional[bool] = ..., factory_mode: _Optional[bool] = ..., training_wheels_mode: _Optional[bool] = ..., gtw_diag_level: _Optional[_Union[_common_pb2.GtwDiagLevel, str]] = ..., trailer_light_test_available: _Optional[bool] = ..., trailer_light_test_requested: _Optional[bool] = ..., truck_bed_lights_brightness: _Optional[int] = ..., truck_bed_lights_auto_brightness: _Optional[int] = ..., truck_bed_lights_auto_state: _Optional[bool] = ..., truck_bed_lights_controls_disabled: _Optional[bool] = ..., accessory_lightbar_middle_on: _Optional[bool] = ..., inlet_heater_on: _Optional[bool] = ..., inlet_heater_supported: _Optional[bool] = ..., field_53: _Optional[int] = ..., mobile_dashcam_viewer_enabled: _Optional[bool] = ..., car_wrap_enabled: _Optional[bool] = ..., dashcam_last_save_epoch: _Optional[int] = ..., upkeep_mode: _Optional[bool] = ..., wiper_service_request: _Optional[bool] = ..., remote_photobooth_available: _Optional[bool] = ..., dog_mode_live_activity_key: _Optional[str] = ..., photobooth_last_save_epoch: _Optional[int] = ..., photobooth_last_update_epoch: _Optional[int] = ..., fsd_stats_supported: _Optional[bool] = ..., dashcam_utils: _Optional[_Union[DashcamUtils, _Mapping]] = ..., remote_sketchpad_available: _Optional[bool] = ..., deck_lights_on: _Optional[bool] = ..., hazards_on: _Optional[bool] = ..., deck_lights_allowed: _Optional[bool] = ..., field_70: _Optional[int] = ..., halloween_mode: _Optional[bool] = ..., trick_or_treat_mode: _Optional[bool] = ..., hitch_accessory_mode_on: _Optional[bool] = ..., santa_mode: _Optional[bool] = ...) -> None: ...
 
 class DashcamUtils(_message.Message):
     __slots__ = ("delete_dashcam_clips_available", "format_usb_available")
@@ -2536,7 +2642,7 @@ class RearDriveUnit(_message.Message):
     def __init__(self, None_: _Optional[_Union[_common_pb2.Void, _Mapping]] = ..., LargeRear: _Optional[_Union[_common_pb2.Void, _Mapping]] = ..., SmallRear: _Optional[_Union[_common_pb2.Void, _Mapping]] = ..., PM216MOSFET: _Optional[_Union[_common_pb2.Void, _Mapping]] = ..., PM216IGBT: _Optional[_Union[_common_pb2.Void, _Mapping]] = ..., CorianderSingle: _Optional[_Union[_common_pb2.Void, _Mapping]] = ..., CorianderDual: _Optional[_Union[_common_pb2.Void, _Mapping]] = ..., PermanentMagnet: _Optional[_Union[_common_pb2.Void, _Mapping]] = ..., InductionDual: _Optional[_Union[_common_pb2.Void, _Mapping]] = ...) -> None: ...
 
 class EfficiencyPackage(_message.Message):
-    __slots__ = ("Default", "M3SRPlus2020", "M3LR2020", "M3LRPerformance2020", "M3SRPlus2020Q4GFSH", "MY2020", "M32021", "MY2021", "SX2020", "S2", "SX2020H2", "M3SRPlus2021Q3GFSH", "M3SRPlus2021Q3Fremont", "MYSRPlus2021Q3GFSH", "MYSRPlus2022Q1TX", "MYRWDEU2022", "M3Poppyseed2024", "M32023GFSHExport", "MY2023GFSHExport", "MY2024", "MS2024", "MX2024", "MY2023SRRWD", "MY2024C", "MY2024GFSHExportSRRWD", "M3Poppyseed2024C", "M32025", "MY2025", "M32025B", "MY2025B", "MS2025", "MX2025", "MYRefresh2025ROW", "MYStandard2025", "MYRefresh2025CN", "MS2026", "MX2026", "MY2025M53", "M32025M53", "MY2025CNPlus", "MS2026B", "M32026B", "MY2026US")
+    __slots__ = ("Default", "M3SRPlus2020", "M3LR2020", "M3LRPerformance2020", "M3SRPlus2020Q4GFSH", "MY2020", "M32021", "MY2021", "SX2020", "S2", "SX2020H2", "M3SRPlus2021Q3GFSH", "M3SRPlus2021Q3Fremont", "MYSRPlus2021Q3GFSH", "MYSRPlus2022Q1TX", "MYRWDEU2022", "M3Poppyseed2024", "M32023GFSHExport", "MY2023GFSHExport", "MY2024", "MS2024", "MX2024", "MY2023SRRWD", "field_26", "MY2024C", "MY2024GFSHExportSRRWD", "M3Poppyseed2024C", "M32025", "MY2025", "M32025B", "MY2025B", "MS2025", "MX2025", "MYRefresh2025ROW", "MYStandard2025", "MYRefresh2025CN", "MS2026", "MX2026", "MY2025M53", "M32025M53", "MY2025CNPlus", "MS2026B", "M32026B", "MY2026US", "field_47", "field_48")
     DEFAULT_FIELD_NUMBER: _ClassVar[int]
     M3SRPLUS2020_FIELD_NUMBER: _ClassVar[int]
     M3LR2020_FIELD_NUMBER: _ClassVar[int]
@@ -2560,6 +2666,7 @@ class EfficiencyPackage(_message.Message):
     MS2024_FIELD_NUMBER: _ClassVar[int]
     MX2024_FIELD_NUMBER: _ClassVar[int]
     MY2023SRRWD_FIELD_NUMBER: _ClassVar[int]
+    FIELD_26_FIELD_NUMBER: _ClassVar[int]
     MY2024C_FIELD_NUMBER: _ClassVar[int]
     MY2024GFSHEXPORTSRRWD_FIELD_NUMBER: _ClassVar[int]
     M3POPPYSEED2024C_FIELD_NUMBER: _ClassVar[int]
@@ -2580,6 +2687,8 @@ class EfficiencyPackage(_message.Message):
     MS2026B_FIELD_NUMBER: _ClassVar[int]
     M32026B_FIELD_NUMBER: _ClassVar[int]
     MY2026US_FIELD_NUMBER: _ClassVar[int]
+    FIELD_47_FIELD_NUMBER: _ClassVar[int]
+    FIELD_48_FIELD_NUMBER: _ClassVar[int]
     Default: _common_pb2.Void
     M3SRPlus2020: _common_pb2.Void
     M3LR2020: _common_pb2.Void
@@ -2603,6 +2712,7 @@ class EfficiencyPackage(_message.Message):
     MS2024: _common_pb2.Void
     MX2024: _common_pb2.Void
     MY2023SRRWD: _common_pb2.Void
+    field_26: _common_pb2.Void
     MY2024C: _common_pb2.Void
     MY2024GFSHExportSRRWD: _common_pb2.Void
     M3Poppyseed2024C: _common_pb2.Void
@@ -2623,7 +2733,9 @@ class EfficiencyPackage(_message.Message):
     MS2026B: _common_pb2.Void
     M32026B: _common_pb2.Void
     MY2026US: _common_pb2.Void
-    def __init__(self, Default: _Optional[_Union[_common_pb2.Void, _Mapping]] = ..., M3SRPlus2020: _Optional[_Union[_common_pb2.Void, _Mapping]] = ..., M3LR2020: _Optional[_Union[_common_pb2.Void, _Mapping]] = ..., M3LRPerformance2020: _Optional[_Union[_common_pb2.Void, _Mapping]] = ..., M3SRPlus2020Q4GFSH: _Optional[_Union[_common_pb2.Void, _Mapping]] = ..., MY2020: _Optional[_Union[_common_pb2.Void, _Mapping]] = ..., M32021: _Optional[_Union[_common_pb2.Void, _Mapping]] = ..., MY2021: _Optional[_Union[_common_pb2.Void, _Mapping]] = ..., SX2020: _Optional[_Union[_common_pb2.Void, _Mapping]] = ..., S2: _Optional[_Union[_common_pb2.Void, _Mapping]] = ..., SX2020H2: _Optional[_Union[_common_pb2.Void, _Mapping]] = ..., M3SRPlus2021Q3GFSH: _Optional[_Union[_common_pb2.Void, _Mapping]] = ..., M3SRPlus2021Q3Fremont: _Optional[_Union[_common_pb2.Void, _Mapping]] = ..., MYSRPlus2021Q3GFSH: _Optional[_Union[_common_pb2.Void, _Mapping]] = ..., MYSRPlus2022Q1TX: _Optional[_Union[_common_pb2.Void, _Mapping]] = ..., MYRWDEU2022: _Optional[_Union[_common_pb2.Void, _Mapping]] = ..., M3Poppyseed2024: _Optional[_Union[_common_pb2.Void, _Mapping]] = ..., M32023GFSHExport: _Optional[_Union[_common_pb2.Void, _Mapping]] = ..., MY2023GFSHExport: _Optional[_Union[_common_pb2.Void, _Mapping]] = ..., MY2024: _Optional[_Union[_common_pb2.Void, _Mapping]] = ..., MS2024: _Optional[_Union[_common_pb2.Void, _Mapping]] = ..., MX2024: _Optional[_Union[_common_pb2.Void, _Mapping]] = ..., MY2023SRRWD: _Optional[_Union[_common_pb2.Void, _Mapping]] = ..., MY2024C: _Optional[_Union[_common_pb2.Void, _Mapping]] = ..., MY2024GFSHExportSRRWD: _Optional[_Union[_common_pb2.Void, _Mapping]] = ..., M3Poppyseed2024C: _Optional[_Union[_common_pb2.Void, _Mapping]] = ..., M32025: _Optional[_Union[_common_pb2.Void, _Mapping]] = ..., MY2025: _Optional[_Union[_common_pb2.Void, _Mapping]] = ..., M32025B: _Optional[_Union[_common_pb2.Void, _Mapping]] = ..., MY2025B: _Optional[_Union[_common_pb2.Void, _Mapping]] = ..., MS2025: _Optional[_Union[_common_pb2.Void, _Mapping]] = ..., MX2025: _Optional[_Union[_common_pb2.Void, _Mapping]] = ..., MYRefresh2025ROW: _Optional[_Union[_common_pb2.Void, _Mapping]] = ..., MYStandard2025: _Optional[_Union[_common_pb2.Void, _Mapping]] = ..., MYRefresh2025CN: _Optional[_Union[_common_pb2.Void, _Mapping]] = ..., MS2026: _Optional[_Union[_common_pb2.Void, _Mapping]] = ..., MX2026: _Optional[_Union[_common_pb2.Void, _Mapping]] = ..., MY2025M53: _Optional[_Union[_common_pb2.Void, _Mapping]] = ..., M32025M53: _Optional[_Union[_common_pb2.Void, _Mapping]] = ..., MY2025CNPlus: _Optional[_Union[_common_pb2.Void, _Mapping]] = ..., MS2026B: _Optional[_Union[_common_pb2.Void, _Mapping]] = ..., M32026B: _Optional[_Union[_common_pb2.Void, _Mapping]] = ..., MY2026US: _Optional[_Union[_common_pb2.Void, _Mapping]] = ...) -> None: ...
+    field_47: _common_pb2.Void
+    field_48: _common_pb2.Void
+    def __init__(self, Default: _Optional[_Union[_common_pb2.Void, _Mapping]] = ..., M3SRPlus2020: _Optional[_Union[_common_pb2.Void, _Mapping]] = ..., M3LR2020: _Optional[_Union[_common_pb2.Void, _Mapping]] = ..., M3LRPerformance2020: _Optional[_Union[_common_pb2.Void, _Mapping]] = ..., M3SRPlus2020Q4GFSH: _Optional[_Union[_common_pb2.Void, _Mapping]] = ..., MY2020: _Optional[_Union[_common_pb2.Void, _Mapping]] = ..., M32021: _Optional[_Union[_common_pb2.Void, _Mapping]] = ..., MY2021: _Optional[_Union[_common_pb2.Void, _Mapping]] = ..., SX2020: _Optional[_Union[_common_pb2.Void, _Mapping]] = ..., S2: _Optional[_Union[_common_pb2.Void, _Mapping]] = ..., SX2020H2: _Optional[_Union[_common_pb2.Void, _Mapping]] = ..., M3SRPlus2021Q3GFSH: _Optional[_Union[_common_pb2.Void, _Mapping]] = ..., M3SRPlus2021Q3Fremont: _Optional[_Union[_common_pb2.Void, _Mapping]] = ..., MYSRPlus2021Q3GFSH: _Optional[_Union[_common_pb2.Void, _Mapping]] = ..., MYSRPlus2022Q1TX: _Optional[_Union[_common_pb2.Void, _Mapping]] = ..., MYRWDEU2022: _Optional[_Union[_common_pb2.Void, _Mapping]] = ..., M3Poppyseed2024: _Optional[_Union[_common_pb2.Void, _Mapping]] = ..., M32023GFSHExport: _Optional[_Union[_common_pb2.Void, _Mapping]] = ..., MY2023GFSHExport: _Optional[_Union[_common_pb2.Void, _Mapping]] = ..., MY2024: _Optional[_Union[_common_pb2.Void, _Mapping]] = ..., MS2024: _Optional[_Union[_common_pb2.Void, _Mapping]] = ..., MX2024: _Optional[_Union[_common_pb2.Void, _Mapping]] = ..., MY2023SRRWD: _Optional[_Union[_common_pb2.Void, _Mapping]] = ..., field_26: _Optional[_Union[_common_pb2.Void, _Mapping]] = ..., MY2024C: _Optional[_Union[_common_pb2.Void, _Mapping]] = ..., MY2024GFSHExportSRRWD: _Optional[_Union[_common_pb2.Void, _Mapping]] = ..., M3Poppyseed2024C: _Optional[_Union[_common_pb2.Void, _Mapping]] = ..., M32025: _Optional[_Union[_common_pb2.Void, _Mapping]] = ..., MY2025: _Optional[_Union[_common_pb2.Void, _Mapping]] = ..., M32025B: _Optional[_Union[_common_pb2.Void, _Mapping]] = ..., MY2025B: _Optional[_Union[_common_pb2.Void, _Mapping]] = ..., MS2025: _Optional[_Union[_common_pb2.Void, _Mapping]] = ..., MX2025: _Optional[_Union[_common_pb2.Void, _Mapping]] = ..., MYRefresh2025ROW: _Optional[_Union[_common_pb2.Void, _Mapping]] = ..., MYStandard2025: _Optional[_Union[_common_pb2.Void, _Mapping]] = ..., MYRefresh2025CN: _Optional[_Union[_common_pb2.Void, _Mapping]] = ..., MS2026: _Optional[_Union[_common_pb2.Void, _Mapping]] = ..., MX2026: _Optional[_Union[_common_pb2.Void, _Mapping]] = ..., MY2025M53: _Optional[_Union[_common_pb2.Void, _Mapping]] = ..., M32025M53: _Optional[_Union[_common_pb2.Void, _Mapping]] = ..., MY2025CNPlus: _Optional[_Union[_common_pb2.Void, _Mapping]] = ..., MS2026B: _Optional[_Union[_common_pb2.Void, _Mapping]] = ..., M32026B: _Optional[_Union[_common_pb2.Void, _Mapping]] = ..., MY2026US: _Optional[_Union[_common_pb2.Void, _Mapping]] = ..., field_47: _Optional[_Union[_common_pb2.Void, _Mapping]] = ..., field_48: _Optional[_Union[_common_pb2.Void, _Mapping]] = ...) -> None: ...
 
 class GuiSettings(_message.Message):
     __slots__ = ("gui_distance_units", "gui_temperature_units", "gui_charge_rate_units", "gui_range_display", "timestamp", "gui_24_hour_time", "show_range_units", "gui_tirepressure_units")
@@ -2684,7 +2796,7 @@ class GuiSettings(_message.Message):
     def __init__(self, gui_distance_units: _Optional[_Union[GuiSettings.SpeedUnit, _Mapping]] = ..., gui_temperature_units: _Optional[_Union[GuiSettings.TemperatureUnit, _Mapping]] = ..., gui_charge_rate_units: _Optional[_Union[GuiSettings.ChargeRateUnit, _Mapping]] = ..., gui_range_display: _Optional[_Union[GuiSettings.RangeDisplay, _Mapping]] = ..., timestamp: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., gui_24_hour_time: _Optional[bool] = ..., show_range_units: _Optional[bool] = ..., gui_tirepressure_units: _Optional[_Union[GuiSettings.TirePressureUnit, str]] = ...) -> None: ...
 
 class VehicleConfig(_message.Message):
-    __slots__ = ("car_special_type", "car_trim", "car_type", "sun_roof_installed", "wheel_type", "spoiler_type", "roof_color", "exterior_color", "rear_seat_heaters", "seat_type", "rear_seat_type", "third_row_seat_type", "charge_port_type", "timestamp", "interior_trim_type", "driver_assist", "performance_package", "front_drive_unit", "rear_drive_unit", "efficiency_package", "exterior_trim_type", "steering_wheel_type", "red_brake_calipers", "use_range_badging", "range_plus_badging", "has_ludicrous_mode", "can_actuate_trunks", "has_air_suspension", "rhd", "plg", "ece_restrictions", "eu_vehicle", "motorized_charge_port", "can_accept_navigation_requests", "key_version", "mobile_enabled", "default_charge_to_max", "steering_wheel_heater_installed", "sentry_mode_supported", "homelink_supported", "webcam_supported", "bioweapon_mode_supported", "dashcam_clip_save_supported", "has_pws", "utc_offset", "has_seat_cooling", "paint_color_override", "tpms_pressures_supported", "vehicle_badging", "exterior_trim_override", "headlamp_type", "aux_park_lamps", "is_raven", "has_auto_seat_climate", "has_front_row_seat_heaters", "has_third_row_seat_heaters", "supports_qr_pairing", "vin", "disable_window_vent_close", "webcam_selfie_supported", "cop_user_set_temp_supported", "has_auto_stw_heat", "rearlight_type", "rear_seat_heater_type", "webcam_grid_supported", "has_tesla_badge", "has_tesla_wordmark", "fascia_type", "accessory_lightbar_type", "sentry_preview_supported", "seat_trim_type", "drivetrain_type", "lightshow_supported", "mobile_dashcam_viewer_version", "has_premium_connectivity", "car_wrap_enabled", "supports_ride_height", "supports_set_arrival_energy", "supports_pillar_camera_metadata", "chassis_type", "is_china_vehicle", "is_using_unreal_apviz", "supports_flexible_dashcam_bitrate", "front_fascia_camera_type", "turn_indicator_control_type", "has_rear_display", "window_tint_color", "interior_upper_trim_type", "badging_material_type", "webcam_interior_only", "country_code", "bed_lighting_type", "rear_light_hardware_variant", "autopilot_base", "autopilot_override_state", "autopilot_override_expire_time", "supports_dynamic_environments", "wheel_caps_on")
+    __slots__ = ("car_special_type", "car_trim", "car_type", "sun_roof_installed", "wheel_type", "spoiler_type", "roof_color", "exterior_color", "rear_seat_heaters", "seat_type", "rear_seat_type", "third_row_seat_type", "charge_port_type", "timestamp", "interior_trim_type", "driver_assist", "performance_package", "front_drive_unit", "rear_drive_unit", "efficiency_package", "exterior_trim_type", "steering_wheel_type", "red_brake_calipers", "use_range_badging", "range_plus_badging", "has_ludicrous_mode", "can_actuate_trunks", "has_air_suspension", "rhd", "plg", "ece_restrictions", "eu_vehicle", "motorized_charge_port", "can_accept_navigation_requests", "key_version", "mobile_enabled", "default_charge_to_max", "steering_wheel_heater_installed", "sentry_mode_supported", "homelink_supported", "webcam_supported", "bioweapon_mode_supported", "dashcam_clip_save_supported", "has_pws", "utc_offset", "has_seat_cooling", "paint_color_override", "tpms_pressures_supported", "vehicle_badging", "exterior_trim_override", "headlamp_type", "aux_park_lamps", "is_raven", "has_auto_seat_climate", "has_front_row_seat_heaters", "has_third_row_seat_heaters", "supports_qr_pairing", "vin", "disable_window_vent_close", "webcam_selfie_supported", "cop_user_set_temp_supported", "has_auto_stw_heat", "rearlight_type", "rear_seat_heater_type", "webcam_grid_supported", "has_tesla_badge", "has_tesla_wordmark", "fascia_type", "accessory_lightbar_type", "sentry_preview_supported", "seat_trim_type", "drivetrain_type", "lightshow_supported", "mobile_dashcam_viewer_version", "has_premium_connectivity", "car_wrap_enabled", "supports_ride_height", "supports_set_arrival_energy", "supports_pillar_camera_metadata", "chassis_type", "is_china_vehicle", "is_using_unreal_apviz", "supports_flexible_dashcam_bitrate", "front_fascia_camera_type", "turn_indicator_control_type", "has_rear_display", "window_tint_color", "interior_upper_trim_type", "badging_material_type", "webcam_interior_only", "country_code", "bed_lighting_type", "rear_light_hardware_variant", "autopilot_base", "autopilot_override_state", "autopilot_override_expire_time", "supports_dynamic_environments", "wheel_caps_on", "autopilot_reports_entitlement", "effective_autopilot_source")
     class AuxParkLamps_E(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
         __slots__ = ()
         AuxParkLampsNaBase: _ClassVar[VehicleConfig.AuxParkLamps_E]
@@ -2720,9 +2832,11 @@ class VehicleConfig(_message.Message):
         FrontFasciaCameraTypeNone: _ClassVar[VehicleConfig.FrontFasciaCameraType]
         FrontFasciaCameraTypeIMX963: _ClassVar[VehicleConfig.FrontFasciaCameraType]
         FrontFasciaCameraTypeIMX00N: _ClassVar[VehicleConfig.FrontFasciaCameraType]
+        FrontFasciaCameraTypeType3: _ClassVar[VehicleConfig.FrontFasciaCameraType]
     FrontFasciaCameraTypeNone: VehicleConfig.FrontFasciaCameraType
     FrontFasciaCameraTypeIMX963: VehicleConfig.FrontFasciaCameraType
     FrontFasciaCameraTypeIMX00N: VehicleConfig.FrontFasciaCameraType
+    FrontFasciaCameraTypeType3: VehicleConfig.FrontFasciaCameraType
     class HeadlampType_E(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
         __slots__ = ()
         HeadlampTypePremium: _ClassVar[VehicleConfig.HeadlampType_E]
@@ -2982,6 +3096,8 @@ class VehicleConfig(_message.Message):
     AUTOPILOT_OVERRIDE_EXPIRE_TIME_FIELD_NUMBER: _ClassVar[int]
     SUPPORTS_DYNAMIC_ENVIRONMENTS_FIELD_NUMBER: _ClassVar[int]
     WHEEL_CAPS_ON_FIELD_NUMBER: _ClassVar[int]
+    AUTOPILOT_REPORTS_ENTITLEMENT_FIELD_NUMBER: _ClassVar[int]
+    EFFECTIVE_AUTOPILOT_SOURCE_FIELD_NUMBER: _ClassVar[int]
     car_special_type: VehicleBadging
     car_trim: CarTrim
     car_type: VehicleConfig.CarType
@@ -3080,7 +3196,9 @@ class VehicleConfig(_message.Message):
     autopilot_override_expire_time: int
     supports_dynamic_environments: bool
     wheel_caps_on: bool
-    def __init__(self, car_special_type: _Optional[_Union[VehicleBadging, _Mapping]] = ..., car_trim: _Optional[_Union[CarTrim, _Mapping]] = ..., car_type: _Optional[_Union[VehicleConfig.CarType, _Mapping]] = ..., sun_roof_installed: _Optional[_Union[SunRoofType, _Mapping]] = ..., wheel_type: _Optional[_Union[WheelType, _Mapping]] = ..., spoiler_type: _Optional[_Union[SpoilerType, _Mapping]] = ..., roof_color: _Optional[_Union[RoofColor, _Mapping]] = ..., exterior_color: _Optional[_Union[ExteriorColor, _Mapping]] = ..., rear_seat_heaters: _Optional[_Union[RearSeatHeaters, _Mapping]] = ..., seat_type: _Optional[_Union[SeatType, _Mapping]] = ..., rear_seat_type: _Optional[_Union[RearSeatType, _Mapping]] = ..., third_row_seat_type: _Optional[_Union[ThirdRowSeatType, _Mapping]] = ..., charge_port_type: _Optional[_Union[ChargePortType, _Mapping]] = ..., timestamp: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., interior_trim_type: _Optional[_Union[VehicleConfig.InteriorTrimType, _Mapping]] = ..., driver_assist: _Optional[_Union[VehicleConfig.DriverAssist, _Mapping]] = ..., performance_package: _Optional[_Union[VehicleConfig.PerformancePackage, _Mapping]] = ..., front_drive_unit: _Optional[_Union[VehicleConfig.FrontDriveUnit, _Mapping]] = ..., rear_drive_unit: _Optional[_Union[RearDriveUnit, _Mapping]] = ..., efficiency_package: _Optional[_Union[EfficiencyPackage, _Mapping]] = ..., exterior_trim_type: _Optional[_Union[VehicleConfig.ExteriorTrimType, _Mapping]] = ..., steering_wheel_type: _Optional[_Union[VehicleConfig.SteeringWheelType, _Mapping]] = ..., red_brake_calipers: _Optional[bool] = ..., use_range_badging: _Optional[bool] = ..., range_plus_badging: _Optional[bool] = ..., has_ludicrous_mode: _Optional[bool] = ..., can_actuate_trunks: _Optional[bool] = ..., has_air_suspension: _Optional[bool] = ..., rhd: _Optional[bool] = ..., plg: _Optional[bool] = ..., ece_restrictions: _Optional[bool] = ..., eu_vehicle: _Optional[bool] = ..., motorized_charge_port: _Optional[bool] = ..., can_accept_navigation_requests: _Optional[bool] = ..., key_version: _Optional[int] = ..., mobile_enabled: _Optional[bool] = ..., default_charge_to_max: _Optional[bool] = ..., steering_wheel_heater_installed: _Optional[bool] = ..., sentry_mode_supported: _Optional[bool] = ..., homelink_supported: _Optional[bool] = ..., webcam_supported: _Optional[bool] = ..., bioweapon_mode_supported: _Optional[bool] = ..., dashcam_clip_save_supported: _Optional[bool] = ..., has_pws: _Optional[bool] = ..., utc_offset: _Optional[int] = ..., has_seat_cooling: _Optional[bool] = ..., paint_color_override: _Optional[str] = ..., tpms_pressures_supported: _Optional[bool] = ..., vehicle_badging: _Optional[int] = ..., exterior_trim_override: _Optional[str] = ..., headlamp_type: _Optional[_Union[VehicleConfig.HeadlampType_E, str]] = ..., aux_park_lamps: _Optional[_Union[VehicleConfig.AuxParkLamps_E, str]] = ..., is_raven: _Optional[bool] = ..., has_auto_seat_climate: _Optional[bool] = ..., has_front_row_seat_heaters: _Optional[bool] = ..., has_third_row_seat_heaters: _Optional[bool] = ..., supports_qr_pairing: _Optional[bool] = ..., vin: _Optional[str] = ..., disable_window_vent_close: _Optional[bool] = ..., webcam_selfie_supported: _Optional[bool] = ..., cop_user_set_temp_supported: _Optional[bool] = ..., has_auto_stw_heat: _Optional[bool] = ..., rearlight_type: _Optional[_Union[VehicleConfig.RearLightType, str]] = ..., rear_seat_heater_type: _Optional[_Union[_common_pb2.RearSeatHeaterType, str]] = ..., webcam_grid_supported: _Optional[bool] = ..., has_tesla_badge: _Optional[bool] = ..., has_tesla_wordmark: _Optional[bool] = ..., fascia_type: _Optional[_Union[_common_pb2.FasciaType, str]] = ..., accessory_lightbar_type: _Optional[_Union[_common_pb2.AccessoryLightbarType, str]] = ..., sentry_preview_supported: _Optional[bool] = ..., seat_trim_type: _Optional[_Union[VehicleConfig.SeatTrimType, str]] = ..., drivetrain_type: _Optional[_Union[VehicleConfig.DrivetrainType, str]] = ..., lightshow_supported: _Optional[bool] = ..., mobile_dashcam_viewer_version: _Optional[int] = ..., has_premium_connectivity: _Optional[bool] = ..., car_wrap_enabled: _Optional[bool] = ..., supports_ride_height: _Optional[bool] = ..., supports_set_arrival_energy: _Optional[bool] = ..., supports_pillar_camera_metadata: _Optional[bool] = ..., chassis_type: _Optional[_Union[_common_pb2.ChassisType, str]] = ..., is_china_vehicle: _Optional[bool] = ..., is_using_unreal_apviz: _Optional[bool] = ..., supports_flexible_dashcam_bitrate: _Optional[bool] = ..., front_fascia_camera_type: _Optional[_Union[VehicleConfig.FrontFasciaCameraType, str]] = ..., turn_indicator_control_type: _Optional[_Union[VehicleConfig.TurnIndicatorControlType, str]] = ..., has_rear_display: _Optional[bool] = ..., window_tint_color: _Optional[str] = ..., interior_upper_trim_type: _Optional[_Union[VehicleConfig.InteriorUpperTrimType, str]] = ..., badging_material_type: _Optional[_Union[VehicleConfig.BadgingMaterialType, str]] = ..., webcam_interior_only: _Optional[bool] = ..., country_code: _Optional[str] = ..., bed_lighting_type: _Optional[_Union[VehicleConfig.BedLightingType, str]] = ..., rear_light_hardware_variant: _Optional[_Union[VehicleConfig.RearLightHardwareVariant, str]] = ..., autopilot_base: _Optional[_Union[AutopilotBase, str]] = ..., autopilot_override_state: _Optional[_Union[AutopilotOverrideState, str]] = ..., autopilot_override_expire_time: _Optional[int] = ..., supports_dynamic_environments: _Optional[bool] = ..., wheel_caps_on: _Optional[bool] = ...) -> None: ...
+    autopilot_reports_entitlement: bool
+    effective_autopilot_source: AutopilotEntitlementSource
+    def __init__(self, car_special_type: _Optional[_Union[VehicleBadging, _Mapping]] = ..., car_trim: _Optional[_Union[CarTrim, _Mapping]] = ..., car_type: _Optional[_Union[VehicleConfig.CarType, _Mapping]] = ..., sun_roof_installed: _Optional[_Union[SunRoofType, _Mapping]] = ..., wheel_type: _Optional[_Union[WheelType, _Mapping]] = ..., spoiler_type: _Optional[_Union[SpoilerType, _Mapping]] = ..., roof_color: _Optional[_Union[RoofColor, _Mapping]] = ..., exterior_color: _Optional[_Union[ExteriorColor, _Mapping]] = ..., rear_seat_heaters: _Optional[_Union[RearSeatHeaters, _Mapping]] = ..., seat_type: _Optional[_Union[SeatType, _Mapping]] = ..., rear_seat_type: _Optional[_Union[RearSeatType, _Mapping]] = ..., third_row_seat_type: _Optional[_Union[ThirdRowSeatType, _Mapping]] = ..., charge_port_type: _Optional[_Union[ChargePortType, _Mapping]] = ..., timestamp: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., interior_trim_type: _Optional[_Union[VehicleConfig.InteriorTrimType, _Mapping]] = ..., driver_assist: _Optional[_Union[VehicleConfig.DriverAssist, _Mapping]] = ..., performance_package: _Optional[_Union[VehicleConfig.PerformancePackage, _Mapping]] = ..., front_drive_unit: _Optional[_Union[VehicleConfig.FrontDriveUnit, _Mapping]] = ..., rear_drive_unit: _Optional[_Union[RearDriveUnit, _Mapping]] = ..., efficiency_package: _Optional[_Union[EfficiencyPackage, _Mapping]] = ..., exterior_trim_type: _Optional[_Union[VehicleConfig.ExteriorTrimType, _Mapping]] = ..., steering_wheel_type: _Optional[_Union[VehicleConfig.SteeringWheelType, _Mapping]] = ..., red_brake_calipers: _Optional[bool] = ..., use_range_badging: _Optional[bool] = ..., range_plus_badging: _Optional[bool] = ..., has_ludicrous_mode: _Optional[bool] = ..., can_actuate_trunks: _Optional[bool] = ..., has_air_suspension: _Optional[bool] = ..., rhd: _Optional[bool] = ..., plg: _Optional[bool] = ..., ece_restrictions: _Optional[bool] = ..., eu_vehicle: _Optional[bool] = ..., motorized_charge_port: _Optional[bool] = ..., can_accept_navigation_requests: _Optional[bool] = ..., key_version: _Optional[int] = ..., mobile_enabled: _Optional[bool] = ..., default_charge_to_max: _Optional[bool] = ..., steering_wheel_heater_installed: _Optional[bool] = ..., sentry_mode_supported: _Optional[bool] = ..., homelink_supported: _Optional[bool] = ..., webcam_supported: _Optional[bool] = ..., bioweapon_mode_supported: _Optional[bool] = ..., dashcam_clip_save_supported: _Optional[bool] = ..., has_pws: _Optional[bool] = ..., utc_offset: _Optional[int] = ..., has_seat_cooling: _Optional[bool] = ..., paint_color_override: _Optional[str] = ..., tpms_pressures_supported: _Optional[bool] = ..., vehicle_badging: _Optional[int] = ..., exterior_trim_override: _Optional[str] = ..., headlamp_type: _Optional[_Union[VehicleConfig.HeadlampType_E, str]] = ..., aux_park_lamps: _Optional[_Union[VehicleConfig.AuxParkLamps_E, str]] = ..., is_raven: _Optional[bool] = ..., has_auto_seat_climate: _Optional[bool] = ..., has_front_row_seat_heaters: _Optional[bool] = ..., has_third_row_seat_heaters: _Optional[bool] = ..., supports_qr_pairing: _Optional[bool] = ..., vin: _Optional[str] = ..., disable_window_vent_close: _Optional[bool] = ..., webcam_selfie_supported: _Optional[bool] = ..., cop_user_set_temp_supported: _Optional[bool] = ..., has_auto_stw_heat: _Optional[bool] = ..., rearlight_type: _Optional[_Union[VehicleConfig.RearLightType, str]] = ..., rear_seat_heater_type: _Optional[_Union[_common_pb2.RearSeatHeaterType, str]] = ..., webcam_grid_supported: _Optional[bool] = ..., has_tesla_badge: _Optional[bool] = ..., has_tesla_wordmark: _Optional[bool] = ..., fascia_type: _Optional[_Union[_common_pb2.FasciaType, str]] = ..., accessory_lightbar_type: _Optional[_Union[_common_pb2.AccessoryLightbarType, str]] = ..., sentry_preview_supported: _Optional[bool] = ..., seat_trim_type: _Optional[_Union[VehicleConfig.SeatTrimType, str]] = ..., drivetrain_type: _Optional[_Union[VehicleConfig.DrivetrainType, str]] = ..., lightshow_supported: _Optional[bool] = ..., mobile_dashcam_viewer_version: _Optional[int] = ..., has_premium_connectivity: _Optional[bool] = ..., car_wrap_enabled: _Optional[bool] = ..., supports_ride_height: _Optional[bool] = ..., supports_set_arrival_energy: _Optional[bool] = ..., supports_pillar_camera_metadata: _Optional[bool] = ..., chassis_type: _Optional[_Union[_common_pb2.ChassisType, str]] = ..., is_china_vehicle: _Optional[bool] = ..., is_using_unreal_apviz: _Optional[bool] = ..., supports_flexible_dashcam_bitrate: _Optional[bool] = ..., front_fascia_camera_type: _Optional[_Union[VehicleConfig.FrontFasciaCameraType, str]] = ..., turn_indicator_control_type: _Optional[_Union[VehicleConfig.TurnIndicatorControlType, str]] = ..., has_rear_display: _Optional[bool] = ..., window_tint_color: _Optional[str] = ..., interior_upper_trim_type: _Optional[_Union[VehicleConfig.InteriorUpperTrimType, str]] = ..., badging_material_type: _Optional[_Union[VehicleConfig.BadgingMaterialType, str]] = ..., webcam_interior_only: _Optional[bool] = ..., country_code: _Optional[str] = ..., bed_lighting_type: _Optional[_Union[VehicleConfig.BedLightingType, str]] = ..., rear_light_hardware_variant: _Optional[_Union[VehicleConfig.RearLightHardwareVariant, str]] = ..., autopilot_base: _Optional[_Union[AutopilotBase, str]] = ..., autopilot_override_state: _Optional[_Union[AutopilotOverrideState, str]] = ..., autopilot_override_expire_time: _Optional[int] = ..., supports_dynamic_environments: _Optional[bool] = ..., wheel_caps_on: _Optional[bool] = ..., autopilot_reports_entitlement: _Optional[bool] = ..., effective_autopilot_source: _Optional[_Union[AutopilotEntitlementSource, str]] = ...) -> None: ...
 
 class ParkedAccessoryState(_message.Message):
     __slots__ = ("tent_mode_request", "horizon_leveling_state", "front_zone_light_request", "rear_zone_light_request", "truck_bed_lights_brightness", "truck_bed_lights_auto_brightness", "truck_bed_lights_auto_state", "truck_bed_lights_controls_disabled", "accessory_lightbar_middle_on", "accessory_lightbar_ditch_on", "accessory_lightbar_brightness", "accessory_lightbar_low", "accessory_lightbar_med", "accessory_lightbar_high", "has_tent_mode", "timestamp")
@@ -3333,3 +3451,257 @@ class KeepOnAccessoryPortsState(_message.Message):
     keep_on_cabin_48v_port_request: KeepOnAccessoryPortRequest
     timestamp: _timestamp_pb2.Timestamp
     def __init__(self, keep_on_cabin_12v_port_request: _Optional[_Union[KeepOnAccessoryPortRequest, str]] = ..., keep_on_cabin_48v_port_request: _Optional[_Union[KeepOnAccessoryPortRequest, str]] = ..., timestamp: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ...) -> None: ...
+
+class Image(_message.Message):
+    __slots__ = ("raw_url",)
+    RAW_URL_FIELD_NUMBER: _ClassVar[int]
+    raw_url: str
+    def __init__(self, raw_url: _Optional[str] = ...) -> None: ...
+
+class NowPlayingItem(_message.Message):
+    __slots__ = ("field_1", "field_2", "image", "deprecated_source", "field_5", "field_6", "field_7", "container_id", "is_live", "media_source", "theater_source", "unknown_theater_source")
+    FIELD_1_FIELD_NUMBER: _ClassVar[int]
+    FIELD_2_FIELD_NUMBER: _ClassVar[int]
+    IMAGE_FIELD_NUMBER: _ClassVar[int]
+    DEPRECATED_SOURCE_FIELD_NUMBER: _ClassVar[int]
+    FIELD_5_FIELD_NUMBER: _ClassVar[int]
+    FIELD_6_FIELD_NUMBER: _ClassVar[int]
+    FIELD_7_FIELD_NUMBER: _ClassVar[int]
+    CONTAINER_ID_FIELD_NUMBER: _ClassVar[int]
+    IS_LIVE_FIELD_NUMBER: _ClassVar[int]
+    MEDIA_SOURCE_FIELD_NUMBER: _ClassVar[int]
+    THEATER_SOURCE_FIELD_NUMBER: _ClassVar[int]
+    UNKNOWN_THEATER_SOURCE_FIELD_NUMBER: _ClassVar[int]
+    field_1: str
+    field_2: str
+    image: Image
+    deprecated_source: MediaSourceType
+    field_5: int
+    field_6: str
+    field_7: str
+    container_id: str
+    is_live: bool
+    media_source: MediaSourceType
+    theater_source: TheaterSource
+    unknown_theater_source: str
+    def __init__(self, field_1: _Optional[str] = ..., field_2: _Optional[str] = ..., image: _Optional[_Union[Image, _Mapping]] = ..., deprecated_source: _Optional[_Union[MediaSourceType, str]] = ..., field_5: _Optional[int] = ..., field_6: _Optional[str] = ..., field_7: _Optional[str] = ..., container_id: _Optional[str] = ..., is_live: _Optional[bool] = ..., media_source: _Optional[_Union[MediaSourceType, str]] = ..., theater_source: _Optional[_Union[TheaterSource, str]] = ..., unknown_theater_source: _Optional[str] = ...) -> None: ...
+
+class PlaybackButton(_message.Message):
+    __slots__ = ("type", "field_2")
+    class Type(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
+        __slots__ = ()
+        PLAY: _ClassVar[PlaybackButton.Type]
+        PAUSE: _ClassVar[PlaybackButton.Type]
+        STOP: _ClassVar[PlaybackButton.Type]
+    PLAY: PlaybackButton.Type
+    PAUSE: PlaybackButton.Type
+    STOP: PlaybackButton.Type
+    TYPE_FIELD_NUMBER: _ClassVar[int]
+    FIELD_2_FIELD_NUMBER: _ClassVar[int]
+    type: PlaybackButton.Type
+    field_2: bool
+    def __init__(self, type: _Optional[_Union[PlaybackButton.Type, str]] = ..., field_2: _Optional[bool] = ...) -> None: ...
+
+class PlaybackSpeedButton(_message.Message):
+    __slots__ = ("field_1", "speed")
+    class Speed(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
+        __slots__ = ()
+        SPEED_UNKNOWN: _ClassVar[PlaybackSpeedButton.Speed]
+        SPEED_0_8X: _ClassVar[PlaybackSpeedButton.Speed]
+        SPEED_1_0X: _ClassVar[PlaybackSpeedButton.Speed]
+        SPEED_1_2X: _ClassVar[PlaybackSpeedButton.Speed]
+        SPEED_1_5X: _ClassVar[PlaybackSpeedButton.Speed]
+        SPEED_2_0X: _ClassVar[PlaybackSpeedButton.Speed]
+    SPEED_UNKNOWN: PlaybackSpeedButton.Speed
+    SPEED_0_8X: PlaybackSpeedButton.Speed
+    SPEED_1_0X: PlaybackSpeedButton.Speed
+    SPEED_1_2X: PlaybackSpeedButton.Speed
+    SPEED_1_5X: PlaybackSpeedButton.Speed
+    SPEED_2_0X: PlaybackSpeedButton.Speed
+    FIELD_1_FIELD_NUMBER: _ClassVar[int]
+    SPEED_FIELD_NUMBER: _ClassVar[int]
+    field_1: bool
+    speed: PlaybackSpeedButton.Speed
+    def __init__(self, field_1: _Optional[bool] = ..., speed: _Optional[_Union[PlaybackSpeedButton.Speed, str]] = ...) -> None: ...
+
+class ToggleButton(_message.Message):
+    __slots__ = ("field_1", "field_2")
+    FIELD_1_FIELD_NUMBER: _ClassVar[int]
+    FIELD_2_FIELD_NUMBER: _ClassVar[int]
+    field_1: bool
+    field_2: bool
+    def __init__(self, field_1: _Optional[bool] = ..., field_2: _Optional[bool] = ...) -> None: ...
+
+class RepeatButton(_message.Message):
+    __slots__ = ("field_1", "mode")
+    FIELD_1_FIELD_NUMBER: _ClassVar[int]
+    MODE_FIELD_NUMBER: _ClassVar[int]
+    field_1: bool
+    mode: RepeatMode
+    def __init__(self, field_1: _Optional[bool] = ..., mode: _Optional[_Union[RepeatMode, str]] = ...) -> None: ...
+
+class SkipControls(_message.Message):
+    __slots__ = ("type", "can_skip_next", "can_skip_previous")
+    class Type(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
+        __slots__ = ()
+        TRACK: _ClassVar[SkipControls.Type]
+        SECONDS_15: _ClassVar[SkipControls.Type]
+        SCAN: _ClassVar[SkipControls.Type]
+    TRACK: SkipControls.Type
+    SECONDS_15: SkipControls.Type
+    SCAN: SkipControls.Type
+    TYPE_FIELD_NUMBER: _ClassVar[int]
+    CAN_SKIP_NEXT_FIELD_NUMBER: _ClassVar[int]
+    CAN_SKIP_PREVIOUS_FIELD_NUMBER: _ClassVar[int]
+    type: SkipControls.Type
+    can_skip_next: bool
+    can_skip_previous: bool
+    def __init__(self, type: _Optional[_Union[SkipControls.Type, str]] = ..., can_skip_next: _Optional[bool] = ..., can_skip_previous: _Optional[bool] = ...) -> None: ...
+
+class NowPlayingControls(_message.Message):
+    __slots__ = ("can_view_queue", "playback_speed", "playback", "field_4", "repeat", "field_6", "skip", "is_loading", "can_seek")
+    CAN_VIEW_QUEUE_FIELD_NUMBER: _ClassVar[int]
+    PLAYBACK_SPEED_FIELD_NUMBER: _ClassVar[int]
+    PLAYBACK_FIELD_NUMBER: _ClassVar[int]
+    FIELD_4_FIELD_NUMBER: _ClassVar[int]
+    REPEAT_FIELD_NUMBER: _ClassVar[int]
+    FIELD_6_FIELD_NUMBER: _ClassVar[int]
+    SKIP_FIELD_NUMBER: _ClassVar[int]
+    IS_LOADING_FIELD_NUMBER: _ClassVar[int]
+    CAN_SEEK_FIELD_NUMBER: _ClassVar[int]
+    can_view_queue: bool
+    playback_speed: PlaybackSpeedButton
+    playback: PlaybackButton
+    field_4: ToggleButton
+    repeat: RepeatButton
+    field_6: ToggleButton
+    skip: SkipControls
+    is_loading: bool
+    can_seek: bool
+    def __init__(self, can_view_queue: _Optional[bool] = ..., playback_speed: _Optional[_Union[PlaybackSpeedButton, _Mapping]] = ..., playback: _Optional[_Union[PlaybackButton, _Mapping]] = ..., field_4: _Optional[_Union[ToggleButton, _Mapping]] = ..., repeat: _Optional[_Union[RepeatButton, _Mapping]] = ..., field_6: _Optional[_Union[ToggleButton, _Mapping]] = ..., skip: _Optional[_Union[SkipControls, _Mapping]] = ..., is_loading: _Optional[bool] = ..., can_seek: _Optional[bool] = ...) -> None: ...
+
+class MediaNowPlayingState(_message.Message):
+    __slots__ = ("timestamp", "current_item", "playback_status", "is_showing_error", "controls", "video_allowed_front")
+    TIMESTAMP_FIELD_NUMBER: _ClassVar[int]
+    CURRENT_ITEM_FIELD_NUMBER: _ClassVar[int]
+    PLAYBACK_STATUS_FIELD_NUMBER: _ClassVar[int]
+    IS_SHOWING_ERROR_FIELD_NUMBER: _ClassVar[int]
+    CONTROLS_FIELD_NUMBER: _ClassVar[int]
+    VIDEO_ALLOWED_FRONT_FIELD_NUMBER: _ClassVar[int]
+    timestamp: _timestamp_pb2.Timestamp
+    current_item: NowPlayingItem
+    playback_status: _common_pb2.MediaPlaybackStatus
+    is_showing_error: bool
+    controls: NowPlayingControls
+    video_allowed_front: bool
+    def __init__(self, timestamp: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., current_item: _Optional[_Union[NowPlayingItem, _Mapping]] = ..., playback_status: _Optional[_Union[_common_pb2.MediaPlaybackStatus, str]] = ..., is_showing_error: _Optional[bool] = ..., controls: _Optional[_Union[NowPlayingControls, _Mapping]] = ..., video_allowed_front: _Optional[bool] = ...) -> None: ...
+
+class MediaPlaybackProgress(_message.Message):
+    __slots__ = ("timestamp", "field_2", "field_3", "is_live")
+    TIMESTAMP_FIELD_NUMBER: _ClassVar[int]
+    FIELD_2_FIELD_NUMBER: _ClassVar[int]
+    FIELD_3_FIELD_NUMBER: _ClassVar[int]
+    IS_LIVE_FIELD_NUMBER: _ClassVar[int]
+    timestamp: _timestamp_pb2.Timestamp
+    field_2: int
+    field_3: int
+    is_live: bool
+    def __init__(self, timestamp: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., field_2: _Optional[int] = ..., field_3: _Optional[int] = ..., is_live: _Optional[bool] = ...) -> None: ...
+
+class VolumeState(_message.Message):
+    __slots__ = ("field_1", "field_2", "field_3")
+    FIELD_1_FIELD_NUMBER: _ClassVar[int]
+    FIELD_2_FIELD_NUMBER: _ClassVar[int]
+    FIELD_3_FIELD_NUMBER: _ClassVar[int]
+    field_1: float
+    field_2: float
+    field_3: float
+    def __init__(self, field_1: _Optional[float] = ..., field_2: _Optional[float] = ..., field_3: _Optional[float] = ...) -> None: ...
+
+class MediaVolumeState(_message.Message):
+    __slots__ = ("timestamp", "volume", "assistant_voice_active")
+    TIMESTAMP_FIELD_NUMBER: _ClassVar[int]
+    VOLUME_FIELD_NUMBER: _ClassVar[int]
+    ASSISTANT_VOICE_ACTIVE_FIELD_NUMBER: _ClassVar[int]
+    timestamp: _timestamp_pb2.Timestamp
+    volume: VolumeState
+    assistant_voice_active: bool
+    def __init__(self, timestamp: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., volume: _Optional[_Union[VolumeState, _Mapping]] = ..., assistant_voice_active: _Optional[bool] = ...) -> None: ...
+
+class ProfileAuthorizedSources(_message.Message):
+    __slots__ = ("profile_uuid", "authorized_sources")
+    PROFILE_UUID_FIELD_NUMBER: _ClassVar[int]
+    AUTHORIZED_SOURCES_FIELD_NUMBER: _ClassVar[int]
+    profile_uuid: str
+    authorized_sources: bytes
+    def __init__(self, profile_uuid: _Optional[str] = ..., authorized_sources: _Optional[bytes] = ...) -> None: ...
+
+class MediaAuthorizationState(_message.Message):
+    __slots__ = ("timestamp", "authorized_sources", "per_profile_authorized_sources", "hey_grok_enabled", "autoplay_music", "tts_voiceover", "visible_sources")
+    TIMESTAMP_FIELD_NUMBER: _ClassVar[int]
+    AUTHORIZED_SOURCES_FIELD_NUMBER: _ClassVar[int]
+    PER_PROFILE_AUTHORIZED_SOURCES_FIELD_NUMBER: _ClassVar[int]
+    HEY_GROK_ENABLED_FIELD_NUMBER: _ClassVar[int]
+    AUTOPLAY_MUSIC_FIELD_NUMBER: _ClassVar[int]
+    TTS_VOICEOVER_FIELD_NUMBER: _ClassVar[int]
+    VISIBLE_SOURCES_FIELD_NUMBER: _ClassVar[int]
+    timestamp: _timestamp_pb2.Timestamp
+    authorized_sources: bytes
+    per_profile_authorized_sources: _containers.RepeatedCompositeFieldContainer[ProfileAuthorizedSources]
+    hey_grok_enabled: bool
+    autoplay_music: bool
+    tts_voiceover: bool
+    visible_sources: bytes
+    def __init__(self, timestamp: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., authorized_sources: _Optional[bytes] = ..., per_profile_authorized_sources: _Optional[_Iterable[_Union[ProfileAuthorizedSources, _Mapping]]] = ..., hey_grok_enabled: _Optional[bool] = ..., autoplay_music: _Optional[bool] = ..., tts_voiceover: _Optional[bool] = ..., visible_sources: _Optional[bytes] = ...) -> None: ...
+
+class MediaLoginState(_message.Message):
+    __slots__ = ("timestamp", "login_url", "source", "login_session_id", "expires_at", "notification_id")
+    TIMESTAMP_FIELD_NUMBER: _ClassVar[int]
+    LOGIN_URL_FIELD_NUMBER: _ClassVar[int]
+    SOURCE_FIELD_NUMBER: _ClassVar[int]
+    LOGIN_SESSION_ID_FIELD_NUMBER: _ClassVar[int]
+    EXPIRES_AT_FIELD_NUMBER: _ClassVar[int]
+    NOTIFICATION_ID_FIELD_NUMBER: _ClassVar[int]
+    timestamp: _timestamp_pb2.Timestamp
+    login_url: str
+    source: MediaSourceType
+    login_session_id: str
+    expires_at: _timestamp_pb2.Timestamp
+    notification_id: str
+    def __init__(self, timestamp: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., login_url: _Optional[str] = ..., source: _Optional[_Union[MediaSourceType, str]] = ..., login_session_id: _Optional[str] = ..., expires_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., notification_id: _Optional[str] = ...) -> None: ...
+
+class ArcadeState(_message.Message):
+    __slots__ = ("timestamp", "front_arcade_open", "front_active_game", "rear_arcade_open", "rear_active_game", "catalog_id", "status_version")
+    TIMESTAMP_FIELD_NUMBER: _ClassVar[int]
+    FRONT_ARCADE_OPEN_FIELD_NUMBER: _ClassVar[int]
+    FRONT_ACTIVE_GAME_FIELD_NUMBER: _ClassVar[int]
+    REAR_ARCADE_OPEN_FIELD_NUMBER: _ClassVar[int]
+    REAR_ACTIVE_GAME_FIELD_NUMBER: _ClassVar[int]
+    CATALOG_ID_FIELD_NUMBER: _ClassVar[int]
+    STATUS_VERSION_FIELD_NUMBER: _ClassVar[int]
+    timestamp: _timestamp_pb2.Timestamp
+    front_arcade_open: bool
+    front_active_game: str
+    rear_arcade_open: bool
+    rear_active_game: str
+    catalog_id: int
+    status_version: str
+    def __init__(self, timestamp: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., front_arcade_open: _Optional[bool] = ..., front_active_game: _Optional[str] = ..., rear_arcade_open: _Optional[bool] = ..., rear_active_game: _Optional[str] = ..., catalog_id: _Optional[int] = ..., status_version: _Optional[str] = ...) -> None: ...
+
+class RemoteGamepadNotification(_message.Message):
+    __slots__ = ("app_name",)
+    APP_NAME_FIELD_NUMBER: _ClassVar[int]
+    app_name: str
+    def __init__(self, app_name: _Optional[str] = ...) -> None: ...
+
+class MobileAppNotifyState(_message.Message):
+    __slots__ = ("timestamp", "notify_session_id", "expires_at", "remote_gamepad")
+    TIMESTAMP_FIELD_NUMBER: _ClassVar[int]
+    NOTIFY_SESSION_ID_FIELD_NUMBER: _ClassVar[int]
+    EXPIRES_AT_FIELD_NUMBER: _ClassVar[int]
+    REMOTE_GAMEPAD_FIELD_NUMBER: _ClassVar[int]
+    timestamp: _timestamp_pb2.Timestamp
+    notify_session_id: str
+    expires_at: _timestamp_pb2.Timestamp
+    remote_gamepad: RemoteGamepadNotification
+    def __init__(self, timestamp: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., notify_session_id: _Optional[str] = ..., expires_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., remote_gamepad: _Optional[_Union[RemoteGamepadNotification, _Mapping]] = ...) -> None: ...

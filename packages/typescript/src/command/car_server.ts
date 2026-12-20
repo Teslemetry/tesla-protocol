@@ -31,9 +31,14 @@ import {
   ClimateState_DogModeState,
   climateState_DogModeStateFromJSON,
   climateState_DogModeStateToJSON,
+  Image,
   KeepOnAccessoryPortRequest,
   keepOnAccessoryPortRequestFromJSON,
   keepOnAccessoryPortRequestToJSON,
+  MediaSourceType,
+  mediaSourceTypeFromJSON,
+  mediaSourceTypeToJSON,
+  NowPlayingItem,
   VehicleData,
   VehicleImageStateType,
   vehicleImageStateTypeFromJSON,
@@ -114,8 +119,15 @@ export enum VehicleDataFields {
   soh_state = 22,
   suspension_state = 23,
   child_presence_detection_state = 24,
+  media_now_playing_state = 25,
+  media_playback_progress = 26,
+  media_volume_state = 27,
+  media_authorization_state = 28,
   display_state = 30,
+  media_login_state = 32,
   keep_on_accessory_ports_state = 33,
+  arcade_state = 35,
+  mobile_app_notify_state = 36,
   legacy_vehicle_state_media_info = 6072,
   UNRECOGNIZED = -1,
 }
@@ -194,12 +206,33 @@ export function vehicleDataFieldsFromJSON(object: any): VehicleDataFields {
     case 24:
     case "child_presence_detection_state":
       return VehicleDataFields.child_presence_detection_state;
+    case 25:
+    case "media_now_playing_state":
+      return VehicleDataFields.media_now_playing_state;
+    case 26:
+    case "media_playback_progress":
+      return VehicleDataFields.media_playback_progress;
+    case 27:
+    case "media_volume_state":
+      return VehicleDataFields.media_volume_state;
+    case 28:
+    case "media_authorization_state":
+      return VehicleDataFields.media_authorization_state;
     case 30:
     case "display_state":
       return VehicleDataFields.display_state;
+    case 32:
+    case "media_login_state":
+      return VehicleDataFields.media_login_state;
     case 33:
     case "keep_on_accessory_ports_state":
       return VehicleDataFields.keep_on_accessory_ports_state;
+    case 35:
+    case "arcade_state":
+      return VehicleDataFields.arcade_state;
+    case 36:
+    case "mobile_app_notify_state":
+      return VehicleDataFields.mobile_app_notify_state;
     case 6072:
     case "legacy_vehicle_state_media_info":
       return VehicleDataFields.legacy_vehicle_state_media_info;
@@ -260,10 +293,24 @@ export function vehicleDataFieldsToJSON(object: VehicleDataFields): string {
       return "suspension_state";
     case VehicleDataFields.child_presence_detection_state:
       return "child_presence_detection_state";
+    case VehicleDataFields.media_now_playing_state:
+      return "media_now_playing_state";
+    case VehicleDataFields.media_playback_progress:
+      return "media_playback_progress";
+    case VehicleDataFields.media_volume_state:
+      return "media_volume_state";
+    case VehicleDataFields.media_authorization_state:
+      return "media_authorization_state";
     case VehicleDataFields.display_state:
       return "display_state";
+    case VehicleDataFields.media_login_state:
+      return "media_login_state";
     case VehicleDataFields.keep_on_accessory_ports_state:
       return "keep_on_accessory_ports_state";
+    case VehicleDataFields.arcade_state:
+      return "arcade_state";
+    case VehicleDataFields.mobile_app_notify_state:
+      return "mobile_app_notify_state";
     case VehicleDataFields.legacy_vehicle_state_media_info:
       return "legacy_vehicle_state_media_info";
     case VehicleDataFields.UNRECOGNIZED:
@@ -306,6 +353,314 @@ export function remoteNavTripOrderEToJSON(object: RemoteNavTripOrderE): string {
     case RemoteNavTripOrderE.RemoteNavTripOrderAppend:
       return "RemoteNavTripOrderAppend";
     case RemoteNavTripOrderE.UNRECOGNIZED:
+    default:
+      return "UNRECOGNIZED";
+  }
+}
+
+/** UNCONFIRMED: not yet confirmed on a live vehicle. */
+export enum GamepadConnectStatus {
+  GAMEPAD_CONNECT_UNSPECIFIED = 0,
+  GAMEPAD_CONNECT_CONNECTED = 1,
+  GAMEPAD_CONNECT_TOO_MANY_PLAYERS = 2,
+  GAMEPAD_CONNECT_DISCONNECTED = 3,
+  GAMEPAD_CONNECT_FAILED = 4,
+  UNRECOGNIZED = -1,
+}
+
+export function gamepadConnectStatusFromJSON(object: any): GamepadConnectStatus {
+  switch (object) {
+    case 0:
+    case "GAMEPAD_CONNECT_UNSPECIFIED":
+      return GamepadConnectStatus.GAMEPAD_CONNECT_UNSPECIFIED;
+    case 1:
+    case "GAMEPAD_CONNECT_CONNECTED":
+      return GamepadConnectStatus.GAMEPAD_CONNECT_CONNECTED;
+    case 2:
+    case "GAMEPAD_CONNECT_TOO_MANY_PLAYERS":
+      return GamepadConnectStatus.GAMEPAD_CONNECT_TOO_MANY_PLAYERS;
+    case 3:
+    case "GAMEPAD_CONNECT_DISCONNECTED":
+      return GamepadConnectStatus.GAMEPAD_CONNECT_DISCONNECTED;
+    case 4:
+    case "GAMEPAD_CONNECT_FAILED":
+      return GamepadConnectStatus.GAMEPAD_CONNECT_FAILED;
+    case -1:
+    case "UNRECOGNIZED":
+    default:
+      return GamepadConnectStatus.UNRECOGNIZED;
+  }
+}
+
+export function gamepadConnectStatusToJSON(object: GamepadConnectStatus): string {
+  switch (object) {
+    case GamepadConnectStatus.GAMEPAD_CONNECT_UNSPECIFIED:
+      return "GAMEPAD_CONNECT_UNSPECIFIED";
+    case GamepadConnectStatus.GAMEPAD_CONNECT_CONNECTED:
+      return "GAMEPAD_CONNECT_CONNECTED";
+    case GamepadConnectStatus.GAMEPAD_CONNECT_TOO_MANY_PLAYERS:
+      return "GAMEPAD_CONNECT_TOO_MANY_PLAYERS";
+    case GamepadConnectStatus.GAMEPAD_CONNECT_DISCONNECTED:
+      return "GAMEPAD_CONNECT_DISCONNECTED";
+    case GamepadConnectStatus.GAMEPAD_CONNECT_FAILED:
+      return "GAMEPAD_CONNECT_FAILED";
+    case GamepadConnectStatus.UNRECOGNIZED:
+    default:
+      return "UNRECOGNIZED";
+  }
+}
+
+/** UNCONFIRMED: not yet confirmed on a live vehicle. */
+export enum AppKind {
+  APP_KIND_UNSPECIFIED = 0,
+  APP_KIND_GAME = 1,
+  APP_KIND_THEATER = 2,
+  UNRECOGNIZED = -1,
+}
+
+export function appKindFromJSON(object: any): AppKind {
+  switch (object) {
+    case 0:
+    case "APP_KIND_UNSPECIFIED":
+      return AppKind.APP_KIND_UNSPECIFIED;
+    case 1:
+    case "APP_KIND_GAME":
+      return AppKind.APP_KIND_GAME;
+    case 2:
+    case "APP_KIND_THEATER":
+      return AppKind.APP_KIND_THEATER;
+    case -1:
+    case "UNRECOGNIZED":
+    default:
+      return AppKind.UNRECOGNIZED;
+  }
+}
+
+export function appKindToJSON(object: AppKind): string {
+  switch (object) {
+    case AppKind.APP_KIND_UNSPECIFIED:
+      return "APP_KIND_UNSPECIFIED";
+    case AppKind.APP_KIND_GAME:
+      return "APP_KIND_GAME";
+    case AppKind.APP_KIND_THEATER:
+      return "APP_KIND_THEATER";
+    case AppKind.UNRECOGNIZED:
+    default:
+      return "UNRECOGNIZED";
+  }
+}
+
+/** UNCONFIRMED: not yet confirmed on a live vehicle. */
+export enum AppControl {
+  APP_CONTROL_UNSPECIFIED = 0,
+  APP_CONTROL_TOUCH = 1,
+  APP_CONTROL_CONTROLLER = 2,
+  APP_CONTROL_STEERING = 3,
+  UNRECOGNIZED = -1,
+}
+
+export function appControlFromJSON(object: any): AppControl {
+  switch (object) {
+    case 0:
+    case "APP_CONTROL_UNSPECIFIED":
+      return AppControl.APP_CONTROL_UNSPECIFIED;
+    case 1:
+    case "APP_CONTROL_TOUCH":
+      return AppControl.APP_CONTROL_TOUCH;
+    case 2:
+    case "APP_CONTROL_CONTROLLER":
+      return AppControl.APP_CONTROL_CONTROLLER;
+    case 3:
+    case "APP_CONTROL_STEERING":
+      return AppControl.APP_CONTROL_STEERING;
+    case -1:
+    case "UNRECOGNIZED":
+    default:
+      return AppControl.UNRECOGNIZED;
+  }
+}
+
+export function appControlToJSON(object: AppControl): string {
+  switch (object) {
+    case AppControl.APP_CONTROL_UNSPECIFIED:
+      return "APP_CONTROL_UNSPECIFIED";
+    case AppControl.APP_CONTROL_TOUCH:
+      return "APP_CONTROL_TOUCH";
+    case AppControl.APP_CONTROL_CONTROLLER:
+      return "APP_CONTROL_CONTROLLER";
+    case AppControl.APP_CONTROL_STEERING:
+      return "APP_CONTROL_STEERING";
+    case AppControl.UNRECOGNIZED:
+    default:
+      return "UNRECOGNIZED";
+  }
+}
+
+/** UNCONFIRMED: not yet confirmed on a live vehicle. */
+export enum AppInstallState {
+  APP_INSTALL_STATE_UNSPECIFIED = 0,
+  APP_INSTALL_STATE_BUILTIN = 1,
+  APP_INSTALL_STATE_INSTALLED = 2,
+  APP_INSTALL_STATE_NOT_INSTALLED = 3,
+  APP_INSTALL_STATE_FAILED = 4,
+  APP_INSTALL_STATE_DOWNLOADING = 5,
+  APP_INSTALL_STATE_INSTALL_REQUESTED = 6,
+  UNRECOGNIZED = -1,
+}
+
+export function appInstallStateFromJSON(object: any): AppInstallState {
+  switch (object) {
+    case 0:
+    case "APP_INSTALL_STATE_UNSPECIFIED":
+      return AppInstallState.APP_INSTALL_STATE_UNSPECIFIED;
+    case 1:
+    case "APP_INSTALL_STATE_BUILTIN":
+      return AppInstallState.APP_INSTALL_STATE_BUILTIN;
+    case 2:
+    case "APP_INSTALL_STATE_INSTALLED":
+      return AppInstallState.APP_INSTALL_STATE_INSTALLED;
+    case 3:
+    case "APP_INSTALL_STATE_NOT_INSTALLED":
+      return AppInstallState.APP_INSTALL_STATE_NOT_INSTALLED;
+    case 4:
+    case "APP_INSTALL_STATE_FAILED":
+      return AppInstallState.APP_INSTALL_STATE_FAILED;
+    case 5:
+    case "APP_INSTALL_STATE_DOWNLOADING":
+      return AppInstallState.APP_INSTALL_STATE_DOWNLOADING;
+    case 6:
+    case "APP_INSTALL_STATE_INSTALL_REQUESTED":
+      return AppInstallState.APP_INSTALL_STATE_INSTALL_REQUESTED;
+    case -1:
+    case "UNRECOGNIZED":
+    default:
+      return AppInstallState.UNRECOGNIZED;
+  }
+}
+
+export function appInstallStateToJSON(object: AppInstallState): string {
+  switch (object) {
+    case AppInstallState.APP_INSTALL_STATE_UNSPECIFIED:
+      return "APP_INSTALL_STATE_UNSPECIFIED";
+    case AppInstallState.APP_INSTALL_STATE_BUILTIN:
+      return "APP_INSTALL_STATE_BUILTIN";
+    case AppInstallState.APP_INSTALL_STATE_INSTALLED:
+      return "APP_INSTALL_STATE_INSTALLED";
+    case AppInstallState.APP_INSTALL_STATE_NOT_INSTALLED:
+      return "APP_INSTALL_STATE_NOT_INSTALLED";
+    case AppInstallState.APP_INSTALL_STATE_FAILED:
+      return "APP_INSTALL_STATE_FAILED";
+    case AppInstallState.APP_INSTALL_STATE_DOWNLOADING:
+      return "APP_INSTALL_STATE_DOWNLOADING";
+    case AppInstallState.APP_INSTALL_STATE_INSTALL_REQUESTED:
+      return "APP_INSTALL_STATE_INSTALL_REQUESTED";
+    case AppInstallState.UNRECOGNIZED:
+    default:
+      return "UNRECOGNIZED";
+  }
+}
+
+/** UNCONFIRMED: not yet confirmed on a live vehicle. */
+export enum MediaType {
+  MEDIA_TYPE_UNKNOWN = 0,
+  MEDIA_TYPE_SONG = 1,
+  MEDIA_TYPE_ALBUM = 2,
+  MEDIA_TYPE_PLAYLIST = 3,
+  MEDIA_TYPE_ARTIST = 4,
+  MEDIA_TYPE_PODCAST = 5,
+  MEDIA_TYPE_EPISODE = 6,
+  MEDIA_TYPE_STATION = 7,
+  MEDIA_TYPE_KARAOKE = 8,
+  MEDIA_TYPE_CHANNEL = 9,
+  MEDIA_TYPE_RADIO = 10,
+  MEDIA_TYPE_AUDIOBOOK = 11,
+  MEDIA_TYPE_SPORT = 12,
+  MEDIA_TYPE_COLLECTION = 13,
+  UNRECOGNIZED = -1,
+}
+
+export function mediaTypeFromJSON(object: any): MediaType {
+  switch (object) {
+    case 0:
+    case "MEDIA_TYPE_UNKNOWN":
+      return MediaType.MEDIA_TYPE_UNKNOWN;
+    case 1:
+    case "MEDIA_TYPE_SONG":
+      return MediaType.MEDIA_TYPE_SONG;
+    case 2:
+    case "MEDIA_TYPE_ALBUM":
+      return MediaType.MEDIA_TYPE_ALBUM;
+    case 3:
+    case "MEDIA_TYPE_PLAYLIST":
+      return MediaType.MEDIA_TYPE_PLAYLIST;
+    case 4:
+    case "MEDIA_TYPE_ARTIST":
+      return MediaType.MEDIA_TYPE_ARTIST;
+    case 5:
+    case "MEDIA_TYPE_PODCAST":
+      return MediaType.MEDIA_TYPE_PODCAST;
+    case 6:
+    case "MEDIA_TYPE_EPISODE":
+      return MediaType.MEDIA_TYPE_EPISODE;
+    case 7:
+    case "MEDIA_TYPE_STATION":
+      return MediaType.MEDIA_TYPE_STATION;
+    case 8:
+    case "MEDIA_TYPE_KARAOKE":
+      return MediaType.MEDIA_TYPE_KARAOKE;
+    case 9:
+    case "MEDIA_TYPE_CHANNEL":
+      return MediaType.MEDIA_TYPE_CHANNEL;
+    case 10:
+    case "MEDIA_TYPE_RADIO":
+      return MediaType.MEDIA_TYPE_RADIO;
+    case 11:
+    case "MEDIA_TYPE_AUDIOBOOK":
+      return MediaType.MEDIA_TYPE_AUDIOBOOK;
+    case 12:
+    case "MEDIA_TYPE_SPORT":
+      return MediaType.MEDIA_TYPE_SPORT;
+    case 13:
+    case "MEDIA_TYPE_COLLECTION":
+      return MediaType.MEDIA_TYPE_COLLECTION;
+    case -1:
+    case "UNRECOGNIZED":
+    default:
+      return MediaType.UNRECOGNIZED;
+  }
+}
+
+export function mediaTypeToJSON(object: MediaType): string {
+  switch (object) {
+    case MediaType.MEDIA_TYPE_UNKNOWN:
+      return "MEDIA_TYPE_UNKNOWN";
+    case MediaType.MEDIA_TYPE_SONG:
+      return "MEDIA_TYPE_SONG";
+    case MediaType.MEDIA_TYPE_ALBUM:
+      return "MEDIA_TYPE_ALBUM";
+    case MediaType.MEDIA_TYPE_PLAYLIST:
+      return "MEDIA_TYPE_PLAYLIST";
+    case MediaType.MEDIA_TYPE_ARTIST:
+      return "MEDIA_TYPE_ARTIST";
+    case MediaType.MEDIA_TYPE_PODCAST:
+      return "MEDIA_TYPE_PODCAST";
+    case MediaType.MEDIA_TYPE_EPISODE:
+      return "MEDIA_TYPE_EPISODE";
+    case MediaType.MEDIA_TYPE_STATION:
+      return "MEDIA_TYPE_STATION";
+    case MediaType.MEDIA_TYPE_KARAOKE:
+      return "MEDIA_TYPE_KARAOKE";
+    case MediaType.MEDIA_TYPE_CHANNEL:
+      return "MEDIA_TYPE_CHANNEL";
+    case MediaType.MEDIA_TYPE_RADIO:
+      return "MEDIA_TYPE_RADIO";
+    case MediaType.MEDIA_TYPE_AUDIOBOOK:
+      return "MEDIA_TYPE_AUDIOBOOK";
+    case MediaType.MEDIA_TYPE_SPORT:
+      return "MEDIA_TYPE_SPORT";
+    case MediaType.MEDIA_TYPE_COLLECTION:
+      return "MEDIA_TYPE_COLLECTION";
+    case MediaType.UNRECOGNIZED:
     default:
       return "UNRECOGNIZED";
   }
@@ -657,9 +1012,61 @@ export interface VehicleAction {
   setPhoneSettingPreferencesAction?:
     | SetPhoneSettingPreferencesAction
     | undefined;
+  /** TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle */
+  gamepadInputAction?:
+    | GamepadInputAction
+    | undefined;
+  /** TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle */
+  gamepadConnectAction?:
+    | GamepadConnectAction
+    | undefined;
+  /** TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle */
+  launchAppAction?:
+    | LaunchAppAction
+    | undefined;
+  /** TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle */
+  getAppCatalogAction?:
+    | GetAppCatalogAction
+    | undefined;
+  /** TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle */
+  mediaSearchAction?:
+    | MediaSearchAction
+    | undefined;
+  /** TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle */
+  playMediaAction?:
+    | PlayMediaAction
+    | undefined;
+  /** TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle */
+  getAppStatusesAction?:
+    | GetAppStatusesAction
+    | undefined;
+  /** TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle */
+  getUpNextQueueAction?:
+    | GetUpNextQueueAction
+    | undefined;
+  /** TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle */
+  mediaSeek?:
+    | MediaSeek
+    | undefined;
+  /** TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle */
+  mediaPlaybackControl?:
+    | MediaPlaybackControl
+    | undefined;
+  /** TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle */
+  playFromQueueAction?:
+    | PlayFromQueueAction
+    | undefined;
   /** TESLEMETRY-EXT */
   cancelVehicleDataSubscription?:
     | CancelVehicleDataSubscription
+    | undefined;
+  /** TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle */
+  mediaRequestLoginUrlAction?:
+    | MediaRequestLoginUrlAction
+    | undefined;
+  /** TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle */
+  mediaSignOutAction?:
+    | MediaSignOutAction
     | undefined;
   /** TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle */
   prepareMobileUploadAction?:
@@ -672,6 +1079,10 @@ export interface VehicleAction {
   /** TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle */
   displayStateAction?:
     | DisplayStateAction
+    | undefined;
+  /** TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle */
+  acknowledgeMediaLoginAction?:
+    | AcknowledgeMediaLoginAction
     | undefined;
   /** TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle */
   drivingSetCruiseSpeedLimitAction?:
@@ -693,8 +1104,14 @@ export interface VehicleAction {
   manualPreconditioningAction?:
     | ManualPreconditioningAction
     | undefined;
+  /** TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle */
+  setMobileAppCapabilitiesAction?:
+    | SetMobileAppCapabilitiesAction
+    | undefined;
   /** Asks the vehicle not to send the routine success reply to this action.  // TESLEMETRY-EXT */
   dropNominalSuccessResponses: boolean;
+  /** TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle */
+  clientTimestamp: Date | undefined;
 }
 
 export interface GetVehicleData {
@@ -758,12 +1175,40 @@ export interface GetVehicleData {
   getChildPresenceDetectionState:
     | GetChildPresenceDetectionState
     | undefined;
+  /** TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle */
+  getMediaNowPlayingState:
+    | GetMediaNowPlayingState
+    | undefined;
+  /** TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle */
+  getMediaPlaybackProgress:
+    | GetMediaPlaybackProgress
+    | undefined;
+  /** TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle */
+  getMediaVolumeState:
+    | GetMediaVolumeState
+    | undefined;
+  /** TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle */
+  getMediaAuthorizationState:
+    | GetMediaAuthorizationState
+    | undefined;
   /** TESLEMETRY-EXT */
   getDisplayState:
     | GetDisplayState
     | undefined;
   /** TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle */
-  getKeepOnAccessoryPortsState: GetKeepOnAccessoryPortsState | undefined;
+  getMediaLoginState:
+    | GetMediaLoginState
+    | undefined;
+  /** TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle */
+  getKeepOnAccessoryPortsState:
+    | GetKeepOnAccessoryPortsState
+    | undefined;
+  /** TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle */
+  getArcadeState:
+    | GetArcadeState
+    | undefined;
+  /** TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle */
+  getMobileAppNotifyState: GetMobileAppNotifyState | undefined;
 }
 
 /** ===== TESLEMETRY-EXT BEGIN ===== */
@@ -808,6 +1253,27 @@ export interface GetChildPresenceDetectionState {
 }
 
 export interface GetDisplayState {
+}
+
+export interface GetMediaNowPlayingState {
+}
+
+export interface GetMediaPlaybackProgress {
+}
+
+export interface GetMediaVolumeState {
+}
+
+export interface GetMediaAuthorizationState {
+}
+
+export interface GetMediaLoginState {
+}
+
+export interface GetArcadeState {
+}
+
+export interface GetMobileAppNotifyState {
 }
 
 export interface VehicleImageDataChunkRequest {
@@ -1232,12 +1698,44 @@ export interface Response {
   bandwidthTestResponse?:
     | BandwidthTestResponse
     | undefined;
+  /** TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle */
+  mediaSearchResponse?:
+    | MediaSearchResponse
+    | undefined;
+  /** TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle */
+  getUpNextQueueResponse?:
+    | GetUpNextQueueResponse
+    | undefined;
+  /** TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle */
+  mediaLoginUrlResponse?:
+    | MediaLoginUrlResponse
+    | undefined;
   /** TESLEMETRY-EXT */
   prepareMobileUploadResponse?:
     | PrepareMobileUploadResponse
     | undefined;
   /** TESLEMETRY-EXT */
-  putMobileUploadChunkResponse?: PutMobileUploadChunkResponse | undefined;
+  putMobileUploadChunkResponse?:
+    | PutMobileUploadChunkResponse
+    | undefined;
+  /** TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle */
+  gamepadConnectResponse?:
+    | GamepadConnectResponse
+    | undefined;
+  /** TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle */
+  gamepadHeartbeat?:
+    | GamepadHeartbeat
+    | undefined;
+  /** TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle */
+  gamepadRumble?:
+    | GamepadRumble
+    | undefined;
+  /** TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle */
+  appCatalogResponse?:
+    | AppCatalogResponse
+    | undefined;
+  /** TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle */
+  appStatusesResponse?: AppStatusesResponse | undefined;
 }
 
 /** ===== TESLEMETRY-EXT BEGIN ===== */
@@ -2066,10 +2564,24 @@ export interface VehicleDataSubscription {
   alertStateMaxUpdateRateMs: number;
   suspensionStateMaxUpdateRateMs: number;
   childPresenceDetectionStateMaxUpdateRateMs: number;
+  /** TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle */
+  mediaNowPlayingStateMaxUpdateRateMs: number;
+  /** TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle */
+  mediaPlaybackProgressMaxUpdateRateMs: number;
+  /** TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle */
+  mediaVolumeStateMaxUpdateRateMs: number;
+  /** TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle */
+  mediaAuthorizationStateMaxUpdateRateMs: number;
   /** TESLEMETRY-EXT */
   displayStateMaxUpdateRateMs: number;
   /** TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle */
+  mediaLoginStateMaxUpdateRateMs: number;
+  /** TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle */
   keepOnAccessoryPortsStateMaxUpdateRateMs: number;
+  /** TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle */
+  arcadeStateMaxUpdateRateMs: number;
+  /** TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle */
+  mobileAppNotifyStateMaxUpdateRateMs: number;
 }
 
 /** Privacy/security request for handling PII (Personally Identifiable Information) */
@@ -2094,8 +2606,36 @@ export interface VehicleDataAck {
   suspensionStateTimestamp:
     | Date
     | undefined;
+  /** TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle */
+  mediaNowPlayingStateTimestamp:
+    | Date
+    | undefined;
+  /** TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle */
+  mediaPlaybackProgressTimestamp:
+    | Date
+    | undefined;
+  /** TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle */
+  mediaVolumeStateTimestamp:
+    | Date
+    | undefined;
+  /** TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle */
+  mediaAuthorizationStateTimestamp:
+    | Date
+    | undefined;
   /** TESLEMETRY-EXT */
   displayStateTimestamp:
+    | Date
+    | undefined;
+  /** TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle */
+  mediaLoginStateTimestamp:
+    | Date
+    | undefined;
+  /** TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle */
+  arcadeStateTimestamp:
+    | Date
+    | undefined;
+  /** TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle */
+  mobileAppNotifyStateTimestamp:
     | Date
     | undefined;
   /** Field to report decryption errors encountered during processing */
@@ -3123,6 +3663,297 @@ export interface ManualPreconditioningAction {
   stop?: Void | undefined;
 }
 
+/** UNCONFIRMED: not yet confirmed on a live vehicle. */
+export interface GamepadInputAction {
+  /** name not recovered */
+  field1: Uint8Array;
+  timestampMsDeprecated: number;
+}
+
+/** UNCONFIRMED: not yet confirmed on a live vehicle. */
+export interface GamepadConnectAction {
+  /** name not recovered */
+  field1: boolean;
+}
+
+/** UNCONFIRMED: not yet confirmed on a live vehicle. */
+export interface GamepadConnectResponse {
+  status: GamepadConnectStatus;
+  playerIndex: number;
+  maxPlayers: number;
+}
+
+/** UNCONFIRMED: not yet confirmed on a live vehicle. */
+export interface GamepadHeartbeat {
+  playerIndex: number;
+  activePlayers: number;
+  maxPlayers: number;
+  lastSequence: number;
+  framesReceived: number;
+  framesDropped: number;
+  activeGame: string;
+}
+
+/** UNCONFIRMED: not yet confirmed on a live vehicle. */
+export interface GamepadRumble {
+  strongMagnitude: number;
+  weakMagnitude: number;
+  durationMs: number;
+}
+
+/** UNCONFIRMED: not yet confirmed on a live vehicle. */
+export interface LaunchAppAction {
+  appName: string;
+}
+
+/** UNCONFIRMED: not yet confirmed on a live vehicle. */
+export interface GetAppCatalogAction {
+}
+
+/** UNCONFIRMED: not yet confirmed on a live vehicle. */
+export interface GetAppStatusesAction {
+}
+
+/** UNCONFIRMED: not yet confirmed on a live vehicle. */
+export interface AppCatalogEntry {
+  /** name not recovered */
+  field1: string;
+  /** name not recovered */
+  field2: string;
+  kind: AppKind;
+  showInLauncher: boolean;
+  /** name not recovered */
+  field5: string;
+  numPlayers: string;
+  controls: AppControl[];
+}
+
+/** UNCONFIRMED: not yet confirmed on a live vehicle. */
+export interface AppCatalogResponse {
+  catalogId: number;
+  entries: AppCatalogEntry[];
+}
+
+/** UNCONFIRMED: not yet confirmed on a live vehicle. */
+export interface AppStatus {
+  /** name not recovered */
+  field1: string;
+  installState: AppInstallState;
+}
+
+/** UNCONFIRMED: not yet confirmed on a live vehicle. */
+export interface AppStatusesResponse {
+  statusVersion: string;
+  statuses: AppStatus[];
+}
+
+/** UNCONFIRMED: not yet confirmed on a live vehicle. */
+export interface MediaSearchAction {
+  source: MediaSourceType;
+  /** name not recovered */
+  field2: string;
+  mediaType: MediaType;
+}
+
+/** UNCONFIRMED: not yet confirmed on a live vehicle. */
+export interface SearchItem {
+  /** name not recovered */
+  field1: string;
+  /** name not recovered */
+  field2: string;
+  /** name not recovered */
+  field3: string;
+  /** name not recovered */
+  field4: string;
+  image: Image | undefined;
+  source: MediaSourceType;
+  topResult: boolean;
+}
+
+/** UNCONFIRMED: not yet confirmed on a live vehicle. */
+export interface SearchResults {
+  /** name not recovered */
+  field1: SearchItem[];
+  /** name not recovered */
+  field2: SearchItem[];
+  /** name not recovered */
+  field3: SearchItem[];
+  /** name not recovered */
+  field4: SearchItem[];
+  /** name not recovered */
+  field5: SearchItem[];
+  /** name not recovered */
+  field6: SearchItem[];
+  /** name not recovered */
+  field7: SearchItem[];
+  /** name not recovered */
+  field8: SearchItem[];
+  /** name not recovered */
+  field9: SearchItem[];
+  /** name not recovered */
+  field10: SearchItem[];
+  /** name not recovered */
+  field11: SearchItem[];
+  /** name not recovered */
+  field12: SearchItem[];
+  /** name not recovered */
+  field13: SearchItem[];
+}
+
+/** UNCONFIRMED: not yet confirmed on a live vehicle. */
+export interface MediaSearchResponse {
+  results: SearchResults | undefined;
+}
+
+/** UNCONFIRMED: not yet confirmed on a live vehicle. */
+export interface PlayMediaAction {
+  /** name not recovered */
+  field1: string;
+  mediaType: MediaType;
+  source: MediaSourceType;
+}
+
+/** UNCONFIRMED: not yet confirmed on a live vehicle. */
+export interface GetUpNextQueueAction {
+  maxItems: number;
+}
+
+/** UNCONFIRMED: not yet confirmed on a live vehicle. */
+export interface GetUpNextQueueResponse {
+  items: NowPlayingItem[];
+  currentIndex: number;
+  totalCount: number;
+}
+
+/** UNCONFIRMED: not yet confirmed on a live vehicle. */
+export interface MediaSeek {
+  /** name not recovered */
+  field2: number;
+}
+
+/** UNCONFIRMED: not yet confirmed on a live vehicle. */
+export interface MediaPlaybackControl {
+  action: MediaPlaybackControl_Action;
+}
+
+export enum MediaPlaybackControl_Action {
+  ACTION_UNKNOWN = 0,
+  LIKE = 1,
+  UNLIKE = 2,
+  DISLIKE = 3,
+  SHUFFLE_ON = 4,
+  SHUFFLE_OFF = 5,
+  REPEAT_OFF = 6,
+  REPEAT_TRACK = 7,
+  REPEAT_ALL = 8,
+  UNRECOGNIZED = -1,
+}
+
+export function mediaPlaybackControl_ActionFromJSON(object: any): MediaPlaybackControl_Action {
+  switch (object) {
+    case 0:
+    case "ACTION_UNKNOWN":
+      return MediaPlaybackControl_Action.ACTION_UNKNOWN;
+    case 1:
+    case "LIKE":
+      return MediaPlaybackControl_Action.LIKE;
+    case 2:
+    case "UNLIKE":
+      return MediaPlaybackControl_Action.UNLIKE;
+    case 3:
+    case "DISLIKE":
+      return MediaPlaybackControl_Action.DISLIKE;
+    case 4:
+    case "SHUFFLE_ON":
+      return MediaPlaybackControl_Action.SHUFFLE_ON;
+    case 5:
+    case "SHUFFLE_OFF":
+      return MediaPlaybackControl_Action.SHUFFLE_OFF;
+    case 6:
+    case "REPEAT_OFF":
+      return MediaPlaybackControl_Action.REPEAT_OFF;
+    case 7:
+    case "REPEAT_TRACK":
+      return MediaPlaybackControl_Action.REPEAT_TRACK;
+    case 8:
+    case "REPEAT_ALL":
+      return MediaPlaybackControl_Action.REPEAT_ALL;
+    case -1:
+    case "UNRECOGNIZED":
+    default:
+      return MediaPlaybackControl_Action.UNRECOGNIZED;
+  }
+}
+
+export function mediaPlaybackControl_ActionToJSON(object: MediaPlaybackControl_Action): string {
+  switch (object) {
+    case MediaPlaybackControl_Action.ACTION_UNKNOWN:
+      return "ACTION_UNKNOWN";
+    case MediaPlaybackControl_Action.LIKE:
+      return "LIKE";
+    case MediaPlaybackControl_Action.UNLIKE:
+      return "UNLIKE";
+    case MediaPlaybackControl_Action.DISLIKE:
+      return "DISLIKE";
+    case MediaPlaybackControl_Action.SHUFFLE_ON:
+      return "SHUFFLE_ON";
+    case MediaPlaybackControl_Action.SHUFFLE_OFF:
+      return "SHUFFLE_OFF";
+    case MediaPlaybackControl_Action.REPEAT_OFF:
+      return "REPEAT_OFF";
+    case MediaPlaybackControl_Action.REPEAT_TRACK:
+      return "REPEAT_TRACK";
+    case MediaPlaybackControl_Action.REPEAT_ALL:
+      return "REPEAT_ALL";
+    case MediaPlaybackControl_Action.UNRECOGNIZED:
+    default:
+      return "UNRECOGNIZED";
+  }
+}
+
+/** UNCONFIRMED: not yet confirmed on a live vehicle. */
+export interface PlayFromQueueAction {
+  /** name not recovered */
+  field1: string;
+  source: MediaSourceType;
+  containerId: string;
+}
+
+/** UNCONFIRMED: not yet confirmed on a live vehicle. */
+export interface MediaRequestLoginUrlAction {
+  source: MediaSourceType;
+  profileUuid: string;
+}
+
+/** UNCONFIRMED: not yet confirmed on a live vehicle. */
+export interface MediaLoginUrlResponse {
+  source: MediaSourceType;
+  loginUrl: string;
+  errorMessage: string;
+  expiresAtMs: number;
+  loginSessionId: string;
+  userCode: string;
+  profileUuid: string;
+}
+
+/** UNCONFIRMED: not yet confirmed on a live vehicle. */
+export interface MediaSignOutAction {
+  source: MediaSourceType;
+  profileUuid: string;
+}
+
+/** UNCONFIRMED: not yet confirmed on a live vehicle. */
+export interface AcknowledgeMediaLoginAction {
+  loginSessionId: string;
+}
+
+/** UNCONFIRMED: not yet confirmed on a live vehicle. */
+export interface SetMobileAppCapabilitiesAction {
+  /** name not recovered */
+  field1: Uint8Array;
+  appVersion: string;
+}
+
 function createBaseAction(): Action {
   return { vehicleAction: undefined };
 }
@@ -3314,16 +4145,32 @@ function createBaseVehicleAction(): VehicleAction {
     setUpkeepUsernameAction: undefined,
     bandwidthTest: undefined,
     setPhoneSettingPreferencesAction: undefined,
+    gamepadInputAction: undefined,
+    gamepadConnectAction: undefined,
+    launchAppAction: undefined,
+    getAppCatalogAction: undefined,
+    mediaSearchAction: undefined,
+    playMediaAction: undefined,
+    getAppStatusesAction: undefined,
+    getUpNextQueueAction: undefined,
+    mediaSeek: undefined,
+    mediaPlaybackControl: undefined,
+    playFromQueueAction: undefined,
     cancelVehicleDataSubscription: undefined,
+    mediaRequestLoginUrlAction: undefined,
+    mediaSignOutAction: undefined,
     prepareMobileUploadAction: undefined,
     putMobileUploadChunkAction: undefined,
     displayStateAction: undefined,
+    acknowledgeMediaLoginAction: undefined,
     drivingSetCruiseSpeedLimitAction: undefined,
     setDeckLightAction: undefined,
     setKeepOnCabin12vPortAction: undefined,
     setKeepOnCabin48vPortAction: undefined,
     manualPreconditioningAction: undefined,
+    setMobileAppCapabilitiesAction: undefined,
     dropNominalSuccessResponses: false,
+    clientTimestamp: undefined,
   };
 }
 
@@ -3759,8 +4606,47 @@ export const VehicleAction: MessageFns<VehicleAction> = {
       SetPhoneSettingPreferencesAction.encode(message.setPhoneSettingPreferencesAction, writer.uint32(1210).fork())
         .join();
     }
+    if (message.gamepadInputAction !== undefined) {
+      GamepadInputAction.encode(message.gamepadInputAction, writer.uint32(1218).fork()).join();
+    }
+    if (message.gamepadConnectAction !== undefined) {
+      GamepadConnectAction.encode(message.gamepadConnectAction, writer.uint32(1250).fork()).join();
+    }
+    if (message.launchAppAction !== undefined) {
+      LaunchAppAction.encode(message.launchAppAction, writer.uint32(1266).fork()).join();
+    }
+    if (message.getAppCatalogAction !== undefined) {
+      GetAppCatalogAction.encode(message.getAppCatalogAction, writer.uint32(1274).fork()).join();
+    }
+    if (message.mediaSearchAction !== undefined) {
+      MediaSearchAction.encode(message.mediaSearchAction, writer.uint32(1282).fork()).join();
+    }
+    if (message.playMediaAction !== undefined) {
+      PlayMediaAction.encode(message.playMediaAction, writer.uint32(1290).fork()).join();
+    }
+    if (message.getAppStatusesAction !== undefined) {
+      GetAppStatusesAction.encode(message.getAppStatusesAction, writer.uint32(1298).fork()).join();
+    }
+    if (message.getUpNextQueueAction !== undefined) {
+      GetUpNextQueueAction.encode(message.getUpNextQueueAction, writer.uint32(1306).fork()).join();
+    }
+    if (message.mediaSeek !== undefined) {
+      MediaSeek.encode(message.mediaSeek, writer.uint32(1346).fork()).join();
+    }
+    if (message.mediaPlaybackControl !== undefined) {
+      MediaPlaybackControl.encode(message.mediaPlaybackControl, writer.uint32(1354).fork()).join();
+    }
+    if (message.playFromQueueAction !== undefined) {
+      PlayFromQueueAction.encode(message.playFromQueueAction, writer.uint32(1362).fork()).join();
+    }
     if (message.cancelVehicleDataSubscription !== undefined) {
       CancelVehicleDataSubscription.encode(message.cancelVehicleDataSubscription, writer.uint32(1370).fork()).join();
+    }
+    if (message.mediaRequestLoginUrlAction !== undefined) {
+      MediaRequestLoginUrlAction.encode(message.mediaRequestLoginUrlAction, writer.uint32(1378).fork()).join();
+    }
+    if (message.mediaSignOutAction !== undefined) {
+      MediaSignOutAction.encode(message.mediaSignOutAction, writer.uint32(1386).fork()).join();
     }
     if (message.prepareMobileUploadAction !== undefined) {
       PrepareMobileUploadAction.encode(message.prepareMobileUploadAction, writer.uint32(1418).fork()).join();
@@ -3770,6 +4656,9 @@ export const VehicleAction: MessageFns<VehicleAction> = {
     }
     if (message.displayStateAction !== undefined) {
       DisplayStateAction.encode(message.displayStateAction, writer.uint32(1442).fork()).join();
+    }
+    if (message.acknowledgeMediaLoginAction !== undefined) {
+      AcknowledgeMediaLoginAction.encode(message.acknowledgeMediaLoginAction, writer.uint32(1458).fork()).join();
     }
     if (message.drivingSetCruiseSpeedLimitAction !== undefined) {
       DrivingSetCruiseSpeedLimitAction.encode(message.drivingSetCruiseSpeedLimitAction, writer.uint32(5553418).fork())
@@ -3787,8 +4676,15 @@ export const VehicleAction: MessageFns<VehicleAction> = {
     if (message.manualPreconditioningAction !== undefined) {
       ManualPreconditioningAction.encode(message.manualPreconditioningAction, writer.uint32(5851434).fork()).join();
     }
+    if (message.setMobileAppCapabilitiesAction !== undefined) {
+      SetMobileAppCapabilitiesAction.encode(message.setMobileAppCapabilitiesAction, writer.uint32(5929178).fork())
+        .join();
+    }
     if (message.dropNominalSuccessResponses !== false) {
       writer.uint32(1480).bool(message.dropNominalSuccessResponses);
+    }
+    if (message.clientTimestamp !== undefined) {
+      Timestamp.encode(toTimestamp(message.clientTimestamp), writer.uint32(1490).fork()).join();
     }
     return writer;
   },
@@ -4874,12 +5770,116 @@ export const VehicleAction: MessageFns<VehicleAction> = {
           message.setPhoneSettingPreferencesAction = SetPhoneSettingPreferencesAction.decode(reader, reader.uint32());
           continue;
         }
+        case 152: {
+          if (tag !== 1218) {
+            break;
+          }
+
+          message.gamepadInputAction = GamepadInputAction.decode(reader, reader.uint32());
+          continue;
+        }
+        case 156: {
+          if (tag !== 1250) {
+            break;
+          }
+
+          message.gamepadConnectAction = GamepadConnectAction.decode(reader, reader.uint32());
+          continue;
+        }
+        case 158: {
+          if (tag !== 1266) {
+            break;
+          }
+
+          message.launchAppAction = LaunchAppAction.decode(reader, reader.uint32());
+          continue;
+        }
+        case 159: {
+          if (tag !== 1274) {
+            break;
+          }
+
+          message.getAppCatalogAction = GetAppCatalogAction.decode(reader, reader.uint32());
+          continue;
+        }
+        case 160: {
+          if (tag !== 1282) {
+            break;
+          }
+
+          message.mediaSearchAction = MediaSearchAction.decode(reader, reader.uint32());
+          continue;
+        }
+        case 161: {
+          if (tag !== 1290) {
+            break;
+          }
+
+          message.playMediaAction = PlayMediaAction.decode(reader, reader.uint32());
+          continue;
+        }
+        case 162: {
+          if (tag !== 1298) {
+            break;
+          }
+
+          message.getAppStatusesAction = GetAppStatusesAction.decode(reader, reader.uint32());
+          continue;
+        }
+        case 163: {
+          if (tag !== 1306) {
+            break;
+          }
+
+          message.getUpNextQueueAction = GetUpNextQueueAction.decode(reader, reader.uint32());
+          continue;
+        }
+        case 168: {
+          if (tag !== 1346) {
+            break;
+          }
+
+          message.mediaSeek = MediaSeek.decode(reader, reader.uint32());
+          continue;
+        }
+        case 169: {
+          if (tag !== 1354) {
+            break;
+          }
+
+          message.mediaPlaybackControl = MediaPlaybackControl.decode(reader, reader.uint32());
+          continue;
+        }
+        case 170: {
+          if (tag !== 1362) {
+            break;
+          }
+
+          message.playFromQueueAction = PlayFromQueueAction.decode(reader, reader.uint32());
+          continue;
+        }
         case 171: {
           if (tag !== 1370) {
             break;
           }
 
           message.cancelVehicleDataSubscription = CancelVehicleDataSubscription.decode(reader, reader.uint32());
+          continue;
+        }
+        case 172: {
+          if (tag !== 1378) {
+            break;
+          }
+
+          message.mediaRequestLoginUrlAction = MediaRequestLoginUrlAction.decode(reader, reader.uint32());
+          continue;
+        }
+        case 173: {
+          if (tag !== 1386) {
+            break;
+          }
+
+          message.mediaSignOutAction = MediaSignOutAction.decode(reader, reader.uint32());
           continue;
         }
         case 177: {
@@ -4904,6 +5904,14 @@ export const VehicleAction: MessageFns<VehicleAction> = {
           }
 
           message.displayStateAction = DisplayStateAction.decode(reader, reader.uint32());
+          continue;
+        }
+        case 182: {
+          if (tag !== 1458) {
+            break;
+          }
+
+          message.acknowledgeMediaLoginAction = AcknowledgeMediaLoginAction.decode(reader, reader.uint32());
           continue;
         }
         case 694177: {
@@ -4946,12 +5954,28 @@ export const VehicleAction: MessageFns<VehicleAction> = {
           message.manualPreconditioningAction = ManualPreconditioningAction.decode(reader, reader.uint32());
           continue;
         }
+        case 741147: {
+          if (tag !== 5929178) {
+            break;
+          }
+
+          message.setMobileAppCapabilitiesAction = SetMobileAppCapabilitiesAction.decode(reader, reader.uint32());
+          continue;
+        }
         case 185: {
           if (tag !== 1480) {
             break;
           }
 
           message.dropNominalSuccessResponses = reader.bool();
+          continue;
+        }
+        case 186: {
+          if (tag !== 1490) {
+            break;
+          }
+
+          message.clientTimestamp = fromTimestamp(Timestamp.decode(reader, reader.uint32()));
           continue;
         }
       }
@@ -5324,8 +6348,41 @@ export const VehicleAction: MessageFns<VehicleAction> = {
       setPhoneSettingPreferencesAction: isSet(object.setPhoneSettingPreferencesAction)
         ? SetPhoneSettingPreferencesAction.fromJSON(object.setPhoneSettingPreferencesAction)
         : undefined,
+      gamepadInputAction: isSet(object.gamepadInputAction)
+        ? GamepadInputAction.fromJSON(object.gamepadInputAction)
+        : undefined,
+      gamepadConnectAction: isSet(object.gamepadConnectAction)
+        ? GamepadConnectAction.fromJSON(object.gamepadConnectAction)
+        : undefined,
+      launchAppAction: isSet(object.launchAppAction) ? LaunchAppAction.fromJSON(object.launchAppAction) : undefined,
+      getAppCatalogAction: isSet(object.getAppCatalogAction)
+        ? GetAppCatalogAction.fromJSON(object.getAppCatalogAction)
+        : undefined,
+      mediaSearchAction: isSet(object.mediaSearchAction)
+        ? MediaSearchAction.fromJSON(object.mediaSearchAction)
+        : undefined,
+      playMediaAction: isSet(object.playMediaAction) ? PlayMediaAction.fromJSON(object.playMediaAction) : undefined,
+      getAppStatusesAction: isSet(object.getAppStatusesAction)
+        ? GetAppStatusesAction.fromJSON(object.getAppStatusesAction)
+        : undefined,
+      getUpNextQueueAction: isSet(object.getUpNextQueueAction)
+        ? GetUpNextQueueAction.fromJSON(object.getUpNextQueueAction)
+        : undefined,
+      mediaSeek: isSet(object.mediaSeek) ? MediaSeek.fromJSON(object.mediaSeek) : undefined,
+      mediaPlaybackControl: isSet(object.mediaPlaybackControl)
+        ? MediaPlaybackControl.fromJSON(object.mediaPlaybackControl)
+        : undefined,
+      playFromQueueAction: isSet(object.playFromQueueAction)
+        ? PlayFromQueueAction.fromJSON(object.playFromQueueAction)
+        : undefined,
       cancelVehicleDataSubscription: isSet(object.cancelVehicleDataSubscription)
         ? CancelVehicleDataSubscription.fromJSON(object.cancelVehicleDataSubscription)
+        : undefined,
+      mediaRequestLoginUrlAction: isSet(object.mediaRequestLoginUrlAction)
+        ? MediaRequestLoginUrlAction.fromJSON(object.mediaRequestLoginUrlAction)
+        : undefined,
+      mediaSignOutAction: isSet(object.mediaSignOutAction)
+        ? MediaSignOutAction.fromJSON(object.mediaSignOutAction)
         : undefined,
       prepareMobileUploadAction: isSet(object.prepareMobileUploadAction)
         ? PrepareMobileUploadAction.fromJSON(object.prepareMobileUploadAction)
@@ -5335,6 +6392,9 @@ export const VehicleAction: MessageFns<VehicleAction> = {
         : undefined,
       displayStateAction: isSet(object.displayStateAction)
         ? DisplayStateAction.fromJSON(object.displayStateAction)
+        : undefined,
+      acknowledgeMediaLoginAction: isSet(object.acknowledgeMediaLoginAction)
+        ? AcknowledgeMediaLoginAction.fromJSON(object.acknowledgeMediaLoginAction)
         : undefined,
       drivingSetCruiseSpeedLimitAction: isSet(object.drivingSetCruiseSpeedLimitAction)
         ? DrivingSetCruiseSpeedLimitAction.fromJSON(object.drivingSetCruiseSpeedLimitAction)
@@ -5351,9 +6411,13 @@ export const VehicleAction: MessageFns<VehicleAction> = {
       manualPreconditioningAction: isSet(object.manualPreconditioningAction)
         ? ManualPreconditioningAction.fromJSON(object.manualPreconditioningAction)
         : undefined,
+      setMobileAppCapabilitiesAction: isSet(object.setMobileAppCapabilitiesAction)
+        ? SetMobileAppCapabilitiesAction.fromJSON(object.setMobileAppCapabilitiesAction)
+        : undefined,
       dropNominalSuccessResponses: isSet(object.dropNominalSuccessResponses)
         ? globalThis.Boolean(object.dropNominalSuccessResponses)
         : false,
+      clientTimestamp: isSet(object.clientTimestamp) ? fromJsonTimestamp(object.clientTimestamp) : undefined,
     };
   },
 
@@ -5820,8 +6884,47 @@ export const VehicleAction: MessageFns<VehicleAction> = {
         message.setPhoneSettingPreferencesAction,
       );
     }
+    if (message.gamepadInputAction !== undefined) {
+      obj.gamepadInputAction = GamepadInputAction.toJSON(message.gamepadInputAction);
+    }
+    if (message.gamepadConnectAction !== undefined) {
+      obj.gamepadConnectAction = GamepadConnectAction.toJSON(message.gamepadConnectAction);
+    }
+    if (message.launchAppAction !== undefined) {
+      obj.launchAppAction = LaunchAppAction.toJSON(message.launchAppAction);
+    }
+    if (message.getAppCatalogAction !== undefined) {
+      obj.getAppCatalogAction = GetAppCatalogAction.toJSON(message.getAppCatalogAction);
+    }
+    if (message.mediaSearchAction !== undefined) {
+      obj.mediaSearchAction = MediaSearchAction.toJSON(message.mediaSearchAction);
+    }
+    if (message.playMediaAction !== undefined) {
+      obj.playMediaAction = PlayMediaAction.toJSON(message.playMediaAction);
+    }
+    if (message.getAppStatusesAction !== undefined) {
+      obj.getAppStatusesAction = GetAppStatusesAction.toJSON(message.getAppStatusesAction);
+    }
+    if (message.getUpNextQueueAction !== undefined) {
+      obj.getUpNextQueueAction = GetUpNextQueueAction.toJSON(message.getUpNextQueueAction);
+    }
+    if (message.mediaSeek !== undefined) {
+      obj.mediaSeek = MediaSeek.toJSON(message.mediaSeek);
+    }
+    if (message.mediaPlaybackControl !== undefined) {
+      obj.mediaPlaybackControl = MediaPlaybackControl.toJSON(message.mediaPlaybackControl);
+    }
+    if (message.playFromQueueAction !== undefined) {
+      obj.playFromQueueAction = PlayFromQueueAction.toJSON(message.playFromQueueAction);
+    }
     if (message.cancelVehicleDataSubscription !== undefined) {
       obj.cancelVehicleDataSubscription = CancelVehicleDataSubscription.toJSON(message.cancelVehicleDataSubscription);
+    }
+    if (message.mediaRequestLoginUrlAction !== undefined) {
+      obj.mediaRequestLoginUrlAction = MediaRequestLoginUrlAction.toJSON(message.mediaRequestLoginUrlAction);
+    }
+    if (message.mediaSignOutAction !== undefined) {
+      obj.mediaSignOutAction = MediaSignOutAction.toJSON(message.mediaSignOutAction);
     }
     if (message.prepareMobileUploadAction !== undefined) {
       obj.prepareMobileUploadAction = PrepareMobileUploadAction.toJSON(message.prepareMobileUploadAction);
@@ -5831,6 +6934,9 @@ export const VehicleAction: MessageFns<VehicleAction> = {
     }
     if (message.displayStateAction !== undefined) {
       obj.displayStateAction = DisplayStateAction.toJSON(message.displayStateAction);
+    }
+    if (message.acknowledgeMediaLoginAction !== undefined) {
+      obj.acknowledgeMediaLoginAction = AcknowledgeMediaLoginAction.toJSON(message.acknowledgeMediaLoginAction);
     }
     if (message.drivingSetCruiseSpeedLimitAction !== undefined) {
       obj.drivingSetCruiseSpeedLimitAction = DrivingSetCruiseSpeedLimitAction.toJSON(
@@ -5849,8 +6955,16 @@ export const VehicleAction: MessageFns<VehicleAction> = {
     if (message.manualPreconditioningAction !== undefined) {
       obj.manualPreconditioningAction = ManualPreconditioningAction.toJSON(message.manualPreconditioningAction);
     }
+    if (message.setMobileAppCapabilitiesAction !== undefined) {
+      obj.setMobileAppCapabilitiesAction = SetMobileAppCapabilitiesAction.toJSON(
+        message.setMobileAppCapabilitiesAction,
+      );
+    }
     if (message.dropNominalSuccessResponses !== undefined) {
       obj.dropNominalSuccessResponses = message.dropNominalSuccessResponses;
+    }
+    if (message.clientTimestamp !== undefined) {
+      obj.clientTimestamp = message.clientTimestamp.toISOString();
     }
     return obj;
   },
@@ -6343,10 +7457,50 @@ export const VehicleAction: MessageFns<VehicleAction> = {
       (object.setPhoneSettingPreferencesAction !== undefined && object.setPhoneSettingPreferencesAction !== null)
         ? SetPhoneSettingPreferencesAction.fromPartial(object.setPhoneSettingPreferencesAction)
         : undefined;
+    message.gamepadInputAction = (object.gamepadInputAction !== undefined && object.gamepadInputAction !== null)
+      ? GamepadInputAction.fromPartial(object.gamepadInputAction)
+      : undefined;
+    message.gamepadConnectAction = (object.gamepadConnectAction !== undefined && object.gamepadConnectAction !== null)
+      ? GamepadConnectAction.fromPartial(object.gamepadConnectAction)
+      : undefined;
+    message.launchAppAction = (object.launchAppAction !== undefined && object.launchAppAction !== null)
+      ? LaunchAppAction.fromPartial(object.launchAppAction)
+      : undefined;
+    message.getAppCatalogAction = (object.getAppCatalogAction !== undefined && object.getAppCatalogAction !== null)
+      ? GetAppCatalogAction.fromPartial(object.getAppCatalogAction)
+      : undefined;
+    message.mediaSearchAction = (object.mediaSearchAction !== undefined && object.mediaSearchAction !== null)
+      ? MediaSearchAction.fromPartial(object.mediaSearchAction)
+      : undefined;
+    message.playMediaAction = (object.playMediaAction !== undefined && object.playMediaAction !== null)
+      ? PlayMediaAction.fromPartial(object.playMediaAction)
+      : undefined;
+    message.getAppStatusesAction = (object.getAppStatusesAction !== undefined && object.getAppStatusesAction !== null)
+      ? GetAppStatusesAction.fromPartial(object.getAppStatusesAction)
+      : undefined;
+    message.getUpNextQueueAction = (object.getUpNextQueueAction !== undefined && object.getUpNextQueueAction !== null)
+      ? GetUpNextQueueAction.fromPartial(object.getUpNextQueueAction)
+      : undefined;
+    message.mediaSeek = (object.mediaSeek !== undefined && object.mediaSeek !== null)
+      ? MediaSeek.fromPartial(object.mediaSeek)
+      : undefined;
+    message.mediaPlaybackControl = (object.mediaPlaybackControl !== undefined && object.mediaPlaybackControl !== null)
+      ? MediaPlaybackControl.fromPartial(object.mediaPlaybackControl)
+      : undefined;
+    message.playFromQueueAction = (object.playFromQueueAction !== undefined && object.playFromQueueAction !== null)
+      ? PlayFromQueueAction.fromPartial(object.playFromQueueAction)
+      : undefined;
     message.cancelVehicleDataSubscription =
       (object.cancelVehicleDataSubscription !== undefined && object.cancelVehicleDataSubscription !== null)
         ? CancelVehicleDataSubscription.fromPartial(object.cancelVehicleDataSubscription)
         : undefined;
+    message.mediaRequestLoginUrlAction =
+      (object.mediaRequestLoginUrlAction !== undefined && object.mediaRequestLoginUrlAction !== null)
+        ? MediaRequestLoginUrlAction.fromPartial(object.mediaRequestLoginUrlAction)
+        : undefined;
+    message.mediaSignOutAction = (object.mediaSignOutAction !== undefined && object.mediaSignOutAction !== null)
+      ? MediaSignOutAction.fromPartial(object.mediaSignOutAction)
+      : undefined;
     message.prepareMobileUploadAction =
       (object.prepareMobileUploadAction !== undefined && object.prepareMobileUploadAction !== null)
         ? PrepareMobileUploadAction.fromPartial(object.prepareMobileUploadAction)
@@ -6358,6 +7512,10 @@ export const VehicleAction: MessageFns<VehicleAction> = {
     message.displayStateAction = (object.displayStateAction !== undefined && object.displayStateAction !== null)
       ? DisplayStateAction.fromPartial(object.displayStateAction)
       : undefined;
+    message.acknowledgeMediaLoginAction =
+      (object.acknowledgeMediaLoginAction !== undefined && object.acknowledgeMediaLoginAction !== null)
+        ? AcknowledgeMediaLoginAction.fromPartial(object.acknowledgeMediaLoginAction)
+        : undefined;
     message.drivingSetCruiseSpeedLimitAction =
       (object.drivingSetCruiseSpeedLimitAction !== undefined && object.drivingSetCruiseSpeedLimitAction !== null)
         ? DrivingSetCruiseSpeedLimitAction.fromPartial(object.drivingSetCruiseSpeedLimitAction)
@@ -6377,7 +7535,12 @@ export const VehicleAction: MessageFns<VehicleAction> = {
       (object.manualPreconditioningAction !== undefined && object.manualPreconditioningAction !== null)
         ? ManualPreconditioningAction.fromPartial(object.manualPreconditioningAction)
         : undefined;
+    message.setMobileAppCapabilitiesAction =
+      (object.setMobileAppCapabilitiesAction !== undefined && object.setMobileAppCapabilitiesAction !== null)
+        ? SetMobileAppCapabilitiesAction.fromPartial(object.setMobileAppCapabilitiesAction)
+        : undefined;
     message.dropNominalSuccessResponses = object.dropNominalSuccessResponses ?? false;
+    message.clientTimestamp = object.clientTimestamp ?? undefined;
     return message;
   },
 };
@@ -6408,8 +7571,15 @@ function createBaseGetVehicleData(): GetVehicleData {
     getVehicleImageState: undefined,
     getSuspensionState: undefined,
     getChildPresenceDetectionState: undefined,
+    getMediaNowPlayingState: undefined,
+    getMediaPlaybackProgress: undefined,
+    getMediaVolumeState: undefined,
+    getMediaAuthorizationState: undefined,
     getDisplayState: undefined,
+    getMediaLoginState: undefined,
     getKeepOnAccessoryPortsState: undefined,
+    getArcadeState: undefined,
+    getMobileAppNotifyState: undefined,
   };
 }
 
@@ -6487,11 +7657,32 @@ export const GetVehicleData: MessageFns<GetVehicleData> = {
     if (message.getChildPresenceDetectionState !== undefined) {
       GetChildPresenceDetectionState.encode(message.getChildPresenceDetectionState, writer.uint32(202).fork()).join();
     }
+    if (message.getMediaNowPlayingState !== undefined) {
+      GetMediaNowPlayingState.encode(message.getMediaNowPlayingState, writer.uint32(210).fork()).join();
+    }
+    if (message.getMediaPlaybackProgress !== undefined) {
+      GetMediaPlaybackProgress.encode(message.getMediaPlaybackProgress, writer.uint32(218).fork()).join();
+    }
+    if (message.getMediaVolumeState !== undefined) {
+      GetMediaVolumeState.encode(message.getMediaVolumeState, writer.uint32(226).fork()).join();
+    }
+    if (message.getMediaAuthorizationState !== undefined) {
+      GetMediaAuthorizationState.encode(message.getMediaAuthorizationState, writer.uint32(234).fork()).join();
+    }
     if (message.getDisplayState !== undefined) {
       GetDisplayState.encode(message.getDisplayState, writer.uint32(250).fork()).join();
     }
+    if (message.getMediaLoginState !== undefined) {
+      GetMediaLoginState.encode(message.getMediaLoginState, writer.uint32(266).fork()).join();
+    }
     if (message.getKeepOnAccessoryPortsState !== undefined) {
       GetKeepOnAccessoryPortsState.encode(message.getKeepOnAccessoryPortsState, writer.uint32(274).fork()).join();
+    }
+    if (message.getArcadeState !== undefined) {
+      GetArcadeState.encode(message.getArcadeState, writer.uint32(290).fork()).join();
+    }
+    if (message.getMobileAppNotifyState !== undefined) {
+      GetMobileAppNotifyState.encode(message.getMobileAppNotifyState, writer.uint32(298).fork()).join();
     }
     return writer;
   },
@@ -6695,6 +7886,38 @@ export const GetVehicleData: MessageFns<GetVehicleData> = {
           message.getChildPresenceDetectionState = GetChildPresenceDetectionState.decode(reader, reader.uint32());
           continue;
         }
+        case 26: {
+          if (tag !== 210) {
+            break;
+          }
+
+          message.getMediaNowPlayingState = GetMediaNowPlayingState.decode(reader, reader.uint32());
+          continue;
+        }
+        case 27: {
+          if (tag !== 218) {
+            break;
+          }
+
+          message.getMediaPlaybackProgress = GetMediaPlaybackProgress.decode(reader, reader.uint32());
+          continue;
+        }
+        case 28: {
+          if (tag !== 226) {
+            break;
+          }
+
+          message.getMediaVolumeState = GetMediaVolumeState.decode(reader, reader.uint32());
+          continue;
+        }
+        case 29: {
+          if (tag !== 234) {
+            break;
+          }
+
+          message.getMediaAuthorizationState = GetMediaAuthorizationState.decode(reader, reader.uint32());
+          continue;
+        }
         case 31: {
           if (tag !== 250) {
             break;
@@ -6703,12 +7926,36 @@ export const GetVehicleData: MessageFns<GetVehicleData> = {
           message.getDisplayState = GetDisplayState.decode(reader, reader.uint32());
           continue;
         }
+        case 33: {
+          if (tag !== 266) {
+            break;
+          }
+
+          message.getMediaLoginState = GetMediaLoginState.decode(reader, reader.uint32());
+          continue;
+        }
         case 34: {
           if (tag !== 274) {
             break;
           }
 
           message.getKeepOnAccessoryPortsState = GetKeepOnAccessoryPortsState.decode(reader, reader.uint32());
+          continue;
+        }
+        case 36: {
+          if (tag !== 290) {
+            break;
+          }
+
+          message.getArcadeState = GetArcadeState.decode(reader, reader.uint32());
+          continue;
+        }
+        case 37: {
+          if (tag !== 298) {
+            break;
+          }
+
+          message.getMobileAppNotifyState = GetMobileAppNotifyState.decode(reader, reader.uint32());
           continue;
         }
       }
@@ -6772,9 +8019,28 @@ export const GetVehicleData: MessageFns<GetVehicleData> = {
       getChildPresenceDetectionState: isSet(object.getChildPresenceDetectionState)
         ? GetChildPresenceDetectionState.fromJSON(object.getChildPresenceDetectionState)
         : undefined,
+      getMediaNowPlayingState: isSet(object.getMediaNowPlayingState)
+        ? GetMediaNowPlayingState.fromJSON(object.getMediaNowPlayingState)
+        : undefined,
+      getMediaPlaybackProgress: isSet(object.getMediaPlaybackProgress)
+        ? GetMediaPlaybackProgress.fromJSON(object.getMediaPlaybackProgress)
+        : undefined,
+      getMediaVolumeState: isSet(object.getMediaVolumeState)
+        ? GetMediaVolumeState.fromJSON(object.getMediaVolumeState)
+        : undefined,
+      getMediaAuthorizationState: isSet(object.getMediaAuthorizationState)
+        ? GetMediaAuthorizationState.fromJSON(object.getMediaAuthorizationState)
+        : undefined,
       getDisplayState: isSet(object.getDisplayState) ? GetDisplayState.fromJSON(object.getDisplayState) : undefined,
+      getMediaLoginState: isSet(object.getMediaLoginState)
+        ? GetMediaLoginState.fromJSON(object.getMediaLoginState)
+        : undefined,
       getKeepOnAccessoryPortsState: isSet(object.getKeepOnAccessoryPortsState)
         ? GetKeepOnAccessoryPortsState.fromJSON(object.getKeepOnAccessoryPortsState)
+        : undefined,
+      getArcadeState: isSet(object.getArcadeState) ? GetArcadeState.fromJSON(object.getArcadeState) : undefined,
+      getMobileAppNotifyState: isSet(object.getMobileAppNotifyState)
+        ? GetMobileAppNotifyState.fromJSON(object.getMobileAppNotifyState)
         : undefined,
     };
   },
@@ -6857,11 +8123,32 @@ export const GetVehicleData: MessageFns<GetVehicleData> = {
         message.getChildPresenceDetectionState,
       );
     }
+    if (message.getMediaNowPlayingState !== undefined) {
+      obj.getMediaNowPlayingState = GetMediaNowPlayingState.toJSON(message.getMediaNowPlayingState);
+    }
+    if (message.getMediaPlaybackProgress !== undefined) {
+      obj.getMediaPlaybackProgress = GetMediaPlaybackProgress.toJSON(message.getMediaPlaybackProgress);
+    }
+    if (message.getMediaVolumeState !== undefined) {
+      obj.getMediaVolumeState = GetMediaVolumeState.toJSON(message.getMediaVolumeState);
+    }
+    if (message.getMediaAuthorizationState !== undefined) {
+      obj.getMediaAuthorizationState = GetMediaAuthorizationState.toJSON(message.getMediaAuthorizationState);
+    }
     if (message.getDisplayState !== undefined) {
       obj.getDisplayState = GetDisplayState.toJSON(message.getDisplayState);
     }
+    if (message.getMediaLoginState !== undefined) {
+      obj.getMediaLoginState = GetMediaLoginState.toJSON(message.getMediaLoginState);
+    }
     if (message.getKeepOnAccessoryPortsState !== undefined) {
       obj.getKeepOnAccessoryPortsState = GetKeepOnAccessoryPortsState.toJSON(message.getKeepOnAccessoryPortsState);
+    }
+    if (message.getArcadeState !== undefined) {
+      obj.getArcadeState = GetArcadeState.toJSON(message.getArcadeState);
+    }
+    if (message.getMobileAppNotifyState !== undefined) {
+      obj.getMobileAppNotifyState = GetMobileAppNotifyState.toJSON(message.getMobileAppNotifyState);
     }
     return obj;
   },
@@ -6951,12 +8238,37 @@ export const GetVehicleData: MessageFns<GetVehicleData> = {
       (object.getChildPresenceDetectionState !== undefined && object.getChildPresenceDetectionState !== null)
         ? GetChildPresenceDetectionState.fromPartial(object.getChildPresenceDetectionState)
         : undefined;
+    message.getMediaNowPlayingState =
+      (object.getMediaNowPlayingState !== undefined && object.getMediaNowPlayingState !== null)
+        ? GetMediaNowPlayingState.fromPartial(object.getMediaNowPlayingState)
+        : undefined;
+    message.getMediaPlaybackProgress =
+      (object.getMediaPlaybackProgress !== undefined && object.getMediaPlaybackProgress !== null)
+        ? GetMediaPlaybackProgress.fromPartial(object.getMediaPlaybackProgress)
+        : undefined;
+    message.getMediaVolumeState = (object.getMediaVolumeState !== undefined && object.getMediaVolumeState !== null)
+      ? GetMediaVolumeState.fromPartial(object.getMediaVolumeState)
+      : undefined;
+    message.getMediaAuthorizationState =
+      (object.getMediaAuthorizationState !== undefined && object.getMediaAuthorizationState !== null)
+        ? GetMediaAuthorizationState.fromPartial(object.getMediaAuthorizationState)
+        : undefined;
     message.getDisplayState = (object.getDisplayState !== undefined && object.getDisplayState !== null)
       ? GetDisplayState.fromPartial(object.getDisplayState)
+      : undefined;
+    message.getMediaLoginState = (object.getMediaLoginState !== undefined && object.getMediaLoginState !== null)
+      ? GetMediaLoginState.fromPartial(object.getMediaLoginState)
       : undefined;
     message.getKeepOnAccessoryPortsState =
       (object.getKeepOnAccessoryPortsState !== undefined && object.getKeepOnAccessoryPortsState !== null)
         ? GetKeepOnAccessoryPortsState.fromPartial(object.getKeepOnAccessoryPortsState)
+        : undefined;
+    message.getArcadeState = (object.getArcadeState !== undefined && object.getArcadeState !== null)
+      ? GetArcadeState.fromPartial(object.getArcadeState)
+      : undefined;
+    message.getMobileAppNotifyState =
+      (object.getMobileAppNotifyState !== undefined && object.getMobileAppNotifyState !== null)
+        ? GetMobileAppNotifyState.fromPartial(object.getMobileAppNotifyState)
         : undefined;
     return message;
   },
@@ -7579,6 +8891,307 @@ export const GetDisplayState: MessageFns<GetDisplayState> = {
   },
   fromPartial<I extends Exact<DeepPartial<GetDisplayState>, I>>(_: I): GetDisplayState {
     const message = createBaseGetDisplayState();
+    return message;
+  },
+};
+
+function createBaseGetMediaNowPlayingState(): GetMediaNowPlayingState {
+  return {};
+}
+
+export const GetMediaNowPlayingState: MessageFns<GetMediaNowPlayingState> = {
+  encode(_: GetMediaNowPlayingState, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): GetMediaNowPlayingState {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseGetMediaNowPlayingState();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+
+  fromJSON(_: any): GetMediaNowPlayingState {
+    return {};
+  },
+
+  toJSON(_: GetMediaNowPlayingState): unknown {
+    const obj: any = {};
+    return obj;
+  },
+
+  create<I extends Exact<DeepPartial<GetMediaNowPlayingState>, I>>(base?: I): GetMediaNowPlayingState {
+    return GetMediaNowPlayingState.fromPartial(base ?? ({} as any));
+  },
+  fromPartial<I extends Exact<DeepPartial<GetMediaNowPlayingState>, I>>(_: I): GetMediaNowPlayingState {
+    const message = createBaseGetMediaNowPlayingState();
+    return message;
+  },
+};
+
+function createBaseGetMediaPlaybackProgress(): GetMediaPlaybackProgress {
+  return {};
+}
+
+export const GetMediaPlaybackProgress: MessageFns<GetMediaPlaybackProgress> = {
+  encode(_: GetMediaPlaybackProgress, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): GetMediaPlaybackProgress {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseGetMediaPlaybackProgress();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+
+  fromJSON(_: any): GetMediaPlaybackProgress {
+    return {};
+  },
+
+  toJSON(_: GetMediaPlaybackProgress): unknown {
+    const obj: any = {};
+    return obj;
+  },
+
+  create<I extends Exact<DeepPartial<GetMediaPlaybackProgress>, I>>(base?: I): GetMediaPlaybackProgress {
+    return GetMediaPlaybackProgress.fromPartial(base ?? ({} as any));
+  },
+  fromPartial<I extends Exact<DeepPartial<GetMediaPlaybackProgress>, I>>(_: I): GetMediaPlaybackProgress {
+    const message = createBaseGetMediaPlaybackProgress();
+    return message;
+  },
+};
+
+function createBaseGetMediaVolumeState(): GetMediaVolumeState {
+  return {};
+}
+
+export const GetMediaVolumeState: MessageFns<GetMediaVolumeState> = {
+  encode(_: GetMediaVolumeState, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): GetMediaVolumeState {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseGetMediaVolumeState();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+
+  fromJSON(_: any): GetMediaVolumeState {
+    return {};
+  },
+
+  toJSON(_: GetMediaVolumeState): unknown {
+    const obj: any = {};
+    return obj;
+  },
+
+  create<I extends Exact<DeepPartial<GetMediaVolumeState>, I>>(base?: I): GetMediaVolumeState {
+    return GetMediaVolumeState.fromPartial(base ?? ({} as any));
+  },
+  fromPartial<I extends Exact<DeepPartial<GetMediaVolumeState>, I>>(_: I): GetMediaVolumeState {
+    const message = createBaseGetMediaVolumeState();
+    return message;
+  },
+};
+
+function createBaseGetMediaAuthorizationState(): GetMediaAuthorizationState {
+  return {};
+}
+
+export const GetMediaAuthorizationState: MessageFns<GetMediaAuthorizationState> = {
+  encode(_: GetMediaAuthorizationState, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): GetMediaAuthorizationState {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseGetMediaAuthorizationState();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+
+  fromJSON(_: any): GetMediaAuthorizationState {
+    return {};
+  },
+
+  toJSON(_: GetMediaAuthorizationState): unknown {
+    const obj: any = {};
+    return obj;
+  },
+
+  create<I extends Exact<DeepPartial<GetMediaAuthorizationState>, I>>(base?: I): GetMediaAuthorizationState {
+    return GetMediaAuthorizationState.fromPartial(base ?? ({} as any));
+  },
+  fromPartial<I extends Exact<DeepPartial<GetMediaAuthorizationState>, I>>(_: I): GetMediaAuthorizationState {
+    const message = createBaseGetMediaAuthorizationState();
+    return message;
+  },
+};
+
+function createBaseGetMediaLoginState(): GetMediaLoginState {
+  return {};
+}
+
+export const GetMediaLoginState: MessageFns<GetMediaLoginState> = {
+  encode(_: GetMediaLoginState, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): GetMediaLoginState {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseGetMediaLoginState();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+
+  fromJSON(_: any): GetMediaLoginState {
+    return {};
+  },
+
+  toJSON(_: GetMediaLoginState): unknown {
+    const obj: any = {};
+    return obj;
+  },
+
+  create<I extends Exact<DeepPartial<GetMediaLoginState>, I>>(base?: I): GetMediaLoginState {
+    return GetMediaLoginState.fromPartial(base ?? ({} as any));
+  },
+  fromPartial<I extends Exact<DeepPartial<GetMediaLoginState>, I>>(_: I): GetMediaLoginState {
+    const message = createBaseGetMediaLoginState();
+    return message;
+  },
+};
+
+function createBaseGetArcadeState(): GetArcadeState {
+  return {};
+}
+
+export const GetArcadeState: MessageFns<GetArcadeState> = {
+  encode(_: GetArcadeState, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): GetArcadeState {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseGetArcadeState();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+
+  fromJSON(_: any): GetArcadeState {
+    return {};
+  },
+
+  toJSON(_: GetArcadeState): unknown {
+    const obj: any = {};
+    return obj;
+  },
+
+  create<I extends Exact<DeepPartial<GetArcadeState>, I>>(base?: I): GetArcadeState {
+    return GetArcadeState.fromPartial(base ?? ({} as any));
+  },
+  fromPartial<I extends Exact<DeepPartial<GetArcadeState>, I>>(_: I): GetArcadeState {
+    const message = createBaseGetArcadeState();
+    return message;
+  },
+};
+
+function createBaseGetMobileAppNotifyState(): GetMobileAppNotifyState {
+  return {};
+}
+
+export const GetMobileAppNotifyState: MessageFns<GetMobileAppNotifyState> = {
+  encode(_: GetMobileAppNotifyState, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): GetMobileAppNotifyState {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseGetMobileAppNotifyState();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+
+  fromJSON(_: any): GetMobileAppNotifyState {
+    return {};
+  },
+
+  toJSON(_: GetMobileAppNotifyState): unknown {
+    const obj: any = {};
+    return obj;
+  },
+
+  create<I extends Exact<DeepPartial<GetMobileAppNotifyState>, I>>(base?: I): GetMobileAppNotifyState {
+    return GetMobileAppNotifyState.fromPartial(base ?? ({} as any));
+  },
+  fromPartial<I extends Exact<DeepPartial<GetMobileAppNotifyState>, I>>(_: I): GetMobileAppNotifyState {
+    const message = createBaseGetMobileAppNotifyState();
     return message;
   },
 };
@@ -9195,8 +10808,16 @@ function createBaseResponse(): Response {
     getLocalProfilesResponse: undefined,
     keysInfoResponse: undefined,
     bandwidthTestResponse: undefined,
+    mediaSearchResponse: undefined,
+    getUpNextQueueResponse: undefined,
+    mediaLoginUrlResponse: undefined,
     prepareMobileUploadResponse: undefined,
     putMobileUploadChunkResponse: undefined,
+    gamepadConnectResponse: undefined,
+    gamepadHeartbeat: undefined,
+    gamepadRumble: undefined,
+    appCatalogResponse: undefined,
+    appStatusesResponse: undefined,
   };
 }
 
@@ -9259,11 +10880,35 @@ export const Response: MessageFns<Response> = {
     if (message.bandwidthTestResponse !== undefined) {
       BandwidthTestResponse.encode(message.bandwidthTestResponse, writer.uint32(202).fork()).join();
     }
+    if (message.mediaSearchResponse !== undefined) {
+      MediaSearchResponse.encode(message.mediaSearchResponse, writer.uint32(210).fork()).join();
+    }
+    if (message.getUpNextQueueResponse !== undefined) {
+      GetUpNextQueueResponse.encode(message.getUpNextQueueResponse, writer.uint32(234).fork()).join();
+    }
+    if (message.mediaLoginUrlResponse !== undefined) {
+      MediaLoginUrlResponse.encode(message.mediaLoginUrlResponse, writer.uint32(242).fork()).join();
+    }
     if (message.prepareMobileUploadResponse !== undefined) {
       PrepareMobileUploadResponse.encode(message.prepareMobileUploadResponse, writer.uint32(250).fork()).join();
     }
     if (message.putMobileUploadChunkResponse !== undefined) {
       PutMobileUploadChunkResponse.encode(message.putMobileUploadChunkResponse, writer.uint32(258).fork()).join();
+    }
+    if (message.gamepadConnectResponse !== undefined) {
+      GamepadConnectResponse.encode(message.gamepadConnectResponse, writer.uint32(274).fork()).join();
+    }
+    if (message.gamepadHeartbeat !== undefined) {
+      GamepadHeartbeat.encode(message.gamepadHeartbeat, writer.uint32(282).fork()).join();
+    }
+    if (message.gamepadRumble !== undefined) {
+      GamepadRumble.encode(message.gamepadRumble, writer.uint32(290).fork()).join();
+    }
+    if (message.appCatalogResponse !== undefined) {
+      AppCatalogResponse.encode(message.appCatalogResponse, writer.uint32(298).fork()).join();
+    }
+    if (message.appStatusesResponse !== undefined) {
+      AppStatusesResponse.encode(message.appStatusesResponse, writer.uint32(306).fork()).join();
     }
     return writer;
   },
@@ -9427,6 +11072,30 @@ export const Response: MessageFns<Response> = {
           message.bandwidthTestResponse = BandwidthTestResponse.decode(reader, reader.uint32());
           continue;
         }
+        case 26: {
+          if (tag !== 210) {
+            break;
+          }
+
+          message.mediaSearchResponse = MediaSearchResponse.decode(reader, reader.uint32());
+          continue;
+        }
+        case 29: {
+          if (tag !== 234) {
+            break;
+          }
+
+          message.getUpNextQueueResponse = GetUpNextQueueResponse.decode(reader, reader.uint32());
+          continue;
+        }
+        case 30: {
+          if (tag !== 242) {
+            break;
+          }
+
+          message.mediaLoginUrlResponse = MediaLoginUrlResponse.decode(reader, reader.uint32());
+          continue;
+        }
         case 31: {
           if (tag !== 250) {
             break;
@@ -9441,6 +11110,46 @@ export const Response: MessageFns<Response> = {
           }
 
           message.putMobileUploadChunkResponse = PutMobileUploadChunkResponse.decode(reader, reader.uint32());
+          continue;
+        }
+        case 34: {
+          if (tag !== 274) {
+            break;
+          }
+
+          message.gamepadConnectResponse = GamepadConnectResponse.decode(reader, reader.uint32());
+          continue;
+        }
+        case 35: {
+          if (tag !== 282) {
+            break;
+          }
+
+          message.gamepadHeartbeat = GamepadHeartbeat.decode(reader, reader.uint32());
+          continue;
+        }
+        case 36: {
+          if (tag !== 290) {
+            break;
+          }
+
+          message.gamepadRumble = GamepadRumble.decode(reader, reader.uint32());
+          continue;
+        }
+        case 37: {
+          if (tag !== 298) {
+            break;
+          }
+
+          message.appCatalogResponse = AppCatalogResponse.decode(reader, reader.uint32());
+          continue;
+        }
+        case 38: {
+          if (tag !== 306) {
+            break;
+          }
+
+          message.appStatusesResponse = AppStatusesResponse.decode(reader, reader.uint32());
           continue;
         }
       }
@@ -9499,11 +11208,31 @@ export const Response: MessageFns<Response> = {
       bandwidthTestResponse: isSet(object.bandwidthTestResponse)
         ? BandwidthTestResponse.fromJSON(object.bandwidthTestResponse)
         : undefined,
+      mediaSearchResponse: isSet(object.mediaSearchResponse)
+        ? MediaSearchResponse.fromJSON(object.mediaSearchResponse)
+        : undefined,
+      getUpNextQueueResponse: isSet(object.getUpNextQueueResponse)
+        ? GetUpNextQueueResponse.fromJSON(object.getUpNextQueueResponse)
+        : undefined,
+      mediaLoginUrlResponse: isSet(object.mediaLoginUrlResponse)
+        ? MediaLoginUrlResponse.fromJSON(object.mediaLoginUrlResponse)
+        : undefined,
       prepareMobileUploadResponse: isSet(object.prepareMobileUploadResponse)
         ? PrepareMobileUploadResponse.fromJSON(object.prepareMobileUploadResponse)
         : undefined,
       putMobileUploadChunkResponse: isSet(object.putMobileUploadChunkResponse)
         ? PutMobileUploadChunkResponse.fromJSON(object.putMobileUploadChunkResponse)
+        : undefined,
+      gamepadConnectResponse: isSet(object.gamepadConnectResponse)
+        ? GamepadConnectResponse.fromJSON(object.gamepadConnectResponse)
+        : undefined,
+      gamepadHeartbeat: isSet(object.gamepadHeartbeat) ? GamepadHeartbeat.fromJSON(object.gamepadHeartbeat) : undefined,
+      gamepadRumble: isSet(object.gamepadRumble) ? GamepadRumble.fromJSON(object.gamepadRumble) : undefined,
+      appCatalogResponse: isSet(object.appCatalogResponse)
+        ? AppCatalogResponse.fromJSON(object.appCatalogResponse)
+        : undefined,
+      appStatusesResponse: isSet(object.appStatusesResponse)
+        ? AppStatusesResponse.fromJSON(object.appStatusesResponse)
         : undefined,
     };
   },
@@ -9575,11 +11304,35 @@ export const Response: MessageFns<Response> = {
     if (message.bandwidthTestResponse !== undefined) {
       obj.bandwidthTestResponse = BandwidthTestResponse.toJSON(message.bandwidthTestResponse);
     }
+    if (message.mediaSearchResponse !== undefined) {
+      obj.mediaSearchResponse = MediaSearchResponse.toJSON(message.mediaSearchResponse);
+    }
+    if (message.getUpNextQueueResponse !== undefined) {
+      obj.getUpNextQueueResponse = GetUpNextQueueResponse.toJSON(message.getUpNextQueueResponse);
+    }
+    if (message.mediaLoginUrlResponse !== undefined) {
+      obj.mediaLoginUrlResponse = MediaLoginUrlResponse.toJSON(message.mediaLoginUrlResponse);
+    }
     if (message.prepareMobileUploadResponse !== undefined) {
       obj.prepareMobileUploadResponse = PrepareMobileUploadResponse.toJSON(message.prepareMobileUploadResponse);
     }
     if (message.putMobileUploadChunkResponse !== undefined) {
       obj.putMobileUploadChunkResponse = PutMobileUploadChunkResponse.toJSON(message.putMobileUploadChunkResponse);
+    }
+    if (message.gamepadConnectResponse !== undefined) {
+      obj.gamepadConnectResponse = GamepadConnectResponse.toJSON(message.gamepadConnectResponse);
+    }
+    if (message.gamepadHeartbeat !== undefined) {
+      obj.gamepadHeartbeat = GamepadHeartbeat.toJSON(message.gamepadHeartbeat);
+    }
+    if (message.gamepadRumble !== undefined) {
+      obj.gamepadRumble = GamepadRumble.toJSON(message.gamepadRumble);
+    }
+    if (message.appCatalogResponse !== undefined) {
+      obj.appCatalogResponse = AppCatalogResponse.toJSON(message.appCatalogResponse);
+    }
+    if (message.appStatusesResponse !== undefined) {
+      obj.appStatusesResponse = AppStatusesResponse.toJSON(message.appStatusesResponse);
     }
     return obj;
   },
@@ -9656,6 +11409,17 @@ export const Response: MessageFns<Response> = {
       (object.bandwidthTestResponse !== undefined && object.bandwidthTestResponse !== null)
         ? BandwidthTestResponse.fromPartial(object.bandwidthTestResponse)
         : undefined;
+    message.mediaSearchResponse = (object.mediaSearchResponse !== undefined && object.mediaSearchResponse !== null)
+      ? MediaSearchResponse.fromPartial(object.mediaSearchResponse)
+      : undefined;
+    message.getUpNextQueueResponse =
+      (object.getUpNextQueueResponse !== undefined && object.getUpNextQueueResponse !== null)
+        ? GetUpNextQueueResponse.fromPartial(object.getUpNextQueueResponse)
+        : undefined;
+    message.mediaLoginUrlResponse =
+      (object.mediaLoginUrlResponse !== undefined && object.mediaLoginUrlResponse !== null)
+        ? MediaLoginUrlResponse.fromPartial(object.mediaLoginUrlResponse)
+        : undefined;
     message.prepareMobileUploadResponse =
       (object.prepareMobileUploadResponse !== undefined && object.prepareMobileUploadResponse !== null)
         ? PrepareMobileUploadResponse.fromPartial(object.prepareMobileUploadResponse)
@@ -9664,6 +11428,22 @@ export const Response: MessageFns<Response> = {
       (object.putMobileUploadChunkResponse !== undefined && object.putMobileUploadChunkResponse !== null)
         ? PutMobileUploadChunkResponse.fromPartial(object.putMobileUploadChunkResponse)
         : undefined;
+    message.gamepadConnectResponse =
+      (object.gamepadConnectResponse !== undefined && object.gamepadConnectResponse !== null)
+        ? GamepadConnectResponse.fromPartial(object.gamepadConnectResponse)
+        : undefined;
+    message.gamepadHeartbeat = (object.gamepadHeartbeat !== undefined && object.gamepadHeartbeat !== null)
+      ? GamepadHeartbeat.fromPartial(object.gamepadHeartbeat)
+      : undefined;
+    message.gamepadRumble = (object.gamepadRumble !== undefined && object.gamepadRumble !== null)
+      ? GamepadRumble.fromPartial(object.gamepadRumble)
+      : undefined;
+    message.appCatalogResponse = (object.appCatalogResponse !== undefined && object.appCatalogResponse !== null)
+      ? AppCatalogResponse.fromPartial(object.appCatalogResponse)
+      : undefined;
+    message.appStatusesResponse = (object.appStatusesResponse !== undefined && object.appStatusesResponse !== null)
+      ? AppStatusesResponse.fromPartial(object.appStatusesResponse)
+      : undefined;
     return message;
   },
 };
@@ -16731,8 +18511,15 @@ function createBaseVehicleDataSubscription(): VehicleDataSubscription {
     alertStateMaxUpdateRateMs: 0,
     suspensionStateMaxUpdateRateMs: 0,
     childPresenceDetectionStateMaxUpdateRateMs: 0,
+    mediaNowPlayingStateMaxUpdateRateMs: 0,
+    mediaPlaybackProgressMaxUpdateRateMs: 0,
+    mediaVolumeStateMaxUpdateRateMs: 0,
+    mediaAuthorizationStateMaxUpdateRateMs: 0,
     displayStateMaxUpdateRateMs: 0,
+    mediaLoginStateMaxUpdateRateMs: 0,
     keepOnAccessoryPortsStateMaxUpdateRateMs: 0,
+    arcadeStateMaxUpdateRateMs: 0,
+    mobileAppNotifyStateMaxUpdateRateMs: 0,
   };
 }
 
@@ -16789,11 +18576,32 @@ export const VehicleDataSubscription: MessageFns<VehicleDataSubscription> = {
     if (message.childPresenceDetectionStateMaxUpdateRateMs !== 0) {
       writer.uint32(152).int32(message.childPresenceDetectionStateMaxUpdateRateMs);
     }
+    if (message.mediaNowPlayingStateMaxUpdateRateMs !== 0) {
+      writer.uint32(184).int32(message.mediaNowPlayingStateMaxUpdateRateMs);
+    }
+    if (message.mediaPlaybackProgressMaxUpdateRateMs !== 0) {
+      writer.uint32(192).int32(message.mediaPlaybackProgressMaxUpdateRateMs);
+    }
+    if (message.mediaVolumeStateMaxUpdateRateMs !== 0) {
+      writer.uint32(200).int32(message.mediaVolumeStateMaxUpdateRateMs);
+    }
+    if (message.mediaAuthorizationStateMaxUpdateRateMs !== 0) {
+      writer.uint32(208).int32(message.mediaAuthorizationStateMaxUpdateRateMs);
+    }
     if (message.displayStateMaxUpdateRateMs !== 0) {
       writer.uint32(224).int32(message.displayStateMaxUpdateRateMs);
     }
+    if (message.mediaLoginStateMaxUpdateRateMs !== 0) {
+      writer.uint32(240).int32(message.mediaLoginStateMaxUpdateRateMs);
+    }
     if (message.keepOnAccessoryPortsStateMaxUpdateRateMs !== 0) {
       writer.uint32(248).int32(message.keepOnAccessoryPortsStateMaxUpdateRateMs);
+    }
+    if (message.arcadeStateMaxUpdateRateMs !== 0) {
+      writer.uint32(256).int32(message.arcadeStateMaxUpdateRateMs);
+    }
+    if (message.mobileAppNotifyStateMaxUpdateRateMs !== 0) {
+      writer.uint32(264).int32(message.mobileAppNotifyStateMaxUpdateRateMs);
     }
     return writer;
   },
@@ -16941,6 +18749,38 @@ export const VehicleDataSubscription: MessageFns<VehicleDataSubscription> = {
           message.childPresenceDetectionStateMaxUpdateRateMs = reader.int32();
           continue;
         }
+        case 23: {
+          if (tag !== 184) {
+            break;
+          }
+
+          message.mediaNowPlayingStateMaxUpdateRateMs = reader.int32();
+          continue;
+        }
+        case 24: {
+          if (tag !== 192) {
+            break;
+          }
+
+          message.mediaPlaybackProgressMaxUpdateRateMs = reader.int32();
+          continue;
+        }
+        case 25: {
+          if (tag !== 200) {
+            break;
+          }
+
+          message.mediaVolumeStateMaxUpdateRateMs = reader.int32();
+          continue;
+        }
+        case 26: {
+          if (tag !== 208) {
+            break;
+          }
+
+          message.mediaAuthorizationStateMaxUpdateRateMs = reader.int32();
+          continue;
+        }
         case 28: {
           if (tag !== 224) {
             break;
@@ -16949,12 +18789,36 @@ export const VehicleDataSubscription: MessageFns<VehicleDataSubscription> = {
           message.displayStateMaxUpdateRateMs = reader.int32();
           continue;
         }
+        case 30: {
+          if (tag !== 240) {
+            break;
+          }
+
+          message.mediaLoginStateMaxUpdateRateMs = reader.int32();
+          continue;
+        }
         case 31: {
           if (tag !== 248) {
             break;
           }
 
           message.keepOnAccessoryPortsStateMaxUpdateRateMs = reader.int32();
+          continue;
+        }
+        case 32: {
+          if (tag !== 256) {
+            break;
+          }
+
+          message.arcadeStateMaxUpdateRateMs = reader.int32();
+          continue;
+        }
+        case 33: {
+          if (tag !== 264) {
+            break;
+          }
+
+          message.mobileAppNotifyStateMaxUpdateRateMs = reader.int32();
           continue;
         }
       }
@@ -17015,11 +18879,32 @@ export const VehicleDataSubscription: MessageFns<VehicleDataSubscription> = {
       childPresenceDetectionStateMaxUpdateRateMs: isSet(object.childPresenceDetectionStateMaxUpdateRateMs)
         ? globalThis.Number(object.childPresenceDetectionStateMaxUpdateRateMs)
         : 0,
+      mediaNowPlayingStateMaxUpdateRateMs: isSet(object.mediaNowPlayingStateMaxUpdateRateMs)
+        ? globalThis.Number(object.mediaNowPlayingStateMaxUpdateRateMs)
+        : 0,
+      mediaPlaybackProgressMaxUpdateRateMs: isSet(object.mediaPlaybackProgressMaxUpdateRateMs)
+        ? globalThis.Number(object.mediaPlaybackProgressMaxUpdateRateMs)
+        : 0,
+      mediaVolumeStateMaxUpdateRateMs: isSet(object.mediaVolumeStateMaxUpdateRateMs)
+        ? globalThis.Number(object.mediaVolumeStateMaxUpdateRateMs)
+        : 0,
+      mediaAuthorizationStateMaxUpdateRateMs: isSet(object.mediaAuthorizationStateMaxUpdateRateMs)
+        ? globalThis.Number(object.mediaAuthorizationStateMaxUpdateRateMs)
+        : 0,
       displayStateMaxUpdateRateMs: isSet(object.displayStateMaxUpdateRateMs)
         ? globalThis.Number(object.displayStateMaxUpdateRateMs)
         : 0,
+      mediaLoginStateMaxUpdateRateMs: isSet(object.mediaLoginStateMaxUpdateRateMs)
+        ? globalThis.Number(object.mediaLoginStateMaxUpdateRateMs)
+        : 0,
       keepOnAccessoryPortsStateMaxUpdateRateMs: isSet(object.keepOnAccessoryPortsStateMaxUpdateRateMs)
         ? globalThis.Number(object.keepOnAccessoryPortsStateMaxUpdateRateMs)
+        : 0,
+      arcadeStateMaxUpdateRateMs: isSet(object.arcadeStateMaxUpdateRateMs)
+        ? globalThis.Number(object.arcadeStateMaxUpdateRateMs)
+        : 0,
+      mobileAppNotifyStateMaxUpdateRateMs: isSet(object.mobileAppNotifyStateMaxUpdateRateMs)
+        ? globalThis.Number(object.mobileAppNotifyStateMaxUpdateRateMs)
         : 0,
     };
   },
@@ -17077,11 +18962,32 @@ export const VehicleDataSubscription: MessageFns<VehicleDataSubscription> = {
     if (message.childPresenceDetectionStateMaxUpdateRateMs !== undefined) {
       obj.childPresenceDetectionStateMaxUpdateRateMs = Math.round(message.childPresenceDetectionStateMaxUpdateRateMs);
     }
+    if (message.mediaNowPlayingStateMaxUpdateRateMs !== undefined) {
+      obj.mediaNowPlayingStateMaxUpdateRateMs = Math.round(message.mediaNowPlayingStateMaxUpdateRateMs);
+    }
+    if (message.mediaPlaybackProgressMaxUpdateRateMs !== undefined) {
+      obj.mediaPlaybackProgressMaxUpdateRateMs = Math.round(message.mediaPlaybackProgressMaxUpdateRateMs);
+    }
+    if (message.mediaVolumeStateMaxUpdateRateMs !== undefined) {
+      obj.mediaVolumeStateMaxUpdateRateMs = Math.round(message.mediaVolumeStateMaxUpdateRateMs);
+    }
+    if (message.mediaAuthorizationStateMaxUpdateRateMs !== undefined) {
+      obj.mediaAuthorizationStateMaxUpdateRateMs = Math.round(message.mediaAuthorizationStateMaxUpdateRateMs);
+    }
     if (message.displayStateMaxUpdateRateMs !== undefined) {
       obj.displayStateMaxUpdateRateMs = Math.round(message.displayStateMaxUpdateRateMs);
     }
+    if (message.mediaLoginStateMaxUpdateRateMs !== undefined) {
+      obj.mediaLoginStateMaxUpdateRateMs = Math.round(message.mediaLoginStateMaxUpdateRateMs);
+    }
     if (message.keepOnAccessoryPortsStateMaxUpdateRateMs !== undefined) {
       obj.keepOnAccessoryPortsStateMaxUpdateRateMs = Math.round(message.keepOnAccessoryPortsStateMaxUpdateRateMs);
+    }
+    if (message.arcadeStateMaxUpdateRateMs !== undefined) {
+      obj.arcadeStateMaxUpdateRateMs = Math.round(message.arcadeStateMaxUpdateRateMs);
+    }
+    if (message.mobileAppNotifyStateMaxUpdateRateMs !== undefined) {
+      obj.mobileAppNotifyStateMaxUpdateRateMs = Math.round(message.mobileAppNotifyStateMaxUpdateRateMs);
     }
     return obj;
   },
@@ -17110,8 +19016,15 @@ export const VehicleDataSubscription: MessageFns<VehicleDataSubscription> = {
     message.alertStateMaxUpdateRateMs = object.alertStateMaxUpdateRateMs ?? 0;
     message.suspensionStateMaxUpdateRateMs = object.suspensionStateMaxUpdateRateMs ?? 0;
     message.childPresenceDetectionStateMaxUpdateRateMs = object.childPresenceDetectionStateMaxUpdateRateMs ?? 0;
+    message.mediaNowPlayingStateMaxUpdateRateMs = object.mediaNowPlayingStateMaxUpdateRateMs ?? 0;
+    message.mediaPlaybackProgressMaxUpdateRateMs = object.mediaPlaybackProgressMaxUpdateRateMs ?? 0;
+    message.mediaVolumeStateMaxUpdateRateMs = object.mediaVolumeStateMaxUpdateRateMs ?? 0;
+    message.mediaAuthorizationStateMaxUpdateRateMs = object.mediaAuthorizationStateMaxUpdateRateMs ?? 0;
     message.displayStateMaxUpdateRateMs = object.displayStateMaxUpdateRateMs ?? 0;
+    message.mediaLoginStateMaxUpdateRateMs = object.mediaLoginStateMaxUpdateRateMs ?? 0;
     message.keepOnAccessoryPortsStateMaxUpdateRateMs = object.keepOnAccessoryPortsStateMaxUpdateRateMs ?? 0;
+    message.arcadeStateMaxUpdateRateMs = object.arcadeStateMaxUpdateRateMs ?? 0;
+    message.mobileAppNotifyStateMaxUpdateRateMs = object.mobileAppNotifyStateMaxUpdateRateMs ?? 0;
     return message;
   },
 };
@@ -17195,7 +19108,14 @@ function createBaseVehicleDataAck(): VehicleDataAck {
     preconditioningScheduleStateTimestamp: undefined,
     alertStateTimestamp: undefined,
     suspensionStateTimestamp: undefined,
+    mediaNowPlayingStateTimestamp: undefined,
+    mediaPlaybackProgressTimestamp: undefined,
+    mediaVolumeStateTimestamp: undefined,
+    mediaAuthorizationStateTimestamp: undefined,
     displayStateTimestamp: undefined,
+    mediaLoginStateTimestamp: undefined,
+    arcadeStateTimestamp: undefined,
+    mobileAppNotifyStateTimestamp: undefined,
     decryptionErrorField: [],
   };
 }
@@ -17241,8 +19161,29 @@ export const VehicleDataAck: MessageFns<VehicleDataAck> = {
     if (message.suspensionStateTimestamp !== undefined) {
       Timestamp.encode(toTimestamp(message.suspensionStateTimestamp), writer.uint32(122).fork()).join();
     }
+    if (message.mediaNowPlayingStateTimestamp !== undefined) {
+      Timestamp.encode(toTimestamp(message.mediaNowPlayingStateTimestamp), writer.uint32(154).fork()).join();
+    }
+    if (message.mediaPlaybackProgressTimestamp !== undefined) {
+      Timestamp.encode(toTimestamp(message.mediaPlaybackProgressTimestamp), writer.uint32(162).fork()).join();
+    }
+    if (message.mediaVolumeStateTimestamp !== undefined) {
+      Timestamp.encode(toTimestamp(message.mediaVolumeStateTimestamp), writer.uint32(170).fork()).join();
+    }
+    if (message.mediaAuthorizationStateTimestamp !== undefined) {
+      Timestamp.encode(toTimestamp(message.mediaAuthorizationStateTimestamp), writer.uint32(178).fork()).join();
+    }
     if (message.displayStateTimestamp !== undefined) {
       Timestamp.encode(toTimestamp(message.displayStateTimestamp), writer.uint32(194).fork()).join();
+    }
+    if (message.mediaLoginStateTimestamp !== undefined) {
+      Timestamp.encode(toTimestamp(message.mediaLoginStateTimestamp), writer.uint32(210).fork()).join();
+    }
+    if (message.arcadeStateTimestamp !== undefined) {
+      Timestamp.encode(toTimestamp(message.arcadeStateTimestamp), writer.uint32(218).fork()).join();
+    }
+    if (message.mobileAppNotifyStateTimestamp !== undefined) {
+      Timestamp.encode(toTimestamp(message.mobileAppNotifyStateTimestamp), writer.uint32(226).fork()).join();
     }
     writer.uint32(82).fork();
     for (const v of message.decryptionErrorField) {
@@ -17363,12 +19304,68 @@ export const VehicleDataAck: MessageFns<VehicleDataAck> = {
           message.suspensionStateTimestamp = fromTimestamp(Timestamp.decode(reader, reader.uint32()));
           continue;
         }
+        case 19: {
+          if (tag !== 154) {
+            break;
+          }
+
+          message.mediaNowPlayingStateTimestamp = fromTimestamp(Timestamp.decode(reader, reader.uint32()));
+          continue;
+        }
+        case 20: {
+          if (tag !== 162) {
+            break;
+          }
+
+          message.mediaPlaybackProgressTimestamp = fromTimestamp(Timestamp.decode(reader, reader.uint32()));
+          continue;
+        }
+        case 21: {
+          if (tag !== 170) {
+            break;
+          }
+
+          message.mediaVolumeStateTimestamp = fromTimestamp(Timestamp.decode(reader, reader.uint32()));
+          continue;
+        }
+        case 22: {
+          if (tag !== 178) {
+            break;
+          }
+
+          message.mediaAuthorizationStateTimestamp = fromTimestamp(Timestamp.decode(reader, reader.uint32()));
+          continue;
+        }
         case 24: {
           if (tag !== 194) {
             break;
           }
 
           message.displayStateTimestamp = fromTimestamp(Timestamp.decode(reader, reader.uint32()));
+          continue;
+        }
+        case 26: {
+          if (tag !== 210) {
+            break;
+          }
+
+          message.mediaLoginStateTimestamp = fromTimestamp(Timestamp.decode(reader, reader.uint32()));
+          continue;
+        }
+        case 27: {
+          if (tag !== 218) {
+            break;
+          }
+
+          message.arcadeStateTimestamp = fromTimestamp(Timestamp.decode(reader, reader.uint32()));
+          continue;
+        }
+        case 28: {
+          if (tag !== 226) {
+            break;
+          }
+
+          message.mobileAppNotifyStateTimestamp = fromTimestamp(Timestamp.decode(reader, reader.uint32()));
           continue;
         }
         case 10: {
@@ -17439,8 +19436,29 @@ export const VehicleDataAck: MessageFns<VehicleDataAck> = {
       suspensionStateTimestamp: isSet(object.suspensionStateTimestamp)
         ? fromJsonTimestamp(object.suspensionStateTimestamp)
         : undefined,
+      mediaNowPlayingStateTimestamp: isSet(object.mediaNowPlayingStateTimestamp)
+        ? fromJsonTimestamp(object.mediaNowPlayingStateTimestamp)
+        : undefined,
+      mediaPlaybackProgressTimestamp: isSet(object.mediaPlaybackProgressTimestamp)
+        ? fromJsonTimestamp(object.mediaPlaybackProgressTimestamp)
+        : undefined,
+      mediaVolumeStateTimestamp: isSet(object.mediaVolumeStateTimestamp)
+        ? fromJsonTimestamp(object.mediaVolumeStateTimestamp)
+        : undefined,
+      mediaAuthorizationStateTimestamp: isSet(object.mediaAuthorizationStateTimestamp)
+        ? fromJsonTimestamp(object.mediaAuthorizationStateTimestamp)
+        : undefined,
       displayStateTimestamp: isSet(object.displayStateTimestamp)
         ? fromJsonTimestamp(object.displayStateTimestamp)
+        : undefined,
+      mediaLoginStateTimestamp: isSet(object.mediaLoginStateTimestamp)
+        ? fromJsonTimestamp(object.mediaLoginStateTimestamp)
+        : undefined,
+      arcadeStateTimestamp: isSet(object.arcadeStateTimestamp)
+        ? fromJsonTimestamp(object.arcadeStateTimestamp)
+        : undefined,
+      mobileAppNotifyStateTimestamp: isSet(object.mobileAppNotifyStateTimestamp)
+        ? fromJsonTimestamp(object.mobileAppNotifyStateTimestamp)
         : undefined,
       decryptionErrorField: globalThis.Array.isArray(object?.decryptionErrorField)
         ? object.decryptionErrorField.map((e: any) => globalThis.Number(e))
@@ -17489,8 +19507,29 @@ export const VehicleDataAck: MessageFns<VehicleDataAck> = {
     if (message.suspensionStateTimestamp !== undefined) {
       obj.suspensionStateTimestamp = message.suspensionStateTimestamp.toISOString();
     }
+    if (message.mediaNowPlayingStateTimestamp !== undefined) {
+      obj.mediaNowPlayingStateTimestamp = message.mediaNowPlayingStateTimestamp.toISOString();
+    }
+    if (message.mediaPlaybackProgressTimestamp !== undefined) {
+      obj.mediaPlaybackProgressTimestamp = message.mediaPlaybackProgressTimestamp.toISOString();
+    }
+    if (message.mediaVolumeStateTimestamp !== undefined) {
+      obj.mediaVolumeStateTimestamp = message.mediaVolumeStateTimestamp.toISOString();
+    }
+    if (message.mediaAuthorizationStateTimestamp !== undefined) {
+      obj.mediaAuthorizationStateTimestamp = message.mediaAuthorizationStateTimestamp.toISOString();
+    }
     if (message.displayStateTimestamp !== undefined) {
       obj.displayStateTimestamp = message.displayStateTimestamp.toISOString();
+    }
+    if (message.mediaLoginStateTimestamp !== undefined) {
+      obj.mediaLoginStateTimestamp = message.mediaLoginStateTimestamp.toISOString();
+    }
+    if (message.arcadeStateTimestamp !== undefined) {
+      obj.arcadeStateTimestamp = message.arcadeStateTimestamp.toISOString();
+    }
+    if (message.mobileAppNotifyStateTimestamp !== undefined) {
+      obj.mobileAppNotifyStateTimestamp = message.mobileAppNotifyStateTimestamp.toISOString();
     }
     if (message.decryptionErrorField?.length) {
       obj.decryptionErrorField = message.decryptionErrorField.map((e) => Math.round(e));
@@ -17516,7 +19555,14 @@ export const VehicleDataAck: MessageFns<VehicleDataAck> = {
     message.preconditioningScheduleStateTimestamp = object.preconditioningScheduleStateTimestamp ?? undefined;
     message.alertStateTimestamp = object.alertStateTimestamp ?? undefined;
     message.suspensionStateTimestamp = object.suspensionStateTimestamp ?? undefined;
+    message.mediaNowPlayingStateTimestamp = object.mediaNowPlayingStateTimestamp ?? undefined;
+    message.mediaPlaybackProgressTimestamp = object.mediaPlaybackProgressTimestamp ?? undefined;
+    message.mediaVolumeStateTimestamp = object.mediaVolumeStateTimestamp ?? undefined;
+    message.mediaAuthorizationStateTimestamp = object.mediaAuthorizationStateTimestamp ?? undefined;
     message.displayStateTimestamp = object.displayStateTimestamp ?? undefined;
+    message.mediaLoginStateTimestamp = object.mediaLoginStateTimestamp ?? undefined;
+    message.arcadeStateTimestamp = object.arcadeStateTimestamp ?? undefined;
+    message.mobileAppNotifyStateTimestamp = object.mobileAppNotifyStateTimestamp ?? undefined;
     message.decryptionErrorField = object.decryptionErrorField?.map((e) => e) || [];
     return message;
   },
@@ -24163,6 +26209,2510 @@ export const ManualPreconditioningAction: MessageFns<ManualPreconditioningAction
     const message = createBaseManualPreconditioningAction();
     message.start = (object.start !== undefined && object.start !== null) ? Void.fromPartial(object.start) : undefined;
     message.stop = (object.stop !== undefined && object.stop !== null) ? Void.fromPartial(object.stop) : undefined;
+    return message;
+  },
+};
+
+function createBaseGamepadInputAction(): GamepadInputAction {
+  return { field1: new Uint8Array(0), timestampMsDeprecated: 0 };
+}
+
+export const GamepadInputAction: MessageFns<GamepadInputAction> = {
+  encode(message: GamepadInputAction, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.field1.length !== 0) {
+      writer.uint32(10).bytes(message.field1);
+    }
+    if (message.timestampMsDeprecated !== 0) {
+      writer.uint32(16).uint64(message.timestampMsDeprecated);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): GamepadInputAction {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseGamepadInputAction();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 10) {
+            break;
+          }
+
+          message.field1 = reader.bytes();
+          continue;
+        }
+        case 2: {
+          if (tag !== 16) {
+            break;
+          }
+
+          message.timestampMsDeprecated = longToNumber(reader.uint64());
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+
+  fromJSON(object: any): GamepadInputAction {
+    return {
+      field1: isSet(object.field1) ? bytesFromBase64(object.field1) : new Uint8Array(0),
+      timestampMsDeprecated: isSet(object.timestampMsDeprecated) ? globalThis.Number(object.timestampMsDeprecated) : 0,
+    };
+  },
+
+  toJSON(message: GamepadInputAction): unknown {
+    const obj: any = {};
+    if (message.field1 !== undefined) {
+      obj.field1 = base64FromBytes(message.field1);
+    }
+    if (message.timestampMsDeprecated !== undefined) {
+      obj.timestampMsDeprecated = Math.round(message.timestampMsDeprecated);
+    }
+    return obj;
+  },
+
+  create<I extends Exact<DeepPartial<GamepadInputAction>, I>>(base?: I): GamepadInputAction {
+    return GamepadInputAction.fromPartial(base ?? ({} as any));
+  },
+  fromPartial<I extends Exact<DeepPartial<GamepadInputAction>, I>>(object: I): GamepadInputAction {
+    const message = createBaseGamepadInputAction();
+    message.field1 = object.field1 ?? new Uint8Array(0);
+    message.timestampMsDeprecated = object.timestampMsDeprecated ?? 0;
+    return message;
+  },
+};
+
+function createBaseGamepadConnectAction(): GamepadConnectAction {
+  return { field1: false };
+}
+
+export const GamepadConnectAction: MessageFns<GamepadConnectAction> = {
+  encode(message: GamepadConnectAction, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.field1 !== false) {
+      writer.uint32(8).bool(message.field1);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): GamepadConnectAction {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseGamepadConnectAction();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 8) {
+            break;
+          }
+
+          message.field1 = reader.bool();
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+
+  fromJSON(object: any): GamepadConnectAction {
+    return { field1: isSet(object.field1) ? globalThis.Boolean(object.field1) : false };
+  },
+
+  toJSON(message: GamepadConnectAction): unknown {
+    const obj: any = {};
+    if (message.field1 !== undefined) {
+      obj.field1 = message.field1;
+    }
+    return obj;
+  },
+
+  create<I extends Exact<DeepPartial<GamepadConnectAction>, I>>(base?: I): GamepadConnectAction {
+    return GamepadConnectAction.fromPartial(base ?? ({} as any));
+  },
+  fromPartial<I extends Exact<DeepPartial<GamepadConnectAction>, I>>(object: I): GamepadConnectAction {
+    const message = createBaseGamepadConnectAction();
+    message.field1 = object.field1 ?? false;
+    return message;
+  },
+};
+
+function createBaseGamepadConnectResponse(): GamepadConnectResponse {
+  return { status: 0, playerIndex: 0, maxPlayers: 0 };
+}
+
+export const GamepadConnectResponse: MessageFns<GamepadConnectResponse> = {
+  encode(message: GamepadConnectResponse, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.status !== 0) {
+      writer.uint32(8).int32(message.status);
+    }
+    if (message.playerIndex !== 0) {
+      writer.uint32(16).uint32(message.playerIndex);
+    }
+    if (message.maxPlayers !== 0) {
+      writer.uint32(24).uint32(message.maxPlayers);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): GamepadConnectResponse {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseGamepadConnectResponse();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 8) {
+            break;
+          }
+
+          message.status = reader.int32() as any;
+          continue;
+        }
+        case 2: {
+          if (tag !== 16) {
+            break;
+          }
+
+          message.playerIndex = reader.uint32();
+          continue;
+        }
+        case 3: {
+          if (tag !== 24) {
+            break;
+          }
+
+          message.maxPlayers = reader.uint32();
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+
+  fromJSON(object: any): GamepadConnectResponse {
+    return {
+      status: isSet(object.status) ? gamepadConnectStatusFromJSON(object.status) : 0,
+      playerIndex: isSet(object.playerIndex) ? globalThis.Number(object.playerIndex) : 0,
+      maxPlayers: isSet(object.maxPlayers) ? globalThis.Number(object.maxPlayers) : 0,
+    };
+  },
+
+  toJSON(message: GamepadConnectResponse): unknown {
+    const obj: any = {};
+    if (message.status !== undefined) {
+      obj.status = gamepadConnectStatusToJSON(message.status);
+    }
+    if (message.playerIndex !== undefined) {
+      obj.playerIndex = Math.round(message.playerIndex);
+    }
+    if (message.maxPlayers !== undefined) {
+      obj.maxPlayers = Math.round(message.maxPlayers);
+    }
+    return obj;
+  },
+
+  create<I extends Exact<DeepPartial<GamepadConnectResponse>, I>>(base?: I): GamepadConnectResponse {
+    return GamepadConnectResponse.fromPartial(base ?? ({} as any));
+  },
+  fromPartial<I extends Exact<DeepPartial<GamepadConnectResponse>, I>>(object: I): GamepadConnectResponse {
+    const message = createBaseGamepadConnectResponse();
+    message.status = object.status ?? 0;
+    message.playerIndex = object.playerIndex ?? 0;
+    message.maxPlayers = object.maxPlayers ?? 0;
+    return message;
+  },
+};
+
+function createBaseGamepadHeartbeat(): GamepadHeartbeat {
+  return {
+    playerIndex: 0,
+    activePlayers: 0,
+    maxPlayers: 0,
+    lastSequence: 0,
+    framesReceived: 0,
+    framesDropped: 0,
+    activeGame: "",
+  };
+}
+
+export const GamepadHeartbeat: MessageFns<GamepadHeartbeat> = {
+  encode(message: GamepadHeartbeat, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.playerIndex !== 0) {
+      writer.uint32(8).uint32(message.playerIndex);
+    }
+    if (message.activePlayers !== 0) {
+      writer.uint32(16).uint32(message.activePlayers);
+    }
+    if (message.maxPlayers !== 0) {
+      writer.uint32(24).uint32(message.maxPlayers);
+    }
+    if (message.lastSequence !== 0) {
+      writer.uint32(32).uint32(message.lastSequence);
+    }
+    if (message.framesReceived !== 0) {
+      writer.uint32(40).uint32(message.framesReceived);
+    }
+    if (message.framesDropped !== 0) {
+      writer.uint32(48).uint32(message.framesDropped);
+    }
+    if (message.activeGame !== "") {
+      writer.uint32(58).string(message.activeGame);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): GamepadHeartbeat {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseGamepadHeartbeat();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 8) {
+            break;
+          }
+
+          message.playerIndex = reader.uint32();
+          continue;
+        }
+        case 2: {
+          if (tag !== 16) {
+            break;
+          }
+
+          message.activePlayers = reader.uint32();
+          continue;
+        }
+        case 3: {
+          if (tag !== 24) {
+            break;
+          }
+
+          message.maxPlayers = reader.uint32();
+          continue;
+        }
+        case 4: {
+          if (tag !== 32) {
+            break;
+          }
+
+          message.lastSequence = reader.uint32();
+          continue;
+        }
+        case 5: {
+          if (tag !== 40) {
+            break;
+          }
+
+          message.framesReceived = reader.uint32();
+          continue;
+        }
+        case 6: {
+          if (tag !== 48) {
+            break;
+          }
+
+          message.framesDropped = reader.uint32();
+          continue;
+        }
+        case 7: {
+          if (tag !== 58) {
+            break;
+          }
+
+          message.activeGame = reader.string();
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+
+  fromJSON(object: any): GamepadHeartbeat {
+    return {
+      playerIndex: isSet(object.playerIndex) ? globalThis.Number(object.playerIndex) : 0,
+      activePlayers: isSet(object.activePlayers) ? globalThis.Number(object.activePlayers) : 0,
+      maxPlayers: isSet(object.maxPlayers) ? globalThis.Number(object.maxPlayers) : 0,
+      lastSequence: isSet(object.lastSequence) ? globalThis.Number(object.lastSequence) : 0,
+      framesReceived: isSet(object.framesReceived) ? globalThis.Number(object.framesReceived) : 0,
+      framesDropped: isSet(object.framesDropped) ? globalThis.Number(object.framesDropped) : 0,
+      activeGame: isSet(object.activeGame) ? globalThis.String(object.activeGame) : "",
+    };
+  },
+
+  toJSON(message: GamepadHeartbeat): unknown {
+    const obj: any = {};
+    if (message.playerIndex !== undefined) {
+      obj.playerIndex = Math.round(message.playerIndex);
+    }
+    if (message.activePlayers !== undefined) {
+      obj.activePlayers = Math.round(message.activePlayers);
+    }
+    if (message.maxPlayers !== undefined) {
+      obj.maxPlayers = Math.round(message.maxPlayers);
+    }
+    if (message.lastSequence !== undefined) {
+      obj.lastSequence = Math.round(message.lastSequence);
+    }
+    if (message.framesReceived !== undefined) {
+      obj.framesReceived = Math.round(message.framesReceived);
+    }
+    if (message.framesDropped !== undefined) {
+      obj.framesDropped = Math.round(message.framesDropped);
+    }
+    if (message.activeGame !== undefined) {
+      obj.activeGame = message.activeGame;
+    }
+    return obj;
+  },
+
+  create<I extends Exact<DeepPartial<GamepadHeartbeat>, I>>(base?: I): GamepadHeartbeat {
+    return GamepadHeartbeat.fromPartial(base ?? ({} as any));
+  },
+  fromPartial<I extends Exact<DeepPartial<GamepadHeartbeat>, I>>(object: I): GamepadHeartbeat {
+    const message = createBaseGamepadHeartbeat();
+    message.playerIndex = object.playerIndex ?? 0;
+    message.activePlayers = object.activePlayers ?? 0;
+    message.maxPlayers = object.maxPlayers ?? 0;
+    message.lastSequence = object.lastSequence ?? 0;
+    message.framesReceived = object.framesReceived ?? 0;
+    message.framesDropped = object.framesDropped ?? 0;
+    message.activeGame = object.activeGame ?? "";
+    return message;
+  },
+};
+
+function createBaseGamepadRumble(): GamepadRumble {
+  return { strongMagnitude: 0, weakMagnitude: 0, durationMs: 0 };
+}
+
+export const GamepadRumble: MessageFns<GamepadRumble> = {
+  encode(message: GamepadRumble, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.strongMagnitude !== 0) {
+      writer.uint32(8).uint32(message.strongMagnitude);
+    }
+    if (message.weakMagnitude !== 0) {
+      writer.uint32(16).uint32(message.weakMagnitude);
+    }
+    if (message.durationMs !== 0) {
+      writer.uint32(24).uint32(message.durationMs);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): GamepadRumble {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseGamepadRumble();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 8) {
+            break;
+          }
+
+          message.strongMagnitude = reader.uint32();
+          continue;
+        }
+        case 2: {
+          if (tag !== 16) {
+            break;
+          }
+
+          message.weakMagnitude = reader.uint32();
+          continue;
+        }
+        case 3: {
+          if (tag !== 24) {
+            break;
+          }
+
+          message.durationMs = reader.uint32();
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+
+  fromJSON(object: any): GamepadRumble {
+    return {
+      strongMagnitude: isSet(object.strongMagnitude) ? globalThis.Number(object.strongMagnitude) : 0,
+      weakMagnitude: isSet(object.weakMagnitude) ? globalThis.Number(object.weakMagnitude) : 0,
+      durationMs: isSet(object.durationMs) ? globalThis.Number(object.durationMs) : 0,
+    };
+  },
+
+  toJSON(message: GamepadRumble): unknown {
+    const obj: any = {};
+    if (message.strongMagnitude !== undefined) {
+      obj.strongMagnitude = Math.round(message.strongMagnitude);
+    }
+    if (message.weakMagnitude !== undefined) {
+      obj.weakMagnitude = Math.round(message.weakMagnitude);
+    }
+    if (message.durationMs !== undefined) {
+      obj.durationMs = Math.round(message.durationMs);
+    }
+    return obj;
+  },
+
+  create<I extends Exact<DeepPartial<GamepadRumble>, I>>(base?: I): GamepadRumble {
+    return GamepadRumble.fromPartial(base ?? ({} as any));
+  },
+  fromPartial<I extends Exact<DeepPartial<GamepadRumble>, I>>(object: I): GamepadRumble {
+    const message = createBaseGamepadRumble();
+    message.strongMagnitude = object.strongMagnitude ?? 0;
+    message.weakMagnitude = object.weakMagnitude ?? 0;
+    message.durationMs = object.durationMs ?? 0;
+    return message;
+  },
+};
+
+function createBaseLaunchAppAction(): LaunchAppAction {
+  return { appName: "" };
+}
+
+export const LaunchAppAction: MessageFns<LaunchAppAction> = {
+  encode(message: LaunchAppAction, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.appName !== "") {
+      writer.uint32(10).string(message.appName);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): LaunchAppAction {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseLaunchAppAction();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 10) {
+            break;
+          }
+
+          message.appName = reader.string();
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+
+  fromJSON(object: any): LaunchAppAction {
+    return { appName: isSet(object.appName) ? globalThis.String(object.appName) : "" };
+  },
+
+  toJSON(message: LaunchAppAction): unknown {
+    const obj: any = {};
+    if (message.appName !== undefined) {
+      obj.appName = message.appName;
+    }
+    return obj;
+  },
+
+  create<I extends Exact<DeepPartial<LaunchAppAction>, I>>(base?: I): LaunchAppAction {
+    return LaunchAppAction.fromPartial(base ?? ({} as any));
+  },
+  fromPartial<I extends Exact<DeepPartial<LaunchAppAction>, I>>(object: I): LaunchAppAction {
+    const message = createBaseLaunchAppAction();
+    message.appName = object.appName ?? "";
+    return message;
+  },
+};
+
+function createBaseGetAppCatalogAction(): GetAppCatalogAction {
+  return {};
+}
+
+export const GetAppCatalogAction: MessageFns<GetAppCatalogAction> = {
+  encode(_: GetAppCatalogAction, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): GetAppCatalogAction {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseGetAppCatalogAction();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+
+  fromJSON(_: any): GetAppCatalogAction {
+    return {};
+  },
+
+  toJSON(_: GetAppCatalogAction): unknown {
+    const obj: any = {};
+    return obj;
+  },
+
+  create<I extends Exact<DeepPartial<GetAppCatalogAction>, I>>(base?: I): GetAppCatalogAction {
+    return GetAppCatalogAction.fromPartial(base ?? ({} as any));
+  },
+  fromPartial<I extends Exact<DeepPartial<GetAppCatalogAction>, I>>(_: I): GetAppCatalogAction {
+    const message = createBaseGetAppCatalogAction();
+    return message;
+  },
+};
+
+function createBaseGetAppStatusesAction(): GetAppStatusesAction {
+  return {};
+}
+
+export const GetAppStatusesAction: MessageFns<GetAppStatusesAction> = {
+  encode(_: GetAppStatusesAction, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): GetAppStatusesAction {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseGetAppStatusesAction();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+
+  fromJSON(_: any): GetAppStatusesAction {
+    return {};
+  },
+
+  toJSON(_: GetAppStatusesAction): unknown {
+    const obj: any = {};
+    return obj;
+  },
+
+  create<I extends Exact<DeepPartial<GetAppStatusesAction>, I>>(base?: I): GetAppStatusesAction {
+    return GetAppStatusesAction.fromPartial(base ?? ({} as any));
+  },
+  fromPartial<I extends Exact<DeepPartial<GetAppStatusesAction>, I>>(_: I): GetAppStatusesAction {
+    const message = createBaseGetAppStatusesAction();
+    return message;
+  },
+};
+
+function createBaseAppCatalogEntry(): AppCatalogEntry {
+  return { field1: "", field2: "", kind: 0, showInLauncher: false, field5: "", numPlayers: "", controls: [] };
+}
+
+export const AppCatalogEntry: MessageFns<AppCatalogEntry> = {
+  encode(message: AppCatalogEntry, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.field1 !== "") {
+      writer.uint32(10).string(message.field1);
+    }
+    if (message.field2 !== "") {
+      writer.uint32(18).string(message.field2);
+    }
+    if (message.kind !== 0) {
+      writer.uint32(24).int32(message.kind);
+    }
+    if (message.showInLauncher !== false) {
+      writer.uint32(32).bool(message.showInLauncher);
+    }
+    if (message.field5 !== "") {
+      writer.uint32(42).string(message.field5);
+    }
+    if (message.numPlayers !== "") {
+      writer.uint32(50).string(message.numPlayers);
+    }
+    writer.uint32(58).fork();
+    for (const v of message.controls) {
+      writer.int32(v);
+    }
+    writer.join();
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): AppCatalogEntry {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseAppCatalogEntry();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 10) {
+            break;
+          }
+
+          message.field1 = reader.string();
+          continue;
+        }
+        case 2: {
+          if (tag !== 18) {
+            break;
+          }
+
+          message.field2 = reader.string();
+          continue;
+        }
+        case 3: {
+          if (tag !== 24) {
+            break;
+          }
+
+          message.kind = reader.int32() as any;
+          continue;
+        }
+        case 4: {
+          if (tag !== 32) {
+            break;
+          }
+
+          message.showInLauncher = reader.bool();
+          continue;
+        }
+        case 5: {
+          if (tag !== 42) {
+            break;
+          }
+
+          message.field5 = reader.string();
+          continue;
+        }
+        case 6: {
+          if (tag !== 50) {
+            break;
+          }
+
+          message.numPlayers = reader.string();
+          continue;
+        }
+        case 7: {
+          if (tag === 56) {
+            message.controls.push(reader.int32() as any);
+
+            continue;
+          }
+
+          if (tag === 58) {
+            const end2 = reader.uint32() + reader.pos;
+            while (reader.pos < end2) {
+              message.controls.push(reader.int32() as any);
+            }
+
+            continue;
+          }
+
+          break;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+
+  fromJSON(object: any): AppCatalogEntry {
+    return {
+      field1: isSet(object.field1) ? globalThis.String(object.field1) : "",
+      field2: isSet(object.field2) ? globalThis.String(object.field2) : "",
+      kind: isSet(object.kind) ? appKindFromJSON(object.kind) : 0,
+      showInLauncher: isSet(object.showInLauncher) ? globalThis.Boolean(object.showInLauncher) : false,
+      field5: isSet(object.field5) ? globalThis.String(object.field5) : "",
+      numPlayers: isSet(object.numPlayers) ? globalThis.String(object.numPlayers) : "",
+      controls: globalThis.Array.isArray(object?.controls)
+        ? object.controls.map((e: any) => appControlFromJSON(e))
+        : [],
+    };
+  },
+
+  toJSON(message: AppCatalogEntry): unknown {
+    const obj: any = {};
+    if (message.field1 !== undefined) {
+      obj.field1 = message.field1;
+    }
+    if (message.field2 !== undefined) {
+      obj.field2 = message.field2;
+    }
+    if (message.kind !== undefined) {
+      obj.kind = appKindToJSON(message.kind);
+    }
+    if (message.showInLauncher !== undefined) {
+      obj.showInLauncher = message.showInLauncher;
+    }
+    if (message.field5 !== undefined) {
+      obj.field5 = message.field5;
+    }
+    if (message.numPlayers !== undefined) {
+      obj.numPlayers = message.numPlayers;
+    }
+    if (message.controls?.length) {
+      obj.controls = message.controls.map((e) => appControlToJSON(e));
+    }
+    return obj;
+  },
+
+  create<I extends Exact<DeepPartial<AppCatalogEntry>, I>>(base?: I): AppCatalogEntry {
+    return AppCatalogEntry.fromPartial(base ?? ({} as any));
+  },
+  fromPartial<I extends Exact<DeepPartial<AppCatalogEntry>, I>>(object: I): AppCatalogEntry {
+    const message = createBaseAppCatalogEntry();
+    message.field1 = object.field1 ?? "";
+    message.field2 = object.field2 ?? "";
+    message.kind = object.kind ?? 0;
+    message.showInLauncher = object.showInLauncher ?? false;
+    message.field5 = object.field5 ?? "";
+    message.numPlayers = object.numPlayers ?? "";
+    message.controls = object.controls?.map((e) => e) || [];
+    return message;
+  },
+};
+
+function createBaseAppCatalogResponse(): AppCatalogResponse {
+  return { catalogId: 0, entries: [] };
+}
+
+export const AppCatalogResponse: MessageFns<AppCatalogResponse> = {
+  encode(message: AppCatalogResponse, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.catalogId !== 0) {
+      writer.uint32(8).uint32(message.catalogId);
+    }
+    for (const v of message.entries) {
+      AppCatalogEntry.encode(v!, writer.uint32(18).fork()).join();
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): AppCatalogResponse {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseAppCatalogResponse();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 8) {
+            break;
+          }
+
+          message.catalogId = reader.uint32();
+          continue;
+        }
+        case 2: {
+          if (tag !== 18) {
+            break;
+          }
+
+          message.entries.push(AppCatalogEntry.decode(reader, reader.uint32()));
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+
+  fromJSON(object: any): AppCatalogResponse {
+    return {
+      catalogId: isSet(object.catalogId) ? globalThis.Number(object.catalogId) : 0,
+      entries: globalThis.Array.isArray(object?.entries)
+        ? object.entries.map((e: any) => AppCatalogEntry.fromJSON(e))
+        : [],
+    };
+  },
+
+  toJSON(message: AppCatalogResponse): unknown {
+    const obj: any = {};
+    if (message.catalogId !== undefined) {
+      obj.catalogId = Math.round(message.catalogId);
+    }
+    if (message.entries?.length) {
+      obj.entries = message.entries.map((e) => AppCatalogEntry.toJSON(e));
+    }
+    return obj;
+  },
+
+  create<I extends Exact<DeepPartial<AppCatalogResponse>, I>>(base?: I): AppCatalogResponse {
+    return AppCatalogResponse.fromPartial(base ?? ({} as any));
+  },
+  fromPartial<I extends Exact<DeepPartial<AppCatalogResponse>, I>>(object: I): AppCatalogResponse {
+    const message = createBaseAppCatalogResponse();
+    message.catalogId = object.catalogId ?? 0;
+    message.entries = object.entries?.map((e) => AppCatalogEntry.fromPartial(e)) || [];
+    return message;
+  },
+};
+
+function createBaseAppStatus(): AppStatus {
+  return { field1: "", installState: 0 };
+}
+
+export const AppStatus: MessageFns<AppStatus> = {
+  encode(message: AppStatus, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.field1 !== "") {
+      writer.uint32(10).string(message.field1);
+    }
+    if (message.installState !== 0) {
+      writer.uint32(16).int32(message.installState);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): AppStatus {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseAppStatus();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 10) {
+            break;
+          }
+
+          message.field1 = reader.string();
+          continue;
+        }
+        case 2: {
+          if (tag !== 16) {
+            break;
+          }
+
+          message.installState = reader.int32() as any;
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+
+  fromJSON(object: any): AppStatus {
+    return {
+      field1: isSet(object.field1) ? globalThis.String(object.field1) : "",
+      installState: isSet(object.installState) ? appInstallStateFromJSON(object.installState) : 0,
+    };
+  },
+
+  toJSON(message: AppStatus): unknown {
+    const obj: any = {};
+    if (message.field1 !== undefined) {
+      obj.field1 = message.field1;
+    }
+    if (message.installState !== undefined) {
+      obj.installState = appInstallStateToJSON(message.installState);
+    }
+    return obj;
+  },
+
+  create<I extends Exact<DeepPartial<AppStatus>, I>>(base?: I): AppStatus {
+    return AppStatus.fromPartial(base ?? ({} as any));
+  },
+  fromPartial<I extends Exact<DeepPartial<AppStatus>, I>>(object: I): AppStatus {
+    const message = createBaseAppStatus();
+    message.field1 = object.field1 ?? "";
+    message.installState = object.installState ?? 0;
+    return message;
+  },
+};
+
+function createBaseAppStatusesResponse(): AppStatusesResponse {
+  return { statusVersion: "", statuses: [] };
+}
+
+export const AppStatusesResponse: MessageFns<AppStatusesResponse> = {
+  encode(message: AppStatusesResponse, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.statusVersion !== "") {
+      writer.uint32(10).string(message.statusVersion);
+    }
+    for (const v of message.statuses) {
+      AppStatus.encode(v!, writer.uint32(18).fork()).join();
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): AppStatusesResponse {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseAppStatusesResponse();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 10) {
+            break;
+          }
+
+          message.statusVersion = reader.string();
+          continue;
+        }
+        case 2: {
+          if (tag !== 18) {
+            break;
+          }
+
+          message.statuses.push(AppStatus.decode(reader, reader.uint32()));
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+
+  fromJSON(object: any): AppStatusesResponse {
+    return {
+      statusVersion: isSet(object.statusVersion) ? globalThis.String(object.statusVersion) : "",
+      statuses: globalThis.Array.isArray(object?.statuses)
+        ? object.statuses.map((e: any) => AppStatus.fromJSON(e))
+        : [],
+    };
+  },
+
+  toJSON(message: AppStatusesResponse): unknown {
+    const obj: any = {};
+    if (message.statusVersion !== undefined) {
+      obj.statusVersion = message.statusVersion;
+    }
+    if (message.statuses?.length) {
+      obj.statuses = message.statuses.map((e) => AppStatus.toJSON(e));
+    }
+    return obj;
+  },
+
+  create<I extends Exact<DeepPartial<AppStatusesResponse>, I>>(base?: I): AppStatusesResponse {
+    return AppStatusesResponse.fromPartial(base ?? ({} as any));
+  },
+  fromPartial<I extends Exact<DeepPartial<AppStatusesResponse>, I>>(object: I): AppStatusesResponse {
+    const message = createBaseAppStatusesResponse();
+    message.statusVersion = object.statusVersion ?? "";
+    message.statuses = object.statuses?.map((e) => AppStatus.fromPartial(e)) || [];
+    return message;
+  },
+};
+
+function createBaseMediaSearchAction(): MediaSearchAction {
+  return { source: 0, field2: "", mediaType: 0 };
+}
+
+export const MediaSearchAction: MessageFns<MediaSearchAction> = {
+  encode(message: MediaSearchAction, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.source !== 0) {
+      writer.uint32(8).int32(message.source);
+    }
+    if (message.field2 !== "") {
+      writer.uint32(18).string(message.field2);
+    }
+    if (message.mediaType !== 0) {
+      writer.uint32(24).int32(message.mediaType);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): MediaSearchAction {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseMediaSearchAction();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 8) {
+            break;
+          }
+
+          message.source = reader.int32() as any;
+          continue;
+        }
+        case 2: {
+          if (tag !== 18) {
+            break;
+          }
+
+          message.field2 = reader.string();
+          continue;
+        }
+        case 3: {
+          if (tag !== 24) {
+            break;
+          }
+
+          message.mediaType = reader.int32() as any;
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+
+  fromJSON(object: any): MediaSearchAction {
+    return {
+      source: isSet(object.source) ? mediaSourceTypeFromJSON(object.source) : 0,
+      field2: isSet(object.field2) ? globalThis.String(object.field2) : "",
+      mediaType: isSet(object.mediaType) ? mediaTypeFromJSON(object.mediaType) : 0,
+    };
+  },
+
+  toJSON(message: MediaSearchAction): unknown {
+    const obj: any = {};
+    if (message.source !== undefined) {
+      obj.source = mediaSourceTypeToJSON(message.source);
+    }
+    if (message.field2 !== undefined) {
+      obj.field2 = message.field2;
+    }
+    if (message.mediaType !== undefined) {
+      obj.mediaType = mediaTypeToJSON(message.mediaType);
+    }
+    return obj;
+  },
+
+  create<I extends Exact<DeepPartial<MediaSearchAction>, I>>(base?: I): MediaSearchAction {
+    return MediaSearchAction.fromPartial(base ?? ({} as any));
+  },
+  fromPartial<I extends Exact<DeepPartial<MediaSearchAction>, I>>(object: I): MediaSearchAction {
+    const message = createBaseMediaSearchAction();
+    message.source = object.source ?? 0;
+    message.field2 = object.field2 ?? "";
+    message.mediaType = object.mediaType ?? 0;
+    return message;
+  },
+};
+
+function createBaseSearchItem(): SearchItem {
+  return { field1: "", field2: "", field3: "", field4: "", image: undefined, source: 0, topResult: false };
+}
+
+export const SearchItem: MessageFns<SearchItem> = {
+  encode(message: SearchItem, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.field1 !== "") {
+      writer.uint32(10).string(message.field1);
+    }
+    if (message.field2 !== "") {
+      writer.uint32(18).string(message.field2);
+    }
+    if (message.field3 !== "") {
+      writer.uint32(26).string(message.field3);
+    }
+    if (message.field4 !== "") {
+      writer.uint32(34).string(message.field4);
+    }
+    if (message.image !== undefined) {
+      Image.encode(message.image, writer.uint32(42).fork()).join();
+    }
+    if (message.source !== 0) {
+      writer.uint32(48).int32(message.source);
+    }
+    if (message.topResult !== false) {
+      writer.uint32(56).bool(message.topResult);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): SearchItem {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseSearchItem();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 10) {
+            break;
+          }
+
+          message.field1 = reader.string();
+          continue;
+        }
+        case 2: {
+          if (tag !== 18) {
+            break;
+          }
+
+          message.field2 = reader.string();
+          continue;
+        }
+        case 3: {
+          if (tag !== 26) {
+            break;
+          }
+
+          message.field3 = reader.string();
+          continue;
+        }
+        case 4: {
+          if (tag !== 34) {
+            break;
+          }
+
+          message.field4 = reader.string();
+          continue;
+        }
+        case 5: {
+          if (tag !== 42) {
+            break;
+          }
+
+          message.image = Image.decode(reader, reader.uint32());
+          continue;
+        }
+        case 6: {
+          if (tag !== 48) {
+            break;
+          }
+
+          message.source = reader.int32() as any;
+          continue;
+        }
+        case 7: {
+          if (tag !== 56) {
+            break;
+          }
+
+          message.topResult = reader.bool();
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+
+  fromJSON(object: any): SearchItem {
+    return {
+      field1: isSet(object.field1) ? globalThis.String(object.field1) : "",
+      field2: isSet(object.field2) ? globalThis.String(object.field2) : "",
+      field3: isSet(object.field3) ? globalThis.String(object.field3) : "",
+      field4: isSet(object.field4) ? globalThis.String(object.field4) : "",
+      image: isSet(object.image) ? Image.fromJSON(object.image) : undefined,
+      source: isSet(object.source) ? mediaSourceTypeFromJSON(object.source) : 0,
+      topResult: isSet(object.topResult) ? globalThis.Boolean(object.topResult) : false,
+    };
+  },
+
+  toJSON(message: SearchItem): unknown {
+    const obj: any = {};
+    if (message.field1 !== undefined) {
+      obj.field1 = message.field1;
+    }
+    if (message.field2 !== undefined) {
+      obj.field2 = message.field2;
+    }
+    if (message.field3 !== undefined) {
+      obj.field3 = message.field3;
+    }
+    if (message.field4 !== undefined) {
+      obj.field4 = message.field4;
+    }
+    if (message.image !== undefined) {
+      obj.image = Image.toJSON(message.image);
+    }
+    if (message.source !== undefined) {
+      obj.source = mediaSourceTypeToJSON(message.source);
+    }
+    if (message.topResult !== undefined) {
+      obj.topResult = message.topResult;
+    }
+    return obj;
+  },
+
+  create<I extends Exact<DeepPartial<SearchItem>, I>>(base?: I): SearchItem {
+    return SearchItem.fromPartial(base ?? ({} as any));
+  },
+  fromPartial<I extends Exact<DeepPartial<SearchItem>, I>>(object: I): SearchItem {
+    const message = createBaseSearchItem();
+    message.field1 = object.field1 ?? "";
+    message.field2 = object.field2 ?? "";
+    message.field3 = object.field3 ?? "";
+    message.field4 = object.field4 ?? "";
+    message.image = (object.image !== undefined && object.image !== null) ? Image.fromPartial(object.image) : undefined;
+    message.source = object.source ?? 0;
+    message.topResult = object.topResult ?? false;
+    return message;
+  },
+};
+
+function createBaseSearchResults(): SearchResults {
+  return {
+    field1: [],
+    field2: [],
+    field3: [],
+    field4: [],
+    field5: [],
+    field6: [],
+    field7: [],
+    field8: [],
+    field9: [],
+    field10: [],
+    field11: [],
+    field12: [],
+    field13: [],
+  };
+}
+
+export const SearchResults: MessageFns<SearchResults> = {
+  encode(message: SearchResults, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    for (const v of message.field1) {
+      SearchItem.encode(v!, writer.uint32(10).fork()).join();
+    }
+    for (const v of message.field2) {
+      SearchItem.encode(v!, writer.uint32(18).fork()).join();
+    }
+    for (const v of message.field3) {
+      SearchItem.encode(v!, writer.uint32(26).fork()).join();
+    }
+    for (const v of message.field4) {
+      SearchItem.encode(v!, writer.uint32(34).fork()).join();
+    }
+    for (const v of message.field5) {
+      SearchItem.encode(v!, writer.uint32(42).fork()).join();
+    }
+    for (const v of message.field6) {
+      SearchItem.encode(v!, writer.uint32(50).fork()).join();
+    }
+    for (const v of message.field7) {
+      SearchItem.encode(v!, writer.uint32(58).fork()).join();
+    }
+    for (const v of message.field8) {
+      SearchItem.encode(v!, writer.uint32(66).fork()).join();
+    }
+    for (const v of message.field9) {
+      SearchItem.encode(v!, writer.uint32(74).fork()).join();
+    }
+    for (const v of message.field10) {
+      SearchItem.encode(v!, writer.uint32(82).fork()).join();
+    }
+    for (const v of message.field11) {
+      SearchItem.encode(v!, writer.uint32(90).fork()).join();
+    }
+    for (const v of message.field12) {
+      SearchItem.encode(v!, writer.uint32(98).fork()).join();
+    }
+    for (const v of message.field13) {
+      SearchItem.encode(v!, writer.uint32(106).fork()).join();
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): SearchResults {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseSearchResults();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 10) {
+            break;
+          }
+
+          message.field1.push(SearchItem.decode(reader, reader.uint32()));
+          continue;
+        }
+        case 2: {
+          if (tag !== 18) {
+            break;
+          }
+
+          message.field2.push(SearchItem.decode(reader, reader.uint32()));
+          continue;
+        }
+        case 3: {
+          if (tag !== 26) {
+            break;
+          }
+
+          message.field3.push(SearchItem.decode(reader, reader.uint32()));
+          continue;
+        }
+        case 4: {
+          if (tag !== 34) {
+            break;
+          }
+
+          message.field4.push(SearchItem.decode(reader, reader.uint32()));
+          continue;
+        }
+        case 5: {
+          if (tag !== 42) {
+            break;
+          }
+
+          message.field5.push(SearchItem.decode(reader, reader.uint32()));
+          continue;
+        }
+        case 6: {
+          if (tag !== 50) {
+            break;
+          }
+
+          message.field6.push(SearchItem.decode(reader, reader.uint32()));
+          continue;
+        }
+        case 7: {
+          if (tag !== 58) {
+            break;
+          }
+
+          message.field7.push(SearchItem.decode(reader, reader.uint32()));
+          continue;
+        }
+        case 8: {
+          if (tag !== 66) {
+            break;
+          }
+
+          message.field8.push(SearchItem.decode(reader, reader.uint32()));
+          continue;
+        }
+        case 9: {
+          if (tag !== 74) {
+            break;
+          }
+
+          message.field9.push(SearchItem.decode(reader, reader.uint32()));
+          continue;
+        }
+        case 10: {
+          if (tag !== 82) {
+            break;
+          }
+
+          message.field10.push(SearchItem.decode(reader, reader.uint32()));
+          continue;
+        }
+        case 11: {
+          if (tag !== 90) {
+            break;
+          }
+
+          message.field11.push(SearchItem.decode(reader, reader.uint32()));
+          continue;
+        }
+        case 12: {
+          if (tag !== 98) {
+            break;
+          }
+
+          message.field12.push(SearchItem.decode(reader, reader.uint32()));
+          continue;
+        }
+        case 13: {
+          if (tag !== 106) {
+            break;
+          }
+
+          message.field13.push(SearchItem.decode(reader, reader.uint32()));
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+
+  fromJSON(object: any): SearchResults {
+    return {
+      field1: globalThis.Array.isArray(object?.field1) ? object.field1.map((e: any) => SearchItem.fromJSON(e)) : [],
+      field2: globalThis.Array.isArray(object?.field2) ? object.field2.map((e: any) => SearchItem.fromJSON(e)) : [],
+      field3: globalThis.Array.isArray(object?.field3) ? object.field3.map((e: any) => SearchItem.fromJSON(e)) : [],
+      field4: globalThis.Array.isArray(object?.field4) ? object.field4.map((e: any) => SearchItem.fromJSON(e)) : [],
+      field5: globalThis.Array.isArray(object?.field5) ? object.field5.map((e: any) => SearchItem.fromJSON(e)) : [],
+      field6: globalThis.Array.isArray(object?.field6) ? object.field6.map((e: any) => SearchItem.fromJSON(e)) : [],
+      field7: globalThis.Array.isArray(object?.field7) ? object.field7.map((e: any) => SearchItem.fromJSON(e)) : [],
+      field8: globalThis.Array.isArray(object?.field8) ? object.field8.map((e: any) => SearchItem.fromJSON(e)) : [],
+      field9: globalThis.Array.isArray(object?.field9) ? object.field9.map((e: any) => SearchItem.fromJSON(e)) : [],
+      field10: globalThis.Array.isArray(object?.field10) ? object.field10.map((e: any) => SearchItem.fromJSON(e)) : [],
+      field11: globalThis.Array.isArray(object?.field11) ? object.field11.map((e: any) => SearchItem.fromJSON(e)) : [],
+      field12: globalThis.Array.isArray(object?.field12) ? object.field12.map((e: any) => SearchItem.fromJSON(e)) : [],
+      field13: globalThis.Array.isArray(object?.field13) ? object.field13.map((e: any) => SearchItem.fromJSON(e)) : [],
+    };
+  },
+
+  toJSON(message: SearchResults): unknown {
+    const obj: any = {};
+    if (message.field1?.length) {
+      obj.field1 = message.field1.map((e) => SearchItem.toJSON(e));
+    }
+    if (message.field2?.length) {
+      obj.field2 = message.field2.map((e) => SearchItem.toJSON(e));
+    }
+    if (message.field3?.length) {
+      obj.field3 = message.field3.map((e) => SearchItem.toJSON(e));
+    }
+    if (message.field4?.length) {
+      obj.field4 = message.field4.map((e) => SearchItem.toJSON(e));
+    }
+    if (message.field5?.length) {
+      obj.field5 = message.field5.map((e) => SearchItem.toJSON(e));
+    }
+    if (message.field6?.length) {
+      obj.field6 = message.field6.map((e) => SearchItem.toJSON(e));
+    }
+    if (message.field7?.length) {
+      obj.field7 = message.field7.map((e) => SearchItem.toJSON(e));
+    }
+    if (message.field8?.length) {
+      obj.field8 = message.field8.map((e) => SearchItem.toJSON(e));
+    }
+    if (message.field9?.length) {
+      obj.field9 = message.field9.map((e) => SearchItem.toJSON(e));
+    }
+    if (message.field10?.length) {
+      obj.field10 = message.field10.map((e) => SearchItem.toJSON(e));
+    }
+    if (message.field11?.length) {
+      obj.field11 = message.field11.map((e) => SearchItem.toJSON(e));
+    }
+    if (message.field12?.length) {
+      obj.field12 = message.field12.map((e) => SearchItem.toJSON(e));
+    }
+    if (message.field13?.length) {
+      obj.field13 = message.field13.map((e) => SearchItem.toJSON(e));
+    }
+    return obj;
+  },
+
+  create<I extends Exact<DeepPartial<SearchResults>, I>>(base?: I): SearchResults {
+    return SearchResults.fromPartial(base ?? ({} as any));
+  },
+  fromPartial<I extends Exact<DeepPartial<SearchResults>, I>>(object: I): SearchResults {
+    const message = createBaseSearchResults();
+    message.field1 = object.field1?.map((e) => SearchItem.fromPartial(e)) || [];
+    message.field2 = object.field2?.map((e) => SearchItem.fromPartial(e)) || [];
+    message.field3 = object.field3?.map((e) => SearchItem.fromPartial(e)) || [];
+    message.field4 = object.field4?.map((e) => SearchItem.fromPartial(e)) || [];
+    message.field5 = object.field5?.map((e) => SearchItem.fromPartial(e)) || [];
+    message.field6 = object.field6?.map((e) => SearchItem.fromPartial(e)) || [];
+    message.field7 = object.field7?.map((e) => SearchItem.fromPartial(e)) || [];
+    message.field8 = object.field8?.map((e) => SearchItem.fromPartial(e)) || [];
+    message.field9 = object.field9?.map((e) => SearchItem.fromPartial(e)) || [];
+    message.field10 = object.field10?.map((e) => SearchItem.fromPartial(e)) || [];
+    message.field11 = object.field11?.map((e) => SearchItem.fromPartial(e)) || [];
+    message.field12 = object.field12?.map((e) => SearchItem.fromPartial(e)) || [];
+    message.field13 = object.field13?.map((e) => SearchItem.fromPartial(e)) || [];
+    return message;
+  },
+};
+
+function createBaseMediaSearchResponse(): MediaSearchResponse {
+  return { results: undefined };
+}
+
+export const MediaSearchResponse: MessageFns<MediaSearchResponse> = {
+  encode(message: MediaSearchResponse, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.results !== undefined) {
+      SearchResults.encode(message.results, writer.uint32(10).fork()).join();
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): MediaSearchResponse {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseMediaSearchResponse();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 10) {
+            break;
+          }
+
+          message.results = SearchResults.decode(reader, reader.uint32());
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+
+  fromJSON(object: any): MediaSearchResponse {
+    return { results: isSet(object.results) ? SearchResults.fromJSON(object.results) : undefined };
+  },
+
+  toJSON(message: MediaSearchResponse): unknown {
+    const obj: any = {};
+    if (message.results !== undefined) {
+      obj.results = SearchResults.toJSON(message.results);
+    }
+    return obj;
+  },
+
+  create<I extends Exact<DeepPartial<MediaSearchResponse>, I>>(base?: I): MediaSearchResponse {
+    return MediaSearchResponse.fromPartial(base ?? ({} as any));
+  },
+  fromPartial<I extends Exact<DeepPartial<MediaSearchResponse>, I>>(object: I): MediaSearchResponse {
+    const message = createBaseMediaSearchResponse();
+    message.results = (object.results !== undefined && object.results !== null)
+      ? SearchResults.fromPartial(object.results)
+      : undefined;
+    return message;
+  },
+};
+
+function createBasePlayMediaAction(): PlayMediaAction {
+  return { field1: "", mediaType: 0, source: 0 };
+}
+
+export const PlayMediaAction: MessageFns<PlayMediaAction> = {
+  encode(message: PlayMediaAction, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.field1 !== "") {
+      writer.uint32(10).string(message.field1);
+    }
+    if (message.mediaType !== 0) {
+      writer.uint32(16).int32(message.mediaType);
+    }
+    if (message.source !== 0) {
+      writer.uint32(24).int32(message.source);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): PlayMediaAction {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBasePlayMediaAction();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 10) {
+            break;
+          }
+
+          message.field1 = reader.string();
+          continue;
+        }
+        case 2: {
+          if (tag !== 16) {
+            break;
+          }
+
+          message.mediaType = reader.int32() as any;
+          continue;
+        }
+        case 3: {
+          if (tag !== 24) {
+            break;
+          }
+
+          message.source = reader.int32() as any;
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+
+  fromJSON(object: any): PlayMediaAction {
+    return {
+      field1: isSet(object.field1) ? globalThis.String(object.field1) : "",
+      mediaType: isSet(object.mediaType) ? mediaTypeFromJSON(object.mediaType) : 0,
+      source: isSet(object.source) ? mediaSourceTypeFromJSON(object.source) : 0,
+    };
+  },
+
+  toJSON(message: PlayMediaAction): unknown {
+    const obj: any = {};
+    if (message.field1 !== undefined) {
+      obj.field1 = message.field1;
+    }
+    if (message.mediaType !== undefined) {
+      obj.mediaType = mediaTypeToJSON(message.mediaType);
+    }
+    if (message.source !== undefined) {
+      obj.source = mediaSourceTypeToJSON(message.source);
+    }
+    return obj;
+  },
+
+  create<I extends Exact<DeepPartial<PlayMediaAction>, I>>(base?: I): PlayMediaAction {
+    return PlayMediaAction.fromPartial(base ?? ({} as any));
+  },
+  fromPartial<I extends Exact<DeepPartial<PlayMediaAction>, I>>(object: I): PlayMediaAction {
+    const message = createBasePlayMediaAction();
+    message.field1 = object.field1 ?? "";
+    message.mediaType = object.mediaType ?? 0;
+    message.source = object.source ?? 0;
+    return message;
+  },
+};
+
+function createBaseGetUpNextQueueAction(): GetUpNextQueueAction {
+  return { maxItems: 0 };
+}
+
+export const GetUpNextQueueAction: MessageFns<GetUpNextQueueAction> = {
+  encode(message: GetUpNextQueueAction, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.maxItems !== 0) {
+      writer.uint32(8).uint32(message.maxItems);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): GetUpNextQueueAction {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseGetUpNextQueueAction();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 8) {
+            break;
+          }
+
+          message.maxItems = reader.uint32();
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+
+  fromJSON(object: any): GetUpNextQueueAction {
+    return { maxItems: isSet(object.maxItems) ? globalThis.Number(object.maxItems) : 0 };
+  },
+
+  toJSON(message: GetUpNextQueueAction): unknown {
+    const obj: any = {};
+    if (message.maxItems !== undefined) {
+      obj.maxItems = Math.round(message.maxItems);
+    }
+    return obj;
+  },
+
+  create<I extends Exact<DeepPartial<GetUpNextQueueAction>, I>>(base?: I): GetUpNextQueueAction {
+    return GetUpNextQueueAction.fromPartial(base ?? ({} as any));
+  },
+  fromPartial<I extends Exact<DeepPartial<GetUpNextQueueAction>, I>>(object: I): GetUpNextQueueAction {
+    const message = createBaseGetUpNextQueueAction();
+    message.maxItems = object.maxItems ?? 0;
+    return message;
+  },
+};
+
+function createBaseGetUpNextQueueResponse(): GetUpNextQueueResponse {
+  return { items: [], currentIndex: 0, totalCount: 0 };
+}
+
+export const GetUpNextQueueResponse: MessageFns<GetUpNextQueueResponse> = {
+  encode(message: GetUpNextQueueResponse, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    for (const v of message.items) {
+      NowPlayingItem.encode(v!, writer.uint32(10).fork()).join();
+    }
+    if (message.currentIndex !== 0) {
+      writer.uint32(16).uint32(message.currentIndex);
+    }
+    if (message.totalCount !== 0) {
+      writer.uint32(24).uint32(message.totalCount);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): GetUpNextQueueResponse {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseGetUpNextQueueResponse();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 10) {
+            break;
+          }
+
+          message.items.push(NowPlayingItem.decode(reader, reader.uint32()));
+          continue;
+        }
+        case 2: {
+          if (tag !== 16) {
+            break;
+          }
+
+          message.currentIndex = reader.uint32();
+          continue;
+        }
+        case 3: {
+          if (tag !== 24) {
+            break;
+          }
+
+          message.totalCount = reader.uint32();
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+
+  fromJSON(object: any): GetUpNextQueueResponse {
+    return {
+      items: globalThis.Array.isArray(object?.items) ? object.items.map((e: any) => NowPlayingItem.fromJSON(e)) : [],
+      currentIndex: isSet(object.currentIndex) ? globalThis.Number(object.currentIndex) : 0,
+      totalCount: isSet(object.totalCount) ? globalThis.Number(object.totalCount) : 0,
+    };
+  },
+
+  toJSON(message: GetUpNextQueueResponse): unknown {
+    const obj: any = {};
+    if (message.items?.length) {
+      obj.items = message.items.map((e) => NowPlayingItem.toJSON(e));
+    }
+    if (message.currentIndex !== undefined) {
+      obj.currentIndex = Math.round(message.currentIndex);
+    }
+    if (message.totalCount !== undefined) {
+      obj.totalCount = Math.round(message.totalCount);
+    }
+    return obj;
+  },
+
+  create<I extends Exact<DeepPartial<GetUpNextQueueResponse>, I>>(base?: I): GetUpNextQueueResponse {
+    return GetUpNextQueueResponse.fromPartial(base ?? ({} as any));
+  },
+  fromPartial<I extends Exact<DeepPartial<GetUpNextQueueResponse>, I>>(object: I): GetUpNextQueueResponse {
+    const message = createBaseGetUpNextQueueResponse();
+    message.items = object.items?.map((e) => NowPlayingItem.fromPartial(e)) || [];
+    message.currentIndex = object.currentIndex ?? 0;
+    message.totalCount = object.totalCount ?? 0;
+    return message;
+  },
+};
+
+function createBaseMediaSeek(): MediaSeek {
+  return { field2: 0 };
+}
+
+export const MediaSeek: MessageFns<MediaSeek> = {
+  encode(message: MediaSeek, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.field2 !== 0) {
+      writer.uint32(16).uint32(message.field2);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): MediaSeek {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseMediaSeek();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 2: {
+          if (tag !== 16) {
+            break;
+          }
+
+          message.field2 = reader.uint32();
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+
+  fromJSON(object: any): MediaSeek {
+    return { field2: isSet(object.field2) ? globalThis.Number(object.field2) : 0 };
+  },
+
+  toJSON(message: MediaSeek): unknown {
+    const obj: any = {};
+    if (message.field2 !== undefined) {
+      obj.field2 = Math.round(message.field2);
+    }
+    return obj;
+  },
+
+  create<I extends Exact<DeepPartial<MediaSeek>, I>>(base?: I): MediaSeek {
+    return MediaSeek.fromPartial(base ?? ({} as any));
+  },
+  fromPartial<I extends Exact<DeepPartial<MediaSeek>, I>>(object: I): MediaSeek {
+    const message = createBaseMediaSeek();
+    message.field2 = object.field2 ?? 0;
+    return message;
+  },
+};
+
+function createBaseMediaPlaybackControl(): MediaPlaybackControl {
+  return { action: 0 };
+}
+
+export const MediaPlaybackControl: MessageFns<MediaPlaybackControl> = {
+  encode(message: MediaPlaybackControl, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.action !== 0) {
+      writer.uint32(8).int32(message.action);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): MediaPlaybackControl {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseMediaPlaybackControl();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 8) {
+            break;
+          }
+
+          message.action = reader.int32() as any;
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+
+  fromJSON(object: any): MediaPlaybackControl {
+    return { action: isSet(object.action) ? mediaPlaybackControl_ActionFromJSON(object.action) : 0 };
+  },
+
+  toJSON(message: MediaPlaybackControl): unknown {
+    const obj: any = {};
+    if (message.action !== undefined) {
+      obj.action = mediaPlaybackControl_ActionToJSON(message.action);
+    }
+    return obj;
+  },
+
+  create<I extends Exact<DeepPartial<MediaPlaybackControl>, I>>(base?: I): MediaPlaybackControl {
+    return MediaPlaybackControl.fromPartial(base ?? ({} as any));
+  },
+  fromPartial<I extends Exact<DeepPartial<MediaPlaybackControl>, I>>(object: I): MediaPlaybackControl {
+    const message = createBaseMediaPlaybackControl();
+    message.action = object.action ?? 0;
+    return message;
+  },
+};
+
+function createBasePlayFromQueueAction(): PlayFromQueueAction {
+  return { field1: "", source: 0, containerId: "" };
+}
+
+export const PlayFromQueueAction: MessageFns<PlayFromQueueAction> = {
+  encode(message: PlayFromQueueAction, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.field1 !== "") {
+      writer.uint32(10).string(message.field1);
+    }
+    if (message.source !== 0) {
+      writer.uint32(16).int32(message.source);
+    }
+    if (message.containerId !== "") {
+      writer.uint32(26).string(message.containerId);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): PlayFromQueueAction {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBasePlayFromQueueAction();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 10) {
+            break;
+          }
+
+          message.field1 = reader.string();
+          continue;
+        }
+        case 2: {
+          if (tag !== 16) {
+            break;
+          }
+
+          message.source = reader.int32() as any;
+          continue;
+        }
+        case 3: {
+          if (tag !== 26) {
+            break;
+          }
+
+          message.containerId = reader.string();
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+
+  fromJSON(object: any): PlayFromQueueAction {
+    return {
+      field1: isSet(object.field1) ? globalThis.String(object.field1) : "",
+      source: isSet(object.source) ? mediaSourceTypeFromJSON(object.source) : 0,
+      containerId: isSet(object.containerId) ? globalThis.String(object.containerId) : "",
+    };
+  },
+
+  toJSON(message: PlayFromQueueAction): unknown {
+    const obj: any = {};
+    if (message.field1 !== undefined) {
+      obj.field1 = message.field1;
+    }
+    if (message.source !== undefined) {
+      obj.source = mediaSourceTypeToJSON(message.source);
+    }
+    if (message.containerId !== undefined) {
+      obj.containerId = message.containerId;
+    }
+    return obj;
+  },
+
+  create<I extends Exact<DeepPartial<PlayFromQueueAction>, I>>(base?: I): PlayFromQueueAction {
+    return PlayFromQueueAction.fromPartial(base ?? ({} as any));
+  },
+  fromPartial<I extends Exact<DeepPartial<PlayFromQueueAction>, I>>(object: I): PlayFromQueueAction {
+    const message = createBasePlayFromQueueAction();
+    message.field1 = object.field1 ?? "";
+    message.source = object.source ?? 0;
+    message.containerId = object.containerId ?? "";
+    return message;
+  },
+};
+
+function createBaseMediaRequestLoginUrlAction(): MediaRequestLoginUrlAction {
+  return { source: 0, profileUuid: "" };
+}
+
+export const MediaRequestLoginUrlAction: MessageFns<MediaRequestLoginUrlAction> = {
+  encode(message: MediaRequestLoginUrlAction, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.source !== 0) {
+      writer.uint32(8).int32(message.source);
+    }
+    if (message.profileUuid !== "") {
+      writer.uint32(18).string(message.profileUuid);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): MediaRequestLoginUrlAction {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseMediaRequestLoginUrlAction();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 8) {
+            break;
+          }
+
+          message.source = reader.int32() as any;
+          continue;
+        }
+        case 2: {
+          if (tag !== 18) {
+            break;
+          }
+
+          message.profileUuid = reader.string();
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+
+  fromJSON(object: any): MediaRequestLoginUrlAction {
+    return {
+      source: isSet(object.source) ? mediaSourceTypeFromJSON(object.source) : 0,
+      profileUuid: isSet(object.profileUuid) ? globalThis.String(object.profileUuid) : "",
+    };
+  },
+
+  toJSON(message: MediaRequestLoginUrlAction): unknown {
+    const obj: any = {};
+    if (message.source !== undefined) {
+      obj.source = mediaSourceTypeToJSON(message.source);
+    }
+    if (message.profileUuid !== undefined) {
+      obj.profileUuid = message.profileUuid;
+    }
+    return obj;
+  },
+
+  create<I extends Exact<DeepPartial<MediaRequestLoginUrlAction>, I>>(base?: I): MediaRequestLoginUrlAction {
+    return MediaRequestLoginUrlAction.fromPartial(base ?? ({} as any));
+  },
+  fromPartial<I extends Exact<DeepPartial<MediaRequestLoginUrlAction>, I>>(object: I): MediaRequestLoginUrlAction {
+    const message = createBaseMediaRequestLoginUrlAction();
+    message.source = object.source ?? 0;
+    message.profileUuid = object.profileUuid ?? "";
+    return message;
+  },
+};
+
+function createBaseMediaLoginUrlResponse(): MediaLoginUrlResponse {
+  return {
+    source: 0,
+    loginUrl: "",
+    errorMessage: "",
+    expiresAtMs: 0,
+    loginSessionId: "",
+    userCode: "",
+    profileUuid: "",
+  };
+}
+
+export const MediaLoginUrlResponse: MessageFns<MediaLoginUrlResponse> = {
+  encode(message: MediaLoginUrlResponse, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.source !== 0) {
+      writer.uint32(8).int32(message.source);
+    }
+    if (message.loginUrl !== "") {
+      writer.uint32(18).string(message.loginUrl);
+    }
+    if (message.errorMessage !== "") {
+      writer.uint32(26).string(message.errorMessage);
+    }
+    if (message.expiresAtMs !== 0) {
+      writer.uint32(32).int64(message.expiresAtMs);
+    }
+    if (message.loginSessionId !== "") {
+      writer.uint32(42).string(message.loginSessionId);
+    }
+    if (message.userCode !== "") {
+      writer.uint32(50).string(message.userCode);
+    }
+    if (message.profileUuid !== "") {
+      writer.uint32(58).string(message.profileUuid);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): MediaLoginUrlResponse {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseMediaLoginUrlResponse();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 8) {
+            break;
+          }
+
+          message.source = reader.int32() as any;
+          continue;
+        }
+        case 2: {
+          if (tag !== 18) {
+            break;
+          }
+
+          message.loginUrl = reader.string();
+          continue;
+        }
+        case 3: {
+          if (tag !== 26) {
+            break;
+          }
+
+          message.errorMessage = reader.string();
+          continue;
+        }
+        case 4: {
+          if (tag !== 32) {
+            break;
+          }
+
+          message.expiresAtMs = longToNumber(reader.int64());
+          continue;
+        }
+        case 5: {
+          if (tag !== 42) {
+            break;
+          }
+
+          message.loginSessionId = reader.string();
+          continue;
+        }
+        case 6: {
+          if (tag !== 50) {
+            break;
+          }
+
+          message.userCode = reader.string();
+          continue;
+        }
+        case 7: {
+          if (tag !== 58) {
+            break;
+          }
+
+          message.profileUuid = reader.string();
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+
+  fromJSON(object: any): MediaLoginUrlResponse {
+    return {
+      source: isSet(object.source) ? mediaSourceTypeFromJSON(object.source) : 0,
+      loginUrl: isSet(object.loginUrl) ? globalThis.String(object.loginUrl) : "",
+      errorMessage: isSet(object.errorMessage) ? globalThis.String(object.errorMessage) : "",
+      expiresAtMs: isSet(object.expiresAtMs) ? globalThis.Number(object.expiresAtMs) : 0,
+      loginSessionId: isSet(object.loginSessionId) ? globalThis.String(object.loginSessionId) : "",
+      userCode: isSet(object.userCode) ? globalThis.String(object.userCode) : "",
+      profileUuid: isSet(object.profileUuid) ? globalThis.String(object.profileUuid) : "",
+    };
+  },
+
+  toJSON(message: MediaLoginUrlResponse): unknown {
+    const obj: any = {};
+    if (message.source !== undefined) {
+      obj.source = mediaSourceTypeToJSON(message.source);
+    }
+    if (message.loginUrl !== undefined) {
+      obj.loginUrl = message.loginUrl;
+    }
+    if (message.errorMessage !== undefined) {
+      obj.errorMessage = message.errorMessage;
+    }
+    if (message.expiresAtMs !== undefined) {
+      obj.expiresAtMs = Math.round(message.expiresAtMs);
+    }
+    if (message.loginSessionId !== undefined) {
+      obj.loginSessionId = message.loginSessionId;
+    }
+    if (message.userCode !== undefined) {
+      obj.userCode = message.userCode;
+    }
+    if (message.profileUuid !== undefined) {
+      obj.profileUuid = message.profileUuid;
+    }
+    return obj;
+  },
+
+  create<I extends Exact<DeepPartial<MediaLoginUrlResponse>, I>>(base?: I): MediaLoginUrlResponse {
+    return MediaLoginUrlResponse.fromPartial(base ?? ({} as any));
+  },
+  fromPartial<I extends Exact<DeepPartial<MediaLoginUrlResponse>, I>>(object: I): MediaLoginUrlResponse {
+    const message = createBaseMediaLoginUrlResponse();
+    message.source = object.source ?? 0;
+    message.loginUrl = object.loginUrl ?? "";
+    message.errorMessage = object.errorMessage ?? "";
+    message.expiresAtMs = object.expiresAtMs ?? 0;
+    message.loginSessionId = object.loginSessionId ?? "";
+    message.userCode = object.userCode ?? "";
+    message.profileUuid = object.profileUuid ?? "";
+    return message;
+  },
+};
+
+function createBaseMediaSignOutAction(): MediaSignOutAction {
+  return { source: 0, profileUuid: "" };
+}
+
+export const MediaSignOutAction: MessageFns<MediaSignOutAction> = {
+  encode(message: MediaSignOutAction, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.source !== 0) {
+      writer.uint32(8).int32(message.source);
+    }
+    if (message.profileUuid !== "") {
+      writer.uint32(18).string(message.profileUuid);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): MediaSignOutAction {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseMediaSignOutAction();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 8) {
+            break;
+          }
+
+          message.source = reader.int32() as any;
+          continue;
+        }
+        case 2: {
+          if (tag !== 18) {
+            break;
+          }
+
+          message.profileUuid = reader.string();
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+
+  fromJSON(object: any): MediaSignOutAction {
+    return {
+      source: isSet(object.source) ? mediaSourceTypeFromJSON(object.source) : 0,
+      profileUuid: isSet(object.profileUuid) ? globalThis.String(object.profileUuid) : "",
+    };
+  },
+
+  toJSON(message: MediaSignOutAction): unknown {
+    const obj: any = {};
+    if (message.source !== undefined) {
+      obj.source = mediaSourceTypeToJSON(message.source);
+    }
+    if (message.profileUuid !== undefined) {
+      obj.profileUuid = message.profileUuid;
+    }
+    return obj;
+  },
+
+  create<I extends Exact<DeepPartial<MediaSignOutAction>, I>>(base?: I): MediaSignOutAction {
+    return MediaSignOutAction.fromPartial(base ?? ({} as any));
+  },
+  fromPartial<I extends Exact<DeepPartial<MediaSignOutAction>, I>>(object: I): MediaSignOutAction {
+    const message = createBaseMediaSignOutAction();
+    message.source = object.source ?? 0;
+    message.profileUuid = object.profileUuid ?? "";
+    return message;
+  },
+};
+
+function createBaseAcknowledgeMediaLoginAction(): AcknowledgeMediaLoginAction {
+  return { loginSessionId: "" };
+}
+
+export const AcknowledgeMediaLoginAction: MessageFns<AcknowledgeMediaLoginAction> = {
+  encode(message: AcknowledgeMediaLoginAction, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.loginSessionId !== "") {
+      writer.uint32(10).string(message.loginSessionId);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): AcknowledgeMediaLoginAction {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseAcknowledgeMediaLoginAction();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 10) {
+            break;
+          }
+
+          message.loginSessionId = reader.string();
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+
+  fromJSON(object: any): AcknowledgeMediaLoginAction {
+    return { loginSessionId: isSet(object.loginSessionId) ? globalThis.String(object.loginSessionId) : "" };
+  },
+
+  toJSON(message: AcknowledgeMediaLoginAction): unknown {
+    const obj: any = {};
+    if (message.loginSessionId !== undefined) {
+      obj.loginSessionId = message.loginSessionId;
+    }
+    return obj;
+  },
+
+  create<I extends Exact<DeepPartial<AcknowledgeMediaLoginAction>, I>>(base?: I): AcknowledgeMediaLoginAction {
+    return AcknowledgeMediaLoginAction.fromPartial(base ?? ({} as any));
+  },
+  fromPartial<I extends Exact<DeepPartial<AcknowledgeMediaLoginAction>, I>>(object: I): AcknowledgeMediaLoginAction {
+    const message = createBaseAcknowledgeMediaLoginAction();
+    message.loginSessionId = object.loginSessionId ?? "";
+    return message;
+  },
+};
+
+function createBaseSetMobileAppCapabilitiesAction(): SetMobileAppCapabilitiesAction {
+  return { field1: new Uint8Array(0), appVersion: "" };
+}
+
+export const SetMobileAppCapabilitiesAction: MessageFns<SetMobileAppCapabilitiesAction> = {
+  encode(message: SetMobileAppCapabilitiesAction, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.field1.length !== 0) {
+      writer.uint32(10).bytes(message.field1);
+    }
+    if (message.appVersion !== "") {
+      writer.uint32(18).string(message.appVersion);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): SetMobileAppCapabilitiesAction {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseSetMobileAppCapabilitiesAction();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 10) {
+            break;
+          }
+
+          message.field1 = reader.bytes();
+          continue;
+        }
+        case 2: {
+          if (tag !== 18) {
+            break;
+          }
+
+          message.appVersion = reader.string();
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+
+  fromJSON(object: any): SetMobileAppCapabilitiesAction {
+    return {
+      field1: isSet(object.field1) ? bytesFromBase64(object.field1) : new Uint8Array(0),
+      appVersion: isSet(object.appVersion) ? globalThis.String(object.appVersion) : "",
+    };
+  },
+
+  toJSON(message: SetMobileAppCapabilitiesAction): unknown {
+    const obj: any = {};
+    if (message.field1 !== undefined) {
+      obj.field1 = base64FromBytes(message.field1);
+    }
+    if (message.appVersion !== undefined) {
+      obj.appVersion = message.appVersion;
+    }
+    return obj;
+  },
+
+  create<I extends Exact<DeepPartial<SetMobileAppCapabilitiesAction>, I>>(base?: I): SetMobileAppCapabilitiesAction {
+    return SetMobileAppCapabilitiesAction.fromPartial(base ?? ({} as any));
+  },
+  fromPartial<I extends Exact<DeepPartial<SetMobileAppCapabilitiesAction>, I>>(
+    object: I,
+  ): SetMobileAppCapabilitiesAction {
+    const message = createBaseSetMobileAppCapabilitiesAction();
+    message.field1 = object.field1 ?? new Uint8Array(0);
+    message.appVersion = object.appVersion ?? "";
     return message;
   },
 };
