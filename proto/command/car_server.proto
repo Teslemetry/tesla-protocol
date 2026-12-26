@@ -986,7 +986,7 @@ enum RemoteNavTripOrder_E {
 }
 
 message NavigationSuperchargerRequest {
-  // The trip order lives at tag 2, so the name stays blocked here, see AGENTS.md.
+  // The trip order is remote_nav_trip_order at tag 2; the name stays reserved.
   reserved "order";
   // Supercharger location, identified as in Superchargers.id.
   int64 id = 1;

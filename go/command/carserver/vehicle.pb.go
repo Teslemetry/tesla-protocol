@@ -10292,6 +10292,11 @@ type LocationState_GeoHorizontalAccuracy struct {
 
 func (*LocationState_GeoHorizontalAccuracy) isLocationState_OptionalGeoHorizontalAccuracy() {}
 
+// TESLEMETRY-EXT: upstream's name for the legacy vehicle-state surface, at
+// VehicleData tag 6; CurrentVehicleState (tag 18) is the current one. Never
+// rename this message: upstream owns the name and the coverage gate would fail.
+// The two share many field names at different tags, so add a field only to the
+// message whose tag layout it belongs to.
 type VehicleState struct {
 	state                      protoimpl.MessageState `protogen:"open.v1"`
 	AutoparkStyle              *AutoparkStyle         `protobuf:"bytes,34,opt,name=autopark_style,json=autoparkStyle,proto3" json:"autopark_style,omitempty"`                                                // TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle

@@ -444,6 +444,11 @@ export interface MessageStatus {
   messageFault: MessageFaultE;
 }
 
+/**
+ * Signing envelope for the Powerwall local v1r endpoint. It mirrors the command
+ * group's UniversalMessage/Signatures types and is defined separately on
+ * purpose, because proto groups cannot import each other.
+ */
 export interface RoutableMessage {
   toDestination: Destination | undefined;
   fromDestination: Destination | undefined;

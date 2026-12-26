@@ -2698,6 +2698,13 @@ export interface LocationState_GPSCoordinateType {
   WGS?: Void | undefined;
 }
 
+/**
+ * TESLEMETRY-EXT: upstream's name for the legacy vehicle-state surface, at
+ * VehicleData tag 6; CurrentVehicleState (tag 18) is the current one. Never
+ * rename this message: upstream owns the name and the coverage gate would fail.
+ * The two share many field names at different tags, so add a field only to the
+ * message whose tag layout it belongs to.
+ */
 export interface VehicleState {
   /** TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle */
   autoparkStyle:
