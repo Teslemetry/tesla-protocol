@@ -708,6 +708,9 @@ func (x *MessageStatus) GetMessageFault() MessageFault_E {
 	return MessageFault_E_MESSAGEFAULT_ERROR_NONE
 }
 
+// Signing envelope for the Powerwall local v1r endpoint. It mirrors the command
+// group's UniversalMessage/Signatures types and is defined separately on
+// purpose, because proto groups cannot import each other.
 type RoutableMessage struct {
 	state           protoimpl.MessageState `protogen:"open.v1"`
 	ToDestination   *Destination           `protobuf:"bytes,6,opt,name=to_destination,json=toDestination,proto3" json:"to_destination,omitempty"`

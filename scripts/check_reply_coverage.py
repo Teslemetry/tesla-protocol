@@ -17,6 +17,9 @@ Tesla-added reply fields on its own - whoever adds one must add its number
 here (modelled or reserved) as a conscious decision. That is the point: this
 gate cannot regress on the fields it already knows about.
 
+Before modelling a new reply field, check whether its payload type pulls in an
+app-only namespace: either model that type or add the field as a reserved entry.
+
 Requires grpcio-tools (bundled protoc) in the running interpreter.
 """
 

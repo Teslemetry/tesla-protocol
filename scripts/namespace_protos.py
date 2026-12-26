@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Stage one proto group under the tesla_protocol namespace for Python codegen.
+"""Stage one proto group under the tesla_protocol namespace for Python and Go codegen.
 
 Python protobuf keeps one default descriptor pool per process, keyed by proto
 file name and fully-qualified symbol name. Compiled straight from proto/<group>,
@@ -14,9 +14,12 @@ with package tesla_protocol.CarServer. Wire bytes are unchanged (they carry fiel
 numbers, not names) except where a full type name is itself serialized, i.e.
 google.protobuf.Any type URLs.
 
-The checked-in protos stay byte-identical to upstream (see upstream.json); only
-the Python output is namespaced. Files under google/ keep their canonical name
-and package so they resolve to the runtime's well-known/googleapis definitions.
+Go's global registry panics on a duplicate file or symbol name, so Go compiles
+from the same staged copy. proto/ and the TypeScript output keep upstream's
+names, so Python and Go descriptor full names (e.g.
+tesla_protocol.CarServer.Action) intentionally differ from the .proto sources.
+Files under google/ keep their canonical name and package so they resolve to the
+runtime's well-known/googleapis definitions.
 
 Usage: namespace_protos.py <proto-group-dir> <stage-dir>
 """

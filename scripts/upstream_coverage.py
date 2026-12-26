@@ -35,6 +35,14 @@ Tesla's own convention for an unassigned slot) never overrides a field we
 already define concretely at that number; a void never replaces a concrete
 definition.
 
+Pinning a not-yet-merged upstream change: set upstream.json to the upstream
+PR's head commit and file sha256 so `--mode pinned` passes. Its symbols are
+upstream fields, not TESLEMETRY-EXT extensions. This works for a PR from a
+fork too, because the upstream repo's raw URL serves the fork's head commit.
+When upstream merges identical bytes, reconciliation is a no-op. While the pin
+sits on a PR head, the weekly upstream-drift workflow's reconcile PR moves it
+back to upstream main, which no longer covers that PR's symbols.
+
 Requires grpcio-tools (bundled protoc) in the running interpreter.
 """
 
@@ -285,6 +293,9 @@ def compare(upstream: Symbols, ours: Symbols) -> tuple[list[Finding], list[str]]
 def marked_lines(proto_file: Path) -> set[int]:
     """0-based line numbers covered by a TESLEMETRY-EXT marker or fence."""
     covered: set[int] = set()
+    # Fences do not nest: a BEGIN inside an open fence replaces its start, so
+    # only the innermost pair ends up marked. A symbol added inside an existing
+    # fence is covered by it and needs none of its own.
     fence_start = None
     for i, line in enumerate(proto_file.read_text().splitlines()):
         if FENCE_BEGIN in line:

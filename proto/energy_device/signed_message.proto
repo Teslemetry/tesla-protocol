@@ -103,6 +103,9 @@ message MessageStatus {
   MessageFault_E message_fault = 1;
 }
 
+// Signing envelope for the Powerwall local v1r endpoint. It mirrors the command
+// group's UniversalMessage/Signatures types and is defined separately on
+// purpose, because proto groups cannot import each other.
 message RoutableMessage {
   Destination to_destination   = 6;
   Destination from_destination = 7;

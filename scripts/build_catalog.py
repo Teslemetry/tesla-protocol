@@ -7,7 +7,8 @@ into a sorted, machine-readable inventory: every group, file, package,
 message, enum, field (number/type/label/oneof), reservation, import, and
 each group's generated TypeScript/Python target. Cross-checks that
 `buf.yaml`, `GROUPS_LIST` (in generate.sh), and the README layout table all
-register the same set of groups as actually exist under `proto/`.
+register the same set of groups as actually exist under `proto/`. Package
+exports are wildcarded, so a new group needs no entry there.
 
 Writes `catalog/catalog.json` (full inventory) and `catalog/SUMMARY.md`
 (short human-readable digest). Run it, then `git diff --exit-code -- catalog/`
