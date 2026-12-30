@@ -6,6 +6,10 @@ Every PR that changes `proto/` (or the published packages) adds a changeset:
 pnpm changeset
 ```
 
+CI fails a PR that changes `packages/typescript` with no changeset. Regenerating after
+a `proto/` change normally does; a Python-only or Go-only change is not checked. If
+nothing needs releasing, run `pnpm changeset --empty`.
+
 Changesets tracks the npm package `@teslemetry/tesla-protocol` only; the
 PyPI package `tesla-protocol` gets the identical version copied into its
 `pyproject.toml` (and the Go module its `/vN` path suffix) by
