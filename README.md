@@ -83,12 +83,10 @@ publishes the npm and PyPI packages via OIDC trusted publishing (npm and
 PyPI attestations, no stored tokens), then pushes the `go/vX.Y.Z` tag that
 publishes the Go module.
 
-All three publish jobs run under the `production` GitHub environment, which gates
-on a required reviewer approving the exact SHA that the `ci` job (reused from
-`ci.yml`) has already validated - approval cannot happen before that check is
-green because every job declares `needs: ci`/`needs: [ci, release]`. GitHub
-only asks for approval once per workflow run even though three jobs reference
-`production`.
+All three publish jobs run under the `production` GitHub environment, which
+accepts deployments only from `main`. Nobody is asked to approve it: every job
+declares `needs: ci`/`needs: [ci, release]`, so publishing starts as soon as the
+`ci` job (reused from `ci.yml`) has passed for the exact SHA.
 
 If a publish run is interrupted (cancelled, runner failure, transient
 network error), re-running the failed job(s) from the Actions UI is the
