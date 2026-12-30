@@ -31,7 +31,7 @@ The codegen toolchain is fully pinned (`scripts/requirements.txt`, ts-proto in r
 
 - Version bump rules are in `.changeset/README.md`.
 - The publish flow, its `ci.yml` gate and interrupted-publish recovery (always re-run the failed job, never fix the registry by hand) are in README "Releases".
-- The `production` GitHub environment's required reviewer and main-only branch policy are configured on the environment, not in-repo; inspect via `gh api repos/Teslemetry/tesla-protocol/environments/production`.
+- The `production` GitHub environment accepts deployments only from `main` and has no required reviewer: merging the "chore: version packages" PR is the decision to release.
 
 ## Maintaining this file
 
