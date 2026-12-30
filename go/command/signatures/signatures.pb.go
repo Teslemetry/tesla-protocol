@@ -39,7 +39,7 @@ const (
 	Tag_TAG_FLAGS           Tag = 7
 	Tag_TAG_REQUEST_HASH    Tag = 8
 	Tag_TAG_FAULT           Tag = 9
-	Tag_TAG_COMMAND_PREFIX  Tag = 10 // TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle
+	Tag_TAG_COMMAND_PREFIX  Tag = 10 // UNCONFIRMED: not yet confirmed on a live vehicle
 	Tag_TAG_END             Tag = 255
 )
 
@@ -114,7 +114,7 @@ const (
 	SignatureType_SIGNATURE_TYPE_HMAC                 SignatureType = 6
 	SignatureType_SIGNATURE_TYPE_HMAC_PERSONALIZED    SignatureType = 8
 	SignatureType_SIGNATURE_TYPE_AES_GCM_RESPONSE     SignatureType = 9
-	SignatureType_SIGNATURE_TYPE_AES_GCM_DETACHED     SignatureType = 10 // TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle
+	SignatureType_SIGNATURE_TYPE_AES_GCM_DETACHED     SignatureType = 10 // UNCONFIRMED: not yet confirmed on a live vehicle
 	SignatureType_SIGNATURE_TYPE_CERTIFICATE_ECDSA    SignatureType = 11 // TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle
 )
 
@@ -272,7 +272,6 @@ func (Session_Info_Status) EnumDescriptor() ([]byte, []int) {
 	return file_tesla_protocol_command_signatures_proto_rawDescGZIP(), []int{3}
 }
 
-// ===== TESLEMETRY-EXT BEGIN =====
 // Bit positions in SessionInfo.flags.
 // UNCONFIRMED: not yet confirmed on a live vehicle.
 type SessionInfoFlags int32
@@ -675,6 +674,7 @@ func (x *AES_GCM_Detached_Signature_Data) GetPrefix() []byte {
 	return nil
 }
 
+// ===== TESLEMETRY-EXT BEGIN =====
 // Signs with a key vouched for by a DER certificate chain.
 // UNCONFIRMED: not yet confirmed on a live vehicle.
 type Certificate_ECDSA_Signature_Data struct {
@@ -990,7 +990,7 @@ type SignatureData_AES_GCM_ResponseData struct {
 }
 
 type SignatureData_AES_GCM_DetachedData struct {
-	AES_GCM_DetachedData *AES_GCM_Detached_Signature_Data `protobuf:"bytes,10,opt,name=AES_GCM_Detached_data,json=AESGCMDetachedData,proto3,oneof"` // TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle
+	AES_GCM_DetachedData *AES_GCM_Detached_Signature_Data `protobuf:"bytes,10,opt,name=AES_GCM_Detached_data,json=AESGCMDetachedData,proto3,oneof"` // UNCONFIRMED: not yet confirmed on a live vehicle
 }
 
 type SignatureData_Certificate_ECDSAData struct {
@@ -1063,7 +1063,7 @@ type SessionInfo struct {
 	ClockTime     uint32                 `protobuf:"fixed32,4,opt,name=clock_time,json=clockTime,proto3" json:"clock_time,omitempty"`
 	Status        Session_Info_Status    `protobuf:"varint,5,opt,name=status,proto3,enum=tesla_protocol.Signatures.Session_Info_Status" json:"status,omitempty"`
 	Handle        uint32                 `protobuf:"varint,6,opt,name=handle,proto3" json:"handle,omitempty"`
-	Flags         uint32                 `protobuf:"varint,7,opt,name=flags,proto3" json:"flags,omitempty"` // TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle; bitmask of 1 << SessionInfoFlags
+	Flags         uint32                 `protobuf:"varint,7,opt,name=flags,proto3" json:"flags,omitempty"` // UNCONFIRMED: not yet confirmed on a live vehicle; bitmask of 1 << SessionInfoFlags
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }

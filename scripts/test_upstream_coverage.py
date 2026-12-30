@@ -11,10 +11,14 @@ fixtures - no network access, unlike a real `--mode head` run.
 from __future__ import annotations
 
 import hashlib
+import os
 import sys
 import tempfile
+import threading
 import unittest
+from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import upstream_coverage as uc  # noqa: E402
@@ -181,8 +185,7 @@ class NoMovementTests(unittest.TestCase):
 
 class UpstreamOverlapTests(unittest.TestCase):
     """Fixture: upstream now republishes a symbol we already carry as a
-    TESLEMETRY-EXT local extension - the case that used to report "No drift"
-    even though the pin was stale."""
+    TESLEMETRY-EXT local extension - coverage holds, but the pin is stale."""
 
     def setUp(self):
         self.ours_dir = Path(tempfile.mkdtemp(prefix="uc-ours-"))
@@ -236,7 +239,6 @@ class UpstreamOverlapTests(unittest.TestCase):
         marker_findings = uc.check_markers(upstream, ours, self.ours_dir, {"m.proto"}, marker_cache)
         overlap_findings = uc.check_overlaps(upstream, ours, self.ours_dir, {"m.proto"}, marker_cache)
 
-        # Old behavior: zero coverage findings -> reported "No drift."
         self.assertEqual(findings + marker_findings, [])
 
         pinned = {"m.proto": hashlib.sha256(self.old_upstream_content.encode()).hexdigest()}
@@ -356,6 +358,47 @@ class ClassifyTests(unittest.TestCase):
         self.assertEqual(outcome_classes, ["coverage_gap"])
         self.assertTrue(reconcile_needed)
         self.assertEqual(by_class["coverage_gap"], ["field `.fixture.M.x` missing from ours"])
+
+
+class GithubApiTokenTests(unittest.TestCase):
+    """The weekly check failed with HTTP 403 rate limits on anonymous calls."""
+
+    def setUp(self):
+        self.seen: dict[str, str | None] = {}
+        seen = self.seen
+
+        class Handler(BaseHTTPRequestHandler):
+            def do_GET(self):
+                seen[self.path] = self.headers.get("Authorization")
+                if self.path == "/moved":
+                    self.send_response(302)
+                    self.send_header("Location", "/target")
+                    self.end_headers()
+                    return
+                self.send_response(200)
+                self.end_headers()
+                self.wfile.write(b'{"commit": {"sha": "abc"}}')
+
+            def log_message(self, *args):
+                pass
+
+        server = HTTPServer(("127.0.0.1", 0), Handler)
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        self.addCleanup(server.server_close)
+        self.addCleanup(server.shutdown)
+        self.base = f"http://127.0.0.1:{server.server_port}"
+
+    def test_token_is_sent_but_not_forwarded_on_redirect(self):
+        with mock.patch.dict(os.environ, {"GITHUB_TOKEN": "t0ken"}):
+            body = uc.github_api_json(f"{self.base}/moved")
+        self.assertEqual(body, {"commit": {"sha": "abc"}})
+        self.assertEqual(self.seen, {"/moved": "Bearer t0ken", "/target": None})
+
+    def test_no_token_means_an_anonymous_call(self):
+        with mock.patch.dict(os.environ):
+            os.environ.pop("GITHUB_TOKEN", None)
+            uc.github_api_json(f"{self.base}/target")
+        self.assertEqual(self.seen, {"/target": None})
 
 
 if __name__ == "__main__":

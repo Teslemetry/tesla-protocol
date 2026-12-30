@@ -27,6 +27,8 @@ jobs:
 
       - name: Compare against upstream HEAD
         id: drift
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set +e
           .venv/bin/python scripts/upstream_coverage.py --mode head \
@@ -38,7 +40,7 @@ jobs:
           echo "reconcile=$reconcile" >> "$GITHUB_OUTPUT"
 
       - name: Open or update drift issue
-        if: steps.drift.outputs.drifted != '0'
+        if: steps.drift.outputs.drifted != '0' || steps.drift.outputs.reconcile != '0'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -56,14 +58,16 @@ jobs:
         if: steps.drift.outputs.reconcile != '0'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          DRIFTED: ${{ steps.drift.outputs.drifted }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git checkout -B upstream-reconcile
           .venv/bin/python scripts/update_upstream_pin.py
           if git diff --quiet upstream.json; then
-            echo "pin unchanged (drift without pin movement) - no PR"
-            exit 1
+            echo "pin unchanged - no PR; leftover markers are listed in the drift issue"
+            exit "$DRIFTED" # red only for a missing, conflicting or unmarked symbol
           fi
           git add upstream.json
           git commit -m "chore: advance upstream pin"
@@ -88,4 +92,12 @@ jobs:
 
       - name: No drift
         if: steps.drift.outputs.drifted == '0' && steps.drift.outputs.reconcile == '0'
-        run: echo "Coverage complete and pin current at upstream HEAD."
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          echo "Coverage complete and pin current at upstream HEAD."
+          existing=$(gh issue list --label upstream-drift --state open --json number --jq '.[0].number')
+          if [ -n "$existing" ]; then
+            gh issue close "$existing" \
+              --comment "Coverage is complete and nothing is left to reconcile at upstream HEAD."
+          fi

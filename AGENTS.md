@@ -29,7 +29,7 @@ The codegen toolchain is fully pinned (`scripts/requirements.txt`, ts-proto in r
 
 ## Release
 
-- Versions follow pragmatic versioning (BIGRELEASE.ANNOUNCE.INCREMENT, https://raw.githubusercontent.com/seveibar/pragmaticversioning/refs/heads/main/README.md), not strict semver: INCREMENT is the default for any ordinary contribution - don't deliberate over whether an addition "counts" as a feature. ANNOUNCE is for a substantial incompatible change or a user-visible feature set; BIGRELEASE for a marketed milestone.
+- Version bump rules are in `.changeset/README.md`.
 - The publish flow, its `ci.yml` gate and interrupted-publish recovery (always re-run the failed job, never fix the registry by hand) are in README "Releases".
 - The `production` GitHub environment's required reviewer and main-only branch policy are configured on the environment, not in-repo; inspect via `gh api repos/Teslemetry/tesla-protocol/environments/production`.
 

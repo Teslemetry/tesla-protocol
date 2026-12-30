@@ -51,6 +51,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -438,13 +439,28 @@ def classify(
     return by_class, outcome_classes, reconcile_needed
 
 
+def github_api_json(url: str):
+    """GET an api.github.com URL, authenticated when GITHUB_TOKEN is set.
+
+    Anonymous calls share a per-IP rate limit, which hosted CI runners exhaust
+    (HTTP 403).
+    """
+    request = urllib.request.Request(url)
+    token = os.environ.get("GITHUB_TOKEN")
+    if token:
+        # unredirected: urllib would otherwise forward the token to any host
+        # the API redirects to
+        request.add_unredirected_header("Authorization", f"Bearer {token}")
+    with urllib.request.urlopen(request) as resp:
+        return json.load(resp)
+
+
 def fetch_upstream(name: str, cfg: dict, mode: str, cache: Path) -> tuple[Path, str]:
     """Download upstream protos; returns (dir, commit)."""
     commit = cfg["commit"]
     if mode == "head":
         url = f"https://api.github.com/repos/{cfg['repo']}/branches/main"
-        with urllib.request.urlopen(url) as resp:
-            commit = json.load(resp)["commit"]["sha"]
+        commit = github_api_json(url)["commit"]["sha"]
     dest = cache / name / commit
     if dest.exists() and any(dest.iterdir()):
         return dest, commit
@@ -455,10 +471,9 @@ def fetch_upstream(name: str, cfg: dict, mode: str, cache: Path) -> tuple[Path, 
             f"https://api.github.com/repos/{cfg['repo']}/contents/"
             f"{cfg['pathPrefix']}?ref={commit}"
         )
-        with urllib.request.urlopen(url) as resp:
-            names = [
-                f["name"] for f in json.load(resp) if f["name"].endswith(".proto")
-            ]
+        names = [
+            f["name"] for f in github_api_json(url) if f["name"].endswith(".proto")
+        ]
     else:
         names = list(cfg["files"])
     for fname in names:

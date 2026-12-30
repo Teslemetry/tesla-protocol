@@ -21,7 +21,7 @@ enum Tag
     TAG_FLAGS           = 7;
     TAG_REQUEST_HASH    = 8;
     TAG_FAULT           = 9;
-    TAG_COMMAND_PREFIX  = 10;  // TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle
+    TAG_COMMAND_PREFIX  = 10;  // UNCONFIRMED: not yet confirmed on a live vehicle
     TAG_END             = 255;
 }
 
@@ -37,7 +37,7 @@ enum SignatureType
     reserved 7;
     SIGNATURE_TYPE_HMAC_PERSONALIZED    = 8;
     SIGNATURE_TYPE_AES_GCM_RESPONSE     = 9;
-    SIGNATURE_TYPE_AES_GCM_DETACHED     = 10;  // TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle
+    SIGNATURE_TYPE_AES_GCM_DETACHED     = 10;  // UNCONFIRMED: not yet confirmed on a live vehicle
     SIGNATURE_TYPE_CERTIFICATE_ECDSA    = 11;  // TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle
 }
 
@@ -77,6 +77,7 @@ message AES_GCM_Response_Signature_Data {
 message Present_Key_Signature_Data {
     bytes auth_token = 1;
 }
+// ===== TESLEMETRY-EXT END =====
 
 // UNCONFIRMED: not yet confirmed on a live vehicle.
 message AES_GCM_Detached_Signature_Data {
@@ -87,6 +88,7 @@ message AES_GCM_Detached_Signature_Data {
     bytes   prefix      = 5;
 }
 
+// ===== TESLEMETRY-EXT BEGIN =====
 // Signs with a key vouched for by a DER certificate chain.
 // UNCONFIRMED: not yet confirmed on a live vehicle.
 message Certificate_ECDSA_Signature_Data {
@@ -115,7 +117,7 @@ message SignatureData {
         HMAC_Signature_Data                 session_info_tag          = 6;
         HMAC_Personalized_Signature_Data    HMAC_Personalized_data    = 8;
         AES_GCM_Response_Signature_Data     AES_GCM_Response_data     = 9;
-        AES_GCM_Detached_Signature_Data     AES_GCM_Detached_data     = 10;  // TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle
+        AES_GCM_Detached_Signature_Data     AES_GCM_Detached_data     = 10;  // UNCONFIRMED: not yet confirmed on a live vehicle
         Certificate_ECDSA_Signature_Data    Certificate_ECDSA_data    = 11;  // TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle
     }
 }
@@ -131,13 +133,11 @@ enum Session_Info_Status {
 }
 
 
-// ===== TESLEMETRY-EXT BEGIN =====
 // Bit positions in SessionInfo.flags.
 // UNCONFIRMED: not yet confirmed on a live vehicle.
 enum SessionInfoFlags {
     SESSION_INFO_FLAG_SUPPORTS_DETACHED_ENCRYPTION = 0;
 }
-// ===== TESLEMETRY-EXT END =====
 
 message SessionInfo {
     uint32  counter            = 1;
@@ -146,5 +146,5 @@ message SessionInfo {
     fixed32 clock_time         = 4;
     Session_Info_Status status = 5;
     uint32  handle             = 6;
-    uint32  flags              = 7;  // TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle; bitmask of 1 << SessionInfoFlags
+    uint32  flags              = 7;  // UNCONFIRMED: not yet confirmed on a live vehicle; bitmask of 1 << SessionInfoFlags
 }

@@ -27,7 +27,7 @@ export enum Tag {
   TAG_FLAGS = 7,
   TAG_REQUEST_HASH = 8,
   TAG_FAULT = 9,
-  /** TAG_COMMAND_PREFIX - TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle */
+  /** TAG_COMMAND_PREFIX - UNCONFIRMED: not yet confirmed on a live vehicle */
   TAG_COMMAND_PREFIX = 10,
   TAG_END = 255,
   UNRECOGNIZED = -1,
@@ -124,7 +124,7 @@ export enum SignatureType {
   SIGNATURE_TYPE_HMAC = 6,
   SIGNATURE_TYPE_HMAC_PERSONALIZED = 8,
   SIGNATURE_TYPE_AES_GCM_RESPONSE = 9,
-  /** SIGNATURE_TYPE_AES_GCM_DETACHED - TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle */
+  /** SIGNATURE_TYPE_AES_GCM_DETACHED - UNCONFIRMED: not yet confirmed on a live vehicle */
   SIGNATURE_TYPE_AES_GCM_DETACHED = 10,
   /** SIGNATURE_TYPE_CERTIFICATE_ECDSA - TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle */
   SIGNATURE_TYPE_CERTIFICATE_ECDSA = 11,
@@ -281,7 +281,6 @@ export function sessionInfoStatusToJSON(object: SessionInfoStatus): string {
 }
 
 /**
- * ===== TESLEMETRY-EXT BEGIN =====
  * Bit positions in SessionInfo.flags.
  * UNCONFIRMED: not yet confirmed on a live vehicle.
  */
@@ -353,6 +352,7 @@ export interface AESGCMDetachedSignatureData {
 }
 
 /**
+ * ===== TESLEMETRY-EXT BEGIN =====
  * Signs with a key vouched for by a DER certificate chain.
  * UNCONFIRMED: not yet confirmed on a live vehicle.
  */
@@ -384,7 +384,7 @@ export interface SignatureData {
   AESGCMResponseData?:
     | AESGCMResponseSignatureData
     | undefined;
-  /** TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle */
+  /** UNCONFIRMED: not yet confirmed on a live vehicle */
   AESGCMDetachedData?:
     | AESGCMDetachedSignatureData
     | undefined;
@@ -403,7 +403,7 @@ export interface SessionInfo {
   clockTime: number;
   status: SessionInfoStatus;
   handle: number;
-  /** TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on a live vehicle; bitmask of 1 << SessionInfoFlags */
+  /** UNCONFIRMED: not yet confirmed on a live vehicle; bitmask of 1 << SessionInfoFlags */
   flags: number;
 }
 
