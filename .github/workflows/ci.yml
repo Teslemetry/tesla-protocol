@@ -65,6 +65,9 @@ jobs:
       - name: Upstream coverage gate (pinned)
         run: .venv/bin/python scripts/upstream_coverage.py --mode pinned --cache-dir .upstream-cache
 
+      - name: Upstream coverage script tests
+        run: .venv/bin/python -m unittest scripts/test_upstream_coverage.py
+
       - name: Reply coverage gate (CarServer.Response)
         run: .venv/bin/python scripts/check_reply_coverage.py
 

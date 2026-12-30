@@ -22,12 +22,9 @@ import sys
 import urllib.request
 from pathlib import Path
 
+from upstream_coverage import github_api_json
+
 REPO_ROOT = Path(__file__).resolve().parent.parent
-
-
-def gh_json(url: str):
-    with urllib.request.urlopen(url) as resp:
-        return json.load(resp)
 
 
 def main() -> int:
@@ -37,13 +34,13 @@ def main() -> int:
     changed = False
 
     for name, cfg in pins["upstreams"].items():
-        head = gh_json(
+        head = github_api_json(
             f"https://api.github.com/repos/{cfg['repo']}/branches/main"
         )["commit"]["sha"]
         if head == cfg["commit"]:
             print(f"{name}: already at {head[:12]}")
             continue
-        listing = gh_json(
+        listing = github_api_json(
             f"https://api.github.com/repos/{cfg['repo']}/contents/"
             f"{cfg['pathPrefix']}?ref={head}"
         )

@@ -13,7 +13,9 @@ PyPI package `tesla-protocol` gets the identical version copied into its
 bumps and releases all three packages in lockstep; the Go module is published
 by the `go/vX.Y.Z` tag the release workflow pushes.
 
-Bump rules: wire-compatible additions = minor; renames of fields/enum values =
-major (they break generated-code APIs); tag renumbering is forbidden (CI
-`buf breaking` gate). Do not use changesets prerelease mode - `-next.N`
-versions are not valid PEP 440.
+Bump rules: a change that breaks generated code in any published language (a
+rename, retype, removal or move into a oneof) = major; anything else = patch
+by default, or minor when it is worth announcing. Do not deliberate between
+patch and minor. Tag renumbering is forbidden (CI `buf breaking` gate). Do
+not use changesets prerelease mode - `-next.N` versions are not valid PEP
+440.
