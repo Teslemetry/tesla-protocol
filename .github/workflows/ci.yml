@@ -34,6 +34,12 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      # The Version PR consumes the changesets. A fork can reuse its branch name,
+      # so the exemption also requires the branch to be in this repository.
+      - name: Changeset is present
+        if: github.event_name == 'pull_request' && (github.head_ref != 'changeset-release/main' || github.event.pull_request.head.repo.full_name != github.repository)
+        run: pnpm changeset status --since=origin/main
+
       - name: Regenerate code (pinned toolchain)
         run: pnpm run generate
 
@@ -74,11 +80,8 @@ jobs:
       - name: Protobuf surface catalog tests
         run: .venv/bin/python -m unittest scripts/test_build_catalog.py
 
-      - name: Regenerate protobuf surface catalog
+      - name: Group registration is consistent
         run: .venv/bin/python scripts/build_catalog.py
-
-      - name: Catalog is committed and fresh (drift + group registration)
-        run: git diff --exit-code -- catalog/
 
       - name: Build TypeScript package
         run: pnpm run build

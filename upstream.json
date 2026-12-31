@@ -1,5 +1,5 @@
 {
-  "$comment": "Pinned upstream state this repo is reconciled against. Updated only by the upstream-drift workflow's reconcile PRs.",
+  "$comment": "Pinned upstream state this repo is reconciled against. The upstream-drift workflow advances it; to pin an unmerged upstream change by hand, see scripts/upstream_coverage.py.",
   "upstreams": {
     "vehicle-command": {
       "repo": "teslamotors/vehicle-command",
